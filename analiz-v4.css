@@ -1,0 +1,212 @@
+/* UI v4 — ANALİZ MERKEZİ (v4.0 Aşama 4). Yalnız html[data-v4="1"]; bayrak yoksa .an4-* öğeleri hiç oluşmaz.
+   Premium %70 / Race Control %30: koyu-teknik-temiz, kırmızı yalnız LIVE/kritik (burada yok), seçim ve "sıradaki" NÖTR, takım rengi yalnız ince vurgu. */
+
+/* ================= ortak ================= */
+html[data-v4="1"] .an4-b, html[data-v4="1"] .an4-y-b { display:flex; align-items:center; gap:10px; margin:0 0 12px; font-family:var(--f-sayi); font-size:.66rem; font-weight:700; letter-spacing:.16em; color:var(--soluk); }
+html[data-v4="1"] .an4-b::before { content:""; width:16px; height:1px; background:currentColor; flex:none; }
+html[data-v4="1"] .an4-alt { margin:-6px 0 12px; font-size:.82rem; line-height:1.4; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-not { margin:10px 0 0; font-size:.76rem; line-height:1.4; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-bos { margin:0; padding:14px; list-style:none; font-size:.86rem; color:var(--pl-etiket); border:1px dashed var(--cizgi); border-radius:var(--pl-r); }
+html[data-v4="1"] .an4-bas { margin:0 0 14px; }
+html[data-v4="1"] .an4-bas h1 { margin:0 0 4px; }
+html[data-v4="1"] .an4-bas p { margin:0; font-size:.86rem; line-height:1.4; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-bolum { margin:0 0 30px; min-width:0; }
+html[data-v4="1"] .an4-bolum[hidden], html[data-v4="1"] .an4-grup[hidden] { display:none !important; }
+html[data-v4="1"] .an4-btn { display:inline-flex; align-items:center; gap:6px; min-height:36px; margin:0; padding:0 12px; font-family:var(--f-sayi); font-size:.68rem; font-weight:700; letter-spacing:.12em;
+  color:var(--yazi); background:transparent; border:1px solid var(--cizgi); border-radius:6px; cursor:pointer; }
+html[data-v4="1"] .an4-btn:hover { border-color:var(--yazi); }
+html[data-v4="1"] .an4-btn:focus-visible, html[data-v4="1"] .an4-cubuk button:focus-visible, html[data-v4="1"] .an4-pilot:focus-visible, html[data-v4="1"] .an4-takim:focus-visible { outline:2px solid var(--yazi); outline-offset:2px; }
+
+/* ================= yapışkan bölüm çubuğu ================= */
+html[data-v4="1"] .an4-cubuk { position:sticky; top:0; z-index:30; margin:0 0 16px; padding:8px 0; background:var(--zemin, var(--bg, var(--kart))); border-bottom:1px solid var(--cizgi); }
+html[data-v4="1"] .an4-cubuk[hidden] { display:none !important; }
+html[data-v4="1"] .an4-cubuk-ic { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+html[data-v4="1"] .an4-cubuk-ic::-webkit-scrollbar { display:none; }
+html[data-v4="1"] .an4-cubuk button { flex:none; min-height:32px; margin:0; padding:0 12px; font-family:var(--f-sayi); font-size:.64rem; font-weight:700; letter-spacing:.12em; white-space:nowrap;
+  color:var(--pl-etiket); background:transparent; border:1px solid var(--cizgi); border-radius:16px; cursor:pointer; }
+html[data-v4="1"] .an4-cubuk button[hidden] { display:none; }
+html[data-v4="1"] .an4-cubuk button[aria-current="true"] { color:var(--yazi); border-color:var(--yazi); background:color-mix(in srgb, var(--yazi) 7%, transparent); }
+
+/* ================= YARIŞ: içerik sırası (DOM aynı, yalnız görsel sıra) ================= */
+html[data-v4="1"] #sekme-yaris > * { order:90; }
+html[data-v4="1"] #sekme-yaris > h1 { order:0; }
+html[data-v4="1"] #sekme-yaris > #yv-hero { order:10; }
+html[data-v4="1"] #sekme-yaris > #an4-y-cubuk { order:15; margin-top:12px; }
+html[data-v4="1"] #sekme-yaris > #yaris-durum { order:20; }
+html[data-v4="1"] #sekme-yaris > #an4-y-b-ozet { order:25; margin-top:6px; }
+html[data-v4="1"] #sekme-yaris > #yo-kart { order:30; }
+html[data-v4="1"] #sekme-yaris > #yv-cipler { order:35; }
+html[data-v4="1"] #sekme-yaris > #yv-neden { order:40; }
+html[data-v4="1"] #sekme-yaris > #an4-y-b-veri { order:45; margin-top:26px; }
+html[data-v4="1"] #sekme-yaris > #yv-detay { order:50; }
+html[data-v4="1"] #sekme-yaris > #an4-y-b-derin { order:55; margin-top:30px; }
+html[data-v4="1"] #sekme-yaris > #yh-hikaye { order:60; }
+html[data-v4="1"] #sekme-yaris > #an4-y-devam { order:62; margin:4px 0 22px; }
+html[data-v4="1"] #sekme-yaris > #ls-strateji { order:70; margin-top:22px; }
+html[data-v4="1"] #sekme-yaris > #gl-ghost { order:80; margin-top:22px; }
+html[data-v4="1"] #sekme-yaris > #yo-kart { margin-top:0; }
+html[data-v4="1"] #sekme-yaris:not(:has(> #yo-kart:not([hidden]))) > #an4-y-b-ozet { display:none; }
+html[data-v4="1"] #sekme-yaris:not(:has(> #yh-hikaye, > #ls-strateji, > #gl-ghost)) > #an4-y-b-derin { display:none; }
+html[data-v4="1"] #an4-y-devam[hidden] { display:none !important; }
+html[data-v4="1"] #yh-hikaye[data-an4-kisa="1"] .yh-akis { max-height:560px; overflow:hidden; -webkit-mask-image:linear-gradient(#000 78%, transparent); mask-image:linear-gradient(#000 78%, transparent); }
+
+/* ================= PİLOTLAR & TAKIMLAR / PİSTLER: görünüm seçimi ================= */
+html[data-v4="1"] #sekme-profil[data-an4-gorunum="pilotlar"] > #an4-pistler,
+html[data-v4="1"] #sekme-profil[data-an4-gorunum="pistler"] > #an4-pilotlar { display:none; }
+html[data-v4="1"] #an4-pist-tablo { display:none !important; }
+
+html[data-v4="1"] .an4-izgara { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+html[data-v4="1"] .an4-izgara > li { min-width:0; }
+html[data-v4="1"] .an4-pilot-izgara { grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); }
+html[data-v4="1"] .an4-takim-izgara { grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); }
+@media (max-width:699px) {
+  html[data-v4="1"] .an4-pilot-izgara { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  html[data-v4="1"] .an4-takim-izgara { grid-template-columns:1fr; gap:8px; }
+}
+html[data-v4="1"] .an4-pilot, html[data-v4="1"] .an4-takim { display:grid; width:100%; height:100%; margin:0; padding:12px 12px 11px 14px; text-align:left; font:inherit; color:var(--yazi);
+  background:var(--kart); border:1px solid var(--cizgi); border-left:3px solid var(--an4-t, var(--cizgi)); border-radius:var(--pl-r); cursor:pointer; box-sizing:border-box; min-width:0; }
+html[data-v4="1"] .an4-pilot:hover, html[data-v4="1"] .an4-takim:hover { border-color:var(--yazi); border-left-color:var(--an4-t, var(--yazi)); }
+html[data-v4="1"] .an4-pilot { grid-template-columns:1fr auto; grid-template-areas:"ust ust" "kod kod" "ad ad" "takim takim" "puan puan"; gap:4px; }
+html[data-v4="1"] .an4-pilot[data-an4-fav="1"] { box-shadow:inset 0 0 0 1px var(--yazi); }
+html[data-v4="1"] .an4-p-ust { grid-area:ust; display:flex; justify-content:space-between; font-family:var(--f-sayi); font-size:.64rem; font-weight:700; letter-spacing:.12em; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-p-sira { font-family:var(--f-sayi); font-weight:700; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-p-kod { grid-area:kod; font-family:var(--f-sayi); font-size:1.5rem; font-weight:700; letter-spacing:.04em; line-height:1.1; }
+html[data-v4="1"] .an4-p-ad { grid-area:ad; font-size:.84rem; color:var(--pl-etiket); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-v4="1"] .an4-p-ad b { color:var(--yazi); font-weight:600; }
+html[data-v4="1"] .an4-p-takim { grid-area:takim; min-width:0; overflow:hidden; }
+html[data-v4="1"] .an4-p-puan { grid-area:puan; font-size:.78rem; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-p-puan b { font-family:var(--f-sayi); font-size:.95rem; color:var(--yazi); }
+html[data-v4="1"] .an4-takim { grid-template-columns:auto 1fr auto; grid-template-areas:"sira rozet puan" "sira pl pl"; align-items:center; gap:6px 10px; }
+html[data-v4="1"] .an4-takim .an4-p-sira { grid-area:sira; min-width:1.4em; font-size:1rem; }
+html[data-v4="1"] .an4-t-rozet { grid-area:rozet; min-width:0; overflow:hidden; }
+html[data-v4="1"] .an4-takim .an4-p-puan { grid-area:puan; text-align:right; white-space:nowrap; }
+html[data-v4="1"] .an4-t-pl { grid-area:pl; display:flex; gap:6px; flex-wrap:wrap; }
+html[data-v4="1"] .an4-t-p { font-family:var(--f-sayi); font-size:.7rem; font-weight:700; letter-spacing:.08em; color:var(--pl-etiket); }
+
+/* karşılaştırma: eski düğümler taşındı; başlık bölüm etiketinde */
+html[data-v4="1"] #an4-kiyas-ic > h1:first-child { display:none; }
+html[data-v4="1"] #an4-kiyas-ic { padding:14px var(--pl-ic); background:var(--kart); border:1px solid var(--cizgi); border-radius:var(--pl-r); }
+html[data-v4="1"] #an4-kiyas-ic > p:first-of-type { margin-top:0; }
+html[data-v4="1"] #an4-kiyas-ic #pf-takimlar { display:none; }       /* takım profilleri TAKIMLAR bölümünde (aynı ProfilTakim) */
+
+/* şampiyonlar */
+html[data-v4="1"] .an4-seg { display:inline-flex; margin:0 0 12px; border:1px solid var(--cizgi); border-radius:8px; overflow:hidden; }
+html[data-v4="1"] .an4-seg button { min-height:36px; margin:0; padding:0 16px; font-family:var(--f-sayi); font-size:.66rem; font-weight:700; letter-spacing:.12em; color:var(--pl-etiket);
+  background:transparent; border:0; border-radius:0; cursor:pointer; }
+html[data-v4="1"] .an4-seg button + button { border-left:1px solid var(--cizgi); }
+html[data-v4="1"] .an4-seg button[aria-pressed="true"] { color:var(--yazi); background:color-mix(in srgb, var(--yazi) 9%, transparent); }
+html[data-v4="1"] .an4-samp-pane[hidden] { display:none !important; }
+html[data-v4="1"] #an4-samp-pilot > h1 { display:none; }
+html[data-v4="1"] #an4-samp-pilot > p { margin:0 0 10px; font-size:.82rem; color:var(--pl-etiket); }
+html[data-v4="1"] #an4-samp-pilot .kap:not(.ui-tum):not(.ui-ara) tr.ui-eski { display:none; }   /* ui-final daraltma kuralı (taşındığı yerde) */
+html[data-v4="1"] #an4-ts-ara { display:block; width:100%; max-width:420px; margin:0 0 10px; box-sizing:border-box; }
+html[data-v4="1"] #an4-ts-tum[hidden] { display:none; }
+html[data-v4="1"] .an4-yuk td { color:var(--pl-etiket); }
+
+/* ================= PİSTLER ================= */
+html[data-v4="1"] .an4-filtre { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+html[data-v4="1"] .an4-filtre[hidden] { display:none; }
+html[data-v4="1"] .an4-filtre button { min-height:32px; margin:0; padding:0 12px; font-family:var(--f-sayi); font-size:.64rem; font-weight:700; letter-spacing:.12em; color:var(--pl-etiket);
+  background:transparent; border:1px solid var(--cizgi); border-radius:16px; cursor:pointer; }
+html[data-v4="1"] .an4-filtre button span { opacity:.7; margin-left:4px; }
+html[data-v4="1"] .an4-filtre button[aria-pressed="true"] { color:var(--yazi); border-color:var(--yazi); background:color-mix(in srgb, var(--yazi) 7%, transparent); }
+html[data-v4="1"] .an4-pist-izgara { grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:12px; }
+@media (max-width:699px) {                     /* mobil: yatay kompakt kart (çizim solda) → liste yarı yüksekliğinde */
+  html[data-v4="1"] .an4-pist-izgara { grid-template-columns:1fr; gap:10px; }
+  html[data-v4="1"] .an4-pist { display:grid; grid-template-columns:104px minmax(0, 1fr); grid-template-areas:"ust ust" "ciz ad" "ciz yer" "ciz gp" "ciz m" "kaz kaz" "alt alt"; gap:2px 12px; align-content:start; }
+  html[data-v4="1"] .an4-pist-izgara[data-filtre="hepsi"] > li.an4-pist,
+  html[data-v4="1"] .an4-pist-izgara[data-filtre="sokak"] > li[data-kat="sokak"],
+  html[data-v4="1"] .an4-pist-izgara[data-filtre="yuksek"] > li[data-kat="yuksek"],
+  html[data-v4="1"] .an4-pist-izgara[data-filtre="teknik"] > li[data-kat="teknik"],
+  html[data-v4="1"] .an4-pist-izgara[data-filtre="karma"] > li[data-kat="karma"] { display:grid; }
+  html[data-v4="1"] .an4-pist-ust { grid-area:ust; margin-bottom:4px; }
+  html[data-v4="1"] .an4-pist-cizim { grid-area:ciz; height:78px; margin:0; align-self:start; }
+  html[data-v4="1"] .an4-pist-ad { grid-area:ad; font-size:.95rem; }
+  html[data-v4="1"] .an4-pist-yer { grid-area:yer; }
+  html[data-v4="1"] .an4-pist-gp { grid-area:gp; }
+  html[data-v4="1"] .an4-pist-m { grid-area:m; gap:2px 12px; }
+  html[data-v4="1"] .an4-pist-m dd { font-size:.82rem; }
+  html[data-v4="1"] .an4-pist-kaz { grid-area:kaz; margin-top:4px; }
+  html[data-v4="1"] .an4-pist-alt { grid-area:alt; margin-top:6px; }
+}
+html[data-v4="1"] .an4-pist-izgara:not([data-filtre="hepsi"]) > li.an4-pist { display:none; }
+html[data-v4="1"] .an4-pist-izgara[data-filtre="sokak"] > li[data-kat="sokak"],
+html[data-v4="1"] .an4-pist-izgara[data-filtre="yuksek"] > li[data-kat="yuksek"],
+html[data-v4="1"] .an4-pist-izgara[data-filtre="teknik"] > li[data-kat="teknik"],
+html[data-v4="1"] .an4-pist-izgara[data-filtre="karma"] > li[data-kat="karma"] { display:flex; }
+html[data-v4="1"] .an4-pist { display:flex; flex-direction:column; gap:6px; padding:12px 14px 12px; background:var(--kart); border:1px solid var(--cizgi); border-radius:var(--pl-r); min-width:0; }
+html[data-v4="1"] .an4-pist[data-durum="siradaki"] { border-color:var(--yazi); }
+html[data-v4="1"] .an4-pist-ust { display:flex; align-items:center; gap:8px; font-family:var(--f-sayi); font-size:.62rem; font-weight:700; letter-spacing:.14em; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-pist-durum { margin-left:auto; }
+html[data-v4="1"] .an4-pist[data-durum="siradaki"] .an4-pist-durum { color:var(--yazi); }
+html[data-v4="1"] .an4-et { padding:2px 6px; border:1px solid var(--cizgi); border-radius:4px; }
+html[data-v4="1"] .an4-pist-cizim { height:118px; margin:2px 0 4px; background:var(--kart2, transparent); border-radius:8px; }
+html[data-v4="1"] .an4-pist-svg { display:block; width:100%; height:100%; }
+html[data-v4="1"] .an4-hat-alt, html[data-v4="1"] .an4-hat { fill:none; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+html[data-v4="1"] .an4-hat-alt { stroke:var(--cizgi); stroke-width:8; }
+html[data-v4="1"] .an4-hat { stroke:var(--yazi); stroke-width:2; opacity:.85; }
+:root:not([data-tema="koyu"])[data-v4="1"] .an4-hat-alt { stroke:#d5dbe3; }
+html[data-v4="1"] .an4-pist[data-durum="biten"] .an4-hat { opacity:.55; }
+html[data-v4="1"] .an4-pist-yedek { height:100%; }
+html[data-v4="1"] .an4-pist-ad { margin:0; font-size:1rem; line-height:1.25; overflow-wrap:anywhere; }
+html[data-v4="1"] .an4-pist-yer, html[data-v4="1"] .an4-pist-gp { margin:0; font-size:.8rem; line-height:1.35; color:var(--pl-etiket); overflow-wrap:anywhere; }
+html[data-v4="1"] .an4-pist-m { display:flex; flex-wrap:wrap; gap:4px 16px; margin:4px 0 0; }
+html[data-v4="1"] .an4-pist-m div { min-width:0; }
+html[data-v4="1"] .an4-pist-m dt { font-family:var(--f-sayi); font-size:.58rem; font-weight:700; letter-spacing:.14em; color:var(--pl-etiket); text-transform:uppercase; }
+html[data-v4="1"] .an4-pist-m dd { margin:0; font-family:var(--f-sayi); font-size:.9rem; font-weight:700; }
+html[data-v4="1"] .an4-pist-kaz { margin:0; font-size:.8rem; }
+html[data-v4="1"] .an4-pist-kaz span { font-family:var(--f-sayi); font-size:.58rem; font-weight:700; letter-spacing:.14em; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-pist-alt { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:8px; border-top:1px solid var(--cizgi); }
+html[data-v4="1"] .an4-pist-aks { display:inline-flex; align-items:center; gap:12px; }
+html[data-v4="1"] .an4-pist-aks a { font-size:.78rem; color:var(--pl-etiket); text-underline-offset:3px; }
+
+/* ================= GRAFİKLER / TAHMİN ================= */
+html[data-v4="1"] #sekme-grafik[data-an4-gorunum="grafikler"] > #an4-tahmin { display:none; }
+html[data-v4="1"] #sekme-grafik[data-an4-gorunum="tahmin"] > :not(#an4-tahmin) { display:none !important; }
+/* Sezon Analiz Merkezi: grup sırası (puan gelişimi → form → takım → sprint/yarış → pist türü); içerik ve hesap aynı */
+html[data-v4="1"] #a3-merkez:has(> .a3-ozet) { display:flex; flex-direction:column; }
+html[data-v4="1"] #a3-merkez > * { order:80; min-width:0; }
+html[data-v4="1"] #a3-merkez > .a3-bas { order:0; }
+html[data-v4="1"] #a3-merkez > .a3-uyarilar { order:5; }
+html[data-v4="1"] #a3-merkez > .a3-ozet { order:10; }
+html[data-v4="1"] #a3-merkez > #a3-pilot { order:20; }
+html[data-v4="1"] #a3-merkez > #a32-form { order:30; }
+html[data-v4="1"] #a3-merkez > #a32-sf { order:32; }
+html[data-v4="1"] #a3-merkez > #a3-wpp { order:34; }
+html[data-v4="1"] #a3-merkez > #a32-pole { order:36; }
+html[data-v4="1"] #a3-merkez > #a32-dnf { order:38; }
+html[data-v4="1"] #a3-merkez > #a3-takim { order:40; }
+html[data-v4="1"] #a3-merkez > #a33-sprint { order:50; }
+html[data-v4="1"] #a3-merkez > #a34-pist { order:60; }
+html[data-v4="1"] #a3-merkez > .a3-kaynak { order:99; }
+html[data-v4="1"] #sekme-grafik > #an4-g-cubuk { margin-top:0; }
+@media (max-width:699px) {
+  html[data-v4="1"] #a3-merkez .a3-kart { padding-left:12px; padding-right:12px; }
+  html[data-v4="1"] #a3-merkez .a3-kart > h2 { font-size:1.05rem; }
+  html[data-v4="1"] #a3-merkez .a3-not { font-size:.8rem; }
+}
+
+/* TAHMİN */
+html[data-v4="1"] #an4-tahmin #tp-analiz:empty { display:none; }
+html[data-v4="1"] #an4-tahmin #tp-ch { display:none; }                       /* şampiyonluk tahmini: ANA SAYFA › SENARYO */
+html[data-v4="1"] #an4-tahmin:has(#an4-th-sampiyon[hidden]) #tp-ch { display:block; }   /* SENARYO gizliyse (şampiyon belli) kendi bloğu görünür */
+html[data-v4="1"] #an4-th-bos[hidden] { display:none; }
+html[data-v4="1"] .an4-yon { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px var(--pl-ic); background:var(--kart); border:1px solid var(--cizgi); border-radius:var(--pl-r); }
+html[data-v4="1"] .an4-yon p { margin:0; font-size:.88rem; line-height:1.4; }
+html[data-v4="1"] .an4-karne-m { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin:0 0 12px; }
+@media (max-width:699px) { html[data-v4="1"] .an4-karne-m { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+html[data-v4="1"] .an4-karne-m > div { display:flex; flex-direction:column; gap:4px; padding:12px; background:var(--kart); border:1px solid var(--cizgi); border-radius:var(--pl-r); min-width:0; }
+html[data-v4="1"] .an4-karne-m b { font-family:var(--f-sayi); font-size:1.2rem; }
+html[data-v4="1"] .an4-karne-m span { font-size:.74rem; line-height:1.3; color:var(--pl-etiket); }
+html[data-v4="1"] .an4-k-s { font-weight:700; text-align:center; }
+html[data-v4="1"] .an4-k-s[data-tut="0"] { color:var(--pl-etiket); }
+
+/* ANA SAYFA › SENARYO: şampiyonluk tahmini (prediction-ui #tp-sampiyon) */
+html[data-v4="1"] #tp-sampiyon:empty, html[data-v4="1"] #tp-sampiyon:empty + .av4-tp-not { display:none; }
+html[data-v4="1"] #tp-sampiyon { margin:14px 0 0; padding:14px var(--pl-ic) 10px; background:var(--kart); border:1px solid var(--cizgi); border-radius:var(--pl-r); }
+html[data-v4="1"] #tp-sampiyon .tp-ch { margin:0; padding:0; border:0; }
+html[data-v4="1"] .av4-tp-not { margin:6px 0 0; font-size:.74rem; color:var(--pl-etiket); }
+
+/* ALT MENÜ: SERİLER kısayolu (KEŞFET › SERİLER'e gider; içerik tek yerde) */
+html[data-v4="1"] #ctx-v4 button.cx4-kisayol { margin-left:auto; color:var(--pl-etiket); }
+html[data-v4="1"] #ctx-v4 button.cx4-kisayol span { margin-left:4px; }

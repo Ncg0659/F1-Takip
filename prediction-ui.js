@@ -7,6 +7,8 @@
    • Yeni polling / zamanlayıcı YOK: yeniden değerlendirme f1-sekme olayı + mevcut saat çubuğu (#rc-saat) gözlemcisiyle yapılır; ağ yalnız gerektiğinde ve kısıtlı.
    • Jolpica istekleri paylaşılan JolpicaIstemci kuyruğunu BLOKLAMASIN diye kendi sıralı kuyruğundan geçer (429'da kısa yeniden deneme).
    • Snapshot: hesaplanan tahmin TahminArsiv'e (prediction-snapshot.js) aşamasıyla bir kez yazılır; yarış başlayınca RACE_START_FROZEN sabitlenir.
+   • v4 önizleme (Aşama 4): şampiyonluk bloğu ayrıca ANA SAYFA › SENARYO içindeki #tp-sampiyon kabına yazılır (aynı sampiyonHtml, aynı motor çıktısı;
+     kap yalnız v4'te vardır → v3 davranışı aynen). Kap görünürken tahmin, BUGÜN kartıyla aynı kural ve gecikmeyle (acil değil) yüklenir.
    • Veri yoksa kart/panel çizilmez. Telemetri OpenF1 yükünü artırmasın diye kullanıcı arayüzü örneğinde bağlı değildir (güven buna göre hesaplanır). */
 (function () {
   "use strict";
@@ -224,6 +226,8 @@
 
   // Kısa kartın bulunduğu ekran: v3'te #sekme-bugun (davranış aynı); v4 önizlemesinde PROGRAM'ın ek kabına (#sekme-hafta-v4, data-sekme="hafta") taşınır.
   function kbSekme() { var kb = $("tp-bugun"), s = kb && kb.closest ? kb.closest("[id^='sekme-']") : null; return s || $("sekme-bugun"); }
+  function ssKap() { var k = $("tp-sampiyon"); return k && k.isConnected && !(k.closest && k.closest("[hidden]")) ? k : null; }   // v4: ANA SAYFA › SENARYO (gizliyse yok sayılır)
+  function ssSekme() { var k = $("tp-sampiyon"), s = k && k.closest ? k.closest("[id^='sekme-']") : null; return s; }
   function yaz(kap, anah, html) { if (!kap) { return; } if (S.html[anah] !== html) { S.html[anah] = html; kap.innerHTML = html; } }
   function ciz() {
     var kb = $("tp-bugun"), ka = $("tp-analiz"), sb = kbSekme(), sg = $("sekme-grafik"), now = Date.now();
@@ -237,19 +241,24 @@
         var t2 = hedefBul(now, false), st2 = t2 ? S.sonuc[anahtar(t2)] : null;
         yaz(ka, "analiz", st2 ? panelHtml(t2, st2) : "");
       }
+      var ks = ssKap();
+      if (ks) {
+        var t3 = hedefBul(now, false), st3 = t3 && !t3.gizle ? S.sonuc[anahtar(t3)] : null;
+        yaz(ks, "sampiyon", st3 ? sampiyonHtml(st3).replace("id='tp-ch'", "id='tp-ch-ana'") : "");
+      }
     } catch (e) { if (window.console) { console.warn("[tahmin] çizilemedi", e); } }
   }
   function tetikle(acil) {
-    var sb = kbSekme(), sg = $("sekme-grafik"), g = (sb && !sb.hidden) || (sg && !sg.hidden); if (!g) { return; }
-    var t = hedefBul(Date.now(), !(sg && !sg.hidden));
+    var sb = kbSekme(), sg = $("sekme-grafik"), gA = (sg && !sg.hidden) || !!ssKap(), g = (sb && !sb.hidden) || gA; if (!g) { return; }
+    var t = hedefBul(Date.now(), !gA);
     if (t && t.gizle) { return; }
-    if (!t && sg && !sg.hidden) { return; }
+    if (!t && gA) { return; }
     if (t) { yukle(t, !!acil); }
   }
 
   document.addEventListener("f1-sekme", function (e) {
-    var kbs = kbSekme(), kbAd = kbs ? (kbs.getAttribute("data-sekme") || kbs.id.slice(6)) : "bugun";
-    if (e.detail !== kbAd && e.detail !== "grafik") { return; }
+    var kbs = kbSekme(), kbAd = kbs ? (kbs.getAttribute("data-sekme") || kbs.id.slice(6)) : "bugun", ss = ssSekme(), ssAd = ss ? ss.id.slice(6) : null;
+    if (e.detail !== kbAd && e.detail !== "grafik" && e.detail !== ssAd) { return; }
     saatGozle(); ciz(); tetikle(e.detail === "grafik");
   });
   document.addEventListener("click", function (e) {

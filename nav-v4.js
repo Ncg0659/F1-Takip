@@ -3,7 +3,10 @@
    • İçerik TAŞINMAZ (Aşama 2+). Her düğme mevcut window.sekmeAc(ad)'ı çağırır; ekranların kimlikleri ve yan etkileri aynen kalır.
    • 4 ana sekme: ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET. Alt menüler kullanıcı onaylı listedir.
    • ANA SAYFA (Aşama 2) = #sekme-sezon + akıllı durum kartı (ana-v4.js). v4'te "bugun" ekranı açılmaz; sekmeAc("bugun") ana sayfaya yönlenir.
-   • Geçiş dönemi seçicisi (#seg-v4): içerik Aşama 4'te birleşene kadar ANALİZ › PİLOTLAR & TAKIMLAR → PROFİLLER · ŞAMPİYONLAR.
+   • Aşama 4: ANALİZ alt bölümleri kalıcı içerik düzeninde (analiz-v4.js). Geçici PROFİLLER / ŞAMPİYONLAR seçicisi kalktı (#seg-v4 boş ve gizli kalır);
+     PİLOTLAR & TAKIMLAR ve PİSTLER aynı ekranın (#sekme-profil) iki görünümü, GRAFİKLER ve TAHMİN #sekme-grafik'in iki görünümü (f1-v4-ctx olayı).
+     sekmeAc("sampiyonlar") v4'te PİLOTLAR & TAKIMLAR › ŞAMPİYONLAR'a yönlenir. Alt menüde SERİLER kısayolu → KEŞFET › SERİLER (içerik tek yerde).
+     Dışarıdan gelen sekmeAc("profil"/"grafik") (arama, bağlantılar) varsayılan görünümü açar; yalnız alt menü / "DETAYLI TAHMİN" bağlantısı görünüm seçer.
    • Canlı durum: YENİ HESAP YOK — BugunV3.modBelirle() okunur. canli + gercek (Race Feed doğrulaması) → kırmızı LIVE;
      canli ama doğrulanmamış → amber LIVE TAHMİNİ. Canlıyken YARIŞ HAFTASI tek dokunuşla CANLI (sekme-gun) açar.
    • Yeni fetch / zamanlayıcı / polling / depolama anahtarı YOK (bayrak f1-nav4 index.html başlığında yazılır). Yeniden değerlendirme:
@@ -13,13 +16,11 @@
   var ANA = { bugun: "ana", sezon: "ana", hafta: "hafta", sprint: "hafta", gun: "hafta", yaris: "analiz", profil: "analiz", sampiyonlar: "analiz", grafik: "analiz", diger: "kesfet" };
   var CTX = {
     hafta: [["program", "PROGRAM"], ["sprint", "SPRINT"], ["canli", "CANLI"]],
-    analiz: [["yaris", "YARIŞ"], ["pilotlar", "PİLOTLAR & TAKIMLAR"], ["pistler", "PİSTLER"], ["grafikler", "GRAFİKLER"], ["tahmin", "TAHMİN"]],
+    analiz: [["yaris", "YARIŞ"], ["pilotlar", "PİLOTLAR & TAKIMLAR"], ["pistler", "PİSTLER"], ["grafikler", "GRAFİKLER"], ["tahmin", "TAHMİN"], ["serilerk", "SERİLER"]],
     kesfet: [["ogren", "ÖĞREN"], ["seriler", "SERİLER"]]
   };
-  var SEG = {                                         // Aşama 2: ANA SAYFA seçicisi kalktı (BUGÜN özeti ana sayfanın üst kartı)
-    pilotlar: [["profil", "PROFİLLER"], ["sampiyonlar", "ŞAMPİYONLAR"]]
-  };
-  var HEDEF = { program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger" };
+  var HEDEF = { program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger", serilerk: "diger" };
+  var KISAYOL = { serilerk: 1 };                      // alt menüde başka ana sekmeye giden kısayol (vurgulanmaz)
   var IK = {
     ana: "<path d='M3 11l9-7 9 7'/><path d='M5 10v10h14V10'/>",
     hafta: "<path d='M5 21V4M5 4h11l-2 4 2 4H5'/>",
@@ -28,13 +29,16 @@
   };
   var AD = { ana: "ANA SAYFA", hafta: "YARIŞ HAFTASI", analiz: "ANALİZ", kesfet: "KEŞFET" };
   var KISA = { ana: "ANA SAYFA", hafta: "YARIŞ HAFTASI", analiz: "ANALİZ", kesfet: "KEŞFET" };
-  var S = { sekme: null, ctx: null, seg: null, canli: null, imza: null, tik: 0, kuruldu: false, haftaSon: "program" };
+  var S = { sekme: null, ctx: null, seg: null, canli: null, imza: null, tik: 0, kuruldu: false, haftaSon: "program", istek: null };
 
   function $(id) { return document.getElementById(id); }
   function v4() { return document.documentElement.getAttribute("data-v4") === "1"; }
   function git(ad) { if (typeof window.sekmeAc === "function") { window.sekmeAc(ad); } }
   function sprintVar() { var b = $("btn-sprint"); return !!b && !b.hidden; }
-  function tahminVar() { var t = $("tp-analiz"); return !!t && !t.hidden && !!t.firstElementChild; }
+  function tahminVar() {                            // TAHMİN: sıradaki yarış hedefi, dolu panel ya da karnede kayıt varsa (analiz-v4.js); yoksa gizli
+    try { if (window.AnalizV4 && AnalizV4.tahminVar) { return !!AnalizV4.tahminVar(); } } catch (e) { /* aşağıya düş */ }
+    var t = $("tp-analiz"); return !!t && !t.hidden && !!t.firstElementChild;
+  }
 
   // ---------- canlı durum (yalnız okuma) ----------
   function canliOku() {
@@ -78,8 +82,9 @@
   function ctxVarsayilan(ad) {
     if (ad === "hafta") { return "program"; } if (ad === "sprint") { return "sprint"; } if (ad === "gun") { return "canli"; }
     if (ad === "yaris") { return "yaris"; } if (ad === "sampiyonlar") { return "pilotlar"; } if (ad === "diger") { return "seriler"; }
-    if (ad === "profil") { return S.ctx === "pistler" ? "pistler" : "pilotlar"; }
-    if (ad === "grafik") { return S.ctx === "tahmin" && tahminVar() ? "tahmin" : "grafikler"; }
+    var ist = S.istek; S.istek = null;              // yalnız alt menü / "DETAYLI TAHMİN" görünüm seçer; dış çağrı varsayılanı açar
+    if (ad === "profil") { return ist === "pistler" ? "pistler" : "pilotlar"; }
+    if (ad === "grafik") { return ist === "tahmin" ? "tahmin" : "grafikler"; }
     return null;
   }
   function render(ad) {
@@ -88,15 +93,21 @@
       try { if (window.AnaV4 && AnaV4.kur) { AnaV4.kur(); } } catch (e) {}
       git("sezon"); return;
     }
+    if (ad === "sampiyonlar") {                                 // v4: şampiyonlar arşivi PİLOTLAR & TAKIMLAR'ın bölümü
+      S.istek = "pilotlar"; git("profil");
+      try { if (window.AnalizV4) { AnalizV4.sampTur("pilot"); AnalizV4.bolumeGit("#an4-pt-samp"); } } catch (e) {}
+      return;
+    }
     S.sekme = ad; var ana = ANA[ad] || null;
     S.ctx = ctxVarsayilan(ad);
-    S.seg = S.ctx === "pilotlar" ? (ad === "sampiyonlar" ? "sampiyonlar" : "profil") : null;
+    S.seg = null;
     if (ana === "hafta") { S.haftaSon = S.ctx; }
     ["ana", "hafta", "analiz", "kesfet"].forEach(function (k) {
       var b = $("nv4-" + k); if (!b) { return; }
       if (k === ana) { b.setAttribute("aria-current", "page"); } else { b.removeAttribute("aria-current"); }
     });
     yaz();
+    try { document.dispatchEvent(new CustomEvent("f1-v4-ctx", { detail: { sekme: ad, ctx: S.ctx } })); } catch (e) {}
   }
   function yaz() {
     var ana = ANA[S.sekme] || null;
@@ -105,7 +116,7 @@
       if (x[0] === "tahmin") { return tahminVar(); }
       return true;
     });
-    var sl = S.ctx === "pilotlar" ? SEG.pilotlar : [];
+    var sl = [];
     var imza = [ana, S.ctx, S.seg, liste.map(function (x) { return x[0]; }).join(",")].join("|");
     if (imza === S.imza) { return; }
     S.imza = imza;
@@ -113,6 +124,7 @@
     c.hidden = !liste.length;
     c.innerHTML = liste.map(function (x) {
       var a = x[0] === S.ctx;
+      if (KISAYOL[x[0]]) { return "<button type='button' id='cx4-" + x[0] + "' data-cx4='" + x[0] + "' class='cx4-kisayol' aria-label='" + x[1] + " — KEŞFET bölümünde aç'>" + x[1] + "<span aria-hidden='true'>↗</span></button>"; }
       return "<button type='button' id='cx4-" + x[0] + "' data-cx4='" + x[0] + "'" + (a ? " aria-current='page'" : "") + ">" + x[1] + "</button>";
     }).join("");
     g.hidden = !sl.length;
@@ -129,17 +141,6 @@
     d.textContent = c === "live" ? "LIVE" : (c === "tahmin" ? "LIVE TAHMİNİ" : "");
     b.setAttribute("aria-label", AD.hafta + (c === "live" ? " — canlı seans (Race Feed doğruladı); dokun: CANLI" : c === "tahmin" ? " — canlı seans tahmini (saate göre, doğrulanmadı); dokun: CANLI" : ""));
     b.setAttribute("data-canli", c || "");
-  }
-
-  // ---------- kaydırma (PİSTLER / TAHMİN aynı ekranın bölümleri; içerik Aşama 4'te ayrılır) ----------
-  function kaydir(hedef) {
-    var e = null;
-    if (hedef === "pistler") {                     // tablonun (veya sarmalayıcısının) önündeki en yakın başlık: "Sezonun pistleri"
-      var t = $("pist-govde"), kok = $("sekme-profil"), n = t ? (t.closest("table") || t) : null; e = n;
-      while (n && n !== kok) { var h = n.previousElementSibling; while (h && !/^H[23]$/.test(h.tagName)) { h = h.previousElementSibling; } if (h) { e = h; break; } n = n.parentElement; }
-    }
-    if (hedef === "tahmin") { e = $("tp-analiz"); }
-    try { if (e) { window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.pageYOffset - 12)); } else { window.scrollTo(0, 0); } } catch (x) {}
   }
 
   // ---------- olaylar ----------
@@ -165,14 +166,19 @@
     if (c) {
       var h2 = c.getAttribute("data-cx4");
       if (h2 === "ogren") { try { if (window.Ogren && Ogren.sozluk) { Ogren.sozluk(); } } catch (x) {} return; }   // mevcut sözlük paneli; ekran değişmez
-      S.ctx = h2; var hd = HEDEF[h2];
-      if (S.sekme === hd) { render(hd); } else { git(hd); S.ctx = h2; render(hd); }
-      if (h2 === "pistler" || h2 === "tahmin") { kaydir(h2); } else { window.scrollTo(0, 0); }
+      var hd = HEDEF[h2];
+      if (KISAYOL[h2]) { git(hd); window.scrollTo(0, 0); return; }
+      S.istek = h2;
+      if (S.sekme === hd) { render(hd); } else { git(hd); }
+      window.scrollTo(0, 0);
       return;
     }
     var g = t.closest && t.closest("#seg-v4 [data-sg4]");
     if (g) { var sg = g.getAttribute("data-sg4"); git(sg); window.scrollTo(0, 0); }
   });
+  document.addEventListener("click", function (e) {             // tahmin kısa kartı "DETAYLI TAHMİN" → ANALİZ › TAHMİN (prediction-ui sekmeAc("grafik") çağırır)
+    if (v4() && e.target && e.target.closest && e.target.closest("[data-tp-git]")) { S.istek = "tahmin"; }
+  }, true);
   document.addEventListener("keydown", function (e) {
     if (!v4() || (e.key !== "Enter" && e.key !== " ")) { return; }
     var lg = e.target && e.target.closest && e.target.closest("#rc-bar .rc-sol[data-nv4-logo]");
@@ -198,6 +204,7 @@
       var saat = $("rc-saat");
       if (saat) { new MutationObserver(function () { S.tik = (S.tik + 1) % 10; if (S.tik === 0) { durumYaz(); } }).observe(saat, { childList: true, characterData: true, subtree: true }); }
       document.addEventListener("f1-feed-guncel", durumYaz);
+      document.addEventListener("f1-sezon-durumu", function () { S.imza = null; yaz(); });   // TAHMİN hedefi veri gelince belirir
       document.addEventListener("f1-sekme", durumYaz);
     }
   }
