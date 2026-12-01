@@ -1,5 +1,5 @@
 {
- "surum": "v4.0 Aşama 4",
+ "surum": "v4.0 Aşama 4.1",
  "aciklama": "Mevcut her özelliğin eski konumu (v3.3.1, yayındaki düzen) ve v4.0'daki planlanan yeni konumu. nav_v4_guvenlik_test.py bu dosyayı okur: 'eski_ekran' + 'secici' her aşamada var olmalı; 'kuresel' adı verilen modül yüklü olmalı. Bir özellik taşındığında yalnız 'yeni_*' alanları ve ilgili aşamanın testi güncellenir; kayıt SİLİNMEZ.",
  "yeni_ana_sekmeler": [
   "ANA SAYFA",
@@ -395,7 +395,7 @@
    "secici": "#govde",
    "yeni_yol": "ANALİZ › PİLOTLAR & TAKIMLAR › Şampiyonlar (Pilot / Takım)",
    "asama": 4,
-   "not": "Aşama 4 (önizleme): PİLOTLAR & TAKIMLAR › ŞAMPİYONLAR (içerik taşındı) + PİLOTLAR / TAKIMLAR geçişi; sekmeAc('sampiyonlar') bu bölüme yönlenir."
+   "not": "Aşama 4.1 (önizleme): PİLOTLAR & TAKIMLAR › ŞAMPİYONLAR — PİLOTLAR / TAKIMLAR geçişi; geçmiş sezonlar yerel veri dosyasından (veri-sampiyonlar.js, F1DB CC BY 4.0, Wikipedia + Jolpica ile doğrulandı), bu sezon canlı. v4'te ağ isteği yok; v3 ekranı ve yükleyicisi aynen duruyor. sekmeAc('sampiyonlar') bu bölüme yönlenir."
   },
   {
    "id": "seriler",

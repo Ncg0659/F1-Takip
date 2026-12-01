@@ -116,7 +116,7 @@ with sync_playwright() as p:
         kontrol("N12 %s PİLOTLAR & TAKIMLAR → sekme-profil; geçici seçici yok (Aşama 4: kalıcı içerik düzeni)" % e, sekme(pg) == ["profil"] and ctxa(pg) == ["pilotlar"] and seg(pg) is None and vis(pg, "#an4-pilotlar"), (sekme(pg), seg(pg)))
         gezilen.add("profil")
         tik(pg, "#an4-pt-cubuk [data-an4-git='#an4-pt-samp']", 8)
-        kontrol("N13 %s ŞAMPİYONLAR bölümü (arşiv taşındı); ANALİZ ve PİLOTLAR & TAKIMLAR aktif kalır" % e, sekme(pg) == ["profil"] and ana(pg) == ["analiz"] and ctxa(pg) == ["pilotlar"] and vis(pg, "#an4-pt-samp #govde"), (sekme(pg), ctxa(pg)))
+        kontrol("N13 %s ŞAMPİYONLAR bölümü (arşiv taşındı); ANALİZ ve PİLOTLAR & TAKIMLAR aktif kalır" % e, sekme(pg) == ["profil"] and ana(pg) == ["analiz"] and ctxa(pg) == ["pilotlar"] and vis(pg, "#an4-pt-samp #an4-pilot-govde"), (sekme(pg), ctxa(pg)))
         gezilen.add("sampiyonlar"); T.append(tasma(pg))
         tik(pg, "#cx4-pistler", 8)
         py = pg.evaluate("Math.round(document.getElementById('an4-pistler').getBoundingClientRect().top)")

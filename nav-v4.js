@@ -127,11 +127,35 @@
       if (KISAYOL[x[0]]) { return "<button type='button' id='cx4-" + x[0] + "' data-cx4='" + x[0] + "' class='cx4-kisayol' aria-label='" + x[1] + " — KEŞFET bölümünde aç'>" + x[1] + "<span aria-hidden='true'>↗</span></button>"; }
       return "<button type='button' id='cx4-" + x[0] + "' data-cx4='" + x[0] + "'" + (a ? " aria-current='page'" : "") + ">" + x[1] + "</button>";
     }).join("");
+    yatayOrtala(c);
     g.hidden = !sl.length;
     g.innerHTML = sl.length ? sl.map(function (x) {
       var a = x[0] === S.seg;
       return "<button type='button' id='sg4-" + x[0] + "' data-sg4='" + x[0] + "' aria-pressed='" + (a ? "true" : "false") + "'>" + x[1] + "</button>";
     }).join("") : "";
+  }
+  // Aşama 4.1: yatay kaydırılan alt menü — seçili öğe görünür alana gelir (yalnız yatay kaydırma, sayfa dikey kaymaz),
+  // taşan kenar data-tas ile işaretlenir (CSS soluk kenar = "devamı var"). Zamanlayıcı yok; çizimden sonraki ilk karede ölçülür.
+  function tasIsaretle(k) {
+    if (!k) { return; }
+    var m = k.scrollWidth - k.clientWidth, t = [];
+    if (m > 2 && k.scrollLeft > 2) { t.push("sol"); }
+    if (m > 2 && k.scrollLeft < m - 2) { t.push("sag"); }
+    var v = t.join(" "); if ((k.getAttribute("data-tas") || "") !== v) { if (v) { k.setAttribute("data-tas", v); } else { k.removeAttribute("data-tas"); } }
+  }
+  function yatayOrtala(k) {
+    if (!k) { return; }
+    var f = function () {
+      var a = k.querySelector("[aria-current]");
+      if (a && k.scrollWidth > k.clientWidth + 2) {
+        var hedef = a.offsetLeft - (k.clientWidth - a.offsetWidth) / 2;
+        k.scrollLeft = Math.max(0, Math.min(hedef, k.scrollWidth - k.clientWidth));
+      }
+      tasIsaretle(k);
+    };
+    f();
+    if (window.requestAnimationFrame) { window.requestAnimationFrame(f); }
+    if (!k.__tas) { k.__tas = 1; k.addEventListener("scroll", function () { tasIsaretle(k); }, { passive: true }); window.addEventListener("resize", function () { tasIsaretle(k); }); }
   }
   function durumYaz() {
     var d = $("nv4-durum"), b = $("nv4-hafta"); if (!d || !b) { return; }

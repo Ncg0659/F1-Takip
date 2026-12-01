@@ -1,0 +1,18 @@
+Geçmiş sezon şampiyonları — üçüncü taraf veri bildirimi (F1 Takip)
+
+veri-sampiyonlar.js içindeki 1950–2025 pilot şampiyonları ve 1958–2025 takım şampiyonları
+F1DB veritabanından türetilmiştir.
+Kaynak: F1DB — https://github.com/f1db/f1db (kaynak commit 4e06358, 29 Kasım 2026)
+Lisans: Creative Commons Attribution 4.0 International (CC BY 4.0)
+        https://creativecommons.org/licenses/by/4.0/
+
+Yapılan değişiklikler (CC BY 4.0 gereği belirtilir):
+- Yalnız her sezonun şampiyonu alındı (sezon, ad, takım, puan); galibiyet sayısı F1DB yarış sonuçlarından sayıldı.
+- Doğrulama (Aralık 2026): 76 pilot ve 68 takım kaydı Wikipedia "List of Formula One World Drivers'/Constructors'
+  Champions" listeleriyle satır satır karşılaştırıldı. Tek fark: 1961 Ferrari takım puanı (F1DB 40).
+  Jolpica (1961 constructorstandings) ve Wikipedia ikisi de 45 verdiği için 45 kullanıldı.
+- İçinde bulunulan sezon bu dosyada yoktur; uygulama onu canlı Jolpica puan durumundan gösterir.
+
+Yeniden üretmek için: testler/araclar/sampiyon_veri_uret.py (depoda, yayında değil).
+
+Formula 1 ve ilgili markalar sahiplerine aittir; bu proje resmî değildir.
