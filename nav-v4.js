@@ -135,7 +135,7 @@
     }).join("") : "";
   }
   // Aşama 4.1: yatay kaydırılan alt menü — seçili öğe görünür alana gelir (yalnız yatay kaydırma, sayfa dikey kaymaz),
-  // taşan kenar data-tas ile işaretlenir (CSS soluk kenar = "devamı var"). Zamanlayıcı yok; çizimden sonraki ilk karede ölçülür.
+  // taşan kenar data-tas ile işaretlenir (CSS soluk kenar = "devamı var"). Zamanlayıcı/rAF yok; çizim anında ölçülür, resize/load'da yeniden ortalanır.
   function tasIsaretle(k) {
     if (!k) { return; }
     var m = k.scrollWidth - k.clientWidth, t = [];
@@ -153,9 +153,9 @@
       }
       tasIsaretle(k);
     };
-    f();
-    if (window.requestAnimationFrame) { window.requestAnimationFrame(f); }
-    if (!k.__tas) { k.__tas = 1; k.addEventListener("scroll", function () { tasIsaretle(k); }, { passive: true }); window.addEventListener("resize", function () { tasIsaretle(k); }); }
+    f();  // offsetLeft/scrollWidth okuması düzeni o an hesaplatır; ek kare beklemeye gerek yok
+    k.__f = f;
+    if (!k.__tas) { k.__tas = 1; k.addEventListener("scroll", function () { tasIsaretle(k); }, { passive: true }); window.addEventListener("resize", function () { k.__f(); }); window.addEventListener("load", function () { k.__f(); }); }
   }
   function durumYaz() {
     var d = $("nv4-durum"), b = $("nv4-hafta"); if (!d || !b) { return; }
