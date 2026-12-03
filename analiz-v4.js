@@ -201,10 +201,35 @@
     var n = parseInt(m[1], 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
+  // ---- Aşama 4.2: merkezî takım renk kimliği (yalnız v4 kartları; v3 rozetleri / tasarim.js değişmez) ----
+  // ana + yardımcı renk; bant = takım kartı başlığı (zemin/yazı, ≥4.5:1); açık/koyu tema için vurgu (üst çizgi),
+  // yard (çizginin ikinci rengi + 2. pilot katkısı), numara (filigran), geçiş (kart arka plan tonu).
+  // Arayüz için önerilen tonlardır, resmî marka kodu olarak doğrulanmadı. Kırmızı/amber yalnız takımın kendi kimliğinde;
+  // LIVE / kritik durum rozetleri bu değişkenleri kullanmaz.
+  var KIMLIK = {
+    mercedes:    { ana: "#00a19c", yard: "#0b0f12", bant: ["#0b0f12", "#27f4d2"], acik: ["#00a19c", "#0b0f12", "#00a19c", "#00a19c"], koyu: ["#27f4d2", "#c8ccd0", "#27f4d2", "#27f4d2"] },
+    redbull:     { ana: "#1e2a6e", yard: "#e30b17", bant: ["#1e2a6e", "#ffffff"], acik: ["#1e2a6e", "#e30b17", "#1e2a6e", "#1e2a6e"], koyu: ["#5b78f0", "#ff3340", "#5b78f0", "#3d5bd9"] },
+    ferrari:     { ana: "#d40000", yard: "#ffc800", bant: ["#b80000", "#ffd400"], acik: ["#d40000", "#ffc800", "#d40000", "#d40000"], koyu: ["#ff3b30", "#ffe600", "#ff3b30", "#ff3b30"] },
+    mclaren:     { ana: "#ff8000", yard: "#2b2f33", bant: ["#ff8000", "#111111"], acik: ["#e86f00", "#2b2f33", "#ff8000", "#ff8000"], koyu: ["#ff8a1a", "#aeb6bf", "#ff8a1a", "#ff8a1a"] },
+    astonmartin: { ana: "#00594f", yard: "#a8b400", bant: ["#00594f", "#e2f0a0"], acik: ["#00594f", "#a8b400", "#00594f", "#00594f"], koyu: ["#2fb38f", "#d7e84a", "#2fb38f", "#1f8a70"] },
+    alpine:      { ana: "#0062d1", yard: "#e8338a", bant: ["#0062d1", "#ffffff"], acik: ["#0062d1", "#e8338a", "#e8338a", "#0062d1"], koyu: ["#3d94ff", "#ff7ab8", "#ff7ab8", "#3d94ff"] },
+    williams:    { ana: "#1559c7", yard: "#00a3e0", bant: ["#00205b", "#7fd4ff"], acik: ["#1559c7", "#00a3e0", "#1559c7", "#1559c7"], koyu: ["#38b6ff", "#e8f2ff", "#38b6ff", "#38b6ff"] },
+    racingbulls: { ana: "#3a5cf0", yard: "#ffffff", bant: ["#f4f6ff", "#1634cc"], acik: ["#3a5cf0", "#9aa8d6", "#6a8cff", "#6a8cff"], koyu: ["#7a9bff", "#ffffff", "#e8eeff", "#7a9bff"] },
+    haas:        { ana: "#a0a7b0", yard: "#da291c", bant: ["#d9dde2", "#14171b"], acik: ["#8b929b", "#da291c", "#a0a7b0", "#a0a7b0"], koyu: ["#c3c9d0", "#ff4a3d", "#e1e5ea", "#c3c9d0"] },
+    audi:        { ana: "#4a4f55", yard: "#e1002d", bant: ["#2f3337", "#eef0f2"], acik: ["#4a4f55", "#e1002d", "#3d4247", "#4a4f55"], koyu: ["#9aa1a8", "#ff3355", "#8d949b", "#6c737a"] },
+    cadillac:    { ana: "#14161a", yard: "#a8904f", bant: ["#0d0e10", "#d4bc7c"], acik: ["#14161a", "#a8904f", "#a8904f", "#a8904f"], koyu: ["#6c727a", "#d4bc7c", "#d4bc7c", "#d4bc7c"] }
+  };
+  function kimlik(t) {
+    if (!t) { return null; }
+    var k = KIMLIK[t.key];
+    if (k) { return k; }
+    var i = parlaklik(t.background) >= 0.035 ? t.background : (t.accent || t.text);   // tanımsız takım: tema rengiyle aynı yapı
+    return { ana: i, yard: t.accent || i, bant: [t.background, t.text], acik: [i, t.accent || i, i, i], koyu: [i, t.accent || i, i, i] };
+  }
   function stil(t) {
-    if (!t) { return ""; }
-    var imza = parlaklik(t.background) >= 0.035 ? t.background : (t.accent || t.text);   // ör. Ferrari kırmızı, McLaren turuncu; Mercedes turkuaz, Audi yeşil
-    return " style='--an4-t:" + t.background + ";--an4-ta:" + t.accent + ";--an4-tt:" + t.text + ";--an4-i:" + imza + "'";
+    var k = kimlik(t); if (!k) { return ""; }
+    return " style='--an4-t:" + k.bant[0] + ";--an4-tt:" + k.bant[1] + ";--an4-i:" + k.acik[0] + ";--an4-y:" + k.acik[1] + ";--an4-n:" + k.acik[2] + ";--an4-g:" + k.acik[3] +
+      ";--an4-ik:" + k.koyu[0] + ";--an4-yk:" + k.koyu[1] + ";--an4-nk:" + k.koyu[2] + ";--an4-gk:" + k.koyu[3] + "'";
   }
   function pilotIzgara() {
     var k = $("an4-pilot-izgara"); if (!k) { return; }
@@ -568,5 +593,5 @@
     planla();
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", hazir); } else { hazir(); }
-  window.AnalizV4 = { gorunum: gorunumUygula, bolumeGit: bolumeGit, tahminVar: tahminVar, tahminModulu: tahminModulu, tahminCiz: tahminCiz, sampTur: sampTurSec, _durum: S };
+  window.AnalizV4 = { gorunum: gorunumUygula, bolumeGit: bolumeGit, tahminVar: tahminVar, tahminModulu: tahminModulu, takimKimlik: function (ad) { return kimlik(tema(ad)); }, KIMLIK: KIMLIK, tahminCiz: tahminCiz, sampTur: sampTurSec, _durum: S };
 })();

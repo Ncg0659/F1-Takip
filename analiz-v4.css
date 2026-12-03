@@ -66,13 +66,19 @@ html[data-v4="1"] .an4-takim-izgara { grid-template-columns:repeat(auto-fill, mi
 }
 html[data-v4="1"] .an4-pilot, html[data-v4="1"] .an4-takim { position:relative; display:flex; flex-direction:column; width:100%; height:100%; margin:0; text-align:left; font:inherit; color:var(--yazi);
   background:var(--kart); border:1px solid var(--cizgi); border-radius:var(--pl-r); cursor:pointer; box-sizing:border-box; min-width:0; overflow:hidden; }
-html[data-v4="1"] .an4-pilot { gap:2px; padding:14px 14px 12px; border-top:3px solid var(--an4-i, var(--cizgi));
-  background:linear-gradient(160deg, color-mix(in srgb, var(--an4-i, transparent) 12%, var(--kart)) 0%, var(--kart) 55%); }
+/* Aşama 4.2: takım kimliği — temaya göre çözülen renkler (analiz-v4.js KIMLIK) */
+html[data-v4="1"] .an4-pilot, html[data-v4="1"] .an4-takim { --k-i:var(--an4-i, var(--cizgi)); --k-y:var(--an4-y, var(--k-i)); --k-n:var(--an4-n, var(--k-i)); --k-g:var(--an4-g, transparent); }
+html[data-v4="1"][data-tema="koyu"] .an4-pilot, html[data-v4="1"][data-tema="koyu"] .an4-takim { --k-i:var(--an4-ik, var(--an4-i, var(--cizgi))); --k-y:var(--an4-yk, var(--k-i)); --k-n:var(--an4-nk, var(--k-i)); --k-g:var(--an4-gk, transparent); }
+html[data-v4="1"] .an4-pilot { gap:2px; padding:16px 14px 12px; border-top-color:var(--k-i);
+  background:linear-gradient(160deg, color-mix(in srgb, var(--k-g) 13%, var(--kart)) 0%, var(--kart) 58%); }
+html[data-v4="1"] .an4-pilot::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; pointer-events:none;
+  background:linear-gradient(90deg, var(--k-i) 0 72%, var(--k-y) 72% 100%); }
 html[data-v4="1"] .an4-pilot:hover, html[data-v4="1"] .an4-takim:hover { border-color:color-mix(in srgb, var(--yazi) 45%, var(--cizgi)); }
-html[data-v4="1"] .an4-pilot:hover { border-top-color:var(--an4-i, var(--yazi)); }
+html[data-v4="1"] .an4-pilot:hover { border-top-color:var(--k-i); }
 html[data-v4="1"] .an4-pilot[data-an4-fav="1"] { box-shadow:inset 0 0 0 1px var(--yazi); }
 html[data-v4="1"] .an4-p-filigran { position:absolute; right:-4px; top:-6px; font-family:var(--f-sayi); font-size:4.6rem; font-weight:800; line-height:1; letter-spacing:-.04em;
-  color:var(--an4-i, var(--yazi)); opacity:.18; pointer-events:none; }
+  color:var(--k-n, var(--yazi)); opacity:.2; pointer-events:none; }
+html[data-v4="1"][data-tema="koyu"] .an4-p-filigran { opacity:.24; }
 html[data-v4="1"] .an4-p-ust { position:relative; display:flex; align-items:center; gap:8px; margin-bottom:6px; font-family:var(--f-sayi); font-size:.66rem; font-weight:700; letter-spacing:.12em; }
 html[data-v4="1"] .an4-p-sira { padding:2px 6px; color:var(--yazi); border:1px solid var(--cizgi); border-radius:4px; background:var(--kart); }
 html[data-v4="1"] .an4-pilot-izgara > li:first-child .an4-p-sira { border-color:var(--yazi); }
@@ -98,8 +104,9 @@ html[data-v4="1"] .an4-p-alt small, html[data-v4="1"] .an4-t-m small { margin-to
 }
 
 /* ---- Aşama 4.1: takım kartı — renk bandı (kimlik), puan/galibiyet, pilot katkısı ---- */
+html[data-v4="1"] .an4-takim { padding:0; }   /* bant kart kenarına tam oturur (tarayıcı düğme dolgusu yok) */
 html[data-v4="1"] .an4-t-bant { display:flex; align-items:center; gap:10px; padding:10px 14px; color:var(--an4-tt, var(--yazi)); background:var(--an4-t, var(--kart2, var(--kart)));
-  border-bottom:3px solid var(--an4-i, var(--cizgi)); font-family:var(--f-sayi); letter-spacing:.1em; }
+  border-bottom:3px solid var(--k-i); border-image:linear-gradient(90deg, var(--k-i) 0 72%, var(--k-y) 72% 100%) 1; font-family:var(--f-sayi); letter-spacing:.1em; }
 html[data-v4="1"] .an4-t-sira { font-size:.72rem; font-weight:800; opacity:.85; }
 html[data-v4="1"] .an4-t-ad { flex:1; min-width:0; font-size:.95rem; font-weight:800; text-transform:uppercase; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 html[data-v4="1"] .an4-t-fark { font-size:.64rem; font-weight:700; opacity:.85; }
@@ -114,9 +121,10 @@ html[data-v4="1"] .an4-t-ps em { font-style:normal; font-family:var(--f-sayi); f
 html[data-v4="1"] .an4-t-ps > i { width:8px; height:8px; border-radius:2px; }
 html[data-v4="1"] .an4-t-pay { display:flex; height:6px; border-radius:3px; overflow:hidden; background:var(--cizgi); }
 html[data-v4="1"] .an4-t-pay i { display:block; height:100%; }
-html[data-v4="1"] .an4-t-pay-0 { background:var(--an4-i, var(--yazi)); }
-html[data-v4="1"] .an4-t-pay-1 { background:color-mix(in srgb, var(--an4-i, var(--yazi)) 50%, var(--kart)); }
-html[data-v4="1"] .an4-t-pay-2, html[data-v4="1"] .an4-t-pay-3 { background:color-mix(in srgb, var(--an4-i, var(--yazi)) 25%, var(--kart)); }
+html[data-v4="1"] .an4-t-pay-0 { background:var(--k-i); }
+html[data-v4="1"] .an4-t-pay-1 { background:var(--k-y); }
+html[data-v4="1"] .an4-t-pay-2 { background:color-mix(in srgb, var(--k-i) 50%, var(--kart)); }
+html[data-v4="1"] .an4-t-pay-3 { background:color-mix(in srgb, var(--k-y) 45%, var(--kart)); }
 
 /* karşılaştırma: eski düğümler taşındı; başlık bölüm etiketinde */
 html[data-v4="1"] #an4-kiyas-ic > h1:first-child { display:none; }

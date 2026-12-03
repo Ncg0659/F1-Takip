@@ -9,6 +9,7 @@
 #   K : karne — kayıt yoksa sahte sonuç yok; kayıt + sonuç varsa TahminArsiv.ozet ile birebir
 #   M : motor eşitliği — aynı fikstürde v3 ve v4 aynı sonucu gösterir (sonuç tablosu, özet kartı, hikâye, strateji, a3 grafikleri, tahmin)
 #   N : gezinme / arama / kısayol (SERİLER → KEŞFET; sekmeAc('sampiyonlar'); dış sekmeAc varsayılan görünüm)
+#   R : takım renk kimliği (Aşama 4.2) — 11 takım tanımlı, ayırt edilir, kontrast, kart/bant temanın rengini kullanır
 #   E : 390 / 1100 × koyu / açık — taşma 0, hata 0; ekran görüntüleri /tmp/f1-ekran/an4-*.png
 import sys, re, json
 sys.path.insert(0, '.')
@@ -77,6 +78,53 @@ def analiz(pg, alt=None, sn=10):
 YARIS_JS = "()=>({s:document.getElementById('sonuc-govde').textContent,o:(document.getElementById('yo-kart')||{}).textContent||'',h:(document.getElementById('yh-hikaye')||{}).textContent||'',l:(document.getElementById('ls-strateji')||{}).textContent||'',g:(document.querySelector('#gl-ghost summary')||{}).textContent||''})"
 A3_JS = "()=>{const k=document.getElementById('a3-merkez');return {oz:(k.querySelector('.a3-ozet')||{}).textContent||'',d:[...k.querySelectorAll('svg path')].map(p=>p.getAttribute('d')).join('|').length,ids:[...k.querySelectorAll(':scope > section[id]')].map(s=>s.id).sort()}}"
 
+R_JS = r"""(tema)=>{
+  const K=AnalizV4.KIMLIK, keys=Object.keys(K), hx=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+  const Lm=h=>{const c=hx(h).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const kr=(a,b)=>{const x=[Lm(a),Lm(b)].sort((m,n)=>n-m);return (x[0]+.05)/(x[1]+.05)};
+  const tv=tema==='koyu'?'koyu':'acik', zem=tema==='koyu'?'#182333':'#ffffff';
+  const eksik=keys.filter(k=>{const v=K[k];return !(v.ana&&v.yard&&v.bant&&v.bant.length==2&&v.acik&&v.acik.length==4&&v.koyu&&v.koyu.length==4)});
+  const d=(a,b)=>{const x=hx(a),y=hx(b);return Math.abs(x[0]-y[0])+Math.abs(x[1]-y[1])+Math.abs(x[2]-y[2])};
+  const yakin=[];for(let i=0;i<keys.length;i++)for(let j=i+1;j<keys.length;j++){const A=K[keys[i]][tv],B=K[keys[j]][tv];if(Math.max(d(A[0],B[0]),d(A[2],B[2]))<60||(d(A[0],B[0])<60&&d(A[1],B[1])<60))yakin.push(keys[i]+'~'+keys[j])}
+  const kontrast=[];keys.forEach(k=>{const v=K[k];if(kr(v.bant[0],v.bant[1])<4.5)kontrast.push(k+' bant '+kr(v.bant[0],v.bant[1]).toFixed(2));if(kr(v[tv][0],zem)<3)kontrast.push(k+' vurgu '+kr(v[tv][0],zem).toFixed(2))});
+  const F=K.ferrari[tv],B=K.redbull[tv],r=hx(F[0]),y=hx(F[1]),n=hx(B[0]),rd=hx(B[1]);
+  const fer=r[0]>180&&r[1]<70&&r[2]<70&&y[0]>200&&y[1]>180&&y[2]<80, rbr=n[2]>n[0]&&n[2]>100&&rd[0]>200&&rd[1]<80;
+  const kartlar=[...document.querySelectorAll('#an4-pilot-izgara .an4-pilot')], c0=kartlar[0], cs=getComputedStyle(c0), bf=getComputedStyle(c0,'::before').backgroundImage;
+  const v0=tema==='koyu'?['--an4-ik','--an4-yk','--an4-nk']:['--an4-i','--an4-y','--an4-n'], rgb=h=>'rgb('+hx(h).join(', ')+')';
+  const iv=c0.style.getPropertyValue(v0[0]),yv=c0.style.getPropertyValue(v0[1]),nv=c0.style.getPropertyValue(v0[2]);
+  const fg=getComputedStyle(c0.querySelector('.an4-p-filigran')).color;
+  const kart={ok:bf.includes(rgb(iv))&&bf.includes(rgb(yv))&&fg===rgb(nv),bf:bf.slice(0,120),fg,nv};
+  const grup={};kartlar.forEach(k=>{const t=k.querySelector('.an4-p-takim').textContent.trim();(grup[t]=grup[t]||new Set()).add(k.getAttribute('style'))});
+  const ayni=Object.values(grup).every(s=>s.size===1);
+  const tk=document.querySelector('#an4-takim-izgara .an4-takim'), ba=tk.querySelector('.an4-t-bant'), p1=tk.querySelector('.an4-t-ps .an4-t-pay-1');
+  const takim={ok:getComputedStyle(ba).backgroundColor===rgb(tk.style.getPropertyValue('--an4-t'))&&getComputedStyle(ba).color===rgb(tk.style.getPropertyValue('--an4-tt'))&&(!p1||getComputedStyle(p1).backgroundColor===rgb(yv===undefined?'':tk.style.getPropertyValue(v0[1])))};
+  return {n:keys.length,eksik,yakin,kontrast,fer,rbr,frb:{F,B},kart,ayni,grup:Object.fromEntries(Object.entries(grup).map(([a,b])=>[a,b.size])),takim};
+}"""
+# 11 takımın temsilî kartları (gerçek 2026 sonu verisi; yalnız karşılaştırma görüntüsü için, sayfaya eklenip hemen kaldırılır)
+VITRIN_JS = r"""()=>{
+  const T=[["Mercedes","ANT","12","Andrea Kimi","Antonelli",1,427,10,709,13,[["ANT","Antonelli",427],["RUS","Russell",282]]],
+   ["Red Bull","VER","3","Max","Verstappen",2,316,4,456,4,[["VER","Verstappen",316],["HAD","Hadjar",126]]],
+   ["Ferrari","LEC","16","Charles","Leclerc",6,256,1,531,2,[["HAM","Hamilton",275],["LEC","Leclerc",256]]],
+   ["McLaren","NOR","1","Lando","Norris",5,274,3,456,3,[["NOR","Norris",274],["PIA","Piastri",182]]],
+   ["Aston Martin","ALO","14","Fernando","Alonso",18,7,0,7,0,[["ALO","Alonso",7],["STR","Stroll",0]]],
+   ["Alpine F1 Team","GAS","10","Pierre","Gasly",10,52,0,87,0,[["GAS","Gasly",52],["COL","Colapinto",35]]],
+   ["Williams","SAI","55","Carlos","Sainz",16,11,0,16,0,[["SAI","Sainz",11],["ALB","Albon",5]]],
+   ["RB F1 Team","LIN","41","Arvid","Lindblad",11,38,0,116,0,[["LIN","Lindblad",38],["TSU","Tsunoda",1]]],
+   ["Haas F1 Team","BEA","87","Oliver","Bearman",13,23,0,31,0,[["BEA","Bearman",23],["OCO","Ocon",7]]],
+   ["Audi","BOR","5","Gabriel","Bortoleto",14,15,0,29,0,[["BOR","Bortoleto",15],["HUL","Hülkenberg",14]]],
+   ["Cadillac F1 Team","BOT","77","Valtteri","Bottas",23,0,0,0,0,[["BOT","Bottas",0],["PER","Pérez",0]]]];
+  const st=k=>`--an4-t:${k.bant[0]};--an4-tt:${k.bant[1]};--an4-i:${k.acik[0]};--an4-y:${k.acik[1]};--an4-n:${k.acik[2]};--an4-g:${k.acik[3]};--an4-ik:${k.koyu[0]};--an4-yk:${k.koyu[1]};--an4-nk:${k.koyu[2]};--an4-gk:${k.koyu[3]}`;
+  const v=document.createElement('section');v.id='an4-vitrin';v.style.cssText='padding:16px;background:var(--zemin);width:1060px;box-sizing:border-box';
+  let h='<p class="an4-bolum-bas" style="margin:0 0 10px">TAKIM RENK KİMLİĞİ · '+(document.documentElement.dataset.tema==='koyu'?'KOYU':'AÇIK')+' TEMA · temsilî kartlar (2026 sonu)</p><ul class="an4-izgara an4-pilot-izgara" style="grid-template-columns:repeat(6,1fr)">';
+  T.forEach(t=>{const k=AnalizV4.takimKimlik(t[0]);h+=`<li><button type="button" class="an4-pilot" style="${st(k)}"><span class="an4-p-filigran">${t[2]}</span><span class="an4-p-ust"><span class="an4-p-sira">P${t[5]}</span></span><span class="an4-p-kod">${t[1]}<small>#${t[2]}</small></span><span class="an4-p-ad"><small>${t[3]}</small> <b>${t[4]}</b></span><span class="an4-p-takim">${F1UI.takimRozeti(t[0])}</span><span class="an4-p-alt"><span class="an4-p-puan"><b>${t[6]}</b><small>PUAN</small></span><span class="an4-p-gal"><b>${t[7]}</b><small>GALİBİYET</small></span></span></button></li>`});
+  h+='</ul><ul class="an4-izgara an4-takim-izgara" style="grid-template-columns:repeat(4,1fr);margin-top:14px">';
+  T.forEach(t=>{const k=AnalizV4.takimKimlik(t[0]),tm=F1UI.takimTemasi(t[0]),top=t[10].reduce((a,p)=>a+p[2],0);
+    h+=`<li><button type="button" class="an4-takim" style="${st(k)}"><span class="an4-t-bant"><span class="an4-t-ad">${tm.displayName}</span></span><span class="an4-t-govde"><span class="an4-t-m"><span><b>${t[8]}</b><small>PUAN</small></span><span><b>${t[9]}</b><small>GALİBİYET</small></span></span><span class="an4-t-pl">`+
+      t[10].map((p,j)=>`<span class="an4-t-ps"><i class="an4-t-pay-${j}"></i><b>${p[0]}</b><span>${p[1]}</span><em>${p[2]}</em></span>`).join('')+'</span>'+
+      (top?'<span class="an4-t-pay">'+t[10].map((p,j)=>`<i class="an4-t-pay-${j}" style="width:${p[2]/top*100}%"></i>`).join('')+'</span>':'')+'</span></button></li>'});
+  v.innerHTML=h+'</ul>';document.getElementById('an4-pt-pilot').prepend(v);v.scrollIntoView();
+}"""
+
 with sync_playwright() as p:
     # ===== V) yayın varsayılanı + motor referansı (v3) =====
     pg, errs, c, b = ac1(p, v4=False)
@@ -136,8 +184,8 @@ with sync_playwright() as p:
         kontrol("P1 %s PİLOTLAR & TAKIMLAR → sekme-profil, görünüm pilotlar; geçici PROFİLLER/ŞAMPİYONLAR seçicisi yok" % e, sekme(pg) == ["profil"] and ctxa(pg) == ["pilotlar"] and pg.evaluate("document.getElementById('sekme-profil').dataset.an4Gorunum") == "pilotlar" and not vis(pg, "#seg-v4") and vis(pg, "#an4-pilotlar") and not vis(pg, "#an4-pistler"))
         n = pg.evaluate("sezonPilotlar.length")
         kontrol("P2 %s pilot ızgarası = puan durumundaki pilot sayısı (%d)" % (e, n), n > 0 and say(pg, "#an4-pilot-izgara .an4-pilot") == n)
-        rk = pg.evaluate("(()=>{const b=document.querySelector('#an4-pilot-izgara .an4-pilot');const k=sezonPilotlar[0];const t=F1UI.takimTemasi(k.Constructors[k.Constructors.length-1].name);return {s:b.style.getPropertyValue('--an4-t'),t:t&&t.background,id:b.dataset.an4Pilot,kid:k.Driver.driverId}})()")
-        kontrol("P3 %s pilot kartı: sıra = standings, takım rengi mevcut takım temasından" % e, rk["id"] == rk["kid"] and rk["s"] == rk["t"], rk)
+        rk = pg.evaluate("(()=>{const b=document.querySelector('#an4-pilot-izgara .an4-pilot');const k=sezonPilotlar[0];const t=AnalizV4.takimKimlik(k.Constructors[k.Constructors.length-1].name);return {s:b.style.getPropertyValue('--an4-t'),t:t&&t.bant[0],id:b.dataset.an4Pilot,kid:k.Driver.driverId}})()")
+        kontrol("P3 %s pilot kartı: sıra = standings, takım rengi merkezî takım kimliğinden" % e, rk["id"] == rk["kid"] and rk["s"] == rk["t"], rk)
         pg.click("#an4-pilot-izgara .an4-pilot"); ilerle(pg, 6)
         kontrol("P4 %s pilot kartı → pilot profili (detay paneli)" % e, vis(pg, "#dp-panel"))
         pg.keyboard.press("Escape"); ilerle(pg, 3)
@@ -155,7 +203,20 @@ with sync_playwright() as p:
         kontrol("P10 %s pilot kartı hiyerarşisi: P sırası, lidere fark, puan ve yarış numarası standings ile birebir" % e, all(x["sira"] == x["beklSira"] and x["fark"] == x["beklFark"] and x["puan"] == x["beklPuan"] and x["no"] == x["beklNo"] for x in P10), P10)
         P11 = pg.evaluate("""(()=>{const k=document.querySelector('#an4-takim-izgara .an4-takim');const id=k.dataset.an4Takim;const ps=sezonPilotlar.filter(p=>{const c=p.Constructors[p.Constructors.length-1];return c.constructorId?c.constructorId===id:false});const bant=getComputedStyle(k.querySelector('.an4-t-bant')).backgroundColor;return {kodlar:[...k.querySelectorAll('.an4-t-ps b')].map(b=>b.textContent),bek:ps.map(p=>p.Driver.code),bant,puan:(k.querySelector('.an4-t-m b')||{}).textContent}})()""")
         kontrol("P11 %s takım kartı: renk bandı (kimlik), pilotları ve puanı resmî sıralamadan" % e, P11["bant"] not in ("rgba(0, 0, 0, 0)", "") and P11["puan"] and (P11["kodlar"] == P11["bek"] or not P11["bek"]), P11)
+        # ---- R) Aşama 4.2: takım renk kimliği ----
+        R = pg.evaluate(R_JS, tema)
+        kontrol("R1 %s 11 takımın kimliği tanımlı (ana, yardımcı, bant, açık/koyu vurgu·yard·numara·geçiş)" % e, R["eksik"] == [] and R["n"] == 11, R["eksik"])
+        kontrol("R2 %s her takımın vurgu+numara rengi bu temada diğerlerinden ayırt edilir (ΔRGB ≥ 60)" % e, R["yakin"] == [], R["yakin"])
+        kontrol("R3 %s Ferrari ≠ Red Bull: Ferrari kırmızı+sarı, Red Bull lacivert/mavi+kırmızı detay" % e, R["fer"] and R["rbr"], R["frb"])
+        kontrol("R4 %s kontrast: bant yazısı ≥ 4.5:1, kart üst çizgisi (vurgu) kart zeminine ≥ 3:1" % e, R["kontrast"] == [], R["kontrast"])
+        kontrol("R5 %s kart gerçekten temanın rengini kullanır (üst şerit vurgu→yardımcı, filigran = numara rengi)" % e, R["kart"]["ok"], R["kart"])
+        kontrol("R6 %s aynı takımın pilot kartları aynı kimliği taşır" % e, R["ayni"], R["grup"])
+        kontrol("R7 %s takım kartı: bant zemini/yazısı kimlikten, 2. pilot katkısı yardımcı renkte" % e, R["takim"]["ok"], R["takim"])
         gor(pg, "pilotlar", w, tema)
+        if w == 1100:
+            pg.evaluate(VITRIN_JS); ilerle(pg, 2)
+            pg.locator("#an4-vitrin").screenshot(path=OUT + "an4-renk-kimlik-%s.png" % tema)
+            pg.evaluate("document.getElementById('an4-vitrin').remove()")
         tik(pg, "#an4-pt-cubuk [data-an4-git='#an4-pt-samp']", 6)
         A0 = pg.evaluate("window.SAMPIYON_ARSIV && [SAMPIYON_ARSIV.son, SAMPIYON_ARSIV.pilot.length, SAMPIYON_ARSIV.takim.length]")
         kontrol("Ş1 %s yerel arşiv yüklü (son 2025; 76 pilot, 68 takım şampiyonu)" % e, A0 == [2025, 76, 68], A0)
