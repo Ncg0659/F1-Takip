@@ -1,5 +1,5 @@
 {
- "surum": "v4.0 Aşama 4.1",
+ "surum": "v4.0 Aşama 5",
  "aciklama": "Mevcut her özelliğin eski konumu (v3.3.1, yayındaki düzen) ve v4.0'daki planlanan yeni konumu. nav_v4_guvenlik_test.py bu dosyayı okur: 'eski_ekran' + 'secici' her aşamada var olmalı; 'kuresel' adı verilen modül yüklü olmalı. Bir özellik taşındığında yalnız 'yeni_*' alanları ve ilgili aşamanın testi güncellenir; kayıt SİLİNMEZ.",
  "yeni_ana_sekmeler": [
   "ANA SAYFA",
@@ -403,9 +403,9 @@
    "eski_ekran": "diger",
    "eski_yol": "KEŞFET › DİĞER SERİLER",
    "secici": "#seri-bilgi",
-   "yeni_yol": "KEŞFET › SERİLER (F2, F3; F4 ve F1 Academy veri hakkı doğrulanınca). Kısayollar: ANA SAYFA, ANALİZ",
+   "yeni_yol": "KEŞFET › SERİLER (F2, F3, F4 İtalya, F1 Academy; kartlar + seri ayrıntısı). Kısayollar: ANA SAYFA › SERİLER, ANALİZ › SERİLER↗ (aynı ekran)",
    "asama": 5,
-   "not": "Aşama 2 (önizleme): ANA SAYFA › SERİLER kısayol kartları (yalnız F2, F3). Aşama 4: ANALİZ alt menüsünde SERİLER kısayolu (aynı ekran, kopya yok)."
+   "not": "Aşama 5: v4 verisi Wikipedia sezon sayfalarından otomatik (seri-veri-v4.js, CC BY-SA 4.0); okunamazsa önbellek → elle doğrulanmış kayıt (F2/F3) → veri yok. Formula E v4 kapsamı dışında; v3 ekranı (Formula E dahil) değişmedi."
   },
   {
    "id": "ogren",
@@ -414,7 +414,7 @@
    "eski_yol": "KEŞFET › ÖĞREN (sözlük paneli açar)",
    "secici": null,
    "kuresel": "Ogren",
-   "yeni_yol": "KEŞFET › ÖĞREN",
+   "yeni_yol": "KEŞFET › ÖĞREN (ekran: açıklama modu, lastik rehberi kartları, aranabilir sözlük; pencere mevcut Ogren arayüzü)",
    "asama": 5
   },
   {

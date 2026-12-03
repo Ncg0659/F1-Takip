@@ -19,7 +19,7 @@
     analiz: [["yaris", "YARIŞ"], ["pilotlar", "PİLOTLAR & TAKIMLAR"], ["pistler", "PİSTLER"], ["grafikler", "GRAFİKLER"], ["tahmin", "TAHMİN"], ["serilerk", "SERİLER"]],
     kesfet: [["ogren", "ÖĞREN"], ["seriler", "SERİLER"]]
   };
-  var HEDEF = { program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger", serilerk: "diger" };
+  var HEDEF = { program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger", serilerk: "diger", ogren: "diger" };
   var KISAYOL = { serilerk: 1 };                      // alt menüde başka ana sekmeye giden kısayol (vurgulanmaz)
   var IK = {
     ana: "<path d='M3 11l9-7 9 7'/><path d='M5 10v10h14V10'/>",
@@ -81,8 +81,9 @@
   // ---------- çizim ----------
   function ctxVarsayilan(ad) {
     if (ad === "hafta") { return "program"; } if (ad === "sprint") { return "sprint"; } if (ad === "gun") { return "canli"; }
-    if (ad === "yaris") { return "yaris"; } if (ad === "sampiyonlar") { return "pilotlar"; } if (ad === "diger") { return "seriler"; }
-    var ist = S.istek; S.istek = null;              // yalnız alt menü / "DETAYLI TAHMİN" görünüm seçer; dış çağrı varsayılanı açar
+    if (ad === "yaris") { return "yaris"; } if (ad === "sampiyonlar") { return "pilotlar"; }
+    var ist = S.istek; S.istek = null;
+    if (ad === "diger") { return ist === "ogren" ? "ogren" : "seriler"; }   // KEŞFET: ÖĞREN / SERİLER aynı ekranın (#sekme-diger) iki görünümü              // yalnız alt menü / "DETAYLI TAHMİN" görünüm seçer; dış çağrı varsayılanı açar
     if (ad === "profil") { return ist === "pistler" ? "pistler" : "pilotlar"; }
     if (ad === "grafik") { return ist === "tahmin" ? "tahmin" : "grafikler"; }
     return null;
@@ -183,13 +184,12 @@
         else { var h = S.haftaSon === "sprint" && !sprintVar() ? "program" : S.haftaSon; git(HEDEF[h] || "hafta"); }
       }
       else if (k === "analiz") { S.ctx = "yaris"; git("yaris"); }
-      else if (k === "kesfet") { git("diger"); }
+      else if (k === "kesfet") { S.istek = "ogren"; git("diger"); }
       window.scrollTo(0, 0); return;
     }
     var c = t.closest && t.closest("#ctx-v4 [data-cx4]");
     if (c) {
       var h2 = c.getAttribute("data-cx4");
-      if (h2 === "ogren") { try { if (window.Ogren && Ogren.sozluk) { Ogren.sozluk(); } } catch (x) {} return; }   // mevcut sözlük paneli; ekran değişmez
       var hd = HEDEF[h2];
       if (KISAYOL[h2]) { git(hd); window.scrollTo(0, 0); return; }
       S.istek = h2;

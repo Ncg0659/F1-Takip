@@ -5,7 +5,7 @@
      #av4-puan    : pilot + takım puan durumu (mevcut tablolar)
      #av4-senaryo : SENARYO — mevcut şampiyonluk hesaplayıcı + (Aşama 4) şampiyonluk tahmini #tp-sampiyon; SampiyonlukDurumu "belli" iken otomatik gizlenir
      #av4-takvim  : sezon takvimi (#a2-takvim + yedek tablo); takvimin "SIRADAKİ" kartı v4'te gizli (sayaç üst kartta)
-     #av4-seriler : SERİLER — F2/F3 için mevcut doğrulanmış veriye (DIGER_SERILER) kısayol kartları. Formula E, F4, F1 Academy gösterilmez.
+     #av4-seriler : SERİLER — F2/F3 için mevcut doğrulanmış veriye (DIGER_SERILER) kısayol kartları; dokununca KEŞFET › SERİLER (KesfetV4.seri). Formula E gösterilmez.
    Durum (data-av4-mod): canli | hafta | bitti | normal | ara — BugunV3.modBelirle() + üst kartın data-mod/ton'u okunur (yeni hesap yok).
    İçerik önceliği durumla değişir (CSS order). Yeni fetch / zamanlayıcı / depolama YOK; yeniden değerlendirme: f1-sekme, f1-feed-guncel,
    f1-sezon-durumu, #rc-saat gözlemcisi (10 sn'de bir), #a2-takvim / #bg-kok / #hesap-sonuc değişimleri. */
@@ -165,9 +165,8 @@
     var s = e.target.closest && e.target.closest("#av4 [data-av4-seri]");
     if (s) {
       var kod = s.getAttribute("data-av4-seri");
-      if (typeof window.sekmeAc === "function") { window.sekmeAc("diger"); }
-      var bt = document.querySelector("#seri-dugmeleri button[data-kod='" + kod + "']"); if (bt) { bt.click(); }
-      window.scrollTo(0, 0);
+      if (window.KesfetV4 && KesfetV4.seri) { KesfetV4.seri(kod); }            // v4: KEŞFET › SERİLER (ANALİZ kısayoluyla aynı ekran)
+      else { if (typeof window.sekmeAc === "function") { window.sekmeAc("diger"); } window.scrollTo(0, 0); }
     }
   });
   ["f1-sekme", "f1-feed-guncel", "f1-sezon-durumu", "f1-yaris-sonuc"].forEach(function (ad) { document.addEventListener(ad, function () { if (v4()) { if (!S.kuruldu) { kur(); } guncelle(); } }); });

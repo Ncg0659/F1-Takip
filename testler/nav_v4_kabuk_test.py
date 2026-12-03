@@ -127,11 +127,11 @@ with sync_playwright() as p:
             tik(pg, "#cx4-tahmin", 8); kontrol("N15b %s TAHMİN → tahmin paneli" % e, sekme(pg) == ["grafik"] and ctxa(pg) == ["tahmin"])
         # KEŞFET
         tik(pg, "#nv4-kesfet", 8)
-        kontrol("N16 %s KEŞFET → SERİLER (sekme-diger), alt menü ÖĞREN·SERİLER" % e, sekme(pg) == ["diger"] and ana(pg) == ["kesfet"] and ctx(pg) == ["ÖĞREN", "SERİLER"] and ctxa(pg) == ["seriler"], (sekme(pg), ctx(pg)))
+        kontrol("N16 %s KEŞFET → ÖĞREN (Aşama 5: ilk alt bölüm, sekme-diger), alt menü ÖĞREN·SERİLER" % e, sekme(pg) == ["diger"] and ana(pg) == ["kesfet"] and ctx(pg) == ["ÖĞREN", "SERİLER"] and ctxa(pg) == ["ogren"] and vis(pg, "#kf4-ogren"), (sekme(pg), ctx(pg), ctxa(pg)))
         gezilen.add("diger"); T.append(tasma(pg))
-        tik(pg, "#cx4-ogren", 4)
-        kontrol("N17 %s ÖĞREN → sözlük paneli açılır, ekran değişmez" % e, sekme(pg) == ["diger"] and pg.evaluate("!!document.querySelector('#a2-dlg[open]')"))
-        pg.keyboard.press("Escape"); ilerle(pg, 3)
+        tik(pg, "#cx4-seriler", 4)
+        kontrol("N17 %s SERİLER → aynı ekranın SERİLER görünümü (Aşama 5)" % e, sekme(pg) == ["diger"] and ctxa(pg) == ["seriler"] and vis(pg, "#kf4-seriler") and not vis(pg, "#kf4-ogren"))
+        T.append(tasma(pg))
         # hafıza + logo
         tik(pg, "#nv4-hafta", 8)
         kontrol("N18 %s YARIŞ HAFTASI son alt sekmeyi (CANLI) hatırlar" % e, sekme(pg) == ["gun"] and ctxa(pg) == ["canli"], (sekme(pg), ctxa(pg)))
