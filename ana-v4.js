@@ -5,7 +5,7 @@
      #av4-puan    : pilot + takım puan durumu (mevcut tablolar)
      #av4-senaryo : SENARYO — mevcut şampiyonluk hesaplayıcı + (Aşama 4) şampiyonluk tahmini #tp-sampiyon; SampiyonlukDurumu "belli" iken otomatik gizlenir
      #av4-takvim  : sezon takvimi (#a2-takvim + yedek tablo); takvimin "SIRADAKİ" kartı v4'te gizli (sayaç üst kartta)
-     #av4-seriler : SERİLER — F2/F3 için mevcut doğrulanmış veriye (DIGER_SERILER) kısayol kartları. Formula E, F4, F1 Academy gösterilmez.
+     #av4-seriler : SERİLER — F2/F3 için mevcut doğrulanmış veriye (DIGER_SERILER) kısayol kartları; dokununca KEŞFET › SERİLER (KesfetV4.seri). Formula E gösterilmez.
    Durum (data-av4-mod): canli | hafta | bitti | normal | ara — BugunV3.modBelirle() + üst kartın data-mod/ton'u okunur (yeni hesap yok).
    İçerik önceliği durumla değişir (CSS order). Yeni fetch / zamanlayıcı / depolama YOK; yeniden değerlendirme: f1-sekme, f1-feed-guncel,
    f1-sezon-durumu, #rc-saat gözlemcisi (10 sn'de bir), #a2-takvim / #bg-kok / #hesap-sonuc değişimleri. */
@@ -13,7 +13,7 @@
   "use strict";
   var S = { kuruldu: false, mod: null, tik: 0, sonImza: null, serImza: null, senaryo: null };
   var BOLUM = [["durum", null], ["son", "SON YARIŞ"], ["puan", null], ["senaryo", "SENARYO"], ["takvim", "TAKVİM"], ["seriler", "SERİLER"]];
-  var SERILER = ["f2", "f3"];                       // v4 kapsamı: F2, F3 (doğrulanmış veri). F4 / F1 Academy veri altyapısı hazır olunca.
+  var SERILER = ["f2", "f3"];                       // ana sayfa kısayol kartları (F2, F3); tüm seriler (F4 İtalya, F1 Academy dahil) KEŞFET › SERİLER
 
   function $(id) { return document.getElementById(id); }
   function v4() { return document.documentElement.getAttribute("data-v4") === "1"; }
@@ -125,15 +125,28 @@
     var l = $("av4-ser-liste"), b = $("av4-seriler"); if (!l || !b) { return; }
     var veri = (window.DIGER_SERILER || []).filter(function (x) { return SERILER.indexOf(x.kod) >= 0; });
     if (!veri.length) { b.hidden = true; return; }
+    // Aşama 5: KEŞFET › SERİLER ile aynı veri (SeriV4: Wikipedia → önbellek → elle kayıt). Gelene kadar elle kayıt gösterilir.
+    if (window.SeriV4 && !S.serV4) {
+      S.serV4 = {};
+      veri.forEach(function (x) { SeriV4.al(x.kod).then(function (d) { if (d && d.kaynak === "wikipedia" && d.pilotlar && d.pilotlar.length > 1) { S.serV4[x.kod] = d; serYaz(); } }, function () {}); });
+    }
+    var AYL = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
     var h = veri.map(function (x) {
-      var p = x.pilotlar || [], l1 = p[0], l2 = p[1];
-      var fark = l1 && l2 && isFinite(l1[3]) && isFinite(l2[3]) ? (l1[3] - l2[3]) : null;
+      var p = x.pilotlar || [], l1 = p[0], l2 = p[1], bas = "LİDER";
       var tarih = String(x.guncelleme || "").replace(/\s*\(.*\)\s*$/, "");
+      var v = S.serV4 && S.serV4[x.kod];
+      if (v) {
+        l1 = [1, v.pilotlar[0].ad, v.pilotlar[0].takim || "", v.pilotlar[0].puan]; l2 = [2, v.pilotlar[1].ad, "", v.pilotlar[1].puan];
+        if (v.bitti) { bas = "ŞAMPİYON"; }
+        var dt = v.duzenleme ? new Date(v.duzenleme) : null;
+        tarih = dt && !isNaN(dt) ? (dt.getDate() + " " + AYL[dt.getMonth()] + " " + dt.getFullYear() + " · Wikipedia") : "Wikipedia";
+      } else if (/^\s*Sezon bitti/i.test(x.durum || "")) { bas = "ŞAMPİYON"; }
+      var fark = l1 && l2 && isFinite(l1[3]) && isFinite(l2[3]) ? (l1[3] - l2[3]) : null;
       return "<button type='button' class='av4-kart av4-ser' data-av4-seri='" + esc(x.kod) + "' aria-label='" + esc(x.ad) + " puan durumunu aç'>" +
         "<span class='av4-ser-ad'>" + esc(x.ad) + "</span>" +
-        (l1 ? "<span class='av4-ser-lider'><small>LİDER</small><b>" + esc(l1[1]) + "</b><em>" + esc(l1[2]) + "</em><strong>" + esc(l1[3]) + " <small>PUAN</small></strong></span>" : "") +
+        (l1 ? "<span class='av4-ser-lider'><small>" + bas + "</small><b>" + esc(l1[1]) + "</b>" + (l1[2] ? "<em>" + esc(l1[2]) + "</em>" : "") + "<strong>" + esc(l1[3]) + " <small>PUAN</small></strong></span>" : "") +
         (fark != null ? "<span class='av4-ser-fark'>" + esc(l2[1]) + " " + (fark === 0 ? "ile eşit" : fark + " puan geride") + "</span>" : "") +
-        (tarih ? "<span class='av4-ser-tarih'>Son kontrol: " + esc(tarih) + "</span>" : "") +
+        (tarih ? "<span class='av4-ser-tarih'>Son veri güncelleme: " + esc(tarih) + "</span>" : "") +
         "<span class='av4-ser-git' aria-hidden='true'>→</span></button>";
     }).join("");
     if (S.serImza !== h) { S.serImza = h; l.innerHTML = h; }
@@ -165,9 +178,8 @@
     var s = e.target.closest && e.target.closest("#av4 [data-av4-seri]");
     if (s) {
       var kod = s.getAttribute("data-av4-seri");
-      if (typeof window.sekmeAc === "function") { window.sekmeAc("diger"); }
-      var bt = document.querySelector("#seri-dugmeleri button[data-kod='" + kod + "']"); if (bt) { bt.click(); }
-      window.scrollTo(0, 0);
+      if (window.KesfetV4 && KesfetV4.seri) { KesfetV4.seri(kod); }            // v4: KEŞFET › SERİLER (ANALİZ kısayoluyla aynı ekran)
+      else { if (typeof window.sekmeAc === "function") { window.sekmeAc("diger"); } window.scrollTo(0, 0); }
     }
   });
   ["f1-sekme", "f1-feed-guncel", "f1-sezon-durumu", "f1-yaris-sonuc"].forEach(function (ad) { document.addEventListener(ad, function () { if (v4()) { if (!S.kuruldu) { kur(); } guncelle(); } }); });

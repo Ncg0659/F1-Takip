@@ -1,0 +1,93 @@
+/* v4 — GLOBAL KART TASARIM SİSTEMİ (yalnız html[data-v4="1"]; v3 değişmez)
+   Referans: SERİLER, pilot ve takım kartları (Aşama 4.2 / 5). Dil: üstte ince renkli geçişli şerit + yukarıdan aşağı kaybolan hafif renk yansıması.
+   • Tek yerde: kategori renkleri (açık/koyu), yansıma yoğunluğu, şerit kalınlığı ve uygulandığı ana kartlar.
+   • Yalnız ANA içerik kartları; tablo satırı, küçük alt kutu, sözlük terimi gibi tekrarlanan küçük öğelere uygulanmaz.
+   • Hafif: iki CSS degradesi, gölge/blur/animasyon yok.
+   • Durum renkleri ayrı kalır: kırmızı = gerçek CANLI / kritik, amber = tahmini / gecikmeli, yeşil = bitti / olumlu.
+     Kategori paletinde saf kırmızı ve amber yoktur; kartların mevcut durum kenarları (sol çizgi, sıradaki yarış çerçevesi) korunur.
+   • Kendi kimliği olan kartlar kendi değişkenleriyle aynı dili kullanır: pilot/takım → analiz-v4.js KIMLIK (--k-i/--k-y),
+     seriler → kesfet-v4.css (--s-a/--s-b). Burada tekrar tanımlanmaz.
+   Yeni özellik: kök öğesine data-v4k="<kategori>" eklemek yeterli (ör. <section data-v4k="tahmin">). */
+
+:root {
+  --v4k-serit: 3px;            /* üst şerit kalınlığı */
+  --v4k-yan: 8%;               /* yansıma yoğunluğu (açık tema) */
+  --v4k-boy: 150px;            /* yansımanın kaybolduğu yükseklik */
+  /* kategori: a = şeridin başı / yansıma rengi, b = şeridin sonu */
+  --v4k-hafta-a:#4f46e5;  --v4k-hafta-b:#0ea5e9;     /* Yarış Haftası, sıradaki yarış: indigo → gök */
+  --v4k-takvim-a:#2563eb; --v4k-takvim-b:#06b6d4;    /* takvim: mavi → camgöbeği */
+  --v4k-hava-a:#0284c7;   --v4k-hava-b:#7dd3fc;      /* hava durumu: gök → buz */
+  --v4k-tahmin-a:#7c3aed; --v4k-tahmin-b:#c026d3;    /* yarış tahmini: mor → fuşya */
+  --v4k-senaryo-a:#a8780a;--v4k-senaryo-b:#d6b04a;   /* şampiyonluk senaryosu, şampiyonlar: altın */
+  --v4k-puan-a:#475569;   --v4k-puan-b:#2563eb;      /* puan durumu: çelik → mavi */
+  --v4k-analiz-a:#0f766e; --v4k-analiz-b:#14b8a6;    /* yarış analizi, karşılaştırma: petrol yeşili */
+  --v4k-hikaye-a:#475569; --v4k-hikaye-b:#94a3b8;    /* yarışın hikâyesi: arduvaz */
+  --v4k-lastik-a:#15803d; --v4k-lastik-b:#65a30d;    /* lastik stratejisi, lastik rehberi: yeşil (ara lastik) */
+  --v4k-telemetri-a:#0891b2; --v4k-telemetri-b:#7c3aed; /* Ghost Lap / telemetri: camgöbeği → mor */
+  --v4k-pist-a:#334155;   --v4k-pist-b:#ea580c;      /* pistler: asfalt → bordür turuncusu */
+  --v4k-grafik-a:#2563eb; --v4k-grafik-b:#7c3aed;    /* grafikler: mavi → mor */
+  --v4k-ogren-a:#4d7c0f;  --v4k-ogren-b:#16a34a;     /* öğren: zeytin → yeşil */
+}
+:root[data-tema="koyu"] {
+  --v4k-yan: 12%;
+  --v4k-hafta-a:#818cf8;  --v4k-hafta-b:#38bdf8;
+  --v4k-takvim-a:#60a5fa; --v4k-takvim-b:#22d3ee;
+  --v4k-hava-a:#38bdf8;   --v4k-hava-b:#bae6fd;
+  --v4k-tahmin-a:#a78bfa; --v4k-tahmin-b:#e879f9;
+  --v4k-senaryo-a:#e8c15a;--v4k-senaryo-b:#f5dc8f;
+  --v4k-puan-a:#94a3b8;   --v4k-puan-b:#60a5fa;
+  --v4k-analiz-a:#2dd4bf; --v4k-analiz-b:#5eead4;
+  --v4k-hikaye-a:#94a3b8; --v4k-hikaye-b:#cbd5e1;
+  --v4k-lastik-a:#4ade80; --v4k-lastik-b:#a3e635;
+  --v4k-telemetri-a:#22d3ee; --v4k-telemetri-b:#a78bfa;
+  --v4k-pist-a:#94a3b8;   --v4k-pist-b:#fb923c;
+  --v4k-grafik-a:#60a5fa; --v4k-grafik-b:#a78bfa;
+  --v4k-ogren-a:#a3e635;  --v4k-ogren-b:#4ade80;
+}
+
+/* ---------- kategori → ana kart eşlemesi (tek liste) ---------- */
+html[data-v4="1"] :is(.bg-hero, .h-hero, [data-v4k="hafta"])                       { --v4k-a:var(--v4k-hafta-a);  --v4k-b:var(--v4k-hafta-b); }
+html[data-v4="1"] :is(.st-kart, [data-v4k="takvim"])                                { --v4k-a:var(--v4k-takvim-a); --v4k-b:var(--v4k-takvim-b); }
+html[data-v4="1"] :is(.hv-vitrin, [data-v4k="hava"])                                { --v4k-a:var(--v4k-hava-a);   --v4k-b:var(--v4k-hava-b); }
+html[data-v4="1"] :is(.tp-kart, .tp-panel, [data-v4k="tahmin"])                     { --v4k-a:var(--v4k-tahmin-a); --v4k-b:var(--v4k-tahmin-b); }
+html[data-v4="1"] :is(.ui-hesap, .tp-sampiyon, .an4-ar-kap, [data-v4k="senaryo"])   { --v4k-a:var(--v4k-senaryo-a);--v4k-b:var(--v4k-senaryo-b); }
+html[data-v4="1"] :is(.kap.ui-kisa, [data-v4k="puan"])                              { --v4k-a:var(--v4k-puan-a);   --v4k-b:var(--v4k-puan-b); }
+html[data-v4="1"] :is(#av4-son-kart, #yo-kart, #yv-detay, #an4-kiyas-ic .an4-ic, [data-v4k="analiz"]) { --v4k-a:var(--v4k-analiz-a); --v4k-b:var(--v4k-analiz-b); }
+html[data-v4="1"] :is(#yh-hikaye, [data-v4k="hikaye"])                              { --v4k-a:var(--v4k-hikaye-a); --v4k-b:var(--v4k-hikaye-b); }
+html[data-v4="1"] :is(#ls-strateji, .kf4-lk, [data-v4k="lastik"])                   { --v4k-a:var(--v4k-lastik-a); --v4k-b:var(--v4k-lastik-b); }
+html[data-v4="1"] :is(#gl-ghost, [data-v4k="telemetri"])                        { --v4k-a:var(--v4k-telemetri-a); --v4k-b:var(--v4k-telemetri-b); }
+html[data-v4="1"] :is(.an4-pist, [data-v4k="pist"])                                 { --v4k-a:var(--v4k-pist-a);   --v4k-b:var(--v4k-pist-b); }
+html[data-v4="1"] :is(.a3-kart, [data-v4k="grafik"])                                { --v4k-a:var(--v4k-grafik-a); --v4k-b:var(--v4k-grafik-b); }
+html[data-v4="1"] :is(.kf4-mod, #a43-bilmen .bm, [data-v4k="ogren"])                { --v4k-a:var(--v4k-ogren-a);  --v4k-b:var(--v4k-ogren-b); }
+/* ANA SAYFA seri kısayol kartları: KEŞFET seri renkleri (kesfet-v4.css ile aynı değerler) */
+html[data-v4="1"] .av4-ser[data-av4-seri="f2"] { --v4k-a:#0b2a5b; --v4k-b:#2f7dff; }
+html[data-v4="1"] .av4-ser[data-av4-seri="f3"] { --v4k-a:#2a2f37; --v4k-b:#ff7a2f; }
+html[data-v4="1"][data-tema="koyu"] .av4-ser[data-av4-seri="f2"] { --v4k-a:#3f7ae0; }
+html[data-v4="1"][data-tema="koyu"] .av4-ser[data-av4-seri="f3"] { --v4k-a:#9aa4b2; }
+
+/* ---------- ortak görünüm (tek kural) ---------- */
+html[data-v4="1"] :is(.bg-hero, .h-hero, .st-kart, .hv-vitrin, .tp-kart, .tp-panel, .ui-hesap, .tp-sampiyon, .an4-ar-kap, .kap.ui-kisa,
+  #av4-son-kart, #yo-kart, #yv-detay, #an4-kiyas-ic .an4-ic, #yh-hikaye, #ls-strateji, .kf4-lk, #gl-ghost, .an4-pist, .a3-kart,
+  .kf4-mod, #a43-bilmen .bm, .av4-ser, [data-v4k]) {
+  position:relative;
+  background-image:linear-gradient(180deg, color-mix(in srgb, var(--v4k-a) var(--v4k-yan), transparent) 0, transparent var(--v4k-boy));
+}
+html[data-v4="1"] :is(.bg-hero, .h-hero, .st-kart, .hv-vitrin, .tp-kart, .tp-panel, .ui-hesap, .tp-sampiyon, .an4-ar-kap, .kap.ui-kisa,
+  #av4-son-kart, #yo-kart, #yv-detay, #an4-kiyas-ic .an4-ic, #yh-hikaye, #ls-strateji, .kf4-lk, #gl-ghost, .an4-pist, .a3-kart,
+  .kf4-mod, #a43-bilmen .bm, .av4-ser, [data-v4k])::before {
+  content:""; position:absolute; left:0; right:0; top:0; height:var(--v4k-serit); pointer-events:none; z-index:1;
+  border-top-left-radius:inherit; border-top-right-radius:inherit;
+  background:linear-gradient(90deg, var(--v4k-a) 0, var(--v4k-a) 55%, var(--v4k-b) 100%);
+}
+/* kutusuz bölümler (yalnız üst çizgiyle ayrılan) v4'te karta dönüşür: aynı kart kabuğu */
+html[data-v4="1"] :is(#yo-kart, #yv-detay, #yh-hikaye) { background-color:var(--kart); border:1px solid var(--cizgi); border-radius:14px; padding:16px; }
+@media (max-width: 640px) {
+  html[data-v4="1"] :is(#yo-kart, #yv-detay, #yh-hikaye) { padding:14px 12px; border-radius:12px; }
+  html[data-v4="1"] { --v4k-boy:120px; }
+}
+@media print { html[data-v4="1"] [data-v4k]::before { display:none; } }
+/* kategori şeridi alan kartlarda dekoratif kırmızı sol çizgi kalkar (kırmızı = yalnız CANLI / kritik); durum tonlu kartlar (.bg-hero tonları, sıradaki yarış) aynen kalır */
+html[data-v4="1"] :is(.ui-hesap, #gl-ghost.gl-one, #sekme-yaris > #yo-kart, #yo-kart) { border-left:1px solid var(--cizgi); }
+html[data-v4="1"] #sekme-yaris > :is(#yo-kart, #yv-detay, #yh-hikaye) { background-color:var(--kart); border:1px solid var(--cizgi); border-radius:14px; padding:16px; }
+html[data-v4="1"] #gl-ghost.gl-one { border:1px solid var(--cizgi); border-radius:12px; padding-left:14px; padding-right:14px; }
+@media (max-width: 640px) { html[data-v4="1"] #sekme-yaris > :is(#yo-kart, #yv-detay, #yh-hikaye) { padding:14px 12px; border-radius:12px; } }
