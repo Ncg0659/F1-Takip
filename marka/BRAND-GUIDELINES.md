@@ -98,6 +98,32 @@ Inter ve JetBrains Mono / Roboto Mono ücretsizdir (SIL OFL / Apache). Sitenin k
 - **Premium %70 / Race Control %30**: koyu, teknik, temiz; bol boşluk; ince çizgi ve ızgara; veri önce.
 - Kart sistemi: 12–16 köşe yarıçapı, 1 px çizgi, düz zemin; büyük filigran sayılar (pilot numarası, seri kodu) %16–24 opaklık.
 - Neon, parlama (glow), lens flare, krom, 3B metin, aşırı degrade **yok**.
+
+### 4.1 Kart standardı (site, grafik, video, sosyal medya)
+- **Üst şerit:** kartın üst kenarında 3 px renk şeridi; rengin ilk %55'i kategori ana rengi, sona doğru ikinci renge geçer. Köşe yarıçapını izler.
+- **Yansıma:** üstten aşağı kaybolan hafif renk perdesi (açık zemin %8, koyu zemin %12; ~150 px'te biter, mobilde ~120 px). Gölge, blur, parlama yok.
+- **Kategori renkleri** (açık zemin → koyu zemin, ana · ikinci):
+
+| Kategori | Açık | Koyu |
+|---|---|---|
+| Yarış Haftası / sıradaki yarış | #4f46e5 · #0ea5e9 | #818cf8 · #38bdf8 |
+| Takvim | #2563eb · #06b6d4 | #60a5fa · #22d3ee |
+| Hava | #0284c7 · #7dd3fc | #38bdf8 · #bae6fd |
+| Tahmin | #7c3aed · #c026d3 | #a78bfa · #e879f9 |
+| Şampiyonluk senaryosu / şampiyonlar | #a8780a · #d6b04a | #e8c15a · #f5dc8f |
+| Puan durumu | #475569 · #2563eb | #94a3b8 · #60a5fa |
+| Yarış analizi / karşılaştırma | #0f766e · #14b8a6 | #2dd4bf · #5eead4 |
+| Yarışın hikâyesi | #475569 · #94a3b8 | #94a3b8 · #cbd5e1 |
+| Lastik | #15803d · #65a30d | #4ade80 · #a3e635 |
+| Ghost Lap / telemetri | #0891b2 · #7c3aed | #22d3ee · #a78bfa |
+| Pistler | #334155 · #ea580c | #94a3b8 · #fb923c |
+| Grafikler | #2563eb · #7c3aed | #60a5fa · #a78bfa |
+| Öğren | #4d7c0f · #16a34a | #a3e635 · #4ade80 |
+
+- **Takım ve seri kartları** kendi kimliklerini kullanır: takımlar `analiz-v4.js` → `KIMLIK`, seriler F2 lacivert/mavi, F3 grafit/turuncu, F4 İtalya yeşil-beyaz-kırmızı, F1 Academy mor/pembe.
+- **Durum renkleri kategori rengi olarak kullanılmaz:** kırmızı = gerçek CANLI / kritik, amber = tahmini / gecikmeli, yeşil = bitti / olumlu.
+- Yalnız ana içerik kartlarına; tablo satırı ve küçük alt kutulara uygulanmaz. Kaynak dosya: `kart-v4.css` (yeni kart: `data-v4k="<kategori>"`).
+- Sosyal medya ve video kartları (bilgi kartı, puan tablosu, yarış özeti) aynı şerit + yansıma dilini ve aynı kategori rengini kullanır.
 - Animasyon: kısa ve işlevsel (150–400 ms, yumuşak ease); yarış ışıkları/sayaç gibi race-control öğeleri ölçülü.
 - Dil: Türkçe, sade, doğru. Veri uydurulmaz; kaynak ve tarih belirtilir; tahmin "tahmini" diye etiketlenir.
 
