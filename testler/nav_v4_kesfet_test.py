@@ -213,6 +213,8 @@ with sync_playwright() as p:
     # ===== K) kısayollar =====
     pg, errs, c, b = ac(p)
     pg.evaluate("sekmeAc('sezon')"); ilerle(pg, 6)
+    kontrol("K3b ANA SAYFA F2 kartı KEŞFET ile aynı veriyi gösterir (Wikipedia lideri + son veri güncelleme)", "Rafael Câmara" in metin(pg, "#av4 [data-av4-seri='f2']") and "232" in metin(pg, "#av4 [data-av4-seri='f2']") and "Wikipedia" in metin(pg, "#av4 [data-av4-seri='f2']"), metin(pg, "#av4 [data-av4-seri='f2']"))
+    kontrol("K3c ANA SAYFA F3 kartı: Wikipedia yoksa elle doğrulanmış kayıt (ŞAMPİYON Ugochukwu)", "ŞAMPİYON" in metin(pg, "#av4 [data-av4-seri='f3']") and "Ugo Ugochukwu" in metin(pg, "#av4 [data-av4-seri='f3']"), metin(pg, "#av4 [data-av4-seri='f3']"))
     if pg.evaluate("!!document.querySelector('#av4 [data-av4-seri=\"f2\"]')"):
         pg.evaluate("document.querySelector('#av4 [data-av4-seri=\"f2\"]').click()"); ilerle(pg, 6)
         kontrol("K4 ANA SAYFA › SERİLER F2 kartı → KEŞFET › SERİLER, F2 ayrıntısı açık", sekme(pg) == ["diger"] and ctxa(pg) == ["seriler"] and vis(pg, "#kf4-seriler") and pg.evaluate("KesfetV4._durum().seri") == "f2" and vis(pg, "#kf4-detay"), (sekme(pg), ctxa(pg)))
