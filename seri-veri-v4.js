@@ -118,7 +118,7 @@
     for (var t = 0; t < tablolar.length; t++) {
       var g = izgara(tablolar[t]); var hr = baslikSatiri(g); if (hr < 0) { continue; }
       var bas = basliklar(g, hr);
-      var cTur = sutun(bas, /^(round|rnd)/), cPist = sutun(bas, /^(circuit|track|venue)/), cTarih = sutun(bas, /^dates?$/),
+      var cTur = sutun(bas, /^(round|rnd)/), cPist = sutun(bas, /^(circuit|track|venue)/), cTarih = sutun(bas, /(^|\s)dates?$/),
           cPilot = sutun(bas, /^winning driver/), cTakim = sutun(bas, /^winning team/);
       if (cTur < 0 || cPist < 0) { continue; }
       if (cPilot < 0 && cTarih < 0) { continue; }
