@@ -3,7 +3,7 @@
      #av4-durum   : #bg-kok (BUGÜN akıllı durum kartı, 5 durum). Kısa yarış tahmini (#tp-bugun) Aşama 3'te PROGRAM'a taşındı (hafta-v4.js)
      #av4-son     : SON YARIŞ — SezonTakvim'in zaten yüklediği modelden (kazanan/podyum/pole/sprint); yeni istek yok
      #av4-puan    : pilot + takım puan durumu (mevcut tablolar)
-     #av4-senaryo : SENARYO — mevcut şampiyonluk hesaplayıcı; SampiyonlukDurumu "belli" iken otomatik gizlenir
+     #av4-senaryo : SENARYO — mevcut şampiyonluk hesaplayıcı + (Aşama 4) şampiyonluk tahmini #tp-sampiyon; SampiyonlukDurumu "belli" iken otomatik gizlenir
      #av4-takvim  : sezon takvimi (#a2-takvim + yedek tablo); takvimin "SIRADAKİ" kartı v4'te gizli (sayaç üst kartta)
      #av4-seriler : SERİLER — F2/F3 için mevcut doğrulanmış veriye (DIGER_SERILER) kısayol kartları. Formula E, F4, F1 Academy gösterilmez.
    Durum (data-av4-mod): canli | hafta | bitti | normal | ara — BugunV3.modBelirle() + üst kartın data-mod/ton'u okunur (yeni hesap yok).
@@ -46,6 +46,9 @@
     $("av4-puan").setAttribute("aria-label", "Puan durumu");
     // senaryo
     var hs = sz.querySelector("section.ui-hesap"); if (hs) { $("av4-senaryo").appendChild(hs); }
+    // Aşama 4: şampiyonluk tahmini SENARYO ile birleşti — prediction-ui.js bu kaba (#tp-sampiyon) motorun şampiyonluk çıktısını AYNEN yazar
+    var tc = mk("div", "tp-sampiyon", "tp-sampiyon"); tc.setAttribute("aria-live", "polite"); $("av4-senaryo").appendChild(tc);
+    var tn = mk("p", null, "av4-tp-not"); tn.textContent = "Olasılıklar tahmin motorundan; sonuç garantisi değildir. Ayrıntılı yarış tahmini: ANALİZ › TAHMİN."; $("av4-senaryo").appendChild(tn);
     // takvim
     var tk = $("a2-takvim"), et = $("a2-eski-takvim"); if (tk) { $("av4-takvim").appendChild(tk); } if (et) { $("av4-takvim").appendChild(et); }
     var ac = mk("button", "av4-takvim-ac", "av4-btn av4-takvim-ac"); ac.type = "button"; ac.setAttribute("aria-expanded", "false"); ac.setAttribute("aria-controls", "a2-takvim");

@@ -1,6 +1,6 @@
 # F1 TAKİP v4.0 — AŞAMA 1: NAVİGASYON KABUĞU (gizli önizleme ?nav=v4)
 #   V : yayındaki v3 varsayılan kalıyor; önizleme açılıp kapanıyor (geri dönüş)
-#   N : 4 ana sekme, alt menüler, geçiş seçicisi, logo, alt sekme hafızası, harici çağrılar (arama, takvim Detay, sekmeAc)
+#   N : 4 ana sekme, alt menüler (Aşama 4: geçiş seçicisi kalktı, SERİLER kısayolu), logo, alt sekme hafızası, harici çağrılar (arama, takvim Detay, sekmeAc)
 #       — 390 / 1100 px × koyu / açık; her adımda taşma 0
 #   S : sprint hafta sonu (SPRINT var) ↔ normal hafta sonu (SPRINT yok)
 #   C : canlı seans: Race Feed doğrulamalı LIVE (kırmızı) ↔ LIVE TAHMİNİ (amber, kırmızı değil); tek dokunuş CANLI; ticker
@@ -87,8 +87,9 @@ with sync_playwright() as p:
             pg.keyboard.press("Escape"); ilerle(pg, 3)
         else:   # mobil v4: takvimin pist düğmesi yalnız gizlenen SIRADAKİ kartındaydı → pist profili ANALİZ › PİSTLER'den açılır
             pg.click("#nv4-analiz"); ilerle(pg, 6); pg.click("#cx4-pistler"); ilerle(pg, 6)
-            pg.locator("#pist-govde button[data-pist]:visible").first.click(); ilerle(pg, 4)
-            kontrol("N6 %s pist profili ANALİZ › PİSTLER'den açılıyor (mobil takvimde SIRADAKİ kartı gizli)" % e, pg.evaluate("!!document.querySelector('#dp-panel[open]') || [...document.querySelectorAll('#pist-govde button[data-pist]')].some(b=>b.getAttribute('aria-expanded')==='true')"))
+            pg.locator("#an4-pist-izgara button[data-pist]:visible").first.click(); ilerle(pg, 4)   # Aşama 4: PİSTLER kart ızgarası
+            kontrol("N6 %s pist profili ANALİZ › PİSTLER'den açılıyor (mobil takvimde SIRADAKİ kartı gizli)" % e, pg.evaluate("!!document.querySelector('#dp-panel[open]')"))
+            pg.keyboard.press("Escape"); ilerle(pg, 3)
             tik(pg, "#nv4-ana", 6)
         sg = pg.locator("#a2-takvim .st-git[data-git=hafta]:visible, #a2-takvim .st-ay-kart.st-ay-siradaki").first
         if sg.count():
@@ -107,19 +108,19 @@ with sync_playwright() as p:
         kontrol("N10b %s canlı seans yokken durum göstergesi gizli" % e, not vis(pg, "#nv4-durum"))
         # ANALİZ
         tik(pg, "#nv4-analiz", 8)
-        tp = pg.evaluate("(()=>{const t=document.getElementById('tp-analiz');return !!t&&!t.hidden&&!!t.firstElementChild})()")
-        bek = ["YARIŞ", "PİLOTLAR & TAKIMLAR", "PİSTLER", "GRAFİKLER"] + (["TAHMİN"] if tp else [])
+        tp = pg.evaluate("AnalizV4.tahminVar()")                          # Aşama 4: TAHMİN hedef yarış / panel / karne varsa
+        bek = ["YARIŞ", "PİLOTLAR & TAKIMLAR", "PİSTLER", "GRAFİKLER"] + (["TAHMİN"] if tp else []) + ["SERİLER↗"]
         kontrol("N11 %s ANALİZ → YARIŞ; alt menü %s" % (e, "/".join(bek)), sekme(pg) == ["yaris"] and ana(pg) == ["analiz"] and ctx(pg) == bek and ctxa(pg) == ["yaris"], (sekme(pg), ctx(pg)))
         gezilen.add("yaris"); T.append(tasma(pg))
         tik(pg, "#cx4-pilotlar", 8)
-        kontrol("N12 %s PİLOTLAR & TAKIMLAR → sekme-profil, seçici PROFİLLER·ŞAMPİYONLAR" % e, sekme(pg) == ["profil"] and ctxa(pg) == ["pilotlar"] and seg(pg) == ["PROFİLLER*", "ŞAMPİYONLAR"], (sekme(pg), seg(pg)))
+        kontrol("N12 %s PİLOTLAR & TAKIMLAR → sekme-profil; geçici seçici yok (Aşama 4: kalıcı içerik düzeni)" % e, sekme(pg) == ["profil"] and ctxa(pg) == ["pilotlar"] and seg(pg) is None and vis(pg, "#an4-pilotlar"), (sekme(pg), seg(pg)))
         gezilen.add("profil")
-        tik(pg, "#sg4-sampiyonlar", 8)
-        kontrol("N13 %s ŞAMPİYONLAR → arşiv; ANALİZ ve PİLOTLAR & TAKIMLAR aktif kalır" % e, sekme(pg) == ["sampiyonlar"] and ana(pg) == ["analiz"] and ctxa(pg) == ["pilotlar"] and seg(pg) == ["PROFİLLER", "ŞAMPİYONLAR*"], (sekme(pg), ctxa(pg), seg(pg)))
+        tik(pg, "#an4-pt-cubuk [data-an4-git='#an4-pt-samp']", 8)
+        kontrol("N13 %s ŞAMPİYONLAR bölümü (arşiv taşındı); ANALİZ ve PİLOTLAR & TAKIMLAR aktif kalır" % e, sekme(pg) == ["profil"] and ana(pg) == ["analiz"] and ctxa(pg) == ["pilotlar"] and vis(pg, "#an4-pt-samp #an4-pilot-govde"), (sekme(pg), ctxa(pg)))
         gezilen.add("sampiyonlar"); T.append(tasma(pg))
         tik(pg, "#cx4-pistler", 8)
-        py = pg.evaluate("(()=>{const h=[...document.querySelectorAll('#sekme-profil h2')].find(x=>/pistleri/i.test(x.textContent));return h?Math.round(h.getBoundingClientRect().top):null})()")
-        kontrol("N14 %s PİSTLER → sekme-profil, 'Sezonun pistleri' görünür alana kaydırıldı, seçici yok" % e, sekme(pg) == ["profil"] and ctxa(pg) == ["pistler"] and py is not None and -5 <= py < 400 and seg(pg) is None, (sekme(pg), ctxa(pg), py, seg(pg)))
+        py = pg.evaluate("Math.round(document.getElementById('an4-pistler').getBoundingClientRect().top)")
+        kontrol("N14 %s PİSTLER → bağımsız pist ekranı (kartlar), sayfanın başında, seçici yok" % e, sekme(pg) == ["profil"] and ctxa(pg) == ["pistler"] and vis(pg, "#an4-pist-izgara") and not vis(pg, "#an4-pilotlar") and -5 <= py < 400 and seg(pg) is None, (sekme(pg), ctxa(pg), py, seg(pg)))
         tik(pg, "#cx4-grafikler", 8)
         kontrol("N15 %s GRAFİKLER → sekme-grafik" % e, sekme(pg) == ["grafik"] and ctxa(pg) == ["grafikler"]); gezilen.add("grafik"); T.append(tasma(pg))
         if tp:
@@ -143,7 +144,7 @@ with sync_playwright() as p:
         kontrol("N20 %s harici sekmeAc('grafik') → ANALİZ/GRAFİKLER vurgusu" % e, ana(pg) == ["analiz"] and ctxa(pg) == ["grafikler"], (ana(pg), ctxa(pg)))
         if vis(pg, "#btn-ara"):
             tik(pg, "#btn-ara", 4); pg.fill("#ar-girdi", "şampiyonlar"); ilerle(pg, 4); pg.keyboard.press("Enter"); ilerle(pg, 8)
-            kontrol("N21 %s global arama 'şampiyonlar' → arşiv, v4 vurgusu ANALİZ" % e, sekme(pg) == ["sampiyonlar"] and ana(pg) == ["analiz"], (sekme(pg), ana(pg)))
+            kontrol("N21 %s global arama 'şampiyonlar' → arşiv (PİLOTLAR & TAKIMLAR içinde), v4 vurgusu ANALİZ" % e, sekme(pg) == ["profil"] and ana(pg) == ["analiz"] and vis(pg, "#an4-pt-samp"), (sekme(pg), ana(pg)))
         else:
             kontrol("N21 %s arama düğmesi görünür" % e, False)
         kontrol("N22 %s yatay taşma 0 (gezilen tüm ekranlarda)" % e, max(T) == 0, T)

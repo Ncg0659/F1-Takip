@@ -1,5 +1,5 @@
 {
- "surum": "v4.0 Aşama 3.1",
+ "surum": "v4.0 Aşama 4.1",
  "aciklama": "Mevcut her özelliğin eski konumu (v3.3.1, yayındaki düzen) ve v4.0'daki planlanan yeni konumu. nav_v4_guvenlik_test.py bu dosyayı okur: 'eski_ekran' + 'secici' her aşamada var olmalı; 'kuresel' adı verilen modül yüklü olmalı. Bir özellik taşındığında yalnız 'yeni_*' alanları ve ilgili aşamanın testi güncellenir; kayıt SİLİNMEZ.",
  "yeni_ana_sekmeler": [
   "ANA SAYFA",
@@ -18,7 +18,8 @@
    "PİLOTLAR & TAKIMLAR",
    "PİSTLER",
    "GRAFİKLER",
-   "TAHMİN"
+   "TAHMİN",
+   "SERİLER (kısayol → KEŞFET › SERİLER)"
   ],
   "KEŞFET": [
    "ÖĞREN",
@@ -222,7 +223,8 @@
    "secici": "#yaris-sec",
    "kuresel": "YarisV3",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ başlığı; altında yapışkan bölüm çubuğu (ÖZET · SONUÇ · HİKÂYE · STRATEJİ · GHOST LAP)."
   },
   {
    "id": "yarisi-kacirdiysan",
@@ -232,7 +234,8 @@
    "secici": "#yo-kart",
    "kuresel": "YarisOzet",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › ÖZET grubu (görsel sıra CSS order; DOM ve motor aynı)."
   },
   {
    "id": "yarisin-hikayesi",
@@ -242,7 +245,8 @@
    "secici": "#yh-hikaye",
    "kuresel": "YarisHikayeUI",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › DERİN ANALİZ; mobilde uzun akış kısaltılır ('HİKÂYENİN TAMAMINI GÖSTER')."
   },
   {
    "id": "lastik-strateji",
@@ -252,7 +256,8 @@
    "secici": "#ls-strateji",
    "kuresel": "LastikStrateji",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › DERİN ANALİZ (Hikâye'nin ardından). Motor değişmedi."
   },
   {
    "id": "yaris-sonuc",
@@ -261,7 +266,8 @@
    "eski_yol": "ANALİZ › YARIŞ",
    "secici": "#sonuc-govde",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › SONUÇ VE YARIŞ VERİLERİ."
   },
   {
    "id": "openf1-paneller",
@@ -271,7 +277,8 @@
    "secici": "#yv-a7-panel",
    "kuresel": "TurAnalizi",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › SONUÇ VE YARIŞ VERİLERİ (sekmeli panel aynı)."
   },
   {
    "id": "pit-tablo",
@@ -280,7 +287,8 @@
    "eski_yol": "ANALİZ › YARIŞ",
    "secici": "#pit-govde",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › SONUÇ VE YARIŞ VERİLERİ › PİT."
   },
   {
    "id": "tur-grafik",
@@ -289,7 +297,8 @@
    "eski_yol": "ANALİZ › YARIŞ",
    "secici": "#tur-grafik",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › SONUÇ VE YARIŞ VERİLERİ › TURLAR."
   },
   {
    "id": "ghost-lap",
@@ -299,7 +308,8 @@
    "secici": "#gl-ghost",
    "kuresel": "GhostLap",
    "yeni_yol": "ANALİZ › YARIŞ",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): YARIŞ › DERİN ANALİZ (son blok). Motor değişmedi."
   },
   {
    "id": "tahmin-panel",
@@ -310,7 +320,7 @@
    "kuresel": "TahminUI",
    "yeni_yol": "ANALİZ › TAHMİN",
    "asama": 4,
-   "not": "Şampiyonluk tahmin bloğu SENARYO ile birleşir; tahmin karnesi yalnız arşivde veri varsa."
+   "not": "Aşama 4 (önizleme): ANALİZ › TAHMİN (#tp-analiz #an4-tahmin içine taşındı) + BAŞARI KARNESİ (TahminArsiv). Şampiyonluk tahmini ANA SAYFA › SENARYO (#tp-sampiyon)."
   },
   {
    "id": "analiz-merkezi",
@@ -320,7 +330,8 @@
    "secici": "#a3-merkez",
    "kuresel": "AnalizMerkezi",
    "yeni_yol": "ANALİZ › GRAFİKLER",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): ANALİZ › GRAFİKLER; bölüm çubuğu + grup sırası (özet → puan → form → takımlar → sprint/yarış → pist türü)."
   },
   {
    "id": "puan-grafik",
@@ -329,7 +340,8 @@
    "eski_yol": "ANALİZ › GRAFİK",
    "secici": "#puan-grafik",
    "yeni_yol": "ANALİZ › GRAFİKLER",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): ANALİZ › GRAFİKLER (yalnız Sezon Analiz Merkezi yüklenemezse görünür; v3 kuralı)."
   },
   {
    "id": "pilot-karsilastirma",
@@ -339,7 +351,8 @@
    "secici": "#kiyas-govde",
    "kuresel": "PilotKarsilastirma",
    "yeni_yol": "ANALİZ › PİLOTLAR & TAKIMLAR",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): PİLOTLAR & TAKIMLAR › KARŞILAŞTIR (düğümler taşındı)."
   },
   {
    "id": "takim-profilleri",
@@ -349,7 +362,8 @@
    "secici": "#pf-takimlar",
    "kuresel": "ProfilTakim",
    "yeni_yol": "ANALİZ › PİLOTLAR & TAKIMLAR",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): PİLOTLAR & TAKIMLAR › TAKIMLAR kart ızgarası (aynı ProfilTakim); eski çip listesi gizli."
   },
   {
    "id": "pist-tablo",
@@ -359,7 +373,8 @@
    "secici": "#pist-govde",
    "kuresel": "ProfilPist",
    "yeni_yol": "ANALİZ › PİSTLER",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): ANALİZ › PİSTLER bağımsız görünüm — kart ızgarası (gerçek geometri, doğrulanmış metrik, sınıf filtresi, PİST PROFİLİ). Eski tablo DOM'da gizli."
   },
   {
    "id": "pilot-profili",
@@ -369,7 +384,8 @@
    "secici": "#pilot-a",
    "kuresel": "ProfilPilot",
    "yeni_yol": "ANALİZ › PİLOTLAR & TAKIMLAR",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4 (önizleme): PİLOTLAR & TAKIMLAR › PİLOTLAR kart ızgarası (aynı ProfilPilot)."
   },
   {
    "id": "sampiyonlar",
@@ -378,7 +394,8 @@
    "eski_yol": "KEŞFET › ŞAMPİYONLAR",
    "secici": "#govde",
    "yeni_yol": "ANALİZ › PİLOTLAR & TAKIMLAR › Şampiyonlar (Pilot / Takım)",
-   "asama": 4
+   "asama": 4,
+   "not": "Aşama 4.1 (önizleme): PİLOTLAR & TAKIMLAR › ŞAMPİYONLAR — PİLOTLAR / TAKIMLAR geçişi; geçmiş sezonlar yerel veri dosyasından (veri-sampiyonlar.js, F1DB CC BY 4.0, Wikipedia + Jolpica ile doğrulandı), bu sezon canlı. v4'te ağ isteği yok; v3 ekranı ve yükleyicisi aynen duruyor. sekmeAc('sampiyonlar') bu bölüme yönlenir."
   },
   {
    "id": "seriler",
@@ -388,7 +405,7 @@
    "secici": "#seri-bilgi",
    "yeni_yol": "KEŞFET › SERİLER (F2, F3; F4 ve F1 Academy veri hakkı doğrulanınca). Kısayollar: ANA SAYFA, ANALİZ",
    "asama": 5,
-   "not": "Aşama 2 (önizleme): ANA SAYFA › SERİLER kısayol kartları (yalnız F2, F3)."
+   "not": "Aşama 2 (önizleme): ANA SAYFA › SERİLER kısayol kartları (yalnız F2, F3). Aşama 4: ANALİZ alt menüsünde SERİLER kısayolu (aynı ekran, kopya yok)."
   },
   {
    "id": "ogren",

@@ -1,4 +1,4 @@
-# F1 TAKİP v4.0 — Taşıma Haritası (Aşama 0)
+# F1 TAKİP v4.0 — Taşıma Haritası (Aşama 0 → güncel: Aşama 4)
 
 Kaynak: `tasima-haritasi.json` (bu tablo ondan üretildi). Aşama: özelliğin taşınacağı v4 aşaması; boş = yeri değişmez.
 
@@ -37,7 +37,7 @@ Kaynak: `tasima-haritasi.json` (bu tablo ondan üretildi). Aşama: özelliğin t
 | 31 | Eski puan grafiği (canvas) | ANALİZ › GRAFİK | ANALİZ › GRAFİKLER | 4 |
 | 32 | Pilot karşılaştırma (iki pilot, sezon performansı, son 5 form) | KEŞFET › PİLOT & PİST | ANALİZ › PİLOTLAR & TAKIMLAR | 4 |
 | 33 | Takım profilleri listesi | KEŞFET › PİLOT & PİST | ANALİZ › PİLOTLAR & TAKIMLAR | 4 |
-| 34 | Sezonun pistleri + pist profili | KEŞFET › PİLOT & PİST | ANALİZ › PİSTLER | 4 |
+| 34 | Sezonun pistleri + pist profili | KEŞFET › PİLOT & PİST | ANALİZ › PİSTLER (kart ızgarası) | 4 |
 | 35 | Pilot profili (detay paneli) | KEŞFET › PİLOT & PİST › Profil | ANALİZ › PİLOTLAR & TAKIMLAR | 4 |
 | 36 | Şampiyonlar arşivi (arama + tablo) | KEŞFET › ŞAMPİYONLAR | ANALİZ › PİLOTLAR & TAKIMLAR › Şampiyonlar (Pilot / Takım) | 4 |
 | 37 | Diğer seriler (F2, F3, Formula E — elle doğrulanmış veri) | KEŞFET › DİĞER SERİLER | KEŞFET › SERİLER (F2, F3; F4 ve F1 Academy veri hakkı doğrulanınca). Kısayollar: ANA SAYFA, ANALİZ | 5 |
@@ -56,7 +56,7 @@ Kaynak: `tasima-haritasi.json` (bu tablo ondan üretildi). Aşama: özelliğin t
 ## Planlanan, henüz olmayan (gösterilmez)
 
 - **Bildirim Merkezi** → üst başlık › zil simgesi (çalışana kadar gizli)
-- **Prediction v2 ve tahmin karnesi** → YARIŞ HAFTASI › PROGRAM, ANALİZ › TAHMİN
+- **Prediction v2** → ANALİZ › TAHMİN (genişletme noktası hazır: `AnalizV4.tahminModulu`; içerik yok). Tahmin karnesi Aşama 4'te eklendi.
 - **Yarışın Hikâyesi v2** → ANALİZ › YARIŞ
 - **Sezon Sonu Özeti** → ANA SAYFA › sezon arası kartı
 - **Enteresan Sorular** → KEŞFET
