@@ -17,6 +17,13 @@ Bu repo **yayındaki sitenin kendisidir** (GitHub Pages, `main` dalı, kök klas
 ## Tasarım dili
 Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LIVE/kritik, amber tahmini/gecikmeli, favori pilot nötr vurgu. Neon/glow yok. Referans kart sistemi: ANALİZ → GRAFİK (`.a3-kart`). Son katman görünüm kuralları `polish-v1.css`.
 
+### Kart standardı (v4, kalıcı)
+- Ana içerik kartları tek merkezden giydirilir: `kart-v4.css` (yalnız `html[data-v4="1"]`). Görünüm: üstte 3px renkli geçişli şerit + yukarıdan aşağı kaybolan hafif renk yansıması (açık %8, koyu %12). Gölge, blur, glow, animasyon yok.
+- Kategori renkleri yalnız orada tanımlıdır (`--v4k-<kategori>-a/-b`, açık + koyu): hafta, takvim, hava, tahmin, senaryo, puan, analiz, hikaye, lastik, telemetri, pist, grafik, ogren. Takım kartları `analiz-v4.js` → `KIMLIK`, seri kartları `kesfet-v4.css` renklerini kullanır; tekrar tanımlanmaz.
+- Kategori paletinde saf kırmızı ve amber yoktur: kırmızı = gerçek CANLI/kritik, amber = tahmini/gecikmeli, yeşil = bitti/olumlu anlamı korunur. Durum tonlu kenarlar (hero tonları, sıradaki yarış) kalır; dekoratif kırmızı sol çizgi v4 kartlarında kaldırılır.
+- Tablo satırı, küçük alt kutu, sözlük terimi gibi tekrarlanan küçük öğelere uygulanmaz.
+- Yeni özellik kartı: kök öğeye `data-v4k="<kategori>"` eklenir; ayrı kart CSS'i yazılmaz. Grafik, video, motion ve sosyal medya işleri aynı kart dilini ve renkleri kullanır (bkz. `marka/BRAND-GUIDELINES.md`).
+
 ## Sürüm ve önbellek
 - Sürüm: `index.html` → `app-version` + tüm `?v=X.Y.Z` etiketleri, `sw.js` → `VERSION = "F1-TAKIP-vX.Y.Z-PWA1"`. Üçü birlikte değişir; yoksa telefon eski dosyayı gösterir.
 - `index.html`'in yüklediği her yerel JS/CSS `sw.js` PRECACHE listesinde olmalı. API/dış kaynak önbelleğe alınmaz.
