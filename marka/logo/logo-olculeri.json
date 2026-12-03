@@ -1,0 +1,33 @@
+{
+ "kaynak": "tasarim.js + tasarim.css (.rc-logo / .rc-ad / .rc-sol)",
+ "yazi_tipi": {
+  "F1": "Inter ExtraBold (800)",
+  "TAKİP": "Inter Bold (700)",
+  "lisans": "SIL OFL 1.1"
+ },
+ "olcu_css_px": {
+  "rozet": [
+   32.812,
+   24.031
+  ],
+  "rozet_koşe": 3.0,
+  "egim_derece": -10.0,
+  "f1_punto": 15.2,
+  "f1_harf_araligi": 0.608,
+  "takip_punto": 14.4,
+  "takip_harf_araligi": 2.88,
+  "rozet_yazi_boslugu": 9
+ },
+ "renk": {
+  "acik": {
+   "vurgu": "#d4161c",
+   "yazi": "#14202e",
+   "zemin": "#eef1f5"
+  },
+  "koyu": {
+   "vurgu": "#e10600",
+   "yazi": "#e9eef5",
+   "zemin": "#080c12"
+  }
+ }
+}

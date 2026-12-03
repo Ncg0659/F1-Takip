@@ -1,0 +1,124 @@
+# F1 TAKİP — Marka Kimliği ve Logo Kullanım Kuralları
+
+Sürüm 1.0 · 3 Aralık 2026 · Onaylayan: Nazım Can Gürseler (marka sahibi)
+
+Bu klasör (`marka/`) F1 TAKİP'in **tek marka kaynağıdır**. Web sitesi, uygulama, YouTube, Instagram, video ve bütün grafik üretimleri buradaki dosya ve kurallarla yapılır. Üretim yapan her kişi/asistan `f1-takip-brand-design` skill'ini kullanır (bkz. `.claude/skills/f1-takip-brand-design/SKILL.md`).
+
+---
+
+## 1. Logo
+
+### 1.1 Ana logo
+Ana logo, sitede kullanılan **"F1" rozeti + "TAKİP" yazısıdır**. Yeni çizim değildir; sitenin kendi kaynağından (`tasarim.js` → `.rc-logo` + `.rc-ad`, `tasarim.css`) birebir çıkarılmıştır.
+
+- **RACE CONTROL** ifadesi logonun parçası **değildir**. Yalnız uygulamanın ilgili ekranlarında (üst çubuk vb.) arayüz metni olarak kullanılabilir.
+- Logo dosyaları `marka/logo/` klasöründedir. **Her içerikte bu dosyalar kullanılır.** Logo yeniden yazılmaz, yeniden çizilmez, yapay zekâyla üretilmez, yazı tipiyle "taklit edilmez".
+
+### 1.2 Dosyalar
+
+| Dosya | Kullanım |
+|---|---|
+| `f1takip-logo-acik-zemin.svg` / `-4000.png` | Açık (beyaz / açık gri) zemin. Kırmızı #D4161C, yazı #14202E. |
+| `f1takip-logo-koyu-zemin.svg` / `-4000.png` | Koyu zemin (varsayılan marka zemini). Kırmızı #E10600, yazı #E9EEF5. |
+| `f1takip-logo-beyaz.svg` / `-4000.png` | Tek renk beyaz; fotoğraf/video üstü, koyu ve renkli zemin. "F1" harfleri rozetten oyuktur (zemin görünür). |
+| `f1takip-logo-siyah.svg` / `-4000.png` | Tek renk siyah; tek renk baskı, açık zemin. |
+| `f1takip-profil-ikonu.svg` / `-1080.png` | YouTube / Instagram / X profil fotoğrafı (kare, daire kırpmaya güvenli). |
+| `f1takip-video-filigran.svg` / `-600.png` | Video filigranı (beyaz, saydam). Videoda %60–70 opaklık. |
+| `onizleme-acik-zemin.png`, `onizleme-koyu-zemin.png` | Yalnız sunum/önizleme. Tasarımda kullanılmaz. |
+| `logo-olculeri.json` | Kaynaktan ölçülen değerler (rozet boyu, eğim, punto, harf aralığı, renkler). |
+
+SVG'ler yazı tipine bağlı değildir (harfler vektöre çevrilmiştir). PNG'ler saydamdır.
+
+### 1.3 Geometri (kaynaktan ölçülen; değiştirilmez)
+Birim: sitedeki CSS pikseli (logo her boyutta bu oranlarla ölçeklenir).
+
+- Rozet: 37,05 × 24,03 · köşe yarıçapı 3 · **−10° yatay eğim** (skewX) · dolgu 1/8
+- "F1": Inter ExtraBold (800), 15,2 punto, harf aralığı 0,608 (0,04 em), beyaz
+- "TAKİP": Inter Bold (700), 14,4 punto, harf aralığı 2,88 (0,2 em); rozetle arası 9; dikeyde rozete ortalı
+- "İ" noktalı büyük İ'dir (Türkçe). "TAKIP" yazılmaz.
+
+### 1.4 Güvenli alan ve en küçük boyut
+- Güvenli alan: logonun her yanında en az **rozet yüksekliğinin %50'si** kadar boşluk.
+- En küçük boyut: dijitalde logo genişliği **≥ 96 px**; daha küçük alanda profil ikonu kullanılır.
+
+### 1.5 Yapılmayacaklar
+- Oranları bozmak, uzatmak/sıkıştırmak, eğimi değiştirmek veya kaldırmak, rozeti düz kutuya çevirmek
+- Renkleri değiştirmek (takım rengine boyamak dahil), degrade, gölge, neon, parlama, dış çizgi eklemek
+- "RACE CONTROL" veya başka metni logoya eklemek; "F1"i "TAKİP"siz tek başına marka olarak kullanmak
+- Logoyu fotoğrafın karışık bölgesine okunaksız yerleştirmek (gerekirse beyaz tek renk + koyu zemin bandı)
+- Logoyu yeniden yazmak / yeniden çizmek / yapay zekâyla üretmek
+
+### 1.6 Formula 1 ile ilişki (zorunlu)
+F1 TAKİP **bağımsız bir taraftar projesidir**; Formula 1, FIA veya takımlarla resmî bir bağı yoktur. "F1" ve "Formula 1" Formula One Licensing B.V.'nin tescilli markalarıdır.
+- Resmî F1 logosu, F1 yazı tipi (Formula1 Display), resmî grafik şablonları, F1 TV görselleri **kullanılmaz**; resmî yayın grafiklerinin kopyası yapılmaz.
+- "Resmî", "official", "F1 onaylı" gibi ifadeler kullanılmaz.
+- Kanal açıklamalarında, video açıklamalarında ve sitede şu not yer alır: **"F1 TAKİP bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."**
+- Takım logoları kullanılmaz; takımlar adı ve (aşağıdaki) arayüz renkleriyle anılır. Pilot/yarış fotoğrafları yalnız kullanım hakkı açık kaynaklardan ve kaynak gösterilerek kullanılır.
+
+---
+
+## 2. Renkler
+
+Kaynak: `tasarim.css` tokenları (site ile birebir). Koyu tema **varsayılan marka zeminidir**.
+
+| Rol | Koyu (varsayılan) | Açık | Not |
+|---|---|---|---|
+| Zemin | #080C12 | #EEF1F5 | |
+| Zemin 2 | #0C121B | #E3E8EF | |
+| Kart | #111A26 | #FFFFFF | |
+| Kart 2 | #0C141E | #F4F6F9 | |
+| Yazı | #E9EEF5 | #14202E | |
+| İkincil yazı | #8A9DB3 | #566578 | |
+| Çizgi | #1F2C3D | #CCD4DF | |
+| **Marka kırmızısı** | **#E10600** | **#D4161C** | Logo rozeti; vurgu çizgisi. Ayrıca **gerçek CANLI / kritik** durum. |
+| Olumlu (kazanç) | #34D399 | #15803D | Pozisyon kazancı vb. |
+| Olumsuz (kayıp) | #F87171 | #DC2626 | |
+| Altın / Gümüş / Bronz | #E8C15A / #C0CAD6 / #D39A6A | #A8780A / #64748B / #A15C2A | Podyum |
+| Tahmini / gecikmeli | amber | amber | Tahmin, gecikmeli veri |
+
+Kurallar:
+- **Kırmızı** yalnız logo, ince vurgu ve gerçek CANLI/kritik durum içindir; büyük kırmızı zemin kullanılmaz.
+- **Amber** = tahmin/gecikmeli. **Favori pilot** = nötr vurgu.
+- **Takım renkleri** yardımcı renktir: pilot/takım içerikleri `analiz-v4.js → KIMLIK` tablosundaki arayüz renkleriyle (ana, yardımcı, bant, açık/koyu vurgu) yapılır. Takım rengi logoya uygulanmaz. Bu renkler arayüz önerisidir, resmî marka kodu değildir.
+- Seri renkleri (KEŞFET): F2 lacivert/elektrik mavi, F3 grafit/turuncu, F4 İtalya yeşil-beyaz-kırmızı şerit, F1 Academy mor/pembe (`kesfet-v4.css`).
+
+## 3. Tipografi
+
+| Rol | Yazı tipi | Not |
+|---|---|---|
+| Logo | Inter ExtraBold / Bold (vektör dosya) | Logo her zaman dosyadan; yazıyla taklit edilmez |
+| Başlık | Inter Bold/ExtraBold, BÜYÜK HARF, harf aralığı +0,03–0,16 em | Sitedeki başlık sistemine karşılık gelir |
+| Etiket / üst başlık | Inter SemiBold, BÜYÜK HARF, +0,1–0,16 em, küçük punto, ikincil yazı rengi | "PİLOTLAR", "SON YARIŞ" gibi |
+| Gövde | Inter Regular/Medium | Türkçe karakterler tam |
+| Sayı / zaman | Monospace (JetBrains Mono, Roboto Mono veya SF Mono) | Puan, tur süresi, fark |
+
+Inter ve JetBrains Mono / Roboto Mono ücretsizdir (SIL OFL / Apache). Sitenin kendisi şu an cihaz yazı tiplerini kullanır (iPhone'da DIN Alternate, Windows'ta Bahnschrift); marka üretimlerinde tutarlılık için Inter esastır.
+
+## 4. Tasarım dili
+- **Premium %70 / Race Control %30**: koyu, teknik, temiz; bol boşluk; ince çizgi ve ızgara; veri önce.
+- Kart sistemi: 12–16 köşe yarıçapı, 1 px çizgi, düz zemin; büyük filigran sayılar (pilot numarası, seri kodu) %16–24 opaklık.
+- Neon, parlama (glow), lens flare, krom, 3B metin, aşırı degrade **yok**.
+- Animasyon: kısa ve işlevsel (150–400 ms, yumuşak ease); yarış ışıkları/sayaç gibi race-control öğeleri ölçülü.
+- Dil: Türkçe, sade, doğru. Veri uydurulmaz; kaynak ve tarih belirtilir; tahmin "tahmini" diye etiketlenir.
+
+## 5. Sosyal medya ve video standartları
+
+| Format | Boyut | Logo | Not |
+|---|---|---|---|
+| YouTube kanal görseli | 2560×1440 (güvenli alan 1546×423 ortada) | Koyu zemin logo, ortada | Koyu zemin + ince ızgara |
+| YouTube profil | 800×800 (dosya 1080) | Profil ikonu | |
+| YouTube kapak (thumbnail) | 1280×720 | Sol üst veya sağ üst, genişlik %14–18 | Büyük başlık (≤5 kelime), tek odak; sağ alt köşe zaman damgası için boş |
+| Uzun video (15–30 dk) | 1920×1080 | Filigran sağ üst, genişlik %8–10, %60–70 opaklık | Alt bant: koyu kart + kırmızı ince çizgi |
+| YouTube Shorts / Reels / Story | 1080×1920 | Üst güvenli alan içinde (üstten 250 px aşağı), genişlik %28–32 | Alttan 420 px ve sağdan 140 px arayüz için boş |
+| Instagram post / carousel | 1080×1350 (4:5) | Sol üst veya alt orta, genişlik %18–22 | Carousel: sağ üstte "1/6" sayfa göstergesi |
+| Yarış öncesi / sonrası grafik | 1080×1350 ve 1920×1080 | Koyu zemin logo | Başlık + tarih + kaynak satırı zorunlu |
+| Pilot / takım karşılaştırma | aynı | Koyu zemin logo | Takım renkleri KIMLIK tablosundan; iki taraf eşit ağırlık |
+| İstatistik / infografik | aynı | Koyu zemin logo | Sayılar monospace; kaynak + veri tarihi alt satırda |
+| Intro (≤ 3 sn) / outro (5–10 sn) | 1920×1080, 1080×1920 | Logo dosyası; rozet önce, TAKİP sonra (konum sabit, ölçek değişmez) | Ses: kısa, temiz; neon/parlama yok |
+
+Her içerikte: logo dosyası, marka renkleri, Inter, kaynak ve tarih satırı, gerekiyorsa "bağımsız taraftar projesi" notu.
+
+## 6. Doğrulama ve yeniden üretme
+- Üretici: `python3 marka/araclar/logo_uret.py` (Chromium ölçümü + fontTools vektör + rsvg-convert PNG).
+- Karşılaştırma: `python3 marka/araclar/logo_karsilastir.py acik marka/logo/f1takip-logo-acik-zemin.svg` (ve `koyu`). Canlı site logosu ile SVG 8× büyütmede piksel piksel karşılaştırılır. 3 Aralık 2026 sonucu: ortalama fark 1,5/255, farklı piksel ≈ %1 (yalnız kenar yumuşatma).
+- Logo değişikliği yalnız marka sahibinin onayıyla yapılır; değişirse bu dosya, `logo-olculeri.json` ve skill birlikte güncellenir.

@@ -4,3 +4,6 @@ exclude:
   - CLAUDE.md
   - README.md
   - README-YAYIN.txt
+  - marka/araclar
+  - marka/BRAND-GUIDELINES.md
+  - .claude
