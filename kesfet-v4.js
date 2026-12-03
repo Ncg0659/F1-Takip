@@ -112,6 +112,14 @@
     if (d.bitti === false) { return "<span class='kf4-rozet' data-r='surer'>SEZON SÜRÜYOR</span>"; }
     return "";
   }
+  // Aşama 6: elle doğrulanmış kaydı olmayan seriler (F4 İtalya, F1 Academy) yalnız Wikipedia'dan okunur; puanlar resmî tabloyla
+  // karşılaştırılmadığı için kaynak durumu açıkça yazılır (yalnız sunum, veri değişmez).
+  var DOGRULANMAMIS = { f4it: 1, f1a: 1 };
+  function kaynakDurumu(kod, d, kisa) {
+    if (!d || !DOGRULANMAMIS[kod]) { return ""; }
+    return "<span class='kf4-dogrulama' data-kf4-dogrulama='" + kod + "'><b>KAYNAK DURUMU: DOĞRULANMADI</b>" +
+      (kisa ? " · puanlar Wikipedia'dan otomatik okunur" : " · Puanlar Wikipedia'dan otomatik okunur; resmî seri tablosuyla karşılaştırılmadı. Kesin sonuç için resmî seri sitesine bakın.") + "</span>";
+  }
   function guncelYazi(d) {
     if (!d) { return ""; }
     if (d.kaynak === "wikipedia") {
@@ -133,7 +141,7 @@
     g.innerHTML = durumRozet(d) + tur +
       "<span class='kf4-s-lider'><small>" + (d.bitti ? "ŞAMPİYON" : "LİDER") + "</small><b>" + esc(l.ad) + "</b><em>" + sayiYaz(l.puan) + " puan</em></span>" +
       (p[1] ? "<span class='kf4-s-ikinci'>" + esc(p[1].ad) + " · " + (f === 0 ? "eşit puan" : sayiYaz(f) + " puan geride") + "</span>" : "") +
-      "<span class='kf4-s-guncel'>" + guncelYazi(d) + "</span>";
+      "<span class='kf4-s-guncel'>" + guncelYazi(d) + "</span>" + kaynakDurumu(s.kod, d, true);
   }
   function serilerCiz() {
     if (!window.SeriV4) { return; }
@@ -185,7 +193,7 @@
         (d.takimlar ? "<span><small>TAKIMLAR" + (d.bitti ? " ŞAMPİYONU" : " LİDERİ") + "</small><b>" + esc(d.takimlar[0].ad) + "</b><em>" + sayiYaz(d.takimlar[0].puan) + " puan</em></span>" : "") +
         (d.turToplam ? "<span><small>AYAK</small><b>" + d.turYapilan + " / " + d.turToplam + "</b><em>" + (d.bitti ? "tamamlandı" : "koşuldu") + "</em></span>" : "") +
       "</div>" +
-      "<h3 class='kf4-d-bas'>Puan durumu</h3>" +
+      "<h3 class='kf4-d-bas'>Puan durumu</h3>" + kaynakDurumu(s.kod, d, false) +
       (d.takimlar ? "<div class='kf4-sekme' role='group' aria-label='Puan tablosu'><button type='button' data-kf4-tablo='pilot' aria-pressed='" + (sek === "pilot") + "'>PİLOTLAR</button><button type='button' data-kf4-tablo='takim' aria-pressed='" + (sek === "takim") + "'>TAKIMLAR</button></div>" : "") +
       tablo(sek === "takim" ? d.takimlar : d.pilotlar, sek) +
       "<h3 class='kf4-d-bas'>Takvim ve sonuçlar</h3>" + (d.takvim ? takvimCiz(d.takvim) : "<p class='kf4-yok'>Bu kayıtta takvim yok.</p>") +

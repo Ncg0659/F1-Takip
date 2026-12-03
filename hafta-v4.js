@@ -286,7 +286,7 @@
     var now = Date.now(), t = S.son && S.son.tur === h.tur ? S.son.t : null; S.servis = t ? t.durum : null;
     var m = model(h, t, now), sec = kisa ? (m.filter(function (r) { return r.canli; })[0] || m.filter(function (r) { return !r.bitti; })[0] || m[m.length - 1]) : seciliBul(m);
     var kaynakNot = "<p class='hv-kaynak'><span class='hv-et hv-et-tahmin'>TAHMİN</span> Open-Meteo model tahmini, seans başlangıç saatine göre · <span class='hv-et hv-et-olcum'>ÖLÇÜLEN</span> OpenF1 seans ölçümü (seans bitince yayımlanır)" +
-      (t && t.durum === "hata" ? " · <b>Tahmin servisine şu an ulaşılamıyor.</b>" : "") + "</p>";
+      (t && t.durum === "hata" && (kisa || !sec || degerler(sec)) ? " · <b>Tahmin servisine şu an ulaşılamıyor.</b>" : "")   /* Aşama 6: vitrin aynı hatayı zaten yazıyorsa tekrar yok */ + "</p>";
     var html = kisa ? kompakt(h, sec) : "<div class='hv-vitrin" + (sec && sec.canli ? " hv-vit-canli" : "") + "'>" + eskiUyari() + vitrin(h, sec, false) + "</div>" + serit(m, sec) + kaynakNot;
     yaz(kapId, kap, html);
     if (!kisa) { kaydirmaDurumu(kap); }
