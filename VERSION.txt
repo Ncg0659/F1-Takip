@@ -1,6 +1,16 @@
 F1 TAKİP
-Version: 3.9.0
-Release: v4.0 sürüm adayı — Aşama 6 final tasarım, kontrol ve yayın hazırlığı (yayındaki görünüm v3)
+Version: 4.0.0
+Release: v4.0 — yeni görünüm varsayılan (ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET); eski v3 görünümü geçici geri dönüş seçeneği
+
+4.0.0  (yayın; yeni özellik veya tasarım değişikliği yok)
+- v4 görünümü varsayılan: index.html → __V4_VARSAYILAN = true. Bayrağı olmayan herkes v4 görür; ?nav=v4 ile önizlemeyi açmış olanlar v4'te kalır.
+- Eski v3 görünümü geçici geri dönüş seçeneği: sayfa sonunda "Eski görünümü kullan" veya ?nav=v3 (cihazda kalıcı, "f1-nav4"="0"); ?nav=v4 yeniden açar.
+- Varsayılan v4'te "ÖNİZLEME · ÇIK" çipi ve "v4 önizleme açık" yazısı yok.
+- Sürüm 4.0.0: app-version, bütün ?v= etiketleri, sw.js VERSION (F1-TAKIP-v4.0.0-PWA1) ve PRECACHE eşit. Yeni Service Worker eski F1-TAKIP-* önbelleklerini siler.
+- Kullanıcı verisi korunur: tema, favori pilot/takım, kayıtlı tahminler, öğren ayarları, scroll kayıtları (anahtar adları değişmedi; v4_gecis_test).
+- F4 İtalya / F1 Academy "KAYNAK DURUMU: DOĞRULANMADI" uyarıları aynen.
+- Testler: çekirdek paket araclar/v3_sabitle.py sarmalayıcısıyla (v3 testleri eski görünümü seçmiş kullanıcı olarak); nav_v4_kabuk_test ve
+  nav_v4_final_test 4.0.0 varsayılanını ölçer. Sonraki performans listesi: docs/YAYIN-v4.md.
 
 3.9.0  (v4.0 sürüm adayı; yeni özellik yok, yalnız ?nav=v4 görünümü ve yayın hazırlığı)
 - v4 son katman cilası (polish-v4.css): dekoratif kırmızılar kategori rengine / nötre (başlık çizgisi, SPRINT etiketi, seçili filtre,

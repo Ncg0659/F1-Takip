@@ -13,7 +13,7 @@ LISTE="${*:-$CEKIRDEK}"
 TOPLAM_HATA=0
 for t in $LISTE; do
   [ -f "$t.py" ] || { echo "$t: DOSYA YOK"; TOPLAM_HATA=$((TOPLAM_HATA+1)); continue; }
-  timeout 1500 python3 "$t.py" > "/tmp/f1-ekran/sonuc_$t.txt" 2>&1; kod=$?
+  timeout 1500 python3 araclar/v3_sabitle.py "$t.py" > "/tmp/f1-ekran/sonuc_$t.txt" 2>&1; kod=$?
   p=$(grep -c '^PASS' "/tmp/f1-ekran/sonuc_$t.txt"); f=$(grep -c '^FAIL' "/tmp/f1-ekran/sonuc_$t.txt")
   ozet=$(grep -E 'TOPLAM|SONU[CÇ]|^[0-9]+ ?/ ?[0-9]+' "/tmp/f1-ekran/sonuc_$t.txt" | tail -1)
   durum="OK"; if [ "$f" != "0" ] || [ "$kod" != "0" ]; then durum="HATA(çıkış $kod)"; TOPLAM_HATA=$((TOPLAM_HATA+1)); fi

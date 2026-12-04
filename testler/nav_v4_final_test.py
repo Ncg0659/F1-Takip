@@ -5,8 +5,8 @@
 #   W : hava kartında aynı servis hatası iki kez yazılmaz
 #   F : F4 İtalya / F1 Academy kaynak durumu "DOĞRULANMADI" kartta ve ayrıntıda; F2/F3'te yok
 #   C : masaüstü CANLI — Race Feed sağ sütunda (≥1100 px), telefonda tek sütun
-#   G : varsayılan geçiş anahtarı kapalı (__V4_VARSAYILAN=false): bayraksız açılış yayındaki v3; sürüm/önbellek uyumlu (surum_esitle --kontrol)
-#   V : yayındaki v3 değişmedi (polish-v4 kuralları v3'te etkisiz)
+#   G : 4.0.0 — varsayılan geçiş anahtarı açık (__V4_VARSAYILAN=true): bayraksız açılış v4, önizleme çipi yok; sürüm/önbellek uyumlu (surum_esitle --kontrol)
+#   V : eski görünüm (v3, ?nav=v3) değişmedi (polish-v4 kuralları v3'te etkisiz)
 import sys, re, json, subprocess, os
 sys.path.insert(0, '.')
 exec(re.split(r"^with sync_playwright", open('nav_v4_analiz_test.py', encoding='utf-8').read(), flags=re.M)[0])
@@ -87,13 +87,17 @@ with sync_playwright() as p:
     kontrol("F3 F2 ayrıntısında doğrulanmadı uyarısı yok", "DOĞRULANMADI" not in metin(pg, "#kf4-detay"))
     b.close()
 
-    # ===== v3 aynen + varsayılan anahtar =====
+    # ===== 4.0.0: varsayılan v4 + eski v3 geri dönüş seçeneği =====
+    os.environ["F1_V3_SABITLE"] = "0"
     pg, errs, c, b = yeni(p, NOW1, w=390, tema="koyu")
     pg.goto(URL); ilerle(pg, 8)
-    kontrol("G2 bayraksız açılış yayındaki v3 (varsayılan anahtar kapalı)", not pg.evaluate("document.documentElement.hasAttribute('data-v4')") and "var __V4_VARSAYILAN = false;" in open("../index.html", encoding="utf-8").read())
-    kontrol("V1 v3'te polish-v4 etkisiz (gövde kenar boşluğu 16 px, SPRINT etiketi v3 kırmızısında)", pg.evaluate("getComputedStyle(document.body).paddingLeft") == "16px" and pg.evaluate(KIRMIZI_JS, ".bg-sprint") != [])
-    kontrol("V2 v3'te ÖNİZLEME çipi yok", pg.locator("#nv4-onizleme").count() == 0)
+    kontrol("G2 4.0.0: bayraksız açılış v4 (varsayılan anahtar açık), önizleme çipi yok", pg.evaluate("document.documentElement.dataset.v4") == "1" and "var __V4_VARSAYILAN = true;" in open("../index.html", encoding="utf-8").read() and pg.locator("#nv4-onizleme").count() == 0)
+    kontrol("G4 sürüm 4.0.0 açık", pg.evaluate("document.querySelector('meta[name=app-version]').content") == "4.0.0")
+    pg.goto(URL + "?nav=v3"); ilerle(pg, 8)
+    kontrol("V1 eski görünüm (v3): polish-v4 etkisiz (gövde kenar boşluğu 16 px, SPRINT etiketi v3 kırmızısında)", not pg.evaluate("document.documentElement.hasAttribute('data-v4')") and pg.evaluate("getComputedStyle(document.body).paddingLeft") == "16px" and pg.evaluate(KIRMIZI_JS, ".bg-sprint") != [])
+    kontrol("V2 eski görünümde ÖNİZLEME çipi yok, JS hatası yok", pg.locator("#nv4-onizleme").count() == 0 and not errs, errs[:3])
     b.close()
+    os.environ["F1_V3_SABITLE"] = "1"
     k = subprocess.run([sys.executable, "araclar/surum_esitle.py", "--kontrol"], capture_output=True, text=True)
     kontrol("G3 sürüm + önbellek uyumlu (app-version, ?v=, sw.js VERSION, PRECACHE)", k.returncode == 0, k.stdout[-300:])
 

@@ -1,6 +1,6 @@
 # v4_gecis_test — Aşama 6: ESKİ yayın → YENİ sürüm PWA geçişi ve kullanıcı verisinin korunması.
 # Gerçek tarayıcı + gerçek Service Worker, yerel HTTP sunucusu, dış ağ kesik. Çekirdek pakette değil (git geçmişine bağlı).
-#   python3 testler/v4_gecis_test.py                      → eski: origin/main ; yeni: bu çalışma kopyası (v4 varsayılan KAPALI beklenir)
+#   python3 testler/v4_gecis_test.py                      → eski: origin/main ; yeni: bu çalışma kopyası (beklenen görünüm index.html → __V4_VARSAYILAN'dan okunur)
 #   python3 testler/v4_gecis_test.py 16861bb cbfcbda      → birden çok eski sürümden geçiş
 #   python3 testler/v4_gecis_test.py --yayin400 [ref...]  → geçici kopyada 4.0.0 provası: __V4_VARSAYILAN=true + surum_esitle 4.0.0
 #                                                           (repo değişmez; v4 varsayılan AÇIK beklenir)
@@ -16,6 +16,7 @@ SONUC = []
 def kontrol(ad, ok, det=""):
     SONUC.append(bool(ok)); print(("PASS " if ok else "FAIL ") + ad + ("" if ok else "  | " + str(det)[:300]))
 
+surum_oku = lambda d: re.search(r'<meta name="app-version" content="([^"]+)"', open(os.path.join(d, "index.html"), encoding="utf-8").read()).group(1)
 YENI = SITE
 if YAYIN:                                             # 4.0.0 provası: geçici kopya (yalnız yayınlanan dosyalar)
     YENI = tempfile.mkdtemp(prefix="v4-yayin-")
@@ -23,9 +24,10 @@ if YAYIN:                                             # 4.0.0 provası: geçici 
     os.makedirs(os.path.join(YENI, "testler", "araclar"), exist_ok=True)
     shutil.copy(os.path.join(SITE, "testler", "araclar", "surum_esitle.py"), os.path.join(YENI, "testler", "araclar"))
     p = os.path.join(YENI, "index.html"); s = open(p, encoding="utf-8").read()
-    assert s.count("var __V4_VARSAYILAN = false;") == 1
+    assert s.count("var __V4_VARSAYILAN = ") == 1     # 4.0.0'dan sonra anahtar zaten açık olabilir; prova yine aynı sonucu üretir
     open(p, "w", encoding="utf-8").write(s.replace("var __V4_VARSAYILAN = false;", "var __V4_VARSAYILAN = true;"))
-    subprocess.run([sys.executable, os.path.join(YENI, "testler", "araclar", "surum_esitle.py"), "4.0.0"], check=True)
+    if surum_oku(YENI) != "4.0.0":
+        subprocess.run([sys.executable, os.path.join(YENI, "testler", "araclar", "surum_esitle.py"), "4.0.0"], check=True)
 surum = lambda d: re.search(r'<meta name="app-version" content="([^"]+)"', open(os.path.join(d, "index.html"), encoding="utf-8").read()).group(1)
 swv = lambda d: re.search(r'var VERSION = "([^"]+)"', open(os.path.join(d, "sw.js"), encoding="utf-8").read()).group(1)
 YS, YSW = surum(YENI), swv(YENI)

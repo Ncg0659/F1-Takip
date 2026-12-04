@@ -1,7 +1,7 @@
 # F1 TAKİP v4.0 — Yayın ve geri dönüş planı
 
-Durum (3 Aralık 2026): **3.9.0 = v4.0 sürüm adayı.** Yayındaki görünüm v3. v4 yalnız `?nav=v4` ile açılır.
-Bu belgedeki 4.0.0 adımları **yalnız kullanıcı onayıyla** uygulanır.
+Durum (4 Aralık 2026): **4.0.0 hazır (PR #16).** Gerçek iPhone testi kullanıcı tarafından yapıldı ve onaylandı.
+v4 varsayılan; eski v3 görünümü geçici geri dönüş seçeneği. `main`'e birleştirmeyi kullanıcı yapar; birleştirilince GitHub Pages yayınlar.
 
 ## 1. Yayından önce (kullanıcı)
 
@@ -21,9 +21,9 @@ Bu belgedeki 4.0.0 adımları **yalnız kullanıcı onayıyla** uygulanır.
 - I. KEŞFET › SERİLER: F4 İtalya ve F1 Academy kartında "KAYNAK DURUMU: DOĞRULANMADI" yazıyor.
 - J. Ana ekrana ekli uygulamada (PWA) aynı kontroller; uçak modunda açılış çalışıyor (veri yerine "veri yok / güncel değil" notları).
 
-## 2. 4.0.0 yayını (yalnız kullanıcı "v4'ü yayına al" dedikten sonra)
+## 2. 4.0.0 yayını (UYGULANDI — 4 Aralık 2026, kullanıcı onayıyla, PR #16 içinde)
 
-Ayrı dal (`gelistirme/v4.0.0-yayin`) ve PR ile:
+Yapılan adımlar:
 
 1. `index.html` → `var __V4_VARSAYILAN = false;` satırını `true` yap.
 2. `python3 testler/araclar/surum_esitle.py 4.0.0` (app-version, bütün `?v=` etiketleri, `sw.js` VERSION ve PRECACHE birlikte).
@@ -52,3 +52,10 @@ Notlar:
 - Sürüm numarası **asla geri alınmaz** (4.0.0 → 3.9.0 yapılmaz): telefonlar eski önbelleği tutar. Geri dönüş her zaman daha yüksek bir sürümle yayınlanır.
 - Geri dönüşte veri anahtarları silinmez; kullanıcı ayarları ve tahmin arşivi yerinde kalır.
 - Her adımdan sonra iPhone'da uygulamayı tamamen kapatıp yeniden aç; sayfa kaynağında `app-version` yeni numarayı göstermeli.
+
+## 4. Sonraki geliştirme listesi — performans (4.0.0'da yapılmadı)
+
+- **Gereksiz başlangıç istekleri (~4 Jolpica isteği):** v4 açılışında Sezon verisi yüklenince eski akış (`profilHazirla` → `yarisHazirla`)
+  YARIŞ analizi verisini de hemen çeker: son yarış sonucu, iki pilotun tur verisi ve pit stopları. Ekran açılmadan gerekmez.
+  Öneri: YARIŞ analizi görünür olana kadar ertelemek. Dikkat: v3 BUGÜN akıllı durumu ve `f1-yaris-sonuc` olayına bağlı ekranlar
+  (bugun-v3, ana-v4) bu veriyi kullanıyor; erteleme önce bu bağımlılıklar testle doğrulanarak yapılmalı. Veri motoru değişeceği için ayrı dal + onay.

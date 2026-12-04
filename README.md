@@ -89,18 +89,19 @@ Eksik veri gösterilmez ya da "veri yok" olarak işaretlenir; tahmin edilip dold
 - Tahmin geçmişi cihazda saklanır (`prediction-snapshot.js`, localStorage). Hesap veya sunucu gerekmez.
 - Ücretsiz kaynaklarla çalışır: ücretli servis, reklam ya da takip kodu yoktur.
 
-## Yeni görünüm: v4.0 (önizleme)
+## Yeni görünüm: v4.0
 
-v4.0, menüyü dört ana bölüme toplar: **ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET**. Yayındaki görünüm, kullanıcı onayıyla varsayılan geçiş yapılana kadar değişmez.
+4.0.0 ile varsayılan görünüm v4'tür: menü dört ana bölümde toplanır, **ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET**.
 
-- Önizlemeyi aç: adresin sonuna `?nav=v4` ekle. Kapat: `?nav=v3`. Seçim cihazda hatırlanır.
+- Eski görünüm (v3) geçici geri dönüş seçeneği olarak duruyor: sayfanın en altındaki **"Eski görünümü kullan"** bağlantısı ya da adresin sonuna `?nav=v3`. Yeni görünüme dönmek için `?nav=v4`. Seçim cihazda hatırlanır.
+- Tema, favori pilot/takım, kayıtlı tahminler ve diğer ayarlar geçişte korunur.
 - Telefonda ana menü altta (tek el), alt menü üstte yatay kaydırılır. Masaüstünde CANLI ekranında Race Feed sağ sütunda sabit durur.
 - Kartlar tek tasarım dilini kullanır (`kart-v4.css`): üstte renkli ince şerit ve hafif renk geçişi. Kırmızı yalnız gerçek CANLI / kritik durumda kullanılır.
-- Varsayılan geçiş ve geri dönüş adımları: [docs/YAYIN-v4.md](docs/YAYIN-v4.md).
+- Yayın, geri dönüş planı ve sonraki performans listesi: [docs/YAYIN-v4.md](docs/YAYIN-v4.md).
 
 ## Proje durumu
 
-- **Web / PWA:** Aktif olarak kullanılıyor ve geliştiriliyor. Sürüm 3.9.0, v4.0 sürüm adayıdır (yayındaki görünüm v3).
+- **Web / PWA:** Aktif olarak kullanılıyor ve geliştiriliyor. Sürüm 4.0.0: varsayılan görünüm v4, eski v3 görünümü geçici geri dönüş seçeneği.
 - **Pist silüetleri:** 25 pistin hepsi kaynak veriyle birebir; ayna veya bozulma yok. 10 pist coğrafi kuzey-yukarı yönde. 15 pist ekrana daha iyi sığsın diye döndürüldü; bu yönler resmî yayın haritalarıyla henüz karşılaştırılmadı.
 - **Native iOS (Live Activities):** Ayrı bir çalışma olarak hazırlık aşamasında.
 
@@ -111,8 +112,9 @@ bash testler/calistir.sh            # tüm çekirdek testler (Playwright + Node)
 bash testler/calistir.sh bugun_v3_test   # tek test dosyası
 python3 testler/araclar/surum_esitle.py --kontrol   # sürüm + Service Worker önbellek listesi uyumu
 python3 testler/v4_gecis_test.py origin/main          # eski yayından yeni sürüme PWA geçişi (kullanıcı verisi korunur mu)
-python3 testler/v4_gecis_test.py --yayin400           # 4.0.0 provası: geçici kopyada v4 varsayılan açık
 ```
+
+Çekirdek testler `testler/araclar/v3_sabitle.py` sarmalayıcısıyla çalışır: eski v3 testleri "Eski görünümü kullan"ı seçmiş kullanıcı olarak v3'ü denetler; v4 testleri `?nav=v4` ile, varsayılan davranış `nav_v4_kabuk_test` ve `nav_v4_final_test` içinde ölçülür.
 
 - Testler gerçek tarayıcıda, sahte saat ve kayıtlı API yanıtlarıyla çalışır. 390 px ve masaüstü, koyu ve açık tema, yatay taşma ve konsol hatası kontrol edilir.
 - `testler/` klasörü sitede yayınlanmaz.
