@@ -1,4 +1,4 @@
-/* F1 TAKİP service worker — F1-TAKIP-v3.8.1-PWA1
+/* Race Unfolded (eski adı F1 TAKİP) service worker — F1-TAKIP-v3.8.1-PWA1
    • Yalnız YEREL (aynı origin, kapsam içi) statik dosyalar: app shell + CSS/JS + ikonlar + manifest.
    • Dış kaynaklar (Jolpica, OpenF1, Bluesky/Race Feed, hava durumu, CDN) asla yakalanmaz: fetch olayında respondWith çağrılmaz → doğrudan ağ. Canlı veri stale cache'ten gösterilmez.
    • index.html / gezinme: network-first (no-cache ile yeniden doğrulama), ağ yoksa önbellekteki kabuk.
@@ -13,15 +13,19 @@ var PRECACHE = [
   "./",
   "./index.html",
   "./kaynak-durum.js?v=4.0.0",
-  "./favicon.ico",
-  "./favicon-32.png",
-  "./favicon-16.png",
-  "./apple-touch-icon.png",
+  "./ru-favicon.ico",
+  "./ru-favicon-32.png",
+  "./ru-favicon-16.png",
+  "./ru-apple-touch-icon.png",
+  "./marka/race-unfolded/web/ru-logo-koyu-zemin.svg",
+  "./marka/race-unfolded/web/ru-logo-acik-zemin.svg",
+  "./marka/race-unfolded/web/ru-simge.svg",
   "./manifest.webmanifest",
   "./diger-seriler.js?v=4.0.0",
   "./yaris-notlari.js?v=4.0.0",
   "./notlar-kaynaklar.js?v=4.0.0",
   "./notlar-motor.js?v=4.0.0",
+  "./dil.js?v=4.0.0",
   "./tasarim.js?v=4.0.0",
   "./seri-ayarlari.js?v=4.0.0",
   "./jolpica-istemci.js?v=4.0.0",
@@ -154,6 +158,7 @@ var PRECACHE = [
   "./kesfet-v4.css?v=4.0.0",
   "./kart-v4.css?v=4.0.0",
   "./polish-v4.css?v=4.0.0",
+  "./marka-ru.css?v=4.0.0",
   "./motion-v1.css?v=4.0.0",
   "./motion-v2.css?v=4.0.0",
   "./polish-v1.css?v=4.0.0",
@@ -167,9 +172,9 @@ var PRECACHE = [
   "./favori-v1.css?v=4.0.0",
   "./ogren-v2.css?v=4.0.0",
   "./scroll-telemetry.css?v=4.0.0",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-512.png"
+  "./ru-icon-192.png",
+  "./ru-icon-512.png",
+  "./ru-icon-maskable-512.png"
 ];
 
 self.addEventListener("install", function (e) {

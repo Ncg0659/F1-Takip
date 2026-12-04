@@ -27,7 +27,7 @@ with sync_playwright() as p:
     kontrol("K6 duplicate init yok: shell/ticker/Öğren düğmesi tek", pg.evaluate("['nav-v3','ctx-v3','a45-ticker','nv-ogren'].every(i=>document.querySelectorAll('#'+i).length<=1)&&document.querySelectorAll('#nav-v3').length===1"))
     flag(pg); isle(pg,3)
     # --- TOP BAR
-    kontrol("D1 top bar sol: F1 TAKİP · RACE CONTROL", vis(pg,"#rc-bar .rc-logo") and "TAKİP" in pg.inner_text("#rc-bar .rc-sol") and "RACE CONTROL" in pg.inner_text("#rc-bar .rc-sol"))
+    kontrol("D1 top bar sol: Race Unfolded logosu · alt başlık veya RACE CONTROL", vis(pg,"#rc-bar .ru-marka") and pg.get_attribute("#rc-bar .ru-marka","aria-label") == "Race Unfolded" and ("RACE CONTROL" in pg.inner_text("#rc-bar .rc-sol") or "Formula 1 yarış analizleri ve sezon arşivi" in pg.inner_text("#rc-bar .rc-sol")))
     xs=[R(pg,s) for s in ("#btn-ara","#nv-ogren","#nv-fav","#btn-tema","#rc-saat",".rc-yerel")]
     kontrol("D2 top bar sağ: Ara · Öğren · Favori · Tema · Saat/LOCAL (görünür, soldan sağa sıralı)", all(x and x["v"] for x in xs) and all(xs[i]["r"]<=xs[i+1]["l"]+1 for i in range(len(xs)-1)), xs)
     kontrol("D3 top bar aynı satırda (dikey hizalı)", max(x["t"] for x in xs)-min(x["t"] for x in xs)<12)
@@ -141,7 +141,7 @@ with sync_playwright() as p:
         kontrol(K+"4 safe-area: nav padding-bottom ve body padding-bottom env(safe-area-inset-bottom) ile; body padding ≥ nav yüksekliği", "safe-area-inset-bottom" in css and pb>=nv["h"]-1, (pb,nv["h"]))
         kontrol(K+"5 active state: BUGÜN (default)", aktif(pg)==["nav-bugun"], aktif(pg))
         top=R(pg,"#rc-bar"); xs=[R(pg,s) for s in ("#btn-ara","#nv-ogren","#nv-fav","#btn-tema","#rc-saat")]
-        kontrol(K+"6 mobil top bar: F1 TAKİP + Ara·Öğren·Favori·Tema·saat tek satır, ekran içinde, çakışma yok", "TAKİP" in pg.inner_text("#rc-bar .rc-sol") and all(x and x["v"] and x["r"]<=390 and x["l"]>=0 for x in xs) and all(xs[i]["r"]<=xs[i+1]["l"]+1 for i in range(4)) and top["h"]<=60 and R(pg,"#rc-bar .rc-sol")["r"]<=xs[0]["l"]+1, (top,xs))
+        kontrol(K+"6 mobil top bar: Race Unfolded simgesi + Ara·Öğren·Favori·Tema·saat tek satır, ekran içinde, çakışma yok", vis(pg,"#rc-bar .ru-simge") and all(x and x["v"] and x["r"]<=390 and x["l"]>=0 for x in xs) and all(xs[i]["r"]<=xs[i+1]["l"]+1 for i in range(4)) and top["h"]<=60 and R(pg,"#rc-bar .rc-sol")["r"]<=xs[0]["l"]+1, (top,xs))
         kontrol(K+"7 eski nav ve yaris-alt görünmez", not vis(pg,"body > nav") and not vis(pg,"#yaris-alt"))
         kontrol(K+"8 yatay taşma 0 (SEZON)", tasma(pg)==0, tasma(pg))
         if tema=="koyu": pg.screenshot(path=OUT+"nav2-4.png")

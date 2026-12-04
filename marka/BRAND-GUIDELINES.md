@@ -1,12 +1,57 @@
-# F1 TAKİP — Marka Kimliği ve Logo Kullanım Kuralları
+# Race Unfolded — Marka Kimliği ve Logo Kullanım Kuralları
 
-Sürüm 1.0 · 3 Aralık 2026 · Onaylayan: Nazım Can Gürseler (marka sahibi)
+Sürüm 2.0 · 5 Aralık 2026 · Onaylayan: Nazım Can Gürseler (marka sahibi)
 
-Bu klasör (`marka/`) F1 TAKİP'in **tek marka kaynağıdır**. Web sitesi, uygulama, YouTube, Instagram, video ve bütün grafik üretimleri buradaki dosya ve kurallarla yapılır. Üretim yapan her kişi/asistan `f1-takip-brand-design` skill'ini kullanır (bkz. `.claude/skills/f1-takip-brand-design/SKILL.md`).
+Bu klasör (`marka/`) Race Unfolded'ın **tek marka kaynağıdır** (eski adı F1 TAKİP). Web sitesi, uygulama, YouTube, Instagram, video ve bütün grafik üretimleri buradaki dosya ve kurallarla yapılır. Üretim yapan her kişi/asistan `f1-takip-brand-design` skill'ini kullanır (bkz. `.claude/skills/f1-takip-brand-design/SKILL.md`; skill adı geçmişle uyum için değişmedi).
 
 ---
 
-## 1. Logo
+## 0. Race Unfolded (geçerli marka, Aralık 2026)
+
+### 0.1 Ad ve alt başlık
+- Marka adı iki dilde de **Race Unfolded** (çevrilmez).
+- Alt başlık logonun parçası **değildir**; arayüzde ayrı metin olarak gösterilir:
+  - TR: **Formula 1 yarış analizleri ve sezon arşivi**
+  - EN: **Formula 1 race analysis and season archive**
+  - Metinler tek yerde: `dil.js` (`RUDil.t("altBaslik")`).
+
+### 0.2 Dosyalar
+| Dosya | Kullanım |
+|---|---|
+| `race-unfolded/kaynak/RaceUnfolded_Logo.svg` | **Ana logo** (yatay: çift eğik çizgi + RU + RACE UNFOLDED), lacivert zeminli asıl dosya. Değiştirilmez. |
+| `race-unfolded/kaynak/RaceUnfolded_RU.svg` | **Kompakt simge** (çift eğik çizgi + RU). Değiştirilmez. |
+| `race-unfolded/kaynak/RaceUnfolded_Avatar.png` | **Kare profil görseli** (1080×1080; YouTube/Instagram/X profili). |
+| `race-unfolded/kaynak/*_Transparent.png` | Saydam PNG (4096 / 2048 px) — sunum, video, sosyal medya. |
+| `race-unfolded/web/ru-logo-koyu-zemin.svg` | Site başlığı, koyu tema. Ana SVG'nin web kopyası: lacivert zemin çıkarıldı, boş tuval kırpıldı; çizim aynen. |
+| `race-unfolded/web/ru-logo-acik-zemin.svg` | Site başlığı, açık tema. Aynı çizim; yalnız yazı rengi kırık beyaz → marka laciverti (#0C112D). Turuncu aynen. |
+| `race-unfolded/web/ru-simge.svg` | Site başlığı, dar ekran (< 1000 px); kırpılmış kompakt simge. |
+| Kökte `ru-favicon*.png/.ico`, `ru-apple-touch-icon.png`, `ru-icon-192/512.png`, `ru-icon-maskable-512.png` | Tarayıcı sekmesi, iPhone ana ekran, PWA ikonları (lacivert kare + RU simgesi). |
+
+Web kopyaları ve ikonlar elle düzenlenmez: `python3 marka/araclar/ru_web_uret.py` kaynak SVG'lerden yeniden üretir.
+
+### 0.3 Renkler (logo)
+| Rol | Renk |
+|---|---|
+| RU simgesi / çift eğik çizgi | Turuncu **#FF521F** |
+| RACE UNFOLDED yazısı (koyu zemin) | Kırık beyaz **#F7F2E8** |
+| Zemin / açık zeminde yazı | Gece laciverti **#0C112D** |
+
+- Logo yazı tipi **Kallisto Heavy Italic** (Adobe Fonts). Logo her zaman vektör dosyadan kullanılır; site bu yazı tipini yüklemez, logo yazıyla taklit edilmez.
+- Site arayüz renkleri (§2) değişmedi. Turuncu logo rengidir; arayüzde **kırmızı = gerçek CANLI/kritik**, **amber = tahmini/gecikmeli** anlamları korunur, turuncu bunların yerine kullanılmaz.
+
+### 0.4 Sitede kullanım
+- < 1000 px (telefon/tablet): kompakt RU simgesi (22 px yükseklik); alt başlık logonun altında ayrı satır.
+- ≥ 1000 px: tam logo (18 px yükseklik); ≥ 1200 px'te alt başlık aynı satırda ("RACE CONTROL" arayüz yazısı yerine).
+- Giriş animasyonunda koyu zemin logosu. Sayfa sonunda bağımsız proje notu (`dil.js` → `bagimsiz`).
+- Logo kuralları (§1.4–1.6) Race Unfolded için de geçerli: oran/renk değişmez, efekt yok, güvenli alan, resmî F1 ilişkisi izlenimi yok. Bağımsız proje notu: **"Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."**
+
+### 0.5 Henüz değişmeyenler (bilinçli)
+- Site adresi (`ncg0659.github.io/F1-Takip`), GitHub repo adı, Instagram @f1_takip, cihazdaki kayıt anahtarları (`f1-*`) ve önbellek adı (`F1-TAKIP-*`): kullanıcı verisini korumak için aynen kaldı. Değişiklik ayrı karar.
+- Aşağıdaki §1 (F1 TAKİP logosu) ve `marka/logo/` dosyaları **arşivdir**; yeni üretimlerde kullanılmaz. §2–§5 (arayüz renkleri, tipografi, kart standardı, sosyal medya ölçüleri) aynen geçerlidir; "F1 TAKİP" yazan yerler Race Unfolded olarak okunur.
+
+---
+
+## 1. Logo (ARŞİV — F1 TAKİP, Aralık 2026'ya kadar)
 
 ### 1.1 Ana logo
 Ana logo, sitede kullanılan **"F1" rozeti + "TAKİP" yazısıdır**. Yeni çizim değildir; sitenin kendi kaynağından (`tasarim.js` → `.rc-logo` + `.rc-ad`, `tasarim.css`) birebir çıkarılmıştır.

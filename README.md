@@ -1,6 +1,10 @@
 <div align="center">
 
-# F1 TAKİP
+<img src="marka/race-unfolded/kaynak/RaceUnfolded_Logo.svg" alt="Race Unfolded" width="420">
+
+# Race Unfolded
+
+**Formula 1 yarış analizleri ve sezon arşivi** · eski adı F1 TAKİP
 
 **Formula 1 sezonunu tek ekranda takip et: bugün ne var, hafta sonu programı, puan durumu, yarış analizi ve tahminler.**
 
@@ -8,7 +12,7 @@
 
 Ücretsiz · reklamsız · hesap gerektirmez · iPhone'da ana ekrana eklenebilir (PWA)
 
-<img src="docs/media/f1-takip-demo.gif" alt="F1 TAKİP demo: açılış, BUGÜN, SEZON, yarış tahmini ve Ghost Lap" width="320">
+<img src="docs/media/f1-takip-demo.gif" alt="Race Unfolded (eski F1 TAKİP) demo: açılış, BUGÜN, SEZON, yarış tahmini ve Ghost Lap" width="320">
 
 </div>
 
