@@ -16,7 +16,7 @@ URL = "file:///home/claude/f1-takip/index.html"
 KOK = "/home/claude/f1-takip/"
 H = json.load(open(KOK + "testler/v4/tasima-haritasi.json", encoding="utf-8"))
 OZ = H["ozellikler"]
-EKRANLAR = ["bugun", "sezon", "hafta", "sprint", "gun", "yaris", "grafik", "profil", "sampiyonlar", "diger"]
+EKRANLAR = ["bugun", "sezon", "hafta", "sprint", "gun", "yaris", "grafik", "profil", "sampiyonlar", "diger", "ozet"]   # ozet: v4.1 yeni ekran (Sezon Sonu Özeti)
 REF = os.environ.get("REFERANS") == "1"
 REF_DIR = KOK + "testler/v4/referans/"
 

@@ -513,6 +513,17 @@
    "secici": "link[rel=manifest]",
    "yeni_yol": "değişmez; her aşamada sürüm ve önbellek birlikte",
    "asama": null
+  },
+  {
+   "id": "sezon-ozeti",
+   "ad": "Sezon Sonu Özeti (yeni, v4.1 Faz 1)",
+   "eski_ekran": "ozet",
+   "eski_yol": "yok (yeni özellik; v3'te menüden erişim yok)",
+   "secici": "#sekme-ozet #oz-kok",
+   "kuresel": "SezonOzeti",
+   "yeni_yol": "ANALİZ › SEZON ÖZETİ (önizleme: ?ozet=1)",
+   "asama": "v4.1-faz1",
+   "not": "Taşınan değil yeni özellik; G2 bütünlüğü için kayıtlı. Veri yalnız F1DB (veri/sezon/<yıl>.js)."
   }
  ],
  "planlanan_ama_yok": [

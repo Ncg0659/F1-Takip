@@ -126,6 +126,8 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 <script src="pwa.js?v=4.0.0"></script>
 <script src="veri-sampiyonlar.js?v=4.0.0"></script>
 <script src="analiz-v4.js?v=4.0.0"></script>
+<script src="sezon-ozeti.js?v=4.0.0"></script>
+<script src="sezon-ozeti-ui.js?v=4.0.0"></script>
 <script src="seri-veri-v4.js?v=4.0.0"></script>
 <script src="kesfet-v4.js?v=4.0.0"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -206,6 +208,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 <link rel="stylesheet" href="ana-v4.css?v=4.0.0">
 <link rel="stylesheet" href="hafta-v4.css?v=4.0.0">
 <link rel="stylesheet" href="analiz-v4.css?v=4.0.0">
+<link rel="stylesheet" href="sezon-ozeti.css?v=4.0.0">
 <link rel="stylesheet" href="kesfet-v4.css?v=4.0.0">
 <link rel="stylesheet" href="kart-v4.css?v=4.0.0">
 <link rel="stylesheet" href="polish-v4.css?v=4.0.0">
@@ -406,6 +409,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     <div class="grafik"><canvas id="puan-grafik"></canvas></div>
   </section>
 
+  <section id="sekme-ozet" hidden aria-label="Sezon özeti"><div id="oz-kok"></div></section>
   <section id="a43-bilmen" class="bm" hidden aria-labelledby="bm-b"></section>
   <section id="sekme-hafta" hidden></section>
   <section id="sekme-sprint" hidden></section>
@@ -507,7 +511,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 <script>
   // Ham anahtar (ör. "marina_bay") kullanıcıya gösterilmez: ortak sunum yardımcısı (SezonTakvim.sehirGorunen); normal değerler aynen geçer
   function sehirG(t) { try { return window.SezonTakvim && window.SezonTakvim.sehirGorunen ? window.SezonTakvim.sehirGorunen(t) : t; } catch (e) { return t; } }
-  var BOLUMLER = ["bugun", "sampiyonlar", "sezon", "profil", "grafik", "hafta", "sprint", "yaris", "gun", "diger"];
+  var BOLUMLER = ["bugun", "sampiyonlar", "sezon", "profil", "grafik", "hafta", "sprint", "yaris", "gun", "diger", "ozet"];   // ozet: v4 ANALİZ › SEZON ÖZETİ (sezon-ozeti-ui.js)
   var YARIS_GRUBU = ["hafta", "sprint", "gun", "yaris"];
   const SEZON = new Date().getFullYear();
   let sezonYuklendi = false;

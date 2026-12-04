@@ -13,13 +13,13 @@
      f1-sekme olayı + mevcut saat çubuğu (#rc-saat) gözlemcisi (10 sn'de bir okuma). */
 (function () {
   "use strict";
-  var ANA = { bugun: "ana", sezon: "ana", hafta: "hafta", sprint: "hafta", gun: "hafta", yaris: "analiz", profil: "analiz", sampiyonlar: "analiz", grafik: "analiz", diger: "kesfet" };
+  var ANA = { bugun: "ana", sezon: "ana", hafta: "hafta", sprint: "hafta", gun: "hafta", yaris: "analiz", profil: "analiz", sampiyonlar: "analiz", grafik: "analiz", ozet: "analiz", diger: "kesfet" };
   var CTX = {
     hafta: [["program", "PROGRAM"], ["sprint", "SPRINT"], ["canli", "CANLI"]],
-    analiz: [["yaris", "YARIŞ"], ["pilotlar", "PİLOTLAR & TAKIMLAR"], ["pistler", "PİSTLER"], ["grafikler", "GRAFİKLER"], ["tahmin", "TAHMİN"], ["serilerk", "SERİLER"]],
+    analiz: [["yaris", "YARIŞ"], ["pilotlar", "PİLOTLAR & TAKIMLAR"], ["pistler", "PİSTLER"], ["grafikler", "GRAFİKLER"], ["tahmin", "TAHMİN"], ["ozet", "SEZON ÖZETİ"], ["serilerk", "SERİLER"]],
     kesfet: [["ogren", "ÖĞREN"], ["seriler", "SERİLER"]]
   };
-  var HEDEF = { program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger", serilerk: "diger", ogren: "diger" };
+  var HEDEF = { ozet: "ozet", program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger", serilerk: "diger", ogren: "diger" };
   var KISAYOL = { serilerk: 1 };                      // alt menüde başka ana sekmeye giden kısayol (vurgulanmaz)
   var IK = {
     ana: "<path d='M3 11l9-7 9 7'/><path d='M5 10v10h14V10'/>",
@@ -33,6 +33,8 @@
 
   function $(id) { return document.getElementById(id); }
   function v4() { return document.documentElement.getAttribute("data-v4") === "1"; }
+  // v4.1 Sezon Sonu Özeti — gizli önizleme: bayrak sezon-ozeti-ui.js'te yazılır (?ozet=1 / ?ozet=0); burada yalnız okunur. Bayrak yoksa menüde görünmez.
+  function ozetVar() { try { var q = new URLSearchParams(location.search).get("ozet"); if (q === "1") { return true; } if (q === "0") { return false; } return localStorage.getItem("f1-ozet-onizleme") === "1"; } catch (e) { return false; } }
   function git(ad) { if (typeof window.sekmeAc === "function") { window.sekmeAc(ad); } }
   function sprintVar() { var b = $("btn-sprint"); return !!b && !b.hidden; }
   function tahminVar() {                            // TAHMİN: sıradaki yarış hedefi, dolu panel ya da karnede kayıt varsa (analiz-v4.js); yoksa gizli
@@ -89,6 +91,7 @@
     if (ad === "diger") { return ist === "ogren" ? "ogren" : "seriler"; }   // KEŞFET: ÖĞREN / SERİLER aynı ekranın (#sekme-diger) iki görünümü              // yalnız alt menü / "DETAYLI TAHMİN" görünüm seçer; dış çağrı varsayılanı açar
     if (ad === "profil") { return ist === "pistler" ? "pistler" : "pilotlar"; }
     if (ad === "grafik") { return ist === "tahmin" ? "tahmin" : "grafikler"; }
+    if (ad === "ozet") { return "ozet"; }
     return null;
   }
   function render(ad) {
@@ -118,6 +121,7 @@
     var liste = (ana && CTX[ana] ? CTX[ana] : []).filter(function (x) {
       if (x[0] === "sprint") { return sprintVar(); }
       if (x[0] === "tahmin") { return tahminVar(); }
+      if (x[0] === "ozet") { return ozetVar(); }
       return true;
     });
     var sl = [];
