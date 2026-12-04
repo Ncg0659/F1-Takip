@@ -1,20 +1,21 @@
 ---
 name: f1-takip-brand-design
-description: F1 TAKİP için her grafik, video, motion, sosyal medya (YouTube, Instagram, Shorts/Reels, Story) ve site görseli üretiminde kullan; logo, renk, tipografi ve format kurallarını korur.
+description: Race Unfolded (eski adı F1 TAKİP) için her grafik, video, motion, sosyal medya (YouTube, Instagram, Shorts/Reels, Story) ve site görseli üretiminde kullan; logo, renk, tipografi ve format kurallarını korur.
 ---
 
-# F1 TAKİP Brand Design
+# Race Unfolded (eski F1 TAKİP) Brand Design
 
 Tek kaynak: repo içindeki `marka/` klasörü. Kurallar `marka/BRAND-GUIDELINES.md` dosyasındadır; üretime başlamadan önce onu oku. Bu skill o dosyanın kısa uygulama listesidir; çelişki olursa BRAND-GUIDELINES geçerlidir.
 
 ## Her üretimde zorunlu
-1. **Logo yalnız dosyadan:** `marka/logo/` içindeki SVG/PNG kullanılır. Logo yeniden yazılmaz, çizilmez, yazı tipiyle taklit edilmez, yapay zekâyla üretilmez. Oran, eğim (−10°), renk değiştirilmez; efekt eklenmez.
-   - Koyu zemin → `f1takip-logo-koyu-zemin`; açık zemin → `f1takip-logo-acik-zemin`; fotoğraf/video üstü → `f1takip-logo-beyaz`; tek renk baskı → `f1takip-logo-siyah`; profil → `f1takip-profil-ikonu`; video → `f1takip-video-filigran` (%60–70 opaklık).
-   - "RACE CONTROL" logonun parçası değildir.
+1. **Logo yalnız dosyadan:** `marka/race-unfolded/` içindeki dosyalar kullanılır (BRAND-GUIDELINES §0). Logo yeniden yazılmaz, çizilmez, yazı tipiyle (Kallisto) taklit edilmez, yapay zekâyla üretilmez. Oran ve renk değiştirilmez; efekt eklenmez.
+   - Ana logo → `kaynak/RaceUnfolded_Logo.svg` (lacivert zeminli) veya `kaynak/RaceUnfolded_Logo_Transparent.png`; kompakt simge → `kaynak/RaceUnfolded_RU.svg`; profil → `kaynak/RaceUnfolded_Avatar.png`; site/web → `web/` kopyaları (zeminsiz, kırpılmış; açık zeminde lacivert yazılı sürüm).
+   - Marka adı iki dilde Race Unfolded; alt başlık logoya eklenmez (TR "Formula 1 yarış analizleri ve sezon arşivi", EN "Formula 1 race analysis and season archive").
+   - Eski F1 TAKİP logosu (`marka/logo/`) arşivdir; kullanılmaz. "RACE CONTROL" logonun parçası değildir.
 2. **Renk:** `tasarim.css` tokenları (BRAND-GUIDELINES §2). Koyu zemin #080C12 varsayılan. Kırmızı (#E10600 / #D4161C) yalnız logo, ince vurgu, gerçek CANLI/kritik. Amber = tahmini. Takım renkleri yardımcı renktir ve `analiz-v4.js → KIMLIK` tablosundan alınır; logoya uygulanmaz.
 3. **Tipografi:** Inter (başlık Bold/ExtraBold BÜYÜK HARF, geniş harf aralığı; gövde Regular/Medium), sayılar monospace. Türkçe karakterler (İ, ğ, ş) doğru.
 4. **Dil:** Premium %70 / Race Control %30 — koyu, teknik, temiz, veri önce. Neon, glow, lens flare, krom, 3B metin yok.
-5. **Formula 1 ilişkisi:** Resmî F1 logosu, F1 yazı tipi, resmî yayın grafikleri, takım logoları kullanılmaz; "resmî/official" denmez. Açıklamalarda: "F1 TAKİP bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."
+5. **Formula 1 ilişkisi:** Resmî F1 logosu, F1 yazı tipi, resmî yayın grafikleri, takım logoları kullanılmaz; "resmî/official" denmez. Açıklamalarda: "Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."
 6. **Veri:** Uydurulmaz. Her grafik/infografikte kaynak + veri tarihi satırı. Tahmin "tahmini" diye etiketlenir.
 7. **Görsel hakları:** Fotoğraf yalnız kullanım hakkı açık kaynaktan, kaynak gösterilerek. Gerçek kişi fotoğrafı yapay zekâyla üretilmez.
 8. **Kart standardı:** bilgi/puan/özet kartları sitedeki v4 kart dilini kullanır — üstte 3 px kategori renk şeridi + yukarıdan kaybolan hafif renk yansıması; kategori renkleri BRAND-GUIDELINES §4.1 tablosundan (`kart-v4.css`). Durum renkleri (kırmızı canlı, amber tahmini) kategori rengi yapılmaz.

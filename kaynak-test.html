@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>F1 TAKİP — Kaynak kontrolü</title>
+<title>Race Unfolded — Kaynak kontrolü</title>
 <style>
   :root { --zemin:#0f1722; --kart:#16212f; --cizgi:#26354a; --yazi:#e8edf3; --soluk:#8fa0b5; --ok:#2e9d57; --uyari:#d9a400; --hata:#d4161c; }
   * { box-sizing: border-box; }
@@ -146,7 +146,7 @@
     var cv = await Promise.all(ks.map(bluesky));                 // muhabirler paralel ve bağımsız
     cv.forEach(ekle);
     digerSeriler().forEach(ekle);
-    var r = "F1 TAKİP kaynak kontrolü · " + new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }) + " TR\n" + navigator.userAgent + "\n\n" +
+    var r = "Race Unfolded kaynak kontrolü · " + new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }) + " TR\n" + navigator.userAgent + "\n\n" +
       sonuclar.map(function (s) { return "■ " + s.ad + " — " + s.etiket + "\n" + s.alanlar.map(function (a) { return "  " + a[0] + ": " + metinYap(a[1]); }).join("\n"); }).join("\n\n");
     var el = document.getElementById("rapor"); el.textContent = r; el.hidden = false;
     b.disabled = false; b.textContent = "Kontrolü yeniden başlat"; document.getElementById("kopyala").disabled = false;

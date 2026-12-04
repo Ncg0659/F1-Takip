@@ -9,7 +9,7 @@
    4) Lastik stint şeridi (analiz-lastik.js): parçalar soldan sağa sırayla dolar.
    5) Puan tablosu ▲▼ (pilot + takım): son görülen sıralama YALNIZ bu cihazda tutulur (localStorage "f1-mo2-sira").
       Yeni yarış sonrası sırası değişen satır eski yerinden kayar ve yanında ▲/▼ rozeti çıkar. İlk kullanımda karşılaştıracak kayıt yoktur.
-   6) Giriş: oturumda bir kez ~5.8 sn; 5 kırmızı ışık sırayla yanar (tamamı yanmadan açılmaz), söner, kinetik "F1 TAKİP" yazısı; dokununca atlanır. */
+   6) Giriş: oturumda bir kez ~5.8 sn; 5 kırmızı ışık sırayla yanar (tamamı yanmadan açılmaz), söner, kinetik Race Unfolded logosu; dokununca atlanır. */
 (function () {
   "use strict";
   var D = document, W = window;
@@ -182,7 +182,7 @@
   }
 
   // ---------- 6) GİRİŞ: START IŞIKLARI + KİNETİK YAZI ----------
-  // Oturumda bir kez, toplam ~5.8 sn: 5 kırmızı ışık SIRAYLA yanar (hepsi yanmadan ekran açılmaz) → ışıklar söner → renkli çizgiler + "F1 TAKİP" + kısa kelimeler → ekran açılır.
+  // Oturumda bir kez, toplam ~5.8 sn: 5 kırmızı ışık SIRAYLA yanar (hepsi yanmadan ekran açılmaz) → ışıklar söner → renkli çizgiler + Race Unfolded logosu + kısa kelimeler → ekran açılır.
   // Tamamı CSS animasyonu (gecikmeli, tek seferlik); rAF/loop yok. Dokununca atlanır. prefers-reduced-motion → hiç gösterilmez.
   // İlk anlamlı açılış: tam giriş (~5.8 sn). Sonraki açılışlar (yeni oturum / PWA yeniden başlatma): kısa sürüm (~1.8 sn, aynı ışıklar + marka).
   // Aynı oturumda (sekme geri gelince, sayfa içi gezinme) hiç oynamaz. localStorage yoksa (gizli mod) yalnız kısa sürüm.
@@ -197,7 +197,7 @@
     o.className = "mo2-isik" + (kisa ? " mo2-kisa" : ""); o.setAttribute("aria-hidden", "true"); o.setAttribute("data-intro", S.intro);
     o.innerHTML = "<div class='mo2-cizgiler'><i></i><i></i><i></i><i></i></div>" +
       "<div class='mo2-isik-sira'><i></i><i></i><i></i><i></i><i></i></div>" +
-      "<div class='mo2-yazi'><div class='mo2-marka'><b>F1</b><span>TAKİP</span></div>" +
+      "<div class='mo2-yazi'><div class='mo2-marka'><b class='mo2-ru' role='img' aria-label='Race Unfolded'><img src='marka/race-unfolded/web/ru-logo-koyu-zemin.svg' alt='' width='1744' height='124'></b></div>" +
       "<div class='mo2-kelime'><span>TAKİP ET</span><span>ANALİZ ET</span><span>YARIŞI YAŞA</span></div></div>";
     function kaldir() { if (o.parentNode) { o.parentNode.removeChild(o); } }
     function kapat() {                                                // dokunuş: hemen kapan

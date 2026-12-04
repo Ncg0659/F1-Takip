@@ -1,4 +1,4 @@
-/* F1 Takip - görsel katman (sadece görünüm).
+/* Race Unfolded (eski adı F1 Takip) - görsel katman (sadece görünüm).
    Bu dosya veri çekmez, Race Feed motoruna / Jolpica'ya / hava durumuna dokunmaz.
    İçindekiler:
      1. IKONLAR            : satır içi SVG ikon seti
@@ -191,10 +191,24 @@
     if (nav && !document.getElementById("rc-bar")) {
       var bar = document.createElement("div");
       bar.id = "rc-bar"; bar.className = "rc-bar";
-      bar.innerHTML = "<div class='rc-sol'><span class='rc-logo'>F1</span><span class='rc-ad'>TAKİP</span><span class='rc-ayrac'></span>" +
+      // Marka: Race Unfolded (logo dosyaları marka/race-unfolded/web/; çizim kaynak SVG'den, yeniden çizilmedi). Metinler dil.js (RUDil).
+      var RD = window.RUDil, alt = RD ? RD.t("altBaslik") : "Formula 1 yarış analizleri ve sezon arşivi", ad = RD ? RD.t("marka") : "Race Unfolded";
+      var LG = "marka/race-unfolded/web/";
+      bar.innerHTML = "<div class='rc-sol'><span class='ru-marka' role='img' aria-label='" + ad + "'>" +
+                      "<img class='ru-logo ru-logo-k' src='" + LG + "ru-logo-koyu-zemin.svg' alt='' width='1744' height='124' decoding='async'>" +
+                      "<img class='ru-logo ru-logo-a' src='" + LG + "ru-logo-acik-zemin.svg' alt='' width='1744' height='124' decoding='async'>" +
+                      "<img class='ru-simge' src='" + LG + "ru-simge.svg' alt='' width='530' height='124' decoding='async'></span>" +
+                      "<span class='rc-ayrac'></span>" +
                       "<span class='rc-alt'>RACE CONTROL</span></div>" +
                       "<div class='rc-sag'><span class='rc-nokta'></span><span id='rc-saat'>--:--:--</span><span class='rc-yerel'>LOCAL</span></div>";
       nav.parentNode.insertBefore(bar, nav);
+      var satir = document.createElement("p"); satir.id = "ru-alt-satir"; satir.className = "ru-alt-satir"; satir.textContent = alt;
+      nav.parentNode.insertBefore(satir, nav);                       // alt başlık logonun altında ayrı satır (logoya eklenmez)
+      if (!document.getElementById("ru-bagimsiz")) {                 // marka kuralı: bağımsız taraftar projesi notu (sayfa sonu)
+        var not = document.createElement("p"); not.id = "ru-bagimsiz"; not.className = "ru-bagimsiz";
+        not.textContent = RD ? RD.t("bagimsiz") : "Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir.";
+        document.body.appendChild(not);
+      }
       var saatYaz = function () { var e = document.getElementById("rc-saat"); if (e) { e.textContent = new Date().toLocaleTimeString("tr-TR"); } };
       saatYaz(); setInterval(saatYaz, 1000);
     }

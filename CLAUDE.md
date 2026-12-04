@@ -1,4 +1,4 @@
-# F1 TAKİP — çalışma kuralları (Claude / Codex için)
+# Race Unfolded (eski adı F1 TAKİP) — çalışma kuralları (Claude / Codex için)
 
 Bu repo **yayındaki sitenin kendisidir** (GitHub Pages, `main` dalı, kök klasör). `main`'e giden her şey canlıya çıkar.
 
@@ -26,7 +26,8 @@ Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LI
 
 ## Marka kimliği (kalıcı, zorunlu)
 - Tek marka kaynağı `marka/` klasörü: logo dosyaları (`marka/logo/`), `marka/BRAND-GUIDELINES.md` (logo, renk, tipografi, sosyal medya/video standartları), üretici/karşılaştırma araçları (`marka/araclar/`).
-- Ana logo = sitedeki "F1" rozeti + "TAKİP" (kaynaktan birebir çıkarıldı). "RACE CONTROL" logonun parçası değildir. Logo yeniden çizilmez/yazılmaz/yapay zekâyla üretilmez; her içerikte orijinal dosya kullanılır.
+- **Marka adı Race Unfolded** (Aralık 2026; eski adı F1 TAKİP). Logo dosyaları `marka/race-unfolded/kaynak/` (asıl, değiştirilmez) ve `marka/race-unfolded/web/` (site kopyaları: zeminsiz, kırpılmış; yeniden üretme `python3 marka/araclar/ru_web_uret.py`). Ana logo, kompakt RU simgesi, kare avatar. Eski F1 TAKİP logosu (`marka/logo/`) arşiv. "RACE CONTROL" logonun parçası değildir. Logo yeniden çizilmez/yazılmaz/yapay zekâyla üretilmez; her içerikte orijinal dosya kullanılır.
+- Marka metinleri (ad, alt başlık TR/EN, bağımsız proje notu) tek yerde: `dil.js` (`RUDil.t`; önizleme `?dil=en`). Başlık logosu `tasarim.js` + `marka-ru.css`; testi `marka_ru_test`. TR/EN tam çeviri planı: `docs/race-unfolded/TR-EN-ENVANTER.md`. Site adresi, repo adı, `f1-*` kayıt anahtarları ve `F1-TAKIP-*` önbellek adı bilinçli olarak değişmedi.
 - Bütün grafik, video, motion, sosyal medya ve site görseli üretimlerinde **`f1-takip-brand-design` skill'i** (`.claude/skills/f1-takip-brand-design/SKILL.md`) kullanılır ve teslim öncesi kontrol listesi uygulanır.
 - Resmî Formula 1 ile ilişki izlenimi verilmez (resmî logo/yazı tipi/takım logosu yok; "bağımsız taraftar projesi" notu). Logo değişikliği yalnız kullanıcı onayıyla.
 

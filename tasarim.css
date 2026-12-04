@@ -54,8 +54,7 @@ details summary { font-family:var(--f-sayi); font-size:.74rem; color:var(--soluk
 /* ---------- 3. Üst bar ve menü ---------- */
 .rc-bar { display:flex; justify-content:space-between; align-items:center; margin:6px 0 10px; font-family:var(--f-baslik); }
 .rc-sol, .rc-sag { display:flex; align-items:center; gap:9px; }
-.rc-logo { background:var(--vurgu); color:#fff; font-weight:800; font-size:.95rem; padding:1px 8px; border-radius:3px; letter-spacing:.04em; transform:skewX(-10deg); }
-.rc-ad { font-weight:700; letter-spacing:.2em; font-size:.9rem; }
+/* Marka (Race Unfolded) başlık logosu ve alt başlık: marka-ru.css */
 .rc-ayrac { width:1px; height:14px; background:var(--cizgi); }
 .rc-alt { font-size:.68rem; letter-spacing:.22em; color:var(--soluk); }
 .rc-sag { font-family:var(--f-sayi); font-size:.78rem; color:var(--soluk); }

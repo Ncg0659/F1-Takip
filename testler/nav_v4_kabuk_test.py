@@ -137,7 +137,7 @@ with sync_playwright() as p:
         tik(pg, "#nv4-hafta", 8)
         kontrol("N18 %s YARIŞ HAFTASI son alt sekmeyi (CANLI) hatırlar" % e, sekme(pg) == ["gun"] and ctxa(pg) == ["canli"], (sekme(pg), ctxa(pg)))
         tik(pg, "#rc-bar .rc-sol", 6)
-        kontrol("N19 %s F1 TAKİP logosu → ANA SAYFA" % e, sekme(pg) == ["sezon"] and ana(pg) == ["ana"])
+        kontrol("N19 %s Race Unfolded logosu → ANA SAYFA" % e, sekme(pg) == ["sezon"] and ana(pg) == ["ana"])
         pg.focus("#rc-bar .rc-sol"); pg.evaluate("sekmeAc('yaris')"); ilerle(pg, 4); pg.focus("#rc-bar .rc-sol"); pg.keyboard.press("Enter"); ilerle(pg, 6)
         kontrol("N19b %s logo klavyeyle (Enter) de çalışır" % e, sekme(pg) == ["sezon"])
         # harici çağrılar

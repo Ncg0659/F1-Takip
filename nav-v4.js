@@ -71,7 +71,7 @@
   }
   function logoKur() {
     var sol = document.querySelector("#rc-bar .rc-sol"); if (!sol || sol.getAttribute("data-nv4-logo")) { return; }
-    sol.setAttribute("data-nv4-logo", "1"); sol.setAttribute("role", "button"); sol.setAttribute("tabindex", "0"); sol.setAttribute("aria-label", "F1 TAKİP — ana sayfa");
+    sol.setAttribute("data-nv4-logo", "1"); sol.setAttribute("role", "button"); sol.setAttribute("tabindex", "0"); sol.setAttribute("aria-label", window.RUDil ? window.RUDil.t("anaSayfa") : "Race Unfolded — ana sayfa");
     var vars = window.__V4_VARSAYILAN === true;   // Aşama 6: v4 varsayılansa "önizleme" dili yok; yalnız sayfa sonunda eski düzene dönüş bağlantısı
     if (!vars) {
       var cip = document.createElement("a"); cip.id = "nv4-onizleme"; cip.href = "?nav=v3"; cip.className = "nv4-onizleme"; cip.innerHTML = "<span>v4</span><span class='nv4-oz-u'>ÖNİZLEME</span><span>· ÇIK</span>";
