@@ -1,0 +1,3514 @@
+{
+ "kaynak": "F1DB (CC BY 4.0) https://github.com/f1db/f1db",
+ "sezonlar": {
+  "1950": {
+   "takvim": 7,
+   "bitmis": 7,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 7,
+    "saralama": 7,
+    "grid": 7,
+    "hizli_tur": 7,
+    "pit": 0,
+    "tur_puan_pilot": 7,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.099,
+    "gap": 0.426,
+    "zaman_veya_fark": 0.469,
+    "laps": 0.92,
+    "gridPosition": 0.932,
+    "points": 0.241,
+    "reasonRetired": 0.469
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 9,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "luigi-fagioli": [
+     28.0,
+     24.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1951": {
+   "takvim": 8,
+   "bitmis": 8,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 8,
+    "saralama": 8,
+    "grid": 8,
+    "hizli_tur": 8,
+    "pit": 0,
+    "tur_puan_pilot": 8,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.143,
+    "gap": 0.429,
+    "zaman_veya_fark": 0.473,
+    "laps": 0.94,
+    "gridPosition": 0.956,
+    "points": 0.253,
+    "reasonRetired": 0.484
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 6,
+   "puan_farki_pilot": 5,
+   "puan_farki_ornek": {
+    "juan-manuel-fangio": [
+     37.0,
+     31.0
+    ],
+    "alberto-ascari": [
+     28.0,
+     25.0
+    ],
+    "jose-froilan-gonzalez": [
+     27.0,
+     24.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1952": {
+   "takvim": 8,
+   "bitmis": 8,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 8,
+    "saralama": 8,
+    "grid": 8,
+    "hizli_tur": 8,
+    "pit": 0,
+    "tur_puan_pilot": 8,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.14,
+    "gap": 0.484,
+    "zaman_veya_fark": 0.52,
+    "laps": 0.9,
+    "gridPosition": 0.905,
+    "points": 0.186,
+    "reasonRetired": 0.394
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 4,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "alberto-ascari": [
+     53.5,
+     36.0
+    ],
+    "nino-farina": [
+     27.0,
+     24.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1953": {
+   "takvim": 9,
+   "bitmis": 9,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 9,
+    "saralama": 9,
+    "grid": 9,
+    "hizli_tur": 9,
+    "pit": 0,
+    "tur_puan_pilot": 9,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.118,
+    "gap": 0.4,
+    "zaman_veya_fark": 0.435,
+    "laps": 0.882,
+    "gridPosition": 0.882,
+    "points": 0.204,
+    "reasonRetired": 0.451
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 18,
+   "puan_farki_pilot": 5,
+   "puan_farki_ornek": {
+    "alberto-ascari": [
+     46.5,
+     34.5
+    ],
+    "juan-manuel-fangio": [
+     29.5,
+     28.0
+    ],
+    "nino-farina": [
+     32.0,
+     26.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1954": {
+   "takvim": 9,
+   "bitmis": 9,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 9,
+    "saralama": 9,
+    "grid": 9,
+    "hizli_tur": 9,
+    "pit": 0,
+    "tur_puan_pilot": 9,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.13,
+    "gap": 0.37,
+    "zaman_veya_fark": 0.409,
+    "laps": 0.83,
+    "gridPosition": 0.861,
+    "points": 0.235,
+    "reasonRetired": 0.452
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 23,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "juan-manuel-fangio": [
+     57.14,
+     42.0
+    ],
+    "jose-froilan-gonzalez": [
+     26.64,
+     25.14
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1955": {
+   "takvim": 7,
+   "bitmis": 7,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 7,
+    "saralama": 7,
+    "grid": 7,
+    "hizli_tur": 7,
+    "pit": 0,
+    "tur_puan_pilot": 7,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.156,
+    "gap": 0.339,
+    "zaman_veya_fark": 0.378,
+    "laps": 0.817,
+    "gridPosition": 0.833,
+    "points": 0.267,
+    "reasonRetired": 0.472
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 19,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "juan-manuel-fangio": [
+     41.0,
+     40.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1956": {
+   "takvim": 8,
+   "bitmis": 8,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 8,
+    "saralama": 8,
+    "grid": 8,
+    "hizli_tur": 8,
+    "pit": 0,
+    "tur_puan_pilot": 8,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.135,
+    "gap": 0.378,
+    "zaman_veya_fark": 0.42,
+    "laps": 0.855,
+    "gridPosition": 0.87,
+    "points": 0.254,
+    "reasonRetired": 0.487
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 21,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "juan-manuel-fangio": [
+     33.0,
+     30.0
+    ],
+    "stirling-moss": [
+     28.0,
+     27.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1957": {
+   "takvim": 8,
+   "bitmis": 8,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 8,
+    "saralama": 8,
+    "grid": 8,
+    "hizli_tur": 8,
+    "pit": 0,
+    "tur_puan_pilot": 8,
+    "tur_puan_takim": 0,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.199,
+    "gap": 0.427,
+    "zaman_veya_fark": 0.474,
+    "laps": 0.901,
+    "gridPosition": 0.906,
+    "points": 0.263,
+    "reasonRetired": 0.433
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 10,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "juan-manuel-fangio": [
+     46.0,
+     40.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1958": {
+   "takvim": 11,
+   "bitmis": 11,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 11,
+    "saralama": 11,
+    "grid": 11,
+    "hizli_tur": 11,
+    "pit": 0,
+    "tur_puan_pilot": 11,
+    "tur_puan_takim": 11,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.237,
+    "gap": 0.419,
+    "zaman_veya_fark": 0.465,
+    "laps": 0.921,
+    "gridPosition": 0.921,
+    "points": 0.228,
+    "reasonRetired": 0.469
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 6,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "mike-hawthorn": [
+     49.0,
+     42.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1959": {
+   "takvim": 9,
+   "bitmis": 9,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 9,
+    "saralama": 9,
+    "grid": 9,
+    "hizli_tur": 9,
+    "pit": 0,
+    "tur_puan_pilot": 9,
+    "tur_puan_takim": 9,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.213,
+    "gap": 0.437,
+    "zaman_veya_fark": 0.482,
+    "laps": 0.909,
+    "gridPosition": 0.914,
+    "points": 0.239,
+    "reasonRetired": 0.437
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "jack-brabham": [
+     34.0,
+     31.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1960": {
+   "takvim": 10,
+   "bitmis": 10,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 10,
+    "saralama": 10,
+    "grid": 10,
+    "hizli_tur": 10,
+    "pit": 0,
+    "tur_puan_pilot": 10,
+    "tur_puan_takim": 10,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.182,
+    "gap": 0.444,
+    "zaman_veya_fark": 0.489,
+    "laps": 0.902,
+    "gridPosition": 0.902,
+    "points": 0.262,
+    "reasonRetired": 0.462
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 3,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "bruce-mclaren": [
+     37.0,
+     34.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1961": {
+   "takvim": 8,
+   "bitmis": 8,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 8,
+    "saralama": 8,
+    "grid": 8,
+    "hizli_tur": 8,
+    "pit": 0,
+    "tur_puan_pilot": 8,
+    "tur_puan_takim": 8,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.25,
+    "gap": 0.49,
+    "zaman_veya_fark": 0.529,
+    "laps": 0.907,
+    "gridPosition": 0.907,
+    "points": 0.235,
+    "reasonRetired": 0.436
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 6,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "phil-hill": [
+     38.0,
+     34.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1962": {
+   "takvim": 9,
+   "bitmis": 9,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 9,
+    "saralama": 9,
+    "grid": 9,
+    "hizli_tur": 9,
+    "pit": 0,
+    "tur_puan_pilot": 9,
+    "tur_puan_takim": 9,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.197,
+    "gap": 0.47,
+    "zaman_veya_fark": 0.515,
+    "laps": 0.884,
+    "gridPosition": 0.884,
+    "points": 0.273,
+    "reasonRetired": 0.394
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 3,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "graham-hill": [
+     52.0,
+     42.0
+    ],
+    "bruce-mclaren": [
+     32.0,
+     27.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1963": {
+   "takvim": 10,
+   "bitmis": 10,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 10,
+    "saralama": 10,
+    "grid": 10,
+    "hizli_tur": 10,
+    "pit": 0,
+    "tur_puan_pilot": 10,
+    "tur_puan_takim": 10,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.128,
+    "gap": 0.422,
+    "zaman_veya_fark": 0.468,
+    "laps": 0.917,
+    "gridPosition": 0.917,
+    "points": 0.271,
+    "reasonRetired": 0.472
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "jim-clark": [
+     73.0,
+     54.0
+    ],
+    "richie-ginther": [
+     34.0,
+     29.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1964": {
+   "takvim": 10,
+   "bitmis": 10,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 10,
+    "saralama": 10,
+    "grid": 10,
+    "hizli_tur": 10,
+    "pit": 0,
+    "tur_puan_pilot": 10,
+    "tur_puan_takim": 10,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.138,
+    "gap": 0.433,
+    "zaman_veya_fark": 0.481,
+    "laps": 0.91,
+    "gridPosition": 0.914,
+    "points": 0.286,
+    "reasonRetired": 0.462
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 3,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "graham-hill": [
+     41.0,
+     39.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1965": {
+   "takvim": 10,
+   "bitmis": 10,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 10,
+    "saralama": 10,
+    "grid": 10,
+    "hizli_tur": 10,
+    "pit": 0,
+    "tur_puan_pilot": 10,
+    "tur_puan_takim": 10,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.194,
+    "gap": 0.471,
+    "zaman_veya_fark": 0.519,
+    "laps": 0.903,
+    "gridPosition": 0.908,
+    "points": 0.291,
+    "reasonRetired": 0.422
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 3,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "graham-hill": [
+     47.0,
+     40.0
+    ],
+    "jackie-stewart": [
+     34.0,
+     33.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1966": {
+   "takvim": 9,
+   "bitmis": 9,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 9,
+    "saralama": 9,
+    "grid": 9,
+    "hizli_tur": 9,
+    "pit": 0,
+    "tur_puan_pilot": 9,
+    "tur_puan_takim": 9,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.115,
+    "gap": 0.407,
+    "zaman_veya_fark": 0.456,
+    "laps": 0.929,
+    "gridPosition": 0.929,
+    "points": 0.28,
+    "reasonRetired": 0.516
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 1,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "jack-brabham": [
+     45.0,
+     42.0
+    ],
+    "jochen-rindt": [
+     24.0,
+     22.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1967": {
+   "takvim": 11,
+   "bitmis": 11,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 11,
+    "saralama": 11,
+    "grid": 11,
+    "hizli_tur": 11,
+    "pit": 0,
+    "tur_puan_pilot": 11,
+    "tur_puan_takim": 11,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.163,
+    "gap": 0.423,
+    "zaman_veya_fark": 0.476,
+    "laps": 0.966,
+    "gridPosition": 0.971,
+    "points": 0.317,
+    "reasonRetired": 0.505
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "jack-brabham": [
+     48.0,
+     46.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1968": {
+   "takvim": 12,
+   "bitmis": 12,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 12,
+    "saralama": 12,
+    "grid": 12,
+    "hizli_tur": 12,
+    "pit": 0,
+    "tur_puan_pilot": 12,
+    "tur_puan_takim": 12,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.151,
+    "gap": 0.364,
+    "zaman_veya_fark": 0.414,
+    "laps": 0.946,
+    "gridPosition": 0.95,
+    "points": 0.293,
+    "reasonRetired": 0.552
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1969": {
+   "takvim": 11,
+   "bitmis": 11,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 11,
+    "saralama": 11,
+    "grid": 11,
+    "hizli_tur": 11,
+    "pit": 0,
+    "tur_puan_pilot": 11,
+    "tur_puan_takim": 11,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.205,
+    "gap": 0.437,
+    "zaman_veya_fark": 0.495,
+    "laps": 0.958,
+    "gridPosition": 0.974,
+    "points": 0.347,
+    "reasonRetired": 0.5
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 1,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1970": {
+   "takvim": 13,
+   "bitmis": 13,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 13,
+    "saralama": 13,
+    "grid": 13,
+    "hizli_tur": 13,
+    "pit": 0,
+    "tur_puan_pilot": 13,
+    "tur_puan_takim": 13,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.182,
+    "gap": 0.411,
+    "zaman_veya_fark": 0.455,
+    "laps": 0.879,
+    "gridPosition": 0.886,
+    "points": 0.259,
+    "reasonRetired": 0.444
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1971": {
+   "takvim": 11,
+   "bitmis": 11,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 11,
+    "saralama": 11,
+    "grid": 11,
+    "hizli_tur": 11,
+    "pit": 0,
+    "tur_puan_pilot": 11,
+    "tur_puan_takim": 11,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.213,
+    "gap": 0.504,
+    "zaman_veya_fark": 0.544,
+    "laps": 0.938,
+    "gridPosition": 0.949,
+    "points": 0.243,
+    "reasonRetired": 0.426
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 3,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1972": {
+   "takvim": 12,
+   "bitmis": 12,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 12,
+    "saralama": 12,
+    "grid": 12,
+    "hizli_tur": 12,
+    "pit": 0,
+    "tur_puan_pilot": 12,
+    "tur_puan_takim": 12,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.204,
+    "gap": 0.517,
+    "zaman_veya_fark": 0.555,
+    "laps": 0.953,
+    "gridPosition": 0.956,
+    "points": 0.226,
+    "reasonRetired": 0.429
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 1,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1973": {
+   "takvim": 15,
+   "bitmis": 15,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 15,
+    "saralama": 15,
+    "grid": 15,
+    "hizli_tur": 15,
+    "pit": 0,
+    "tur_puan_pilot": 15,
+    "tur_puan_takim": 15,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.224,
+    "gap": 0.506,
+    "zaman_veya_fark": 0.547,
+    "laps": 0.967,
+    "gridPosition": 0.981,
+    "points": 0.249,
+    "reasonRetired": 0.448
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1974": {
+   "takvim": 15,
+   "bitmis": 15,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 15,
+    "saralama": 15,
+    "grid": 15,
+    "hizli_tur": 15,
+    "pit": 0,
+    "tur_puan_pilot": 15,
+    "tur_puan_takim": 15,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.193,
+    "gap": 0.439,
+    "zaman_veya_fark": 0.473,
+    "laps": 0.875,
+    "gridPosition": 0.882,
+    "points": 0.205,
+    "reasonRetired": 0.418
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 3,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1975": {
+   "takvim": 14,
+   "bitmis": 14,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 14,
+    "saralama": 14,
+    "grid": 14,
+    "hizli_tur": 14,
+    "pit": 0,
+    "tur_puan_pilot": 14,
+    "tur_puan_takim": 14,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.237,
+    "gap": 0.468,
+    "zaman_veya_fark": 0.507,
+    "laps": 0.928,
+    "gridPosition": 0.948,
+    "points": 0.231,
+    "reasonRetired": 0.435
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1976": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.225,
+    "gap": 0.472,
+    "zaman_veya_fark": 0.509,
+    "laps": 0.904,
+    "gridPosition": 0.906,
+    "points": 0.22,
+    "reasonRetired": 0.401
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 1,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1977": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 0,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.192,
+    "gap": 0.397,
+    "zaman_veya_fark": 0.432,
+    "laps": 0.843,
+    "gridPosition": 0.848,
+    "points": 0.213,
+    "reasonRetired": 0.413
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 2,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1978": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.214,
+    "gap": 0.408,
+    "zaman_veya_fark": 0.442,
+    "laps": 0.816,
+    "gridPosition": 0.82,
+    "points": 0.203,
+    "reasonRetired": 0.381
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1979": {
+   "takvim": 15,
+   "bitmis": 15,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 15,
+    "saralama": 15,
+    "grid": 15,
+    "hizli_tur": 15,
+    "pit": 0,
+    "tur_puan_pilot": 15,
+    "tur_puan_takim": 15,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.179,
+    "gap": 0.376,
+    "zaman_veya_fark": 0.413,
+    "laps": 0.886,
+    "gridPosition": 0.888,
+    "points": 0.224,
+    "reasonRetired": 0.485
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 6,
+   "puan_farki_ornek": {
+    "jody-scheckter": [
+     60.0,
+     51.0
+    ],
+    "gilles-villeneuve": [
+     53.0,
+     47.0
+    ],
+    "alan-jones": [
+     43.0,
+     40.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1980": {
+   "takvim": 14,
+   "bitmis": 14,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 14,
+    "saralama": 14,
+    "grid": 14,
+    "hizli_tur": 14,
+    "pit": 0,
+    "tur_puan_pilot": 14,
+    "tur_puan_takim": 14,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.167,
+    "gap": 0.41,
+    "zaman_veya_fark": 0.446,
+    "laps": 0.867,
+    "gridPosition": 0.869,
+    "points": 0.219,
+    "reasonRetired": 0.428
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 2,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "alan-jones": [
+     71.0,
+     67.0
+    ],
+    "carlos-reutemann": [
+     49.0,
+     42.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1981": {
+   "takvim": 15,
+   "bitmis": 15,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 15,
+    "saralama": 15,
+    "grid": 15,
+    "hizli_tur": 15,
+    "pit": 0,
+    "tur_puan_pilot": 15,
+    "tur_puan_takim": 15,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.181,
+    "gap": 0.364,
+    "zaman_veya_fark": 0.397,
+    "laps": 0.792,
+    "gridPosition": 0.795,
+    "points": 0.201,
+    "reasonRetired": 0.4
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 2,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1982": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.129,
+    "gap": 0.352,
+    "zaman_veya_fark": 0.386,
+    "laps": 0.843,
+    "gridPosition": 0.854,
+    "points": 0.204,
+    "reasonRetired": 0.472
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1983": {
+   "takvim": 15,
+   "bitmis": 15,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 15,
+    "saralama": 15,
+    "grid": 15,
+    "hizli_tur": 15,
+    "pit": 0,
+    "tur_puan_pilot": 15,
+    "tur_puan_takim": 15,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.167,
+    "gap": 0.41,
+    "zaman_veya_fark": 0.446,
+    "laps": 0.906,
+    "gridPosition": 0.906,
+    "points": 0.21,
+    "reasonRetired": 0.462
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1984": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.129,
+    "gap": 0.316,
+    "zaman_veya_fark": 0.353,
+    "laps": 0.896,
+    "gridPosition": 0.901,
+    "points": 0.214,
+    "reasonRetired": 0.615
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1985": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.144,
+    "gap": 0.388,
+    "zaman_veya_fark": 0.427,
+    "laps": 0.951,
+    "gridPosition": 0.971,
+    "points": 0.234,
+    "reasonRetired": 0.551
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "alain-prost": [
+     76.0,
+     73.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1986": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.126,
+    "gap": 0.372,
+    "zaman_veya_fark": 0.411,
+    "laps": 0.971,
+    "gridPosition": 0.983,
+    "points": 0.232,
+    "reasonRetired": 0.57
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "alain-prost": [
+     74.0,
+     72.0
+    ],
+    "nigel-mansell": [
+     72.0,
+     70.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1987": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.13,
+    "gap": 0.403,
+    "zaman_veya_fark": 0.441,
+    "laps": 0.967,
+    "gridPosition": 0.972,
+    "points": 0.225,
+    "reasonRetired": 0.545
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "nelson-piquet": [
+     76.0,
+     73.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1988": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.151,
+    "gap": 0.395,
+    "zaman_veya_fark": 0.427,
+    "laps": 0.839,
+    "gridPosition": 0.839,
+    "points": 0.194,
+    "reasonRetired": 0.423
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "ayrton-senna": [
+     94.0,
+     90.0
+    ],
+    "alain-prost": [
+     105.0,
+     87.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1989": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.105,
+    "gap": 0.274,
+    "zaman_veya_fark": 0.3,
+    "laps": 0.67,
+    "gridPosition": 0.67,
+    "points": 0.155,
+    "reasonRetired": 0.374
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 1,
+   "puan_farki_ornek": {
+    "alain-prost": [
+     81.0,
+     76.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1990": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.162,
+    "gap": 0.351,
+    "zaman_veya_fark": 0.38,
+    "laps": 0.76,
+    "gridPosition": 0.762,
+    "points": 0.177,
+    "reasonRetired": 0.391
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 2,
+   "puan_farki_ornek": {
+    "alain-prost": [
+     73.0,
+     71.0
+    ],
+    "nelson-piquet": [
+     44.0,
+     43.0
+    ]
+   },
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": false,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1991": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.158,
+    "gap": 0.353,
+    "zaman_veya_fark": 0.382,
+    "laps": 0.77,
+    "gridPosition": 0.772,
+    "points": 0.178,
+    "reasonRetired": 0.391
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1992": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.141,
+    "gap": 0.395,
+    "zaman_veya_fark": 0.428,
+    "laps": 0.865,
+    "gridPosition": 0.865,
+    "points": 0.2,
+    "reasonRetired": 0.439
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1993": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 0,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.141,
+    "gap": 0.439,
+    "zaman_veya_fark": 0.478,
+    "laps": 0.978,
+    "gridPosition": 0.978,
+    "points": 0.233,
+    "reasonRetired": 0.502
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "GENİŞ"
+  },
+  "1994": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 15,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.142,
+    "gap": 0.403,
+    "zaman_veya_fark": 0.439,
+    "laps": 0.93,
+    "gridPosition": 0.93,
+    "points": 0.216,
+    "reasonRetired": 0.502
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": false,
+    "hizli_tur": true,
+    "pit_stop": false,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "KISMİ"
+  },
+  "1995": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.16,
+    "gap": 0.462,
+    "zaman_veya_fark": 0.502,
+    "laps": 0.981,
+    "gridPosition": 0.995,
+    "points": 0.244,
+    "reasonRetired": 0.498
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "1996": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 16,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.259,
+    "gap": 0.429,
+    "zaman_veya_fark": 0.476,
+    "laps": 0.959,
+    "gridPosition": 0.962,
+    "points": 0.282,
+    "reasonRetired": 0.488
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "1997": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.348,
+    "gap": 0.492,
+    "zaman_veya_fark": 0.537,
+    "laps": 0.981,
+    "gridPosition": 0.992,
+    "points": 0.271,
+    "reasonRetired": 0.46
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "1998": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 16,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.247,
+    "gap": 0.506,
+    "zaman_veya_fark": 0.551,
+    "laps": 0.974,
+    "gridPosition": 0.986,
+    "points": 0.273,
+    "reasonRetired": 0.435
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "1999": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 16,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.327,
+    "gap": 0.46,
+    "zaman_veya_fark": 0.506,
+    "laps": 0.989,
+    "gridPosition": 0.997,
+    "points": 0.273,
+    "reasonRetired": 0.494
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2000": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.289,
+    "gap": 0.54,
+    "zaman_veya_fark": 0.586,
+    "laps": 0.989,
+    "gridPosition": 0.992,
+    "points": 0.273,
+    "reasonRetired": 0.42
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2001": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.265,
+    "gap": 0.535,
+    "zaman_veya_fark": 0.58,
+    "laps": 0.995,
+    "gridPosition": 0.997,
+    "points": 0.273,
+    "reasonRetired": 0.417
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2002": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.261,
+    "gap": 0.505,
+    "zaman_veya_fark": 0.552,
+    "laps": 0.97,
+    "gridPosition": 0.975,
+    "points": 0.28,
+    "reasonRetired": 0.434
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": false,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2003": {
+   "takvim": 16,
+   "bitmis": 16,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 16,
+    "saralama": 16,
+    "grid": 16,
+    "hizli_tur": 16,
+    "pit": 16,
+    "tur_puan_pilot": 16,
+    "tur_puan_takim": 16,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.331,
+    "gap": 0.588,
+    "zaman_veya_fark": 0.637,
+    "laps": 0.991,
+    "gridPosition": 0.997,
+    "points": 0.4,
+    "reasonRetired": 0.362
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2004": {
+   "takvim": 18,
+   "bitmis": 18,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 18,
+    "saralama": 18,
+    "grid": 18,
+    "hizli_tur": 18,
+    "pit": 18,
+    "tur_puan_pilot": 18,
+    "tur_puan_takim": 18,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.389,
+    "gap": 0.667,
+    "zaman_veya_fark": 0.717,
+    "laps": 1.0,
+    "gridPosition": 1.0,
+    "points": 0.4,
+    "reasonRetired": 0.292
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2005": {
+   "takvim": 19,
+   "bitmis": 19,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 19,
+    "saralama": 19,
+    "grid": 19,
+    "hizli_tur": 19,
+    "pit": 19,
+    "tur_puan_pilot": 19,
+    "tur_puan_takim": 19,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.399,
+    "gap": 0.689,
+    "zaman_veya_fark": 0.739,
+    "laps": 0.96,
+    "gridPosition": 1.0,
+    "points": 0.399,
+    "reasonRetired": 0.271
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2006": {
+   "takvim": 18,
+   "bitmis": 18,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 18,
+    "saralama": 18,
+    "grid": 18,
+    "hizli_tur": 18,
+    "pit": 18,
+    "tur_puan_pilot": 18,
+    "tur_puan_takim": 18,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.366,
+    "gap": 0.634,
+    "zaman_veya_fark": 0.679,
+    "laps": 1.0,
+    "gridPosition": 1.0,
+    "points": 0.364,
+    "reasonRetired": 0.321
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2007": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.393,
+    "gap": 0.679,
+    "zaman_veya_fark": 0.725,
+    "laps": 1.0,
+    "gridPosition": 1.0,
+    "points": 0.364,
+    "reasonRetired": 0.275
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2008": {
+   "takvim": 18,
+   "bitmis": 18,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 18,
+    "saralama": 18,
+    "grid": 18,
+    "hizli_tur": 18,
+    "pit": 18,
+    "tur_puan_pilot": 18,
+    "tur_puan_takim": 18,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.527,
+    "gap": 0.715,
+    "zaman_veya_fark": 0.764,
+    "laps": 1.0,
+    "gridPosition": 1.0,
+    "points": 0.391,
+    "reasonRetired": 0.236
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2009": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.644,
+    "gap": 0.744,
+    "zaman_veya_fark": 0.794,
+    "laps": 0.994,
+    "gridPosition": 0.994,
+    "points": 0.4,
+    "reasonRetired": 0.209
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2010": {
+   "takvim": 19,
+   "bitmis": 19,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 19,
+    "saralama": 19,
+    "grid": 19,
+    "hizli_tur": 19,
+    "pit": 19,
+    "tur_puan_pilot": 19,
+    "tur_puan_takim": 19,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.465,
+    "gap": 0.704,
+    "zaman_veya_fark": 0.746,
+    "laps": 0.989,
+    "gridPosition": 1.0,
+    "points": 0.417,
+    "reasonRetired": 0.254
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2011": {
+   "takvim": 19,
+   "bitmis": 19,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 19,
+    "saralama": 19,
+    "grid": 19,
+    "hizli_tur": 19,
+    "pit": 19,
+    "tur_puan_pilot": 19,
+    "tur_puan_takim": 19,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.388,
+    "gap": 0.782,
+    "zaman_veya_fark": 0.824,
+    "laps": 0.996,
+    "gridPosition": 0.998,
+    "points": 0.419,
+    "reasonRetired": 0.181
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2012": {
+   "takvim": 20,
+   "bitmis": 20,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 20,
+    "saralama": 20,
+    "grid": 20,
+    "hizli_tur": 20,
+    "pit": 20,
+    "tur_puan_pilot": 20,
+    "tur_puan_takim": 20,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.569,
+    "gap": 0.76,
+    "zaman_veya_fark": 0.802,
+    "laps": 0.992,
+    "gridPosition": 0.994,
+    "points": 0.417,
+    "reasonRetired": 0.194
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2013": {
+   "takvim": 19,
+   "bitmis": 19,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 19,
+    "saralama": 19,
+    "grid": 19,
+    "hizli_tur": 19,
+    "pit": 19,
+    "tur_puan_pilot": 19,
+    "tur_puan_takim": 19,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.584,
+    "gap": 0.794,
+    "zaman_veya_fark": 0.84,
+    "laps": 0.998,
+    "gridPosition": 1.0,
+    "points": 0.455,
+    "reasonRetired": 0.16
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2014": {
+   "takvim": 19,
+   "bitmis": 19,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 19,
+    "saralama": 19,
+    "grid": 19,
+    "hizli_tur": 19,
+    "pit": 19,
+    "tur_puan_pilot": 19,
+    "tur_puan_takim": 19,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.494,
+    "gap": 0.74,
+    "zaman_veya_fark": 0.786,
+    "laps": 0.993,
+    "gridPosition": 1.0,
+    "points": 0.467,
+    "reasonRetired": 0.216
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2015": {
+   "takvim": 19,
+   "bitmis": 19,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 19,
+    "saralama": 19,
+    "grid": 19,
+    "hizli_tur": 19,
+    "pit": 19,
+    "tur_puan_pilot": 19,
+    "tur_puan_takim": 19,
+    "gunun_pilotu": 0
+   },
+   "alan_dolu_oran": {
+    "time": 0.453,
+    "gap": 0.729,
+    "zaman_veya_fark": 0.779,
+    "laps": 0.976,
+    "gridPosition": 0.992,
+    "points": 0.5,
+    "reasonRetired": 0.218
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": false
+   },
+   "rozet": "TAM"
+  },
+  "2016": {
+   "takvim": 21,
+   "bitmis": 21,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 21,
+    "saralama": 21,
+    "grid": 21,
+    "hizli_tur": 21,
+    "pit": 21,
+    "tur_puan_pilot": 21,
+    "tur_puan_takim": 21,
+    "gunun_pilotu": 21
+   },
+   "alan_dolu_oran": {
+    "time": 0.437,
+    "gap": 0.773,
+    "zaman_veya_fark": 0.818,
+    "laps": 0.989,
+    "gridPosition": 1.0,
+    "points": 0.455,
+    "reasonRetired": 0.182
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2017": {
+   "takvim": 20,
+   "bitmis": 20,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 20,
+    "saralama": 20,
+    "grid": 20,
+    "hizli_tur": 20,
+    "pit": 20,
+    "tur_puan_pilot": 20,
+    "tur_puan_takim": 20,
+    "gunun_pilotu": 20
+   },
+   "alan_dolu_oran": {
+    "time": 0.412,
+    "gap": 0.713,
+    "zaman_veya_fark": 0.762,
+    "laps": 0.99,
+    "gridPosition": 1.0,
+    "points": 0.5,
+    "reasonRetired": 0.237
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2018": {
+   "takvim": 21,
+   "bitmis": 21,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 21,
+    "saralama": 21,
+    "grid": 21,
+    "hizli_tur": 21,
+    "pit": 21,
+    "tur_puan_pilot": 21,
+    "tur_puan_takim": 21,
+    "gunun_pilotu": 21
+   },
+   "alan_dolu_oran": {
+    "time": 0.462,
+    "gap": 0.755,
+    "zaman_veya_fark": 0.805,
+    "laps": 1.0,
+    "gridPosition": 1.0,
+    "points": 0.5,
+    "reasonRetired": 0.202
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2019": {
+   "takvim": 21,
+   "bitmis": 21,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 21,
+    "saralama": 21,
+    "grid": 21,
+    "hizli_tur": 21,
+    "pit": 21,
+    "tur_puan_pilot": 21,
+    "tur_puan_takim": 21,
+    "gunun_pilotu": 21
+   },
+   "alan_dolu_oran": {
+    "time": 0.467,
+    "gap": 0.812,
+    "zaman_veya_fark": 0.862,
+    "laps": 1.0,
+    "gridPosition": 1.0,
+    "points": 0.5,
+    "reasonRetired": 0.143
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2020": {
+   "takvim": 17,
+   "bitmis": 17,
+   "sprint_hafta": 0,
+   "sprint_sonuc": 0,
+   "modul": {
+    "sonuc": 17,
+    "saralama": 17,
+    "grid": 17,
+    "hizli_tur": 17,
+    "pit": 17,
+    "tur_puan_pilot": 17,
+    "tur_puan_takim": 17,
+    "gunun_pilotu": 17
+   },
+   "alan_dolu_oran": {
+    "time": 0.562,
+    "gap": 0.782,
+    "zaman_veya_fark": 0.832,
+    "laps": 0.994,
+    "gridPosition": 0.997,
+    "points": 0.5,
+    "reasonRetired": 0.168
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": false,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2021": {
+   "takvim": 22,
+   "bitmis": 22,
+   "sprint_hafta": 3,
+   "sprint_sonuc": 3,
+   "modul": {
+    "sonuc": 22,
+    "saralama": 22,
+    "grid": 22,
+    "hizli_tur": 21,
+    "pit": 21,
+    "tur_puan_pilot": 22,
+    "tur_puan_takim": 22,
+    "gunun_pilotu": 21
+   },
+   "alan_dolu_oran": {
+    "time": 0.495,
+    "gap": 0.818,
+    "zaman_veya_fark": 0.868,
+    "laps": 0.995,
+    "gridPosition": 0.993,
+    "points": 0.5,
+    "reasonRetired": 0.132
+   },
+   "kisa_yaris": 1,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": true,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2022": {
+   "takvim": 22,
+   "bitmis": 22,
+   "sprint_hafta": 3,
+   "sprint_sonuc": 3,
+   "modul": {
+    "sonuc": 22,
+    "saralama": 22,
+    "grid": 22,
+    "hizli_tur": 22,
+    "pit": 22,
+    "tur_puan_pilot": 22,
+    "tur_puan_takim": 22,
+    "gunun_pilotu": 22
+   },
+   "alan_dolu_oran": {
+    "time": 0.634,
+    "gap": 0.782,
+    "zaman_veya_fark": 0.832,
+    "laps": 0.995,
+    "gridPosition": 0.995,
+    "points": 0.5,
+    "reasonRetired": 0.17
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": true,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2023": {
+   "takvim": 22,
+   "bitmis": 22,
+   "sprint_hafta": 6,
+   "sprint_sonuc": 6,
+   "modul": {
+    "sonuc": 22,
+    "saralama": 22,
+    "grid": 22,
+    "hizli_tur": 22,
+    "pit": 22,
+    "tur_puan_pilot": 22,
+    "tur_puan_takim": 22,
+    "gunun_pilotu": 22
+   },
+   "alan_dolu_oran": {
+    "time": 0.695,
+    "gap": 0.805,
+    "zaman_veya_fark": 0.855,
+    "laps": 0.991,
+    "gridPosition": 0.993,
+    "points": 0.5,
+    "reasonRetired": 0.15
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": true,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2024": {
+   "takvim": 24,
+   "bitmis": 24,
+   "sprint_hafta": 6,
+   "sprint_sonuc": 6,
+   "modul": {
+    "sonuc": 24,
+    "saralama": 24,
+    "grid": 24,
+    "hizli_tur": 24,
+    "pit": 24,
+    "tur_puan_pilot": 24,
+    "tur_puan_takim": 24,
+    "gunun_pilotu": 24
+   },
+   "alan_dolu_oran": {
+    "time": 0.601,
+    "gap": 0.839,
+    "zaman_veya_fark": 0.889,
+    "laps": 0.996,
+    "gridPosition": 1.0,
+    "points": 0.501,
+    "reasonRetired": 0.115
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": true,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2025": {
+   "takvim": 24,
+   "bitmis": 24,
+   "sprint_hafta": 6,
+   "sprint_sonuc": 6,
+   "modul": {
+    "sonuc": 24,
+    "saralama": 24,
+    "grid": 24,
+    "hizli_tur": 24,
+    "pit": 24,
+    "tur_puan_pilot": 24,
+    "tur_puan_takim": 24,
+    "gunun_pilotu": 24
+   },
+   "alan_dolu_oran": {
+    "time": 0.688,
+    "gap": 0.823,
+    "zaman_veya_fark": 0.873,
+    "laps": 0.985,
+    "gridPosition": 0.994,
+    "points": 0.5,
+    "reasonRetired": 0.127
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": true,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": true,
+    "gunun_pilotu": true
+   },
+   "rozet": "TAM"
+  },
+  "2026": {
+   "takvim": 23,
+   "bitmis": 22,
+   "sprint_hafta": 6,
+   "sprint_sonuc": 6,
+   "modul": {
+    "sonuc": 22,
+    "saralama": 22,
+    "grid": 22,
+    "hizli_tur": 22,
+    "pit": 22,
+    "tur_puan_pilot": 22,
+    "tur_puan_takim": 22,
+    "gunun_pilotu": 22
+   },
+   "alan_dolu_oran": {
+    "time": 0.514,
+    "gap": 0.758,
+    "zaman_veya_fark": 0.804,
+    "laps": 0.988,
+    "gridPosition": 1.0,
+    "points": 0.455,
+    "reasonRetired": 0.196
+   },
+   "kisa_yaris": 0,
+   "paylasilan_surus": 0,
+   "puan_farki_pilot": 0,
+   "puan_farki_ornek": {},
+   "son_tur_puan_esit_sezon": true,
+   "gosterilebilir": {
+    "sezon_ozeti_temel": false,
+    "hareketli_puan_grafigi_resmi": true,
+    "puan_toplami_ile_yeniden_hesap": true,
+    "pole_ve_cevirme": true,
+    "grid_kazanc_kayip": true,
+    "hizli_tur": true,
+    "pit_stop": true,
+    "fark_saniye": true,
+    "sprint_olmasaydi": true,
+    "gunun_pilotu": true
+   },
+   "rozet": "SÜRÜYOR"
+  }
+ }
+}
