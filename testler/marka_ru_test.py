@@ -1,4 +1,4 @@
-# Race Unfolded marka geçişi: logo/ikon/manifest/sw dosyaları, başlık logosu (tema + ekran genişliği), alt başlık TR/EN (?dil=en),
+# Race Unfolded marka geçişi (v4 kontrolleri ?nav=v4 ile; K2 eski görünüm v3): logo/ikon/manifest/sw dosyaları, başlık logosu (tema + ekran genişliği), alt başlık TR/EN (?dil=en),
 # bağımsız proje notu, giriş animasyonu logosu, logo → ana sayfa, kullanıcı ayarlarının (tema, favori, nav) korunması. Ağ: dış istekler boş yanıt.
 import http.server, functools, threading, re, os, json
 from playwright.sync_api import sync_playwright
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for w in [320, 390, 768, 1024, 1280, 1440]:
         for tema in ["koyu", "acik"]:
-            cx, pg, hata = ac(b, w, tema)
+            cx, pg, hata = ac(b, w, tema, "?nav=v4")             # v4 görünüm açıkça (test sarmalayıcısı varsayılanı v3'e sabitler)
             g = pg.evaluate(GORUNEN)
             if w < 1000:
                 ok = g["s"] and g["s"]["ok"] and not g["k"] and not g["a"] and 20 <= g["s"]["h"] <= 24 and g["satir"] and g["satirMetin"] == TR and not g["alt"]
@@ -78,13 +78,13 @@ with sync_playwright() as p:
                 kontrol("B %d px: bağımsız proje notu ve ana sayfa erişilebilir adı" % w, g["not"] and "bağımsız bir taraftar projesidir" in g["not"] and g["aria"] == "Race Unfolded — ana sayfa", g)
             cx.close()
     # EN önizleme (yalnız marka metinleri; kalıcı ayar yazılmaz)
-    cx, pg, hata = ac(b, 1440, "koyu", "?dil=en")
+    cx, pg, hata = ac(b, 1440, "koyu", "?nav=v4&dil=en")
     g = pg.evaluate(GORUNEN)
     kontrol("E1 ?dil=en: alt başlık ve not İngilizce, html lang tr kalır, dil ayarı depoya yazılmaz",
             g["satirMetin"] == EN and "independent fan project" in (g["not"] or "") and pg.evaluate("document.documentElement.lang") == "tr"
             and pg.evaluate("Object.keys(localStorage).filter(k=>/dil|lang/i.test(k)).length") == 0 and not hata, (g, hata))
     cx.close()
-    cx, pg, hata = ac(b, 390, "koyu", "?dil=en")
+    cx, pg, hata = ac(b, 390, "koyu", "?nav=v4&dil=en")
     kontrol("E2 ?dil=en mobil: alt başlık satırı İngilizce", pg.evaluate(GORUNEN)["satirMetin"] == EN, pg.evaluate(GORUNEN))
     cx.close()
     # kullanıcı ayarları korunur (tema, favori, v3/v4 seçimi)
@@ -95,7 +95,7 @@ with sync_playwright() as p:
     kontrol("K2 eski görünümde (v3) de Race Unfolded simgesi", pg.evaluate(GORUNEN)["s"] is not None, pg.evaluate(GORUNEN))
     cx.close()
     # logo → ana sayfa (v4)
-    cx, pg, hata = ac(b, 390, "koyu")
+    cx, pg, hata = ac(b, 390, "koyu", "?nav=v4")
     pg.evaluate("sekmeAc('yaris')"); pg.wait_for_timeout(600); pg.click("#rc-bar .rc-sol"); pg.wait_for_timeout(800)
     kontrol("L1 logoya dokununca ANA SAYFA", pg.evaluate("!!document.querySelector('#sekme-sezon') && getComputedStyle(document.querySelector('#sekme-sezon')).display!=='none'"))
     cx.close()

@@ -71,7 +71,7 @@ with sync_playwright() as p:
     kontrol("D22 arama 'Favori pilot seç' → favori paneli açılır, select odakta", vis(pg,"#nv-fav-pop") and pg.evaluate("document.activeElement.id")=="favori-sec", pg.evaluate("document.activeElement.id"))
     pg.keyboard.press("Escape"); isle(pg,1)
     # --- TICKER
-    gap0=R(pg,"#nav-v3")["t"]-R(pg,"#rc-bar")["b"]
+    _alt=R(pg,"#ru-alt-satir"); gap0=R(pg,"#nav-v3")["t"]-max(R(pg,"#rc-bar")["b"], _alt["b"] if _alt and _alt["v"] else 0)   # marka alt başlık satırı (Race Unfolded) bilinçli; ölçüm onun altından
     kontrol("D23 ticker normal durumda gizli: başlık yüksekliğini büyütmez", not vis(pg,"#a45-ticker") and gap0<24, gap0)
     pg.evaluate(CANLI); isle(pg,2)
     tk=R(pg,"#a45-ticker"); rb=R(pg,"#rc-bar"); nv=R(pg,"#nav-v3")
