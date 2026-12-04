@@ -27,7 +27,7 @@ with sync_playwright() as p:
     kontrol("K6 duplicate init yok: shell/ticker/Öğren düğmesi tek", pg.evaluate("['nav-v3','ctx-v3','a45-ticker','nv-ogren'].every(i=>document.querySelectorAll('#'+i).length<=1)&&document.querySelectorAll('#nav-v3').length===1"))
     flag(pg); isle(pg,3)
     # --- TOP BAR
-    kontrol("D1 top bar sol: Race Unfolded logosu · alt başlık veya RACE CONTROL", vis(pg,"#rc-bar .ru-marka") and pg.get_attribute("#rc-bar .ru-marka","aria-label") == "Race Unfolded" and ("RACE CONTROL" in pg.inner_text("#rc-bar .rc-sol") or "Formula 1 yarış analizleri ve sezon arşivi" in pg.inner_text("#rc-bar .rc-sol")))
+    kontrol("D1 top bar sol: yalnız Race Unfolded logosu (4.0.1: RACE CONTROL yok), alt başlık logonun altında", vis(pg,"#rc-bar .ru-marka") and pg.get_attribute("#rc-bar .ru-marka","aria-label") == "Race Unfolded" and "RACE CONTROL" not in pg.inner_text("#rc-bar") and not pg.query_selector("#rc-bar .rc-alt, #rc-bar .rc-ayrac") and pg.inner_text("#ru-alt-satir") == "Formula 1 yarış analizleri ve sezon arşivi")
     xs=[R(pg,s) for s in ("#btn-ara","#nv-ogren","#nv-fav","#btn-tema","#rc-saat",".rc-yerel")]
     kontrol("D2 top bar sağ: Ara · Öğren · Favori · Tema · Saat/LOCAL (görünür, soldan sağa sıralı)", all(x and x["v"] for x in xs) and all(xs[i]["r"]<=xs[i+1]["l"]+1 for i in range(len(xs)-1)), xs)
     kontrol("D3 top bar aynı satırda (dikey hizalı)", max(x["t"] for x in xs)-min(x["t"] for x in xs)<12)
