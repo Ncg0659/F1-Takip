@@ -107,7 +107,7 @@
     var k = $("av4-son-kart"), b = $("av4-son"); if (!k || !b) { return; }
     var d = sonYaris(); if (!d) { b.hidden = true; S.sonImza = null; return; }
     var t = d.t, y = d.y, tarih = y && y.date ? bul(function () { return new Date(y.date + "T12:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "long" }); }, y.date) : "";
-    var yer = y && y.Circuit ? (y.Circuit.circuitName || "") : "";
+    var yer = y && y.Circuit ? bul(function () { return SezonTakvim.pistGorunen(y); }, y.Circuit.circuitName || "") : "";   // Aşama 6: ham kimlik (ör. "sepang") ekranda görünmez
     var ekler = [];
     if (t.pole) { ekler.push("<span class='av4-ek'><b>POLE</b> " + esc(t.pole.k || t.pole.a) + "</span>"); }
     if (t.sprint) { ekler.push("<span class='av4-ek'><b>SPRINT</b> " + esc(t.sprint.k || t.sprint.a) + "</span>"); }

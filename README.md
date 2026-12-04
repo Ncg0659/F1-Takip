@@ -73,7 +73,9 @@ Veri OpenF1 stint/pit kayıtlarından olduğu gibi gelir: eksik stint üretilmez
 |---|---|
 | [Jolpica F1 API](https://github.com/jolpica/jolpica-f1) (Ergast uyumlu) | Takvim, sonuçlar, sıralama, puan durumu |
 | [OpenF1](https://openf1.org) | Telemetri, tur ve konum verisi (Ghost Lap) |
-| [Bluesky](https://bsky.app) herkese açık gönderileri | Race Feed notları (Chris Medland, Albert Fabrega) |
+| [Bluesky](https://bsky.app) herkese açık gönderileri | Race Feed notları (Chris Medland, Rory Mitchell) |
+| [Wikipedia](https://en.wikipedia.org) REST API (CC BY-SA 4.0) | v4 SERİLER: F2, F3, F4 İtalya, F1 Academy puan durumu ve takvimi. F4 İtalya ve F1 Academy puanları resmî tabloyla karşılaştırılmadığı için ekranda "KAYNAK DURUMU: DOĞRULANMADI" yazar |
+| [F1DB](https://github.com/f1db/f1db) (CC BY 4.0) | v4 şampiyonlar arşivi (yerel dosya). Bkz. [NOTICE-sampiyon-veri.txt](NOTICE-sampiyon-veri.txt) |
 | [Open-Meteo](https://open-meteo.com) | Pist hava durumu |
 | [bacinger/f1-circuits](https://github.com/bacinger/f1-circuits) (MIT) | Pist silüetleri. Bkz. [NOTICE-pist-geometri.txt](NOTICE-pist-geometri.txt) |
 | [F1DB](https://github.com/f1db/f1db) (CC BY 4.0) | Tahmin motorunun geriye dönük testi; bu sayfadaki ekran görüntülerinin verisi |
@@ -87,9 +89,19 @@ Eksik veri gösterilmez ya da "veri yok" olarak işaretlenir; tahmin edilip dold
 - Tahmin geçmişi cihazda saklanır (`prediction-snapshot.js`, localStorage). Hesap veya sunucu gerekmez.
 - Ücretsiz kaynaklarla çalışır: ücretli servis, reklam ya da takip kodu yoktur.
 
+## Yeni görünüm: v4.0
+
+4.0.0 ile varsayılan görünüm v4'tür: menü dört ana bölümde toplanır, **ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET**.
+
+- Eski görünüm (v3) geçici geri dönüş seçeneği olarak duruyor: sayfanın en altındaki **"Eski görünümü kullan"** bağlantısı ya da adresin sonuna `?nav=v3`. Yeni görünüme dönmek için `?nav=v4`. Seçim cihazda hatırlanır.
+- Tema, favori pilot/takım, kayıtlı tahminler ve diğer ayarlar geçişte korunur.
+- Telefonda ana menü altta (tek el), alt menü üstte yatay kaydırılır. Masaüstünde CANLI ekranında Race Feed sağ sütunda sabit durur.
+- Kartlar tek tasarım dilini kullanır (`kart-v4.css`): üstte renkli ince şerit ve hafif renk geçişi. Kırmızı yalnız gerçek CANLI / kritik durumda kullanılır.
+- Yayın, geri dönüş planı ve sonraki performans listesi: [docs/YAYIN-v4.md](docs/YAYIN-v4.md).
+
 ## Proje durumu
 
-- **Web / PWA:** Aktif olarak kullanılıyor ve geliştiriliyor.
+- **Web / PWA:** Aktif olarak kullanılıyor ve geliştiriliyor. Sürüm 4.0.0: varsayılan görünüm v4, eski v3 görünümü geçici geri dönüş seçeneği.
 - **Pist silüetleri:** 25 pistin hepsi kaynak veriyle birebir; ayna veya bozulma yok. 10 pist coğrafi kuzey-yukarı yönde. 15 pist ekrana daha iyi sığsın diye döndürüldü; bu yönler resmî yayın haritalarıyla henüz karşılaştırılmadı.
 - **Native iOS (Live Activities):** Ayrı bir çalışma olarak hazırlık aşamasında.
 
@@ -98,7 +110,11 @@ Eksik veri gösterilmez ya da "veri yok" olarak işaretlenir; tahmin edilip dold
 ```bash
 bash testler/calistir.sh            # tüm çekirdek testler (Playwright + Node)
 bash testler/calistir.sh bugun_v3_test   # tek test dosyası
+python3 testler/araclar/surum_esitle.py --kontrol   # sürüm + Service Worker önbellek listesi uyumu
+python3 testler/v4_gecis_test.py origin/main          # eski yayından yeni sürüme PWA geçişi (kullanıcı verisi korunur mu)
 ```
+
+Çekirdek testler `testler/araclar/v3_sabitle.py` sarmalayıcısıyla çalışır: testte varsayılan anahtar false sabitlenir (localStorage'a yazılmaz), eski v3 testleri v3 düzenini denetler; v4 testleri sabitlemesiz çalışır ve görünümü `?nav=v4` / `?nav=v3` ile açıkça ister; varsayılan davranış `nav_v4_guvenlik_test`, `nav_v4_kabuk_test` ve `nav_v4_final_test` içinde ölçülür.
 
 - Testler gerçek tarayıcıda, sahte saat ve kayıtlı API yanıtlarıyla çalışır. 390 px ve masaüstü, koyu ve açık tema, yatay taşma ve konsol hatası kontrol edilir.
 - `testler/` klasörü sitede yayınlanmaz.

@@ -143,3 +143,8 @@ html[data-v4="1"] .kf4-d-alt a, html[data-v4="1"] .kf4-kaynak a { color:inherit;
   html[data-v4="1"] .kf4-seri-izgara { grid-template-columns:1fr; }
   html[data-v4="1"] .kf4-seri { min-height:0; }
 }
+
+/* Aşama 6: doğrulanmamış kaynak durumu (F4 İtalya, F1 Academy) — amber = kesinleşmemiş / tahmini anlamı */
+html[data-v4="1"] .kf4-dogrulama { display:block; font-size:max(.7rem, 11px); line-height:1.4; color:var(--soluk); border-left:2px solid #d97706; padding:2px 0 2px 8px; margin:2px 0 6px; position:relative; }
+html[data-v4="1"] .kf4-dogrulama b { font-family:var(--f-baslik); font-size:.92em; letter-spacing:.08em; color:#b45309; }
+:root[data-tema="koyu"][data-v4="1"] .kf4-dogrulama b { color:#f59e0b; }

@@ -70,11 +70,14 @@
   function logoKur() {
     var sol = document.querySelector("#rc-bar .rc-sol"); if (!sol || sol.getAttribute("data-nv4-logo")) { return; }
     sol.setAttribute("data-nv4-logo", "1"); sol.setAttribute("role", "button"); sol.setAttribute("tabindex", "0"); sol.setAttribute("aria-label", "F1 TAKİP — ana sayfa");
-    var cip = document.createElement("a"); cip.id = "nv4-onizleme"; cip.href = "?nav=v3"; cip.className = "nv4-onizleme"; cip.innerHTML = "<span>v4</span><span class='nv4-oz-u'>ÖNİZLEME</span><span>· ÇIK</span>";
-    cip.title = "Yayındaki görünüme dön"; sol.parentNode.insertBefore(cip, sol.nextSibling);
+    var vars = window.__V4_VARSAYILAN === true;   // Aşama 6: v4 varsayılansa "önizleme" dili yok; yalnız sayfa sonunda eski düzene dönüş bağlantısı
+    if (!vars) {
+      var cip = document.createElement("a"); cip.id = "nv4-onizleme"; cip.href = "?nav=v3"; cip.className = "nv4-onizleme"; cip.innerHTML = "<span>v4</span><span class='nv4-oz-u'>ÖNİZLEME</span><span>· ÇIK</span>";
+      cip.title = "Yayındaki görünüme dön"; sol.parentNode.insertBefore(cip, sol.nextSibling);
+    }
     if (!$("nv4-cikis")) {                         // mobil: üst çubuk dar → çıkış bağlantısı sayfa sonunda
-      var alt = document.createElement("p"); alt.id = "nv4-cikis"; alt.className = "nv4-cikis";
-      alt.innerHTML = "v4 önizleme açık · <a href='?nav=v3'>Yayındaki görünüme dön</a>"; document.body.appendChild(alt);
+      var alt = document.createElement("p"); alt.id = "nv4-cikis"; alt.className = "nv4-cikis" + (vars ? " nv4-cikis-hep" : "");
+      alt.innerHTML = vars ? "Yeni görünüm (v4) · <a href='?nav=v3'>Eski görünümü kullan</a>" : "v4 önizleme açık · <a href='?nav=v3'>Yayındaki görünüme dön</a>"; document.body.appendChild(alt);
     }
   }
 

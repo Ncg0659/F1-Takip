@@ -58,7 +58,7 @@ def ac(p, saat, w=1100, tema="koyu", feed=None, tur=22, v4=True, om_hata=False):
     ilerle(pg, 4)
     if feed: pg.evaluate("""([o,t])=>localStorage.setItem('f1-feed-v1-2026-'+t, JSON.stringify({olaylar:o,gorulen:{},enYeniPost:null,motorSurum:RaceFeed.MOTOR_SURUM}))""", [feed, tur])
     pg.evaluate("(t)=>localStorage.setItem('f1-tema',t)", tema)
-    pg.goto(URL + ("?nav=v4" if v4 else "")); ilerle(pg, 12)
+    pg.goto(URL + ("?nav=v4" if v4 else "?nav=v3")); ilerle(pg, 12)
     return pg, errs, c, b
 
 r = subprocess.run(["node", "hava_v4_yon.js"], capture_output=True, text=True)

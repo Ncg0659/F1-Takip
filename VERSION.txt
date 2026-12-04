@@ -1,6 +1,26 @@
 F1 TAKİP
-Version: 3.3.1
-Release: Lastik ve Yarış Stratejisi + Canlı veri ve Race Feed v2 (birleşik)
+Version: 4.0.0
+Release: v4.0 — yeni görünüm varsayılan (ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET); eski v3 görünümü geçici geri dönüş seçeneği
+
+4.0.0  (yayın; yeni özellik veya tasarım değişikliği yok)
+- v4 görünümü varsayılan: index.html → __V4_VARSAYILAN = true. Bayrağı olmayan herkes v4 görür; ?nav=v4 ile önizlemeyi açmış olanlar v4'te kalır.
+- Eski v3 görünümü geçici geri dönüş seçeneği: sayfa sonunda "Eski görünümü kullan" veya ?nav=v3 (cihazda kalıcı, "f1-nav4"="0"); ?nav=v4 yeniden açar.
+- Varsayılan v4'te "ÖNİZLEME · ÇIK" çipi ve "v4 önizleme açık" yazısı yok.
+- Sürüm 4.0.0: app-version, bütün ?v= etiketleri, sw.js VERSION (F1-TAKIP-v4.0.0-PWA1) ve PRECACHE eşit. Yeni Service Worker eski F1-TAKIP-* önbelleklerini siler.
+- Kullanıcı verisi korunur: tema, favori pilot/takım, kayıtlı tahminler, öğren ayarları, scroll kayıtları (anahtar adları değişmedi; v4_gecis_test).
+- F4 İtalya / F1 Academy "KAYNAK DURUMU: DOĞRULANMADI" uyarıları aynen.
+- Testler: çekirdek paket araclar/v3_sabitle.py sarmalayıcısıyla (testte varsayılan anahtar false sabit; v3 testleri v3 düzenini denetler); nav_v4_kabuk_test ve
+  nav_v4_final_test 4.0.0 varsayılanını ölçer. Sonraki performans listesi: docs/YAYIN-v4.md.
+
+3.9.0  (v4.0 sürüm adayı; yeni özellik yok, yalnız ?nav=v4 görünümü ve yayın hazırlığı)
+- v4 son katman cilası (polish-v4.css): dekoratif kırmızılar kategori rengine / nötre (başlık çizgisi, SPRINT etiketi, seçili filtre,
+  bağlantılar, tamamlanmış yarış hero'su); telefonda alt menü ve küçük etiketler ≥ 10,5 px; 320 px alt menü; iPhone yatayda çentik boşluğu.
+- Masaüstü CANLI: geniş ekranda Race Feed sağ sütunda, yapışkan (yalnız akış varsa).
+- ANA SAYFA son yarış: ham pist kimliği yerine insan okunur pist adı. Yarış sonucu tablosu: Jolpica durum metni ekranda Türkçe (veri aynı).
+- Hava kartı: aynı servis hatası iki kez yazılmıyor.
+- KEŞFET › SERİLER: F4 İtalya ve F1 Academy için "KAYNAK DURUMU: DOĞRULANMADI" (Wikipedia, resmî tabloyla karşılaştırılmadı).
+- Varsayılan geçiş anahtarı index.html → __V4_VARSAYILAN (false: davranış aynı). Sürüm eşitleme aracı testler/araclar/surum_esitle.py.
+- Yeni testler: nav_v4_final_test (çekirdek), v4_gecis_test (3.0.10 / 3.3.1 / 3.8.1 → yeni; 4.0.0 provası). Geri dönüş planı: docs/YAYIN-v4.md.
 
 3.3.1
 - Birleşik sürüm: 3.2.0 (Lastik ve Yarış Stratejisi) + 3.3.0 (Canlı veri ve Race Feed v2). Yeni özellik yok.

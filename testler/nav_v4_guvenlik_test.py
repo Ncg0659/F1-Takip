@@ -2,16 +2,17 @@
 # Amaç: v4 geçişi boyunca hiçbir özelliğin kaybolmaması ve yayındaki düzenin son aşamaya kadar değişmemesi.
 # Kaynak: testler/v4/tasima-haritasi.json (özellik → eski konum → yeni konum).
 #   G  : harita bütünlüğü (her ekran ve her sekme-* kimliği haritada; kimlikler benzersiz; her kayıtta yeni konum)
-#   Y  : yayın düzeni korunuyor (varsayılan nav v3, 5 ana sekme, önizleme bayrağı olmadan değişiklik yok)
+#   Y  : 4.0.0 — varsayılan görünüm v4; eski v3 görünümü (geri dönüş seçeneği) 5 ana sekmesiyle aynen. E/O eski ekranları v3 geri dönüşünde denetler
 #   E  : her eski ekran sekmeAc() ile açılıyor (1100 ve 390 genişlik)
 #   O  : haritadaki her özelliğin DOM bağlantı noktası / modülü mevcut
 #   R  : referans ekran görüntüleri (testler/v4/referans/, JPEG) — yalnız REFERANS=1 ile yazılır
-# Taşıma aşamalarında: 'yeni_*' alanları güncellenir, kayıt silinmez; Y bölümü yalnız Aşama 6'da (varsayılan geçiş) güncellenir.
+# Taşıma aşamalarında: 'yeni_*' alanları güncellenir, kayıt silinmez; Y bölümü 4.0.0 varsayılan geçişiyle güncellendi.
 import sys, os, json, re
 sys.path.insert(0, '.')
 from ya_lib import *
 
 NOW = "2026-10-06T10:00:00Z"
+URL = "file:///home/claude/f1-takip/index.html"
 KOK = "/home/claude/f1-takip/"
 H = json.load(open(KOK + "testler/v4/tasima-haritasi.json", encoding="utf-8"))
 OZ = H["ozellikler"]
@@ -49,10 +50,16 @@ with sync_playwright() as p:
         pg, errs, c, b = yeni(p, NOW, w=gen, tema="koyu"); ilerle(pg, 8)
         if gen == 1100:
             # ---- Y) yayın düzeni korunuyor
-            kontrol("Y1 varsayılan düzen v3 (yayın değişmedi)", pg.evaluate("document.documentElement.getAttribute('data-nav')") == "v3")
+            kontrol("Y1 eski görünüm (v3 geri dönüş) düzeni v3", pg.evaluate("document.documentElement.getAttribute('data-nav')") == "v3")
             kontrol("Y2 ana menü 5 sekme, aynı sıra", pg.evaluate("[...document.querySelectorAll('#nav-v3 button')].map(b=>b.id)") == ["nav-bugun", "nav-haftasonu", "nav-sezon", "nav-analiz", "nav-kesfet"])
             kontrol("Y3 sürüm etiketi ile sw.js sürümü eşleşiyor", (lambda v: ('F1-TAKIP-v%s-PWA1' % v) in open(KOK + "sw.js", encoding="utf-8").read())(pg.evaluate("document.querySelector('meta[name=app-version]').content")))
-            kontrol("Y4 v4 önizlemesi varsayılan olarak KAPALI (data-v4 yok, v4 menüsü görünmüyor)", pg.evaluate("!document.documentElement.hasAttribute('data-v4') && !document.querySelector('[data-nav=v4]') && !(document.getElementById('nav-v4')||{checkVisibility:()=>false}).checkVisibility()"))
+            kontrol("Y4 eski görünümde v4 kapalı (data-v4 yok, v4 menüsü görünmüyor)", pg.evaluate("!document.documentElement.hasAttribute('data-v4') && !(document.getElementById('nav-v4')||{checkVisibility:()=>false}).checkVisibility()"))
+            os.environ["F1_V3_SABITLE"] = "0"
+            p2, e2, c2, b2 = yeni(p, NOW, w=gen, tema="koyu"); p2.goto(URL); ilerle(p2, 8)
+            kontrol("Y5 4.0.0 varsayılan: bayraksız açılışta v4 (data-v4=1, v4 menüsü görünür)", p2.evaluate("document.documentElement.dataset.v4==='1' && document.getElementById('nav-v4').checkVisibility()"))
+            p2.goto(URL + "?nav=v3"); ilerle(p2, 6)
+            kontrol("Y6 ?nav=v3 eski görünüme döner, 5 ana sekme aynen", not p2.evaluate("document.documentElement.hasAttribute('data-v4')") and p2.evaluate("[...document.querySelectorAll('#nav-v3 button')].map(b=>b.id)") == ["nav-bugun", "nav-haftasonu", "nav-sezon", "nav-analiz", "nav-kesfet"])
+            b2.close(); os.environ["F1_V3_SABITLE"] = "1"
         # ---- E + O) her ekran açılır, her özellik yerinde
         acilmayan = [a for a in EKRANLAR if not ekran_ac(pg, a)]
         kontrol("E1 %d: tüm eski ekranlar sekmeAc ile açılıyor" % gen, not acilmayan, acilmayan)

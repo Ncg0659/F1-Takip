@@ -1,0 +1,55 @@
+/* v4.0 AŞAMA 6 — SON KATMAN GÖRÜNÜM CİLASI (yalnız html[data-v4="1"]; yayındaki v3 değişmez)
+   Yalnız sunum: yeni özellik, veri, ağ isteği, zamanlayıcı yok. kart-v4.css'ten SONRA yüklenir.
+   1) Kırmızı yalnız gerçek CANLI / kritik: dekoratif kırmızılar (başlık alt çizgisi, SPRINT etiketi, seçili filtre, bağlantılar,
+      tamamlanmış yarış hero sol çizgisi) kart kategori rengine ya da nötr yazı rengine çekilir. Durum tonlu kenarlar
+      (sıradaki yarış hero tonları), takım renkleri, hata kutusu ve logo aynen kalır.
+   2) Okunabilirlik: telefonda 10,5 px altındaki etiketler büyütülür.
+   3) iPhone yatay: çentik tarafında güvenli alan boşluğu (viewport-fit=cover).
+   4) Masaüstü CANLI: geniş ekranda Race Feed sağ sütunda, seans bilgisi + sonuç solda (yalnız akış varsa). */
+
+/* ---------- 1) dekoratif kırmızı → kategori / nötr ---------- */
+html[data-v4="1"] h2::after { background:var(--v4k-a, var(--soluk)); box-shadow:none; }
+html[data-v4="1"] :is(.bg-sprint, .h-sprint-r, .st-ay-spr) { color:var(--yazi); border-color:var(--soluk); }
+html[data-v4="1"] .bg-btn-ana { color:var(--yazi); border-color:var(--v4k-hafta-a); }
+html[data-v4="1"] .st-v2-cip.aktif { color:var(--yazi); border-color:var(--soluk); background:var(--kart); }
+html[data-v4="1"] .v3-sek.aktif { border-bottom-color:var(--yazi); }
+html[data-v4="1"] :is(.yo-btn, .yo2-btn, .pk-link, .a3-link) { color:var(--yazi); text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--soluk); }
+html[data-v4="1"] .ui-rozet-canli { color:var(--yazi); border-color:var(--soluk); }   /* "SEZON DEVAM EDİYOR" canlı seans değildir */
+html[data-v4="1"] .ui-rozet-canli + .ui-nokta, html[data-v4="1"] .ui-rozet-canli .ui-nokta { background:var(--soluk); }
+/* tamamlanmış/yaklaşan yarış hero'su (CANLI ekranı ve YARIŞ analizi): sabit kırmızı sol çizgi yerine kategori rengi */
+html[data-v4="1"] #gun-kutu .yk.g3-hero { border-left-color:var(--v4k-hafta-a); background:linear-gradient(90deg, color-mix(in srgb, var(--v4k-hafta-a) 8%, transparent), transparent 55%); }
+html[data-v4="1"] #yv-hero { border-left-color:var(--v4k-analiz-a); background:linear-gradient(90deg, color-mix(in srgb, var(--v4k-analiz-a) 8%, transparent), transparent 55%); }
+
+/* ---------- 2) telefonda okunabilirlik ---------- */
+@media (max-width:600px) {
+  html[data-v4="1"] #nav-v4 button { font-size:.66rem; letter-spacing:.03em; }
+  html[data-v4="1"] :is(.bg-sprint, .h-sprint-r, .st-ay-spr, .bg-birim, .h-cz-d, .hv-et, .gl-one-et, .hv-serit-b, .pp-sinifrozet,
+    .an4-pist-tur, .an4-pist-durum, .an4-et, .av4-ser-tarih, .kf4-rozet, .yh-tip, .hv-kaydir) { font-size:max(.66rem, 10.5px); }
+  html[data-v4="1"] .v3-team-badge { font-size:max(.64rem, 10.25px); }
+  html[data-v4="1"] :is(#av4 .av4-ser-tarih, #gl-ghost .gl-one-et) { font-size:max(.66rem, 10.5px); }   /* kimlikli kurallar daha özgül */
+}
+@media (max-width:359px) { html[data-v4="1"] #nav-v4 button { font-size:.6rem; letter-spacing:0; } }   /* küçük ekran (320 px): "YARIŞ HAFTASI" sığsın */
+
+/* ---------- 3) iPhone yatay: çentik / Dynamic Island tarafı ---------- */
+@supports (padding:max(0px)) {
+  html[data-v4="1"] body { padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- 4) masaüstü CANLI: iki sütun (Race Feed sağda, yapışkan) ---------- */
+@media (min-width:1100px) {
+  html[data-v4="1"] #sekme-gun:not([hidden]):has(> #gun-notlar-bolum:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,34%); column-gap:24px; align-items:start; grid-auto-flow:row dense;
+  }
+  html[data-v4="1"] #sekme-gun:has(> #gun-notlar-bolum:not([hidden])) > * { grid-column:1; }
+  html[data-v4="1"] #sekme-gun:has(> #gun-notlar-bolum:not([hidden])) > #gun-baslik { grid-column:1 / -1; }
+  html[data-v4="1"] #sekme-gun:has(> #gun-notlar-bolum:not([hidden])) > #gun-notlar-bolum {
+    grid-column:2; grid-row:2 / span 12; position:sticky; top:12px; margin-top:0;
+    max-height:calc(100vh - 24px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+    padding:12px 14px; border:1px solid var(--cizgi); border-radius:12px; background:var(--kart);
+  }
+  html[data-v4="1"] #sekme-gun:has(> #gun-notlar-bolum:not([hidden])) > #gun-notlar-bolum :is(ul, ol) { padding-left:18px; }
+}
+
+/* ---------- 5) v4 varsayılan olduğunda (index.html __V4_VARSAYILAN): eski düzene dönüş bağlantısı masaüstünde de sayfa sonunda ---------- */
+html[data-v4="1"] #nv4-cikis.nv4-cikis-hep { display:block; margin:24px 0 8px; font-family:var(--f-sayi); font-size:.66rem; letter-spacing:.06em; text-align:center; color:var(--soluk); }
+html[data-v4="1"] #nv4-cikis.nv4-cikis-hep a { color:var(--yazi); }

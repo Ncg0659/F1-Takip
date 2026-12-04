@@ -29,7 +29,7 @@ def ac(p, saat, w=1100, tema="koyu", feed=None, v4=True, sezon27=None):
     ilerle(pg, 4)
     if feed: pg.evaluate("""(o)=>localStorage.setItem('f1-feed-v1-2026-17', JSON.stringify({olaylar:o,gorulen:{},enYeniPost:null,motorSurum:RaceFeed.MOTOR_SURUM}))""", feed)
     pg.evaluate("(t)=>localStorage.setItem('f1-tema',t)", tema)
-    pg.goto(URL + ("?nav=v4" if v4 else "")); ilerle(pg, 14)
+    pg.goto(URL + ("?nav=v4" if v4 else "?nav=v3")); ilerle(pg, 14)
     return pg, errs, c, b
 
 DURUMLAR = [  # ad, saat, feed, beklenen mod, beklenen sıra (görünür bölümler), son yarış görünür mü

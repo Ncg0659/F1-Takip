@@ -5,7 +5,7 @@
 #   S : sprint hafta sonu (SPRINT var) ↔ normal hafta sonu (SPRINT yok)
 #   C : canlı seans: Race Feed doğrulamalı LIVE (kırmızı) ↔ LIVE TAHMİNİ (amber, kırmızı değil); tek dokunuş CANLI; ticker
 #   E : 10 eski ekranın hepsine v4 menüsünden yalnız tıklamayla ulaşılıyor
-import sys, re
+import sys, os, re
 sys.path.insert(0, '.')
 from ya_lib import *
 
@@ -36,22 +36,23 @@ def onizleme(p, saat, w=1100, tema="koyu", feed=None):
     return pg, errs, c, b
 
 with sync_playwright() as p:
-    # ===== V) yayın varsayılanı + açma / kapama =====
-    pg, errs, c, b = yeni(p, NORMAL); ilerle(pg, 8)
-    kontrol("V1 varsayılan: data-v4 yok, v3 menüsü görünür, v4 menüsü yok", pg.evaluate("!document.documentElement.hasAttribute('data-v4')") and vis(pg, "#nav-v3") and not vis(pg, "#nav-v4"))
-    kontrol("V2 varsayılan: v3 5 sekme aynen", pg.evaluate("[...document.querySelectorAll('#nav-v3 button')].map(b=>b.id)") == ["nav-bugun", "nav-haftasonu", "nav-sezon", "nav-analiz", "nav-kesfet"])
-    kontrol("V3 varsayılan: logo tıklanabilir yapılmadı, önizleme etiketi yok", pg.evaluate("!document.querySelector('[data-nv4-logo]') && !document.getElementById('nv4-onizleme')"))
-    pg.goto(URL + "?nav=v4"); ilerle(pg, 10)
-    kontrol("V4 ?nav=v4 → önizleme açık; v3 menüsü gizli, v4 görünür", pg.evaluate("document.documentElement.dataset.v4") == "1" and vis(pg, "#nav-v4") and not vis(pg, "#nav-v3"))
-    pg.goto(URL); ilerle(pg, 8)
-    kontrol("V5 önizleme kalıcı (adres parametresiz yeniden açılışta)", pg.evaluate("document.documentElement.dataset.v4") == "1")
-    tik(pg, "#nv4-onizleme", 8)
-    kontrol("V6 'ÇIK' → yayındaki v3 görünümüne geri dönüş; bayrak silindi", pg.evaluate("!document.documentElement.hasAttribute('data-v4') && localStorage.getItem('f1-nav4')===null") and vis(pg, "#nav-v3"))
-    pg.goto(URL + "?nav=off"); ilerle(pg, 6); pg.goto(URL + "?nav=v4"); ilerle(pg, 8)
-    kontrol("V7 eski geliştirici geri dönüşü (?nav=off) sonrası ?nav=v4 yine açılır", pg.evaluate("document.documentElement.dataset.v4") == "1" and vis(pg, "#nav-v4"))
-    pg.goto(URL + "?nav=off"); ilerle(pg, 6)
-    kontrol("V8 ?nav=off → v4 de kapanır", pg.evaluate("!document.documentElement.hasAttribute('data-v4')"))
-    kontrol("V9 hata yok", not errs, errs[:3]); b.close()
+    # ===== V) 4.0.0 yayın varsayılanı (v4) + eski görünüme (v3) dönüş / yeniden açma =====
+    os.environ["F1_V3_SABITLE"] = "0"        # bu bölüm gerçek varsayılanı ölçer (araclar/v3_sabitle.py devre dışı)
+    pg, errs, c, b = yeni(p, NORMAL); pg.goto(URL); ilerle(pg, 8)
+    kontrol("V1 varsayılan: bayraksız açılışta v4; v4 menüsü görünür, v3 menüsü gizli", pg.evaluate("document.documentElement.dataset.v4") == "1" and vis(pg, "#nav-v4") and not vis(pg, "#nav-v3"))
+    kontrol("V2 varsayılan v4'te ÖNİZLEME çipi yok; sayfa sonunda 'Eski görünümü kullan' var", pg.evaluate("!document.getElementById('nv4-onizleme')") and "Eski görünümü kullan" in pg.inner_text("#nv4-cikis") and vis(pg, "#nv4-cikis a"))
+    kontrol("V3 varsayılan v4: logo ANA SAYFA'ya gider (tıklanabilir)", pg.evaluate("!!document.querySelector('[data-nv4-logo]')"))
+    tik(pg, "#nv4-cikis a", 8)
+    kontrol("V4 'Eski görünümü kullan' → v3 düzeni, seçim cihazda ('f1-nav4'='0'), v3 5 sekme aynen",
+            pg.evaluate("!document.documentElement.hasAttribute('data-v4') && localStorage.getItem('f1-nav4')==='0'") and vis(pg, "#nav-v3")
+            and pg.evaluate("[...document.querySelectorAll('#nav-v3 button')].map(b=>b.id)") == ["nav-bugun", "nav-haftasonu", "nav-sezon", "nav-analiz", "nav-kesfet"])
+    pg.goto(URL); ilerle(pg, 6)
+    kontrol("V5 eski görünüm seçimi kalıcı (adres parametresiz yeniden açılışta v3)", pg.evaluate("!document.documentElement.hasAttribute('data-v4')") and vis(pg, "#nav-v3"))
+    pg.goto(URL + "?nav=v4"); ilerle(pg, 8); v6a = pg.evaluate("document.documentElement.dataset.v4") == "1"; pg.goto(URL); ilerle(pg, 6)
+    kontrol("V6 ?nav=v4 yeni görünümü yeniden açar ve kalıcı", v6a and pg.evaluate("document.documentElement.dataset.v4") == "1" and vis(pg, "#nav-v4"))
+    pg.goto(URL + "?nav=off"); ilerle(pg, 6); v7a = pg.evaluate("!document.documentElement.hasAttribute('data-v4')"); pg.goto(URL + "?nav=v4"); ilerle(pg, 8)
+    kontrol("V7 eski geliştirici geri dönüşü (?nav=off) v4'ü kapatır; sonra ?nav=v4 yine açılır", v7a and pg.evaluate("document.documentElement.dataset.v4") == "1" and vis(pg, "#nav-v4"))
+    kontrol("V8 hata yok", not errs, errs[:3]); b.close()
 
     # ===== N) gezinme: 390/1100 × koyu/açık =====
     gezilen = set()
