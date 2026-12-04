@@ -97,7 +97,6 @@ with sync_playwright() as p:
     kontrol("V1 eski görünüm (v3): polish-v4 etkisiz (gövde kenar boşluğu 16 px, SPRINT etiketi v3 kırmızısında)", not pg.evaluate("document.documentElement.hasAttribute('data-v4')") and pg.evaluate("getComputedStyle(document.body).paddingLeft") == "16px" and pg.evaluate(KIRMIZI_JS, ".bg-sprint") != [])
     kontrol("V2 eski görünümde ÖNİZLEME çipi yok, JS hatası yok", pg.locator("#nv4-onizleme").count() == 0 and not errs, errs[:3])
     b.close()
-    os.environ["F1_V3_SABITLE"] = "1"
     k = subprocess.run([sys.executable, "araclar/surum_esitle.py", "--kontrol"], capture_output=True, text=True)
     kontrol("G3 sürüm + önbellek uyumlu (app-version, ?v=, sw.js VERSION, PRECACHE)", k.returncode == 0, k.stdout[-300:])
 

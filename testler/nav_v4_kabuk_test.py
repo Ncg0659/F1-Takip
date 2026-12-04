@@ -53,7 +53,6 @@ with sync_playwright() as p:
     pg.goto(URL + "?nav=off"); ilerle(pg, 6); v7a = pg.evaluate("!document.documentElement.hasAttribute('data-v4')"); pg.goto(URL + "?nav=v4"); ilerle(pg, 8)
     kontrol("V7 eski geliştirici geri dönüşü (?nav=off) v4'ü kapatır; sonra ?nav=v4 yine açılır", v7a and pg.evaluate("document.documentElement.dataset.v4") == "1" and vis(pg, "#nav-v4"))
     kontrol("V8 hata yok", not errs, errs[:3]); b.close()
-    os.environ["F1_V3_SABITLE"] = "1"
 
     # ===== N) gezinme: 390/1100 × koyu/açık =====
     gezilen = set()
