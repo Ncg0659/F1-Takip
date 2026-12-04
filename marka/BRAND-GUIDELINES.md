@@ -40,8 +40,8 @@ Web kopyaları ve ikonlar elle düzenlenmez: `python3 marka/araclar/ru_web_uret.
 - Site arayüz renkleri (§2) değişmedi. Turuncu logo rengidir; arayüzde **kırmızı = gerçek CANLI/kritik**, **amber = tahmini/gecikmeli** anlamları korunur, turuncu bunların yerine kullanılmaz.
 
 ### 0.4 Sitede kullanım
-- < 1000 px (telefon/tablet): kompakt RU simgesi (22 px yükseklik); alt başlık logonun altında ayrı satır.
-- ≥ 1000 px: tam logo (18 px yükseklik); ≥ 1200 px'te alt başlık aynı satırda ("RACE CONTROL" arayüz yazısı yerine).
+- < 1000 px (telefon/tablet): kompakt RU simgesi (22 px yükseklik). ≥ 1000 px: tam logo (18 px yükseklik).
+- Alt başlık her genişlikte logonun altında ayrı satır (logoya eklenmez).
 - Giriş animasyonunda koyu zemin logosu. Sayfa sonunda bağımsız proje notu (`dil.js` → `bagimsiz`).
 - Logo kuralları (§1.4–1.6) Race Unfolded için de geçerli: oran/renk değişmez, efekt yok, güvenli alan, resmî F1 ilişkisi izlenimi yok. Bağımsız proje notu: **"Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."**
 

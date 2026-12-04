@@ -1,22 +1,16 @@
 /* Race Unfolded — site başlığı marka katmanı (logo + alt başlık + bağımsız proje notu).
    Logo dosyaları marka/race-unfolded/web/ (kaynak SVG'den: zemin çıkarıldı, tuval kırpıldı; çizim aynen).
-   < 1000 px (telefon, tablet): kompakt RU simgesi (eski logo genişliğinde); alt başlık logonun altında ayrı satır.
-   1000–1199 px: tam logo; alt başlık ayrı satır.  ≥ 1200 px: tam logo + alt başlık aynı satırda ("RACE CONTROL" arayüz yazısı yerine).
+   < 1000 px (telefon, tablet): kompakt RU simgesi (eski logo genişliğinde).  ≥ 1000 px: tam logo.
+   Alt başlık her genişlikte logonun altında ayrı satır (üst çubukta sağdaki düğmelerle aynı satıra sığmıyor).
    Tema: koyu → kırık beyaz yazılı logo, açık → lacivert yazılı logo (turuncu aynen). Efekt/gölge yok. */
 .ru-marka { display: inline-flex; align-items: center; line-height: 0; flex: none; }
 .ru-logo, .ru-simge { display: block; width: auto; max-width: none; }
 .ru-logo { height: 18px; display: none; }
 .ru-simge { height: 22px; }
-.ru-alt { display: none; font-size: .74rem; font-weight: 500; letter-spacing: .03em; color: var(--soluk); white-space: nowrap; }
 .ru-alt-satir { margin: -4px 0 10px; font-size: .72rem; font-weight: 500; letter-spacing: .02em; color: var(--soluk); line-height: 1.35; }
 @media (min-width: 1000px) {
   :root[data-tema="koyu"] .ru-logo-k, :root:not([data-tema="koyu"]) .ru-logo-a { display: block; }
   .ru-simge { display: none; }
-}
-@media (min-width: 1200px) {
-  .ru-alt { display: inline; }
-  .ru-alt-satir { display: none; }
-  #rc-bar .rc-ayrac, #rc-bar .rc-alt { display: none; }
 }
 .ru-bagimsiz { margin: 28px 12px 10px; text-align: center; font-size: .72rem; line-height: 1.45; color: var(--soluk); }
 

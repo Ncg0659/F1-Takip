@@ -58,11 +58,12 @@ GORUNEN = """(()=>{const v=s=>{const e=document.querySelector(s);if(!e)return nu
   return {k:v('#rc-bar .ru-logo-k'),a:v('#rc-bar .ru-logo-a'),s:v('#rc-bar .ru-simge'),alt:v('#rc-bar .ru-alt'),satir:v('#ru-alt-satir'),
     altMetin:(document.querySelector('#rc-bar .ru-alt')||{}).textContent,satirMetin:(document.querySelector('#ru-alt-satir')||{}).textContent,
     not:(document.querySelector('#ru-bagimsiz')||{}).textContent,aria:(document.querySelector('#rc-bar .rc-sol')||{getAttribute:()=>null}).getAttribute('aria-label'),
+    ara:(()=>{const a=document.querySelector('#rc-bar .ru-alt'),s=document.querySelector('#rc-bar .rc-sag');if(!a||!s||!a.offsetWidth)return null;const sl=[...s.children].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect().left);return Math.round(Math.min(...sl,s.getBoundingClientRect().left)-a.getBoundingClientRect().right)})(),
     sag:(document.querySelector('#rc-bar .rc-sag')||document.body).getBoundingClientRect().right|0,vw:innerWidth}})()"""
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for w in [320, 390, 768, 1024, 1280]:
+    for w in [320, 390, 768, 1024, 1280, 1440]:
         for tema in ["koyu", "acik"]:
             cx, pg, hata = ac(b, w, tema)
             g = pg.evaluate(GORUNEN)
@@ -71,16 +72,16 @@ with sync_playwright() as p:
             else:
                 dogru, yanlis = (g["k"], g["a"]) if tema == "koyu" else (g["a"], g["k"])
                 ok = dogru and dogru["ok"] and not yanlis and not g["s"] and 16 <= dogru["h"] <= 20
-                ok = ok and ((g["alt"] and g["altMetin"] == TR and not g["satir"]) if w >= 1200 else (g["satir"] and not g["alt"]))
+                ok = ok and g["satir"] and g["satirMetin"] == TR
             kontrol("B %d px %s: doğru logo sürümü yüklendi, alt başlık TR, hata yok" % (w, tema), ok and not hata, (g, hata))
             if w in (390, 1280) and tema == "koyu":
                 kontrol("B %d px: bağımsız proje notu ve ana sayfa erişilebilir adı" % w, g["not"] and "bağımsız bir taraftar projesidir" in g["not"] and g["aria"] == "Race Unfolded — ana sayfa", g)
             cx.close()
     # EN önizleme (yalnız marka metinleri; kalıcı ayar yazılmaz)
-    cx, pg, hata = ac(b, 1280, "koyu", "?dil=en")
+    cx, pg, hata = ac(b, 1440, "koyu", "?dil=en")
     g = pg.evaluate(GORUNEN)
     kontrol("E1 ?dil=en: alt başlık ve not İngilizce, html lang tr kalır, dil ayarı depoya yazılmaz",
-            g["altMetin"] == EN and "independent fan project" in (g["not"] or "") and pg.evaluate("document.documentElement.lang") == "tr"
+            g["satirMetin"] == EN and "independent fan project" in (g["not"] or "") and pg.evaluate("document.documentElement.lang") == "tr"
             and pg.evaluate("Object.keys(localStorage).filter(k=>/dil|lang/i.test(k)).length") == 0 and not hata, (g, hata))
     cx.close()
     cx, pg, hata = ac(b, 390, "koyu", "?dil=en")
