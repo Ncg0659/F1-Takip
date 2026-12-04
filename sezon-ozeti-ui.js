@@ -6,6 +6,8 @@
    • Favori pilot ("f1-favori", Jolpica kimliği) yalnız nötr çerçeveyle vurgulanır. Kırmızı/amber kullanılmaz. */
 (function () {
   "use strict";
+  // gizli önizleme bayrağı: ?ozet=1 açar (cihazda kalıcı), ?ozet=0 kapatır (nav-v4.js yalnız okur)
+  try { var __oz = new URLSearchParams(location.search).get("ozet"); if (__oz === "1") { localStorage.setItem("f1-ozet-onizleme", "1"); } else if (__oz === "0") { localStorage.removeItem("f1-ozet-onizleme"); } } catch (e) {}
   var SEZONLAR = [2026, 2025];                                   // Faz 2: geçmiş sezon seçici
   var S = { sezon: null, veri: {}, yukleniyor: {}, mod: "hizli", tip: "pilot", tur: null, zam: null, kuruldu: false };
   var $ = function (id) { return document.getElementById(id); };

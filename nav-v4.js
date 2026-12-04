@@ -33,9 +33,8 @@
 
   function $(id) { return document.getElementById(id); }
   function v4() { return document.documentElement.getAttribute("data-v4") === "1"; }
-  // v4.1 Sezon Sonu Özeti — gizli önizleme: ?ozet=1 açar (cihazda kalıcı "f1-ozet-onizleme"), ?ozet=0 kapatır. Bayrak yoksa menüde görünmez.
-  try { var __oz = new URLSearchParams(location.search).get("ozet"); if (__oz === "1") { localStorage.setItem("f1-ozet-onizleme", "1"); } else if (__oz === "0") { localStorage.removeItem("f1-ozet-onizleme"); } } catch (e) {}
-  function ozetVar() { try { return localStorage.getItem("f1-ozet-onizleme") === "1"; } catch (e) { return false; } }
+  // v4.1 Sezon Sonu Özeti — gizli önizleme: bayrak sezon-ozeti-ui.js'te yazılır (?ozet=1 / ?ozet=0); burada yalnız okunur. Bayrak yoksa menüde görünmez.
+  function ozetVar() { try { var q = new URLSearchParams(location.search).get("ozet"); if (q === "1") { return true; } if (q === "0") { return false; } return localStorage.getItem("f1-ozet-onizleme") === "1"; } catch (e) { return false; } }
   function git(ad) { if (typeof window.sekmeAc === "function") { window.sekmeAc(ad); } }
   function sprintVar() { var b = $("btn-sprint"); return !!b && !b.hidden; }
   function tahminVar() {                            // TAHMİN: sıradaki yarış hedefi, dolu panel ya da karnede kayıt varsa (analiz-v4.js); yoksa gizli
