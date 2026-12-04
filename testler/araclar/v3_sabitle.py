@@ -1,12 +1,14 @@
 # 4.0.0'dan itibaren v4 varsayılan. Eski v3 çekirdek testleri v3 düzenini (geçici geri dönüş seçeneği) denetlemeye devam eder:
-# calistir.sh her testi bu sarmalayıcıyla çalıştırır. Her yeni tarayıcı bağlamına, sayfa betiklerinden ÖNCE çalışan küçük bir
-# başlangıç betiği eklenir: adreste ?nav= yoksa ve cihazda görünüm seçimi ("f1-nav4") hiç yoksa "0" yazılır = "Eski görünümü
-# kullan"ı seçmiş kullanıcı. ?nav=v4 açan v4 testleri etkilenmez ("1" yazılır). Varsayılanı (v4) ölçen testler bağlam açmadan önce
-# os.environ["F1_V3_SABITLE"] = "0" yapar. nav_v4_* testlerinde sabitleme kapalıdır. Kullanım: python3 araclar/v3_sabitle.py bugun_v3_test.py
+# calistir.sh her testi bu sarmalayıcıyla çalıştırır. Her yeni tarayıcı bağlamına, sayfa betiklerinden ÖNCE çalışan küçük bir başlangıç
+# betiği eklenir: window.__V4_VARSAYILAN değiştirilemez biçimde false yapılır (index.html'deki "var __V4_VARSAYILAN = true;" ataması
+# sessizce etkisiz kalır) → sayfa 3.9.0 davranışıyla açılır: v3, v4 yalnız ?nav=v4 ile. localStorage'a HİÇ yazılmaz (sayfa açılışında
+# depolamaya yazmak, Chromium'da önceki sayfanın son yazmalarıyla yarışıp rastgele test hatalarına yol açıyordu).
+# nav_v4_* testleri (güvenlik ağı hariç) sabitlemesiz çalışır; varsayılanı ölçen bölümler os.environ["F1_V3_SABITLE"] = "0" yapar.
+# Kullanım: python3 araclar/v3_sabitle.py bugun_v3_test.py
 import os, sys, runpy
 from playwright.sync_api import _generated as G
 
-JS = "try{ if(!/[?&]nav=/.test(location.search) && localStorage.getItem('f1-nav4')===null) localStorage.setItem('f1-nav4','0'); }catch(e){}"
+JS = "try{ Object.defineProperty(window, '__V4_VARSAYILAN', { value: false, writable: false, configurable: false }); }catch(e){}"
 
 def _ekle(ctx):
     if os.environ.get("F1_V3_SABITLE", "1") == "1":

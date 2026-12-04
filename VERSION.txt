@@ -9,7 +9,7 @@ Release: v4.0 — yeni görünüm varsayılan (ANA SAYFA · YARIŞ HAFTASI · AN
 - Sürüm 4.0.0: app-version, bütün ?v= etiketleri, sw.js VERSION (F1-TAKIP-v4.0.0-PWA1) ve PRECACHE eşit. Yeni Service Worker eski F1-TAKIP-* önbelleklerini siler.
 - Kullanıcı verisi korunur: tema, favori pilot/takım, kayıtlı tahminler, öğren ayarları, scroll kayıtları (anahtar adları değişmedi; v4_gecis_test).
 - F4 İtalya / F1 Academy "KAYNAK DURUMU: DOĞRULANMADI" uyarıları aynen.
-- Testler: çekirdek paket araclar/v3_sabitle.py sarmalayıcısıyla (v3 testleri eski görünümü seçmiş kullanıcı olarak); nav_v4_kabuk_test ve
+- Testler: çekirdek paket araclar/v3_sabitle.py sarmalayıcısıyla (testte varsayılan anahtar false sabit; v3 testleri v3 düzenini denetler); nav_v4_kabuk_test ve
   nav_v4_final_test 4.0.0 varsayılanını ölçer. Sonraki performans listesi: docs/YAYIN-v4.md.
 
 3.9.0  (v4.0 sürüm adayı; yeni özellik yok, yalnız ?nav=v4 görünümü ve yayın hazırlığı)

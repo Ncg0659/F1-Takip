@@ -114,7 +114,7 @@ python3 testler/araclar/surum_esitle.py --kontrol   # sürüm + Service Worker �
 python3 testler/v4_gecis_test.py origin/main          # eski yayından yeni sürüme PWA geçişi (kullanıcı verisi korunur mu)
 ```
 
-Çekirdek testler `testler/araclar/v3_sabitle.py` sarmalayıcısıyla çalışır: eski v3 testleri "Eski görünümü kullan"ı seçmiş kullanıcı olarak v3'ü denetler; v4 testleri sabitlemesiz çalışır ve görünümü `?nav=v4` / `?nav=v3` ile açıkça ister; varsayılan davranış `nav_v4_guvenlik_test`, `nav_v4_kabuk_test` ve `nav_v4_final_test` içinde ölçülür.
+Çekirdek testler `testler/araclar/v3_sabitle.py` sarmalayıcısıyla çalışır: testte varsayılan anahtar false sabitlenir (localStorage'a yazılmaz), eski v3 testleri v3 düzenini denetler; v4 testleri sabitlemesiz çalışır ve görünümü `?nav=v4` / `?nav=v3` ile açıkça ister; varsayılan davranış `nav_v4_guvenlik_test`, `nav_v4_kabuk_test` ve `nav_v4_final_test` içinde ölçülür.
 
 - Testler gerçek tarayıcıda, sahte saat ve kayıtlı API yanıtlarıyla çalışır. 390 px ve masaüstü, koyu ve açık tema, yatay taşma ve konsol hatası kontrol edilir.
 - `testler/` klasörü sitede yayınlanmaz.

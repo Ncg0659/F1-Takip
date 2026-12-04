@@ -30,7 +30,7 @@ Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LI
 
 ## Testler
 - `bash testler/calistir.sh` → çekirdek regresyon (Playwright + node). Tek dosya: `bash testler/calistir.sh bugun_v3_test`.
-- 4.0.0'dan beri testler `testler/araclar/v3_sabitle.py` sarmalayıcısıyla çalışır: adreste `?nav=` yoksa v3 testleri "eski görünümü seçmiş kullanıcı" olarak v3'ü denetler. v4 testleri (`nav_v4_*`, güvenlik ağı hariç) sabitlemesiz çalışır ve görünümü `?nav=v4` / `?nav=v3` ile açıkça ister; gerçek varsayılanı ölçen bölüm `os.environ["F1_V3_SABITLE"]="0"` yapar.
+- 4.0.0'dan beri testler `testler/araclar/v3_sabitle.py` sarmalayıcısıyla çalışır: testte `__V4_VARSAYILAN` değiştirilemez biçimde false sabitlenir (localStorage'a yazılmaz), v3 testleri v3 düzenini denetler. v4 testleri (`nav_v4_*`, güvenlik ağı hariç) sabitlemesiz çalışır ve görünümü `?nav=v4` / `?nav=v3` ile açıkça ister; gerçek varsayılanı ölçen bölüm `os.environ["F1_V3_SABITLE"]="0"` yapar.
 - Testler siteyi `/home/claude/f1-takip` yolundan açar (script gerekirse bağlantı kurar). Ekran görüntüleri `/tmp/f1-ekran/`.
 - `testler/` ve bu dosya Pages'te yayınlanmaz (`_config.yml` exclude).
 - Native iOS (`f1-ios`) bu repoda değil.
