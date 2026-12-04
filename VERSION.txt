@@ -1,6 +1,13 @@
-F1 TAKİP
-Version: 4.0.0
-Release: v4.0 — yeni görünüm varsayılan (ANA SAYFA · YARIŞ HAFTASI · ANALİZ · KEŞFET); eski v3 görünümü geçici geri dönüş seçeneği
+Race Unfolded (eski adı F1 TAKİP)
+Version: 4.0.1
+Release: 4.0.1 — Race Unfolded marka geçişi (yama); v4 görünüm varsayılan, eski v3 görünümü geçici geri dönüş seçeneği
+
+4.0.1  (yama: Race Unfolded marka geçişinin yayını; yeni özellik yok)
+- Marka: Race Unfolded logosu (başlık, giriş animasyonu), alt başlık "Formula 1 yarış analizleri ve sezon arşivi", favicon / iPhone / PWA ikonları,
+  sayfa ve uygulama adı "Race Unfolded", sayfa sonunda bağımsız proje notu (PR #19). Açık temada logo yazısı lacivert (#0C112D, onaylı).
+- Üst çubuktaki "RACE CONTROL" arayüz yazısı ve ayraç kaldırıldı; logo ile sağdaki düğmeler aynı dikey merkezde.
+- Sürüm 4.0.1: app-version, bütün ?v= etiketleri, sw.js VERSION (F1-TAKIP-v4.0.1-PWA1) ve PRECACHE eşit; yeni Service Worker eski F1-TAKIP-* önbelleklerini siler.
+- Kullanıcı verisi korunur (anahtar adları değişmedi: f1-*). Site adresi, repo adı ve sosyal kullanıcı adları aynı.
 
 4.0.0  (yayın; yeni özellik veya tasarım değişikliği yok)
 - v4 görünümü varsayılan: index.html → __V4_VARSAYILAN = true. Bayrağı olmayan herkes v4 görür; ?nav=v4 ile önizlemeyi açmış olanlar v4'te kalır.

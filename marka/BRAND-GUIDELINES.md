@@ -42,6 +42,7 @@ Web kopyaları ve ikonlar elle düzenlenmez: `python3 marka/araclar/ru_web_uret.
 ### 0.4 Sitede kullanım
 - < 1000 px (telefon/tablet): kompakt RU simgesi (22 px yükseklik). ≥ 1000 px: tam logo (18 px yükseklik).
 - Alt başlık her genişlikte logonun altında ayrı satır (logoya eklenmez).
+- 4.0.1'den beri üst çubukta "RACE CONTROL" yazısı ve ayraç yoktur; sol tarafta yalnız logo durur.
 - Giriş animasyonunda koyu zemin logosu. Sayfa sonunda bağımsız proje notu (`dil.js` → `bagimsiz`).
 - Logo kuralları (§1.4–1.6) Race Unfolded için de geçerli: oran/renk değişmez, efekt yok, güvenli alan, resmî F1 ilişkisi izlenimi yok. Bağımsız proje notu: **"Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."**
 

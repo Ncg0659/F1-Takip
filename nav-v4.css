@@ -62,7 +62,6 @@ html[data-v4="1"] #seg-v4 button[aria-pressed="true"] { color:var(--yazi); backg
   html[data-v4="1"] #seg-v4:not([hidden]) { display:flex; }
   html[data-v4="1"] #seg-v4 button { flex:1 1 0; min-height:36px; }
   html[data-v4="1"] #nv4-onizleme { margin:0 4px; padding:0 6px; font-size:.54rem; letter-spacing:.06em; }
-  html[data-v4="1"] #rc-bar .rc-alt, html[data-v4="1"] #rc-bar .rc-ayrac { display:none; }
 }
 @media (prefers-reduced-motion:reduce) { html[data-v4="1"] #nav-v4 button { transition:none; } }
 @media (max-width:600px) { html[data-v4="1"] .nv4-oz-u { display:none; } }

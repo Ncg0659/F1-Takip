@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: 5 Aralık 2026. Bu belge yalnız **plan ve envanterdir**; çeviri henüz yapılmadı.
+Durum: 5 Aralık 2026. Bu belge yalnız **plan ve envanterdir**; çeviri henüz yapılmadı. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: adres sonuna `?dil=en` (yalnız bu metinler değişir, kalıcı ayar yazılmaz).
 
@@ -41,23 +41,31 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 9. **Terimler:** Pole, Sprint, DNF, Safety Car, DRS gibi terimler EN'de doğal karşılığıyla; TR'deki açıklama metinleri EN'de kısa tanıma dönüşür.
 10. **Sayfa üst bilgisi:** `html lang`, `meta description`, manifest `lang`/`description` dil seçimine göre.
 
-## 4. Önerilen teknik yol
+## 4. Kararlar (kullanıcı, 5 Aralık 2026)
+- **Varsayılan dil Türkçe.** Cihaz dilinden otomatik seçim yok.
+- **Dil tercihi cihazda kalır** (yerel kayıt; mevcut `f1-*` anahtarlarına dokunulmaz, yeni anahtar ör. `ru-dil`).
+- **İngilizce görünümde tarih ve sayı biçimi `en-GB`.**
+- **Yarış saatleri iki dilde de Türkiye saatiyle** ve saat dilimi etiketiyle gösterilir (ör. TR "15:00 TR saati", EN "15:00 Turkey time (GMT+3)"; etiket metni E1'de kesinleşir).
+- **İngilizce yalnız v4 görünümü için** planlanır; eski v3 görünümü Türkçe kalır.
+- **Alan adı, repo adı ve sosyal kullanıcı adları şimdilik aynı.**
+- **Sıra:** 4.0.1 yayınından sonra E1 ortak menü ve arayüz → Yarış Haftası → Analiz → Keşfet ve statik içerik → şablon cümle motorları → son kontrol.
+
+## 5. Önerilen teknik yol
 - `dil.js` sözlüğü ekran ekran genişletilir (anahtar → `tr`/`en`); metin dosyaya gömülmez, `RUDil.t("anahtar", {yer: tutucu})`.
 - Ortak biçimleyiciler: `RUDil.tarih()`, `RUDil.saat()`, `RUDil.sayi()`, `RUDil.buyuk()`; dosyalardaki doğrudan `tr-TR` çağrıları bunlara taşınır.
-- Dil seçimi: üst çubukta TR/EN düğmesi, cihazda kalıcı (`ru-dil`). Mevcut `f1-*` kayıt anahtarları değişmez.
+- Dil seçimi: v4 üst çubukta TR/EN düğmesi, cihazda kalıcı (`ru-dil`). Mevcut `f1-*` kayıt anahtarları değişmez. Saatler her iki dilde `Europe/Istanbul`; EN biçimleyici `en-GB`.
 - Statik içerik dosyaları: `icerik-*.en.js` eşleri (yalnız seçilen dilde yüklenir, ağ maliyeti artmaz).
 - Test: her ekranın TR ve EN ekran görüntüsü; "EN ekranda Türkçe karakter kaldı mı" taraması; mevcut TR testleri değişmeden geçmeli.
 
-## 5. Önerilen aşamalar (her biri ayrı dal, test, PR, onay)
-1. **E1 Altyapı + ortak kabuk:** dil düğmesi, biçimleyiciler, üst çubuk/alt menü/arama/favori/hata ve boş durum metinleri.
-2. **E2 ANA SAYFA + YARIŞ HAFTASI** (canlı ekranlar dahil; yarış hafta sonu dışında test edilir).
+## 6. Aşamalar (her biri ayrı dal, test, PR, onay)
+1. **E1 Altyapı + ortak menü ve arayüz:** dil düğmesi, biçimleyiciler (`en-GB`, Türkiye saati + etiket), üst çubuk/alt menü/arama/favori/hata ve boş durum metinleri.
+2. **E2 YARIŞ HAFTASI** (program, sprint, canlı ekranlar; yarış hafta sonu dışında fikstürle test edilir).
 3. **E3 ANALİZ** (yarış, profiller, pistler, grafikler, tahmin, sezon özeti).
+   ANA SAYFA kartları E1–E3'te kullandıkları bileşenlerle birlikte çevrilir.
 4. **E4 KEŞFET + statik içerik** (sözlük, biyografiler, seriler).
 5. **E5 Şablon cümle motorları** (Ne oldu?, Yarışı Kaçırdıysan, Hikâye, ticker, bağlamsal bilgi).
 6. **E6 Son kontrol:** iPhone'da iki dilde tam tur, PWA adı/açıklaması.
 
-## 6. Senin kararın gereken konular
-- Varsayılan dil: her zaman TR mi, yoksa cihaz dili İngilizce olanlara EN mi?
-- EN'de saat dilimi: Türkiye saati mi, cihaz saati mi?
-- Eski v3 görünümü çevrilsin mi? (Öneri: hayır.)
-- Site adresi/repo adı değişecek mi? (`F1-Takip` → ör. `race-unfolded`; ayrı geçiş planı gerekir, kullanıcı verisi ve PWA ana ekran kısayolları etkilenir.)
+## 7. Açık konular
+- Saat dilimi etiketinin kesin metni (E1'de iki öneriyle gösterilecek).
+- Site adresi/repo adı değişikliği ileride istenirse ayrı geçiş planı (kullanıcı verisi ve PWA kısayolları).
