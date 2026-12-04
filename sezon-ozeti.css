@@ -1,0 +1,50 @@
+/* SEZON SONU ÖZETİ — görünüm v1 (yalnız v4, #sekme-ozet). Kart şeridi ve kategori renkleri kart-v4.css'ten (data-v4k); burada kart kabuğu ve düzen.
+   Kırmızı/amber yok (kırmızı = CANLI/kritik). Gölge, glow yok. Takım rengi yalnız ince vurgu (--oz-renk, analiz-v4.js KIMLIK). */
+html[data-v4="1"] #sekme-ozet .oz-ust { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between; margin:0 0 4px; }
+html[data-v4="1"] #sekme-ozet .oz-kart { background-color:var(--kart); border:1px solid var(--cizgi); border-radius:14px; padding:16px; margin:0 0 12px; position:relative; }
+html[data-v4="1"] #sekme-ozet .oz-ust-et { margin:0 0 4px; font-family:var(--f-sayi); font-size:max(.66rem, 10.5px); font-weight:700; letter-spacing:.12em; color:var(--pl-etiket, var(--soluk)); text-transform:uppercase; }
+html[data-v4="1"] #sekme-ozet .oz-h { margin:0 0 6px; }
+html[data-v4="1"] #sekme-ozet .oz-meta { margin:0; color:var(--soluk); font-size:.9rem; }
+html[data-v4="1"] #sekme-ozet .oz-rozet { display:inline-block; padding:2px 8px; margin-right:6px; border:1px solid var(--cizgi); border-radius:999px; font-family:var(--f-sayi); font-size:max(.66rem, 10.5px); letter-spacing:.1em; color:var(--yazi); }
+html[data-v4="1"] #sekme-ozet .oz-rozet[data-oz-rozet="TAM"] { border-color:#16a34a; color:#15803d; }
+html[data-v4="1"][data-tema="koyu"] #sekme-ozet .oz-rozet[data-oz-rozet="TAM"] { color:#4ade80; }
+html[data-v4="1"] #sekme-ozet .oz-not { margin:8px 0 0; color:var(--soluk); font-size:.88rem; line-height:1.45; }
+html[data-v4="1"] #sekme-ozet .oz-bolum { margin:18px 0 8px; font-size:1rem; letter-spacing:.02em; }
+html[data-v4="1"] #sekme-ozet .oz-g-bas .oz-bolum { margin:0; }
+/* hikâye kartları: telefonda yatay kaydırılan (Wrapped hissi), masaüstünde ızgara */
+html[data-v4="1"] #sekme-ozet .oz-hikaye { list-style:none; margin:0 0 8px; padding:0 0 4px; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(78%, 1fr);
+  gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:thin; }
+html[data-v4="1"] #sekme-ozet .oz-h-kart { scroll-snap-align:start; margin:0; min-height:150px; display:flex; flex-direction:column; }
+html[data-v4="1"] #sekme-ozet .oz-h-kart::after { content:""; position:absolute; left:16px; bottom:12px; width:28px; height:3px; border-radius:2px; background:var(--oz-renk); }
+html[data-v4="1"] #sekme-ozet .oz-sira { position:absolute; right:14px; top:12px; font-family:var(--f-sayi); font-size:.72rem; color:var(--soluk); }
+html[data-v4="1"] #sekme-ozet .oz-k-baslik { margin:2px 0 2px; font-size:1.15rem; font-weight:700; line-height:1.25; }
+html[data-v4="1"] #sekme-ozet .oz-k-deger { margin:0 0 6px; font-family:var(--f-sayi); font-size:1.05rem; color:var(--yazi); }
+html[data-v4="1"] #sekme-ozet .oz-k-alt { margin:0 0 14px; color:var(--soluk); font-size:.86rem; line-height:1.45; }
+html[data-v4="1"] #sekme-ozet .oz-fav { outline:2px solid color-mix(in srgb, var(--yazi) 55%, transparent); outline-offset:-2px; }
+html[data-v4="1"] #sekme-ozet .oz-fav-et { color:var(--yazi); }
+@media (min-width:760px) {
+  html[data-v4="1"] #sekme-ozet .oz-hikaye { grid-auto-flow:row; grid-template-columns:repeat(3, minmax(0, 1fr)); overflow:visible; }
+}
+html[data-v4="1"] #sekme-ozet .oz-btn { min-height:40px; padding:0 14px; border:1px solid var(--cizgi); border-radius:8px; background:transparent; color:var(--yazi);
+  font-family:var(--f-sayi); font-size:max(.7rem, 11px); font-weight:700; letter-spacing:.1em; cursor:pointer; }
+html[data-v4="1"] #sekme-ozet .oz-tumu { margin:0 0 4px; }
+/* hareketli puan grafiği */
+html[data-v4="1"] #sekme-ozet .oz-g-bas { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+html[data-v4="1"] #sekme-ozet .oz-g-bas .an4-seg { margin:0; }
+html[data-v4="1"] #sekme-ozet .oz-g-tur { margin:10px 0 8px; font-family:var(--f-sayi); font-size:.82rem; color:var(--soluk); min-height:1.2em; }
+html[data-v4="1"] #sekme-ozet .oz-yaris { position:relative; overflow:hidden; }
+html[data-v4="1"] #sekme-ozet .oz-bar { position:absolute; left:0; right:0; top:0; height:26px; display:grid; grid-template-columns:minmax(96px, 30%) 1fr auto; align-items:center; gap:8px;
+  transition:transform .6s ease; will-change:transform; border-radius:6px; }
+html[data-v4="1"] #sekme-ozet .oz-bar-ad { font-size:.84rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html[data-v4="1"] #sekme-ozet .oz-bar-dolgu { height:14px; border-radius:3px; background:var(--oz-renk); transition:width .6s ease; justify-self:start; }
+html[data-v4="1"] #sekme-ozet .oz-bar-puan { font-family:var(--f-sayi); font-size:.82rem; min-width:3.2em; text-align:right; }
+html[data-v4="1"] #sekme-ozet .oz-bar.oz-fav { outline:2px solid color-mix(in srgb, var(--yazi) 45%, transparent); outline-offset:1px; }
+html[data-v4="1"] #sekme-ozet .oz-g-kontrol { display:flex; gap:10px; align-items:center; margin:12px 0 6px; }
+html[data-v4="1"] #sekme-ozet .oz-g-kontrol input[type=range] { flex:1; min-width:0; accent-color:var(--v4k-grafik-a); }
+@media (prefers-reduced-motion: reduce) { html[data-v4="1"] #sekme-ozet :is(.oz-bar, .oz-bar-dolgu) { transition:none; } }
+/* derin analiz */
+html[data-v4="1"] #sekme-ozet .oz-lider { list-style:none; margin:0; padding:0; columns:2 220px; column-gap:20px; font-size:.86rem; }
+html[data-v4="1"] #sekme-ozet .oz-lider li { display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px solid var(--cizgi); break-inside:avoid; }
+html[data-v4="1"] #sekme-ozet .oz-lider span { color:var(--soluk); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-v4="1"] #sekme-ozet .oz-atif { margin:14px 0 0; color:var(--soluk); font-size:max(.72rem, 11px); line-height:1.45; }
+html[data-v4="1"] #sekme-ozet .oz-bos { color:var(--soluk); }

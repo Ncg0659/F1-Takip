@@ -1,0 +1,16 @@
+Sezon Sonu Özeti — üçüncü taraf veri bildirimi (F1 Takip)
+
+veri/sezon/*.js dosyaları F1DB veritabanından türetilmiştir.
+Kaynak: F1DB — https://github.com/f1db/f1db (dosya içindeki "f1db" alanı kaynak commit'i, "f1dbTarih" tarihi verir)
+Lisans: Creative Commons Attribution 4.0 International (CC BY 4.0)
+        https://creativecommons.org/licenses/by/4.0/
+
+Yapılan değişiklikler (CC BY 4.0 gereği belirtilir):
+- Yalnız sezon özeti için gereken alanlar alındı: takvim, yarış sonucu (pilot, takım, grid, bitiş, puan), pole, en hızlı tur,
+  sprint sonucu ve her yarıştan sonraki resmî pilot/takım puan durumu. Puanlar değiştirilmedi, yeniden hesaplanmadı.
+- Kapsam bayrakları (grid, pit stop, saniye farkı vb.) ve kapsam rozeti F1DB verisinin ölçülmesiyle eklendi.
+- Pilotlara, uygulamanın canlı veri kaynağıyla eşleşme için yalnız kimlik alanı ("j") eklendi; bu alan veri içermez.
+
+Yeniden üretmek için: testler/araclar/sezon_ozeti_uret.py (depoda, yayında değil).
+
+Formula 1 ve ilgili markalar sahiplerine aittir; bu proje resmî değildir, Formula 1 ile bağlantılı değildir.

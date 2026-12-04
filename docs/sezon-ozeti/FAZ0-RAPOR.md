@@ -1,6 +1,6 @@
 # Sezon Sonu Özeti (v4.1) — FAZ 0: Veri, lisans ve algoritma doğrulaması
 
-Tarih: 4 Aralık 2026 · Durum: **Faz 0 tamam, Faz 1 kullanıcı onayı bekliyor** · Uygulama kodu değişmedi.
+Tarih: 4 Aralık 2026 · Durum: **Faz 0 tamam (PR #17), kararlar alındı (§11); Faz 1 geliştiriliyor** · Bu rapor uygulama kodunu değiştirmedi.
 Ölçüm aracı: `testler/araclar/sezon_kapsam_denetimi.py` (F1DB yerel kopya, 3 sn) · Ham çıktı: `docs/sezon-ozeti/kapsam-f1db.json`.
 F1DB kopyası: commit `39e0fde`, 2 Aralık 2026 (2026'nın 22/23 yarışı; Abu Dhabi henüz koşulmadı).
 
@@ -126,6 +126,24 @@ Ek riskler: paylaşılan sürüş (1950–81 arası 23 sezon), yarım puan (2021
 2. Kanal adı riski: brandprotection@f1.com'a soru mu, F1 geçmeyen kullanıcı adı mı, para kazanmayan taraftar hesabı mı?
 3. "Kişisel tahmin karnesi": 2026 için "uygulama modelinin karnesi" etiketi kabul mü; 2027 için kullanıcı tahmini kaydı Faz 4'e alınsın mı?
 4. Sezon Sonu Özeti 2026 için tam açılış: F1DB'nin Abu Dhabi'yi eklemesini beklemek (önerilen) mi?
+
+## 11. Kullanıcı kararları (4 Aralık 2026)
+
+- Instagram kullanıcı adı **@f1_takip** alındı. Hesap adı ve proje kimliği şimdilik değişmiyor.
+- Gelecekte sosyal medyadan gelir hedefleniyor; **ticari yayın ve mevcut logonun kullanım hakları netleşmeden gelir modeli devreye alınmayacak.** Şimdilik izin e-postası gönderilmeyecek.
+- Sosyal medya üretim sistemi **F1DB verisini kaynak göstererek** kullanacak (Jolpica/OpenF1/Wikipedia verisi sosyal içerikte yok).
+- Marka ve logo dosyaları **merkezi ve kolay değiştirilebilir** yönetilecek (tek kaynak `marka/`; Faz 5'te site ve sosyal şablonların okuduğu tek marka tanım dosyası).
+- 2026 için **"uygulama modelinin tahmin karnesi"** etiketi onaylandı; 2027 için **kullanıcıların kendi tahminlerini kaydedeceği sistem** onaylandı (Faz 4).
+- Sezon özeti geliştirmesi başladı; **final 2026 özeti F1DB Abu Dabi sonuçlarını ekleyince** tamamlanacak.
+- Dört ana özellik ve onaylanan ek öneriler aynen sürüyor. 0 TL kuralı sürüyor.
+
+## 12. Faz 1 durumu (gizli önizleme)
+
+- Veri: `veri/sezon/2025.js`, `veri/sezon/2026.js` (F1DB `39e0fde`, 2 Aralık 2026; üretici `testler/araclar/sezon_ozeti_uret.py`; bildirim `NOTICE-sezon-veri.txt`). Betik olarak yüklenir (çevrimdışı + Service Worker önbelleği).
+- Motor: `sezon-ozeti.js` (saf hesap). Arayüz: `sezon-ozeti-ui.js` / `sezon-ozeti.css`. Yer: ANALİZ › SEZON ÖZETİ, yalnız `?ozet=1` ile (kapat `?ozet=0`).
+- İçerik: Sezonun Hikâyesi (9 kart, Hızlı Bakış 3 / Derin Analiz tümü), hareketli puan sıralaması (pilot/takım, oynat, kaydırıcı), şampiyonluk kesinleşme sayacı, liderlik tablosu, kapsam rozeti, F1DB atfı.
+- Doğrulama: 1950–2025 bütün şampiyonlar arşivle aynı; kesinleşme yarışları 2015–2024 bilinen sonuçlarla aynı (ör. 2023 Katar 5 kala, 2022 Japonya 4 kala); 2025/2026 pilot kimlikleri Jolpica ile birebir eşleşiyor. Test: `nav_v4_ozet_test`.
+- Henüz yok (sonraki fazlar): geçmiş sezon seçici (Faz 2), takımlar şampiyonluk sayacı, genişletilmiş istatistikler, kişisel özet, sosyal medya ve video üretimi.
 
 ## Kaynaklar
 
