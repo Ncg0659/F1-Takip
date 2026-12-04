@@ -24,6 +24,12 @@ Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LI
 - Tablo satırı, küçük alt kutu, sözlük terimi gibi tekrarlanan küçük öğelere uygulanmaz.
 - Yeni özellik kartı: kök öğeye `data-v4k="<kategori>"` eklenir; ayrı kart CSS'i yazılmaz. Grafik, video, motion ve sosyal medya işleri aynı kart dilini ve renkleri kullanır (bkz. `marka/BRAND-GUIDELINES.md`).
 
+## Marka kimliği (kalıcı, zorunlu)
+- Tek marka kaynağı `marka/` klasörü: logo dosyaları (`marka/logo/`), `marka/BRAND-GUIDELINES.md` (logo, renk, tipografi, sosyal medya/video standartları), üretici/karşılaştırma araçları (`marka/araclar/`).
+- Ana logo = sitedeki "F1" rozeti + "TAKİP" (kaynaktan birebir çıkarıldı). "RACE CONTROL" logonun parçası değildir. Logo yeniden çizilmez/yazılmaz/yapay zekâyla üretilmez; her içerikte orijinal dosya kullanılır.
+- Bütün grafik, video, motion, sosyal medya ve site görseli üretimlerinde **`f1-takip-brand-design` skill'i** (`.claude/skills/f1-takip-brand-design/SKILL.md`) kullanılır ve teslim öncesi kontrol listesi uygulanır.
+- Resmî Formula 1 ile ilişki izlenimi verilmez (resmî logo/yazı tipi/takım logosu yok; "bağımsız taraftar projesi" notu). Logo değişikliği yalnız kullanıcı onayıyla.
+
 ## Sürüm ve önbellek
 - Sürüm: `index.html` → `app-version` + tüm `?v=X.Y.Z` etiketleri, `sw.js` → `VERSION = "F1-TAKIP-vX.Y.Z-PWA1"`. Üçü birlikte değişir; yoksa telefon eski dosyayı gösterir.
 - `index.html`'in yüklediği her yerel JS/CSS `sw.js` PRECACHE listesinde olmalı. API/dış kaynak önbelleğe alınmaz.
