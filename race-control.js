@@ -202,19 +202,34 @@
     }
   }
 
+  // E2 (TR/EN): EN görünümde kısa İngilizce başlık + OpenF1 mesajının kendisi (kaynak metin olduğu gibi; çeviri yok)
+  var BASLIK_EN = { RED_FLAG: "RED FLAG", SESSION_STOPPED: "SESSION STOPPED", SESSION_RESUMED: "SESSION RESUMED", START: "SESSION STARTED", RESTART: "RESTART",
+    CHEQUERED: "CHEQUERED FLAG", SAFETY_CAR: "SAFETY CAR", VSC: "VIRTUAL SAFETY CAR", YELLOW_FLAG: "YELLOW FLAG", GREEN_FLAG: "GREEN FLAG", SESSION_STATUS: "SESSION STATUS",
+    INVESTIGATION: "INVESTIGATION", INCIDENT: "INCIDENT", PENALTY: "PENALTY", TRACK_LIMITS: "TRACK LIMITS" };
+  function enMi() { return !!(kok && kok.RUDil && kok.RUDil.dil() === "en"); }
+  function enMetin(e) {
+    var b = BASLIK_EN[e.normalizedType] || "INFO";
+    if (e.normalizedType === "YELLOW_FLAG" && e.subType === "DOUBLE") { b = "DOUBLE YELLOW FLAG"; }
+    if (e.normalizedType === "PENALTY" && e.subType === "WARNING") { b = "WARNING"; }
+    if (e.subType === "FIRST_CAR") { b = "CHEQUERED FLAG"; }
+    var m = String(e.message || "");
+    return { baslik: b, metin: buyuk(m) === b ? "" : m, cevrildi: true };   // mesaj başlıkla aynıysa tekrar yazılmaz
+  }
   function saatMetni(ms, tz) { try { return new Intl.DateTimeFormat("tr-TR", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ms)); } catch (e) { return null; } }
   // UI satırı: { id, saat (TR), yerel, ikon, baslik, metin, ham, siddet, tip }
   function satir(e, ctx) {
-    ctx = ctx || {}; var t = trMetin(e, ctx), tr = saatMetni(e.ms, "Europe/Istanbul"), yerel = ctx.pistTz ? saatMetni(e.ms, ctx.pistTz) : null;
+    ctx = ctx || {}; var t = enMi() ? enMetin(e) : trMetin(e, ctx), tr = saatMetni(e.ms, "Europe/Istanbul"), yerel = ctx.pistTz ? saatMetni(e.ms, ctx.pistTz) : null;
     var ham = t.cevrildi === true ? "" : (t.ham || (t.cevrildi === false ? "" : ""));
     return { id: e.sessionKey + "-" + e.ms + "-" + e._i, saat: tr, yerel: yerel && yerel !== tr ? yerel : null, ikon: IKON[e.normalizedType] || "ℹ️", baslik: t.baslik, metin: t.metin || "", ham: ham, siddet: e.severity, tip: e.normalizedType };
   }
 
   // Hata/bekleme metinleri (iki durumu karıştırma): yayımlanmadı ≠ ulaşılamıyor
   var MESAJ = { yayimlanmadi: "Race Control verisi henüz yayımlanmadı.", hata: "OpenF1 Race Control verisine şu anda ulaşılamıyor." };
+  var MESAJ_EN = { yayimlanmadi: "Race Control data has not been published yet.", hata: "OpenF1 Race Control data can't be reached right now." };
   function durumMesaji(durum) {
-    if (durum === "bos" || durum === "yayimlanmadi" || durum === "oturum-yok" || durum === "yok-meeting") { return MESAJ.yayimlanmadi; }
-    if (durum === "hata" || durum === "kisit") { return MESAJ.hata; }
+    var M = enMi() ? MESAJ_EN : MESAJ;
+    if (durum === "bos" || durum === "yayimlanmadi" || durum === "oturum-yok" || durum === "yok-meeting") { return M.yayimlanmadi; }
+    if (durum === "hata" || durum === "kisit") { return M.hata; }
     return "";
   }
 

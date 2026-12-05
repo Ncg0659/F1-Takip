@@ -8,13 +8,21 @@
   var HS = window.HaftaState;
   var BU = window.BaglamUI;          // baglam-ui.js (bağlamsal bilgi kartları + program override); yoksa eski davranış aynen sürer        // hafta-state.js (saf durum hesabı); yoksa eski davranış aynen sürer
   var ALT_KEY = "f1-hafta-v1-altsekme";
+  // E2 (TR/EN): metinler L(tr, en) ile; seans adları adDil/aciklaDil; tarihler gün parçalarıyla (dil sırasından bağımsız). v3'te hep Türkçe.
+  var RD = window.RUDil, L = RD.L;
+  function sAd(s) { return s.adDil || s.ad; }
+  function sAc(s) { return s.aciklaDil || s.acikla; }
+  function kisaGun(d) { return V.kisaGunYaz(d, ANA, true); }
+  function tzEt() { return "<abbr class='h-tz' title='" + esc(RD.t("saatAciklama")) + "'>" + esc(RD.t("saatBolgesi")) + "</abbr>"; }
+  function hataMetni(x) { return x === "takvim" ? L("Takvim şu an alınamadı.", "The calendar could not be loaded right now.") : x; }
+  function bas(l) { return l.map(function (x) { return "<th>" + x + "</th>"; }).join(""); }
 
   var S = { yarislar: [], tur: null, hafta: null, bekle: null, yukleniyor: false, hata: null, takvimEski: false,
             acik: {}, secSeans: null, secKul: false, feedAcik: false, feedPAcik: false, bkAcik: {}, pSek: "sonuc", qSekme: "grid", aciklaAcik: false, aktifSayfa: null, hazir: null, yukleSayac: 0 };
 
   function secimler() {
     return S.yarislar.map(function (y) {
-      return "<option value='" + esc(y.round) + "'" + (Number(y.round) === S.tur ? " selected" : "") + ">Tur " + esc(y.round) + " · " + esc(y.raceName) + "</option>";
+      return "<option value='" + esc(y.round) + "'" + (Number(y.round) === S.tur ? " selected" : "") + ">" + L("Tur ", "Round ") + esc(y.round) + " · " + esc(y.raceName) + "</option>";
     }).join("");
   }
 
@@ -22,9 +30,9 @@
   function geriSayim(hedef) {
     var dk = Math.max(0, Math.floor((hedef.getTime() - Date.now()) / 60000));
     var g = Math.floor(dk / 1440), sa = Math.floor((dk % 1440) / 60), m = dk % 60;
-    if (g > 0) { return g + " g " + sa + " sa"; }
-    if (sa > 0) { return sa + " sa " + m + " dk"; }
-    return Math.max(m, 1) + " dk";
+    if (g > 0) { return g + L(" g ", "d ") + sa + L(" sa", "h"); }
+    if (sa > 0) { return sa + L(" sa ", "h ") + m + L(" dk", "m"); }
+    return Math.max(m, 1) + L(" dk", " min");
   }
   // ---------- Canlı seans durumu (hafta-state.js): Race Feed deposu → faz → saat tahmini. Sonuç motoruna dokunmaz. ----------
   function feedAnahtari(h, s) {          // 3.3.0: her seansın kendi deposu (tek tanım: RaceFeed.oturumAnahtari)
@@ -62,32 +70,32 @@
   function durumRozeti(d, st) {
     if (st) {
       var chip = st.chip ? " <span class='dr sc'>" + esc(st.chip) + "</span>" : "";
-      if (st.durum === "POSTPONED") { return "<span class='dr bekle' title='Program değişikliği'>ERTELENDİ</span>"; }
-      if (st.durum === "CANCELLED") { return "<span class='dr kirmizi' title='Program değişikliği'>İPTAL</span>"; }
-      if (st.durum === "UPCOMING" && st.yeniSaat) { return "<span class='dr bekle' title='Program değişikliği: yeni saat açıklandı'>YENİ SAAT</span>"; }
-      if (st.durum === "DELAYED") { return "<span class='dr bekle' title='Race Feed (muhabir notları) notlarına göre'>BAŞLANGIÇ GECİKTİ</span>"; }
-      if ((st.durum === "RED_FLAG" || st.durum === "SESSION_STOPPED") && st.restartAciklandi) { return "<span class='dr bekle' title='Race Feed notlarına göre: yarış henüz yeniden başlamadı'>YENİDEN BAŞLAMA AÇIKLANDI</span>" + chip; }
-      if (st.durum === "RED_FLAG") { return "<span class='dr kirmizi' title='Race Feed notlarına göre'>KIRMIZI BAYRAK</span>"; }
-      if (st.durum === "SESSION_STOPPED") { return "<span class='dr sc' title='Race Feed notlarına göre'>SEANS DURDURULDU</span>"; }
-      if (st.durum === "RESUMED") { return "<span class='dr live' title='Race Feed notlarına göre'>YENİDEN BAŞLADI</span>" + chip; }
+      if (st.durum === "POSTPONED") { return "<span class='dr bekle' title='" + L("Program değişikliği", "Schedule change") + "'>" + L("ERTELENDİ", "POSTPONED") + "</span>"; }
+      if (st.durum === "CANCELLED") { return "<span class='dr kirmizi' title='" + L("Program değişikliği", "Schedule change") + "'>" + L("İPTAL", "CANCELLED") + "</span>"; }
+      if (st.durum === "UPCOMING" && st.yeniSaat) { return "<span class='dr bekle' title='" + L("Program değişikliği: yeni saat açıklandı", "Schedule change: new time announced") + "'>" + L("YENİ SAAT", "NEW TIME") + "</span>"; }
+      if (st.durum === "DELAYED") { return "<span class='dr bekle' title='" + L("Race Feed (muhabir notları) notlarına göre", "According to Race Feed (reporters\u2019 notes)") + "'>" + L("BAŞLANGIÇ GECİKTİ", "START DELAYED") + "</span>"; }
+      if ((st.durum === "RED_FLAG" || st.durum === "SESSION_STOPPED") && st.restartAciklandi) { return "<span class='dr bekle' title='" + L("Race Feed notlarına göre: yarış henüz yeniden başlamadı", "According to Race Feed: the session has not restarted yet") + "'>" + L("YENİDEN BAŞLAMA AÇIKLANDI", "RESTART ANNOUNCED") + "</span>" + chip; }
+      if (st.durum === "RED_FLAG") { return "<span class='dr kirmizi' title='" + L("Race Feed notlarına göre", "According to Race Feed") + "'>" + L("KIRMIZI BAYRAK", "RED FLAG") + "</span>"; }
+      if (st.durum === "SESSION_STOPPED") { return "<span class='dr sc' title='" + L("Race Feed notlarına göre", "According to Race Feed") + "'>" + L("SEANS DURDURULDU", "SESSION STOPPED") + "</span>"; }
+      if (st.durum === "RESUMED") { return "<span class='dr live' title='" + L("Race Feed notlarına göre", "According to Race Feed") + "'>" + L("YENİDEN BAŞLADI", "RESUMED") + "</span>" + chip; }
       if (st.durum === "LIVE") {
-        if (st.kaynak === "feed") { return "<span class='dr live' title='Race Feed notlarına göre'>LIVE</span>" + chip; }
-        var faz = st.faz && st.faz.id ? " <span class='dr yakinda' title='Planlı saate göre tahmin; gerçek faz verisi yok'>" + esc(st.faz.id) + " <small class='tahmini'>tahmini</small></span>" : "";
-        return "<span class='dr tahmin' title='Saat/faz hesabına göre tahmini durum. Kesin canlı veri değildir.'>LIVE TAHMİNİ</span>" + faz + chip;
+        if (st.kaynak === "feed") { return "<span class='dr live' title='" + L("Race Feed notlarına göre", "According to Race Feed") + "'>" + "LIVE" + "</span>" + chip; }
+        var faz = st.faz && st.faz.id ? " <span class='dr yakinda' title='" + L("Planlı saate göre tahmin; gerçek faz verisi yok", "Estimated from the schedule; no live phase data") + "'>" + esc(st.faz.id) + " <small class='tahmini'>" + L("tahmini", "est.") + "</small></span>" : "";
+        return "<span class='dr tahmin' title='" + L("Saat/faz hesabına göre tahmini durum. Kesin canlı veri değildir.", "Estimated from the schedule and session phase. Not confirmed live data.") + "'>" + RD.t("canliTahmini") + "</span>" + faz + chip;
       }
     }
     return durumRozetiEski(d);
   }
   function durumRozetiEski(d) {
-    if (d === "canli") { return "<span class='dr tahmin' title='Saat hesabına göre tahmini durum. Kesin canlı veri değildir.'>LIVE TAHMİNİ</span>"; }
-    if (d === "tamamlandi") { return "<span class='dr bitti' title='Sonuç verisi alındı.'>TAMAMLANDI</span>"; }
-    if (d === "sonuc-bekleniyor") { return "<span class='dr bekle'>SONUÇ BEKLENİYOR</span>"; }
-    if (d === "bitti") { return "<span class='dr bitti'>BİTTİ</span>"; }
-    return "<span class='dr yakinda'>YAKLAŞIYOR</span>";
+    if (d === "canli") { return "<span class='dr tahmin' title='" + L("Saat hesabına göre tahmini durum. Kesin canlı veri değildir.", "Estimated from the schedule. Not confirmed live data.") + "'>" + RD.t("canliTahmini") + "</span>"; }
+    if (d === "tamamlandi") { return "<span class='dr bitti' title='" + L("Sonuç verisi alındı.", "Result data received.") + "'>" + L("TAMAMLANDI", "COMPLETED") + "</span>"; }
+    if (d === "sonuc-bekleniyor") { return "<span class='dr bekle'>" + L("SONUÇ BEKLENİYOR", "AWAITING RESULT") + "</span>"; }
+    if (d === "bitti") { return "<span class='dr bitti'>" + L("BİTTİ", "FINISHED") + "</span>"; }
+    return "<span class='dr yakinda'>" + L("YAKLAŞIYOR", "UPCOMING") + "</span>";
   }
   function pistBilgi(seans, hafta) {
     var p = V.pistSaati(seans.baslangic, hafta.pistTz);
-    return p ? "<span class='h-pist' title='Pist yerel saati'>pist " + esc(p) + "</span>" : "";
+    return p ? "<span class='h-pist' title='" + L("Pist yerel saati", "Local track time") + "'>" + L("pist ", "track ") + esc(p) + "</span>" : "";
   }
   function takim(ad) { return U.takimRozeti(ad); }
 
@@ -98,9 +106,9 @@
       return "<tr" + (sprintMi && puanli ? " class='h-puanli'" : "") + "><td>" + U.pozRozet(r.metin || r.sira) + "</td><td>" +
         U.pilotHucresi(r.kod, r.ad) + "</td><td>" + takim(r.takim) + "</td><td class='sayi'>" + (r.grid > 0 ? r.grid : "PIT") + "</td><td>" +
         U.farkRozeti(r.grid, r.sira) + "</td><td class='sayi'>" + esc(r.sure || r.durum) + "</td><td class='puan'>" + r.puan +
-        (r.enHizli && r.enHizli.sira === 1 ? " <span class='h-fl' title='En hızlı tur'>FL</span>" : "") + "</td></tr>";
+        (r.enHizli && r.enHizli.sira === 1 ? " <span class='h-fl' title='" + L("En hızlı tur", "Fastest lap") + "'>FL</span>" : "") + "</td></tr>";
     }).join("");
-    return "<div class='kap'><table><thead><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>Start</th><th>Değişim</th><th>Süre / Durum</th><th>Puan</th></tr></thead><tbody>" +
+    return "<div class='kap'><table><thead><tr>" + bas([L("Sıra", "Pos"), L("Pilot", "Driver"), L("Takım", "Team"), L("Start", "Grid"), L("Değişim", "Change"), L("Süre / Durum", "Time / Status"), L("Puan", "Pts")]) + "</tr></thead><tbody>" +
            satirlar + "</tbody></table></div>";
   }
 
@@ -109,7 +117,7 @@
       return "<tr><td>" + U.pozRozet(r.sira) + "</td><td>" + U.pilotHucresi(r.kod, r.ad) + "</td><td>" + takim(r.takim) + "</td><td class='sayi'>" + esc(r.sure || "-") +
         "</td><td class='sayi'>" + esc(r.fark || "") + "</td><td class='sayi'>" + (r.tur || "-") + "</td></tr>";
     }).join("");
-    return "<div class='kap'><table><thead><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>En iyi süre</th><th>Fark</th><th>Tur</th></tr></thead><tbody>" + satirlar + "</tbody></table></div>";
+    return "<div class='kap'><table><thead><tr>" + bas([L("Sıra", "Pos"), L("Pilot", "Driver"), L("Takım", "Team"), L("En iyi süre", "Best time"), L("Fark", "Gap"), L("Tur", "Laps")]) + "</tr></thead><tbody>" + satirlar + "</tbody></table></div>";
   }
 
   // q: çözümlenmiş sıralama (Qualifying ya da Sprint Sıralaması); onek: "Q" ya da "SQ"
@@ -117,8 +125,9 @@
     var ust = "<div class='h-ozet'><b>" + poleEtiket + ":</b> " + U.pilotHucresi(q.pole.kod, q.pole.ad) + " " + takim(q.pole.takim) +
               " <span class='h-sure'>" + esc(q.pole.sure) + "</span></div>" +
               (q.elemeGuvenilir
-                ? "<div class='h-ozet h-soluk'>" + onek + "1'de " + q.q1Elenen + " pilot elendi (" + q.n + " → " + q.q2Sayisi + "), " + onek + "2'de " + q.q2Elenen + " pilot elendi (" + q.q2Sayisi + " → " + q.q3Sayisi + ").</div>"
-                : "<div class='h-ozet h-soluk'>Eleme bilgisi tahminidir (veri eksik); grid ve süreler yine de gösterilir.</div>");
+                ? "<div class='h-ozet h-soluk'>" + L(onek + "1'de " + q.q1Elenen + " pilot elendi (" + q.n + " → " + q.q2Sayisi + "), " + onek + "2'de " + q.q2Elenen + " pilot elendi (" + q.q2Sayisi + " → " + q.q3Sayisi + ").",
+                                                         q.q1Elenen + " " + RD.cogul(q.q1Elenen, "driver", "drivers") + " knocked out in " + onek + "1 (" + q.n + " → " + q.q2Sayisi + "), " + q.q2Elenen + " in " + onek + "2 (" + q.q2Sayisi + " → " + q.q3Sayisi + ").") + "</div>"
+                : "<div class='h-ozet h-soluk'>" + L("Eleme bilgisi tahminidir (veri eksik); grid ve süreler yine de gösterilir.", "Knockout details are estimated (incomplete data); the grid and lap times are still shown.") + "</div>");
     var sekmeler = [["grid", "Grid"], ["Q3", onek + "3"], ["Q2", onek + "2"], ["Q1", onek + "1"]].map(function (t) {
       return "<button class='h-q" + (S.qSekme === t[0] ? " aktif" : "") + "' data-act='q' data-v='" + t[0] + "'>" + t[1] + "</button>";
     }).join("");
@@ -128,10 +137,10 @@
       govde = liste.map(function (x, i) {
         var c = cezalar[x.kod];
         return "<tr" + (i === 0 ? " class='h-pole'" : "") + "><td>" + U.pozRozet(x.sira) + "</td><td>" + U.pilotHucresi(x.kod, x.ad) + "</td><td>" + takim(x.takim) +
-          "</td><td class='sayi'>" + esc(x.enIyi || "-") + "</td><td>" + (x.elendi ? "<span class='h-elendi'>" + onek + x.elendi.slice(1) + "'de elendi</span>" : "") +
-          (c ? "<span class='h-ceza' title='Start sırası bu sıralamadan farklı (grid cezası ya da pit çıkışı)'>P" + c.siralama + " → start " + (c.start === "PL" ? "pit" : "P" + c.start) + "</span>" : "") + "</td></tr>";
+          "</td><td class='sayi'>" + esc(x.enIyi || "-") + "</td><td>" + (x.elendi ? "<span class='h-elendi'>" + L(onek + x.elendi.slice(1) + "'de elendi", "Out in " + onek + x.elendi.slice(1)) + "</span>" : "") +
+          (c ? "<span class='h-ceza' title='" + L("Start sırası bu sıralamadan farklı (grid cezası ya da pit çıkışı)", "Starting position differs from this session (grid penalty or pit-lane start)") + "'>P" + c.siralama + " → " + L("start ", "starts ") + (c.start === "PL" ? L("pit", "from pit lane") : "P" + c.start) + "</span>" : "") + "</td></tr>";
       }).join("");
-      return ust + "<div class='h-sekme'>" + sekmeler + "</div><div class='kap'><table><thead><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>En iyi tur</th><th></th></tr></thead><tbody>" + govde + "</tbody></table></div>";
+      return ust + "<div class='h-sekme'>" + sekmeler + "</div><div class='kap'><table><thead><tr>" + bas([L("Sıra", "Pos"), L("Pilot", "Driver"), L("Takım", "Team"), L("En iyi tur", "Best lap"), ""]) + "</tr></thead><tbody>" + govde + "</tbody></table></div>";
     }
     var bolum = S.qSekme; // Q1 | Q2 | Q3
     var surelilar = liste.filter(function (x) { return x[bolum]; }).sort(function (a, b) { return a[bolum] < b[bolum] ? -1 : (a[bolum] > b[bolum] ? 1 : 0); });
@@ -139,23 +148,23 @@
     govde = surelilar.map(function (x, i) {
       var cizgi = q.elemeGuvenilir && gecen && i === gecen ? " h-elemecizgi" : "";
       return "<tr class='" + cizgi + (q.elemeGuvenilir && gecen && i >= gecen ? " h-elenen" : "") + "'><td>" + U.pozRozet(i + 1) + "</td><td>" + U.pilotHucresi(x.kod, x.ad) + "</td><td>" + takim(x.takim) +
-        "</td><td class='sayi'>" + esc(x[bolum]) + "</td><td>" + (q.elemeGuvenilir && gecen && i >= gecen ? "<span class='h-elendi'>Elendi</span>" : "") + "</td></tr>";
+        "</td><td class='sayi'>" + esc(x[bolum]) + "</td><td>" + (q.elemeGuvenilir && gecen && i >= gecen ? "<span class='h-elendi'>" + L("Elendi", "Knocked out") + "</span>" : "") + "</td></tr>";
     }).join("");
     return ust + "<div class='h-sekme'>" + sekmeler + "</div>" +
-      (surelilar.length ? "<div class='kap'><table><thead><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>" + onek + bolum.slice(1) + " süresi</th><th></th></tr></thead><tbody>" + govde + "</tbody></table></div>"
-                        : "<p class='h-not'>Bu bölüm için süre verisi yok.</p>");
+      (surelilar.length ? "<div class='kap'><table><thead><tr>" + bas([L("Sıra", "Pos"), L("Pilot", "Driver"), L("Takım", "Team"), L(onek + bolum.slice(1) + " süresi", onek + bolum.slice(1) + " time"), ""]) + "</tr></thead><tbody>" + govde + "</tbody></table></div>"
+                        : "<p class='h-not'>" + L("Bu bölüm için süre verisi yok.", "No lap times for this part.") + "</p>");
   }
 
   // OpenF1 kaynaklı seans (FP, Sprint Sıralaması) için sonuç yokken gösterilecek kısa açıklama
   function openf1BosMetin(h, s, st) {
     var o = h.of[s.sonucKaynagi] || {};
     var eski = V.bekleSuresiDoldu(s);
-    if (o.durum === "yok-meeting" && eski) { return "Bu hafta sonu için OpenF1 verisi bulunamadı."; }
-    if (o.durum === "oturum-yok" && eski) { return "Bu seans OpenF1'de bulunamadı."; }
+    if (o.durum === "yok-meeting" && eski) { return L("Bu hafta sonu için OpenF1 verisi bulunamadı.", "No OpenF1 data was found for this weekend."); }
+    if (o.durum === "oturum-yok" && eski) { return L("Bu seans OpenF1'de bulunamadı.", "This session was not found on OpenF1."); }
     // B) bitti, sonuç henüz yok → bekleme · C) gerçek ağ/5xx/429/JSON hatası → ulaşılamıyor (seans sürerken hiçbiri gösterilmez: durum LIVE/DELAYED… olur)
     if (HS && st && (st.durum === "RESULT_PENDING" || st.legacyBitti)) { var m = HS.sonucMesaji({ durum: "RESULT_PENDING" }, o.durum, eski); if (m) { return m; } }
-    if (o.durum === "hata") { return "OpenF1'e şu anda ulaşılamıyor. Tekrar denenecek."; }
-    return "Sonuç henüz yayımlanmadı.";
+    if (o.durum === "hata") { return L("OpenF1'e şu anda ulaşılamıyor. Tekrar denenecek.", "OpenF1 cannot be reached right now. It will be retried."); }
+    return L("Sonuç henüz yayımlanmadı.", "The result has not been published yet.");
   }
 
   // ---------- Seans kartı ----------
@@ -166,14 +175,15 @@
     var sonuc = kaynak ? h.sonuclar[kaynak] : null;
     var ozet = "", detay = "", fpToplam = 0;
 
-    if (d === "yaklasan" && !programDurdu(st)) { ozet = "<span class='h-geri'>Başlamasına " + geriSayim(se.baslangic) + "</span>"; }
+    if (d === "yaklasan" && !programDurdu(st)) { ozet = "<span class='h-geri'>" + L("Başlamasına ", "Starts in ") + geriSayim(se.baslangic) + "</span>"; }
     if (kaynak && sonuc) {
       if (kaynak === "qualifying") {
         ozet = "Pole: " + U.pilotHucresi(sonuc.pole.kod, sonuc.pole.ad) + " <span class='h-sure'>" + esc(sonuc.pole.sure) + "</span>";
         detay = siralamaKart(h, V.gridCezalari(sonuc, h.sonuclar.race), sonuc, "Q", "Pole");
       } else if (kaynak === "sq") {
         ozet = "SQ pole: " + U.pilotHucresi(sonuc.pole.kod, sonuc.pole.ad) + " <span class='h-sure'>" + esc(sonuc.pole.sure) + "</span>";
-        detay = "<div class='h-ozet h-soluk'>Sprint start sırası bu sonuçtan türetilir. Sprint tamamlandığında Jolpica Sprint sonucundaki gerçek start sırası (grid) esas alınır; fark varsa satırda gösterilir.</div>" +
+        detay = "<div class='h-ozet h-soluk'>" + L("Sprint start sırası bu sonuçtan türetilir. Sprint tamamlandığında Jolpica Sprint sonucundaki gerçek start sırası (grid) esas alınır; fark varsa satırda gösterilir.",
+                  "The Sprint grid is based on this result. Once the Sprint is complete, the actual grid from the Jolpica Sprint result is used; any difference is shown on the row.") + "</div>" +
                 siralamaKart(h, V.gridCezalari(sonuc, h.sonuclar.sprint), sonuc, "SQ", "SQ pole");
       } else if (kaynak.indexOf("fp") === 0) {
         // FP: ilk görünümde P1-P3 (pilot, takım, en iyi tur); "Tüm sonuçları göster (N)" ile tam liste
@@ -185,28 +195,28 @@
       } else {
         var ilk3 = sonuc.liste.slice(0, 3).map(function (r) { return U.pozRozet(r.sira) + " " + esc(r.kod); }).join(" &nbsp; ");
         ozet = ilk3;
-        var pole = h.sonuclar.qualifying && kaynak === "race" ? "<div class='h-ozet'><b>Pole:</b> " + U.pilotHucresi(h.sonuclar.qualifying.pole.kod, h.sonuclar.qualifying.pole.ad) + " <span class='h-soluk'>(sıralama P1)</span></div>" : "";
+        var pole = h.sonuclar.qualifying && kaynak === "race" ? "<div class='h-ozet'><b>Pole:</b> " + U.pilotHucresi(h.sonuclar.qualifying.pole.kod, h.sonuclar.qualifying.pole.ad) + " <span class='h-soluk'>" + L("(sıralama P1)", "(qualifying P1)") + "</span></div>" : "";
         var fl = sonuc.liste.filter(function (r) { return r.enHizli && r.enHizli.sira === 1; })[0];
-        var flSat = fl && kaynak === "race" ? "<div class='h-ozet h-soluk'>En hızlı tur: " + esc(fl.kod) + " " + esc(fl.enHizli.sure) + " (tur " + fl.enHizli.tur + ")</div>" : "";
+        var flSat = fl && kaynak === "race" ? "<div class='h-ozet h-soluk'>" + L("En hızlı tur: ", "Fastest lap: ") + esc(fl.kod) + " " + esc(fl.enHizli.sure) + L(" (tur ", " (lap ") + fl.enHizli.tur + ")</div>" : "";
         detay = pole + flSat + yarisTablosu(sonuc.liste, kaynak === "sprint", genis ? 0 : 10);
       }
     } else if (kaynak === "qualifying" && (d === "sonuc-bekleniyor" || d === "tamamlandi")) {
-      ozet = "<span class='h-soluk'>Pole verisi mevcut değil</span>";
+      ozet = "<span class='h-soluk'>" + L("Pole verisi mevcut değil", "Pole data unavailable") + "</span>";
     } else if (s.saglayici === "openf1" && (d === "sonuc-bekleniyor" || d === "bitti")) {
       ozet = "<span class='h-soluk'>" + openf1BosMetin(h, s, st) + "</span>";
       if (kaynak === "sq" && h.sonuclar.sprint) {
         var sg = h.sonuclar.sprint.liste.slice().sort(function (a, b) { return (a.grid || 99) - (b.grid || 99); }).map(function (r) {
           return "<tr><td>" + U.pozRozet(r.grid > 0 ? r.grid : "PIT") + "</td><td>" + U.pilotHucresi(r.kod, r.ad) + "</td><td>" + takim(r.takim) + "</td></tr>";
         }).join("");
-        detay = "<div class='h-ozet h-soluk'>Sprint start sırası (Jolpica Sprint sonucundaki grid):</div><div class='kap'><table><thead><tr><th>Start</th><th>Pilot</th><th>Takım</th></tr></thead><tbody>" + sg + "</tbody></table></div>";
+        detay = "<div class='h-ozet h-soluk'>" + L("Sprint start sırası (Jolpica Sprint sonucundaki grid):", "Sprint grid (from the Jolpica Sprint result):") + "</div><div class='kap'><table><thead><tr>" + bas([L("Start", "Grid"), L("Pilot", "Driver"), L("Takım", "Team")]) + "</tr></thead><tbody>" + sg + "</tbody></table></div>";
       }
     } else if (d === "canli") {
       var tutulu = st && (st.durum === "DELAYED" || st.durum === "RED_FLAG" || st.durum === "SESSION_STOPPED" || st.durum === "RESUMED");
-      ozet = tutulu && bk.var ? "" : (st && st.ozet ? stOzet(st) : "<span class='h-soluk'>Seans saat hesabına göre sürüyor olmalı.</span>");   // aynı bilgi kartta varsa özet satırı tekrar edilmez
+      ozet = tutulu && bk.var ? "" : (st && st.ozet ? stOzet(st) : "<span class='h-soluk'>" + L("Seans saat hesabına göre sürüyor olmalı.", "Based on the schedule, the session should be under way.") + "</span>");   // aynı bilgi kartta varsa özet satırı tekrar edilmez
     }
     if (d === "sonuc-bekleniyor" && s.saglayici !== "openf1") {
-      ozet = V.bekleSuresiDoldu(s) ? "<span class='h-soluk'>Sonuç henüz yayınlanmadı. “Yenile” ile tekrar deneyebilirsiniz.</span>"
-                                   : "<span class='h-soluk'>Sonuç yayınlanınca burada görünecek (otomatik kontrol edilir).</span>";
+      ozet = V.bekleSuresiDoldu(s) ? "<span class='h-soluk'>" + L("Sonuç henüz yayınlanmadı. “Yenile” ile tekrar deneyebilirsiniz.", "The result has not been published yet. Use “Refresh” to try again.") + "</span>"
+                                   : "<span class='h-soluk'>" + L("Sonuç yayınlanınca burada görünecek (otomatik kontrol edilir).", "The result will appear here once it is published (checked automatically).") + "</span>";
     }
     return { ozet: ozet, detay: detay, fpToplam: fpToplam, sonuc: sonuc, kaynak: kaynak };
   }
@@ -222,14 +232,14 @@
 
     var durdu0 = programDurdu(st);
     var tr = durdu0 ? "—" : V.saatYaz(se.baslangic, ANA);
-    var gun = V.kisaGunYaz(se.baslangic, ANA);
-    var eskiSaat = (durdu0 || (st && st.efektif)) ? "<small class='bk-eskizaman'>planlı <s>" + esc(V.saatYaz(s.baslangic, ANA)) + "</s></small>" : "";
-    var dugme = detay && !genis ? "<button class='h-ac' data-act='ac' data-key='" + esc(key) + "' aria-expanded='" + acik + "'>" + (fpToplam ? (acik ? "Listeyi daralt" : "Tüm sonuçları göster (" + fpToplam + ")") : (acik ? "Detayı gizle" : "Detay")) + "</button>" : "";
+    var gun = kisaGun(se.baslangic);
+    var eskiSaat = (durdu0 || (st && st.efektif)) ? "<small class='bk-eskizaman'>" + L("planlı", "scheduled") + " <s>" + esc(V.saatYaz(s.baslangic, ANA)) + "</s></small>" : "";
+    var dugme = detay && !genis ? "<button class='h-ac' data-act='ac' data-key='" + esc(key) + "' aria-expanded='" + acik + "'>" + (fpToplam ? (acik ? L("Listeyi daralt", "Show fewer") : L("Tüm sonuçları göster (", "Show all results (") + fpToplam + ")") : (acik ? L("Detayı gizle", "Hide details") : L("Detay", "Details"))) + "</button>" : "";
     var kartSinif = st && (st.durum === "DELAYED" || st.durum === "RED_FLAG" || st.durum === "SESSION_STOPPED" || st.durum === "POSTPONED" || st.durum === "CANCELLED") ? "h-durdu" : d;
     return "<div class='h-seans h-" + kartSinif + "'>" +
-      "<div class='h-zaman'><b>" + esc(tr) + "</b><span>" + esc(gun) + "</span>" + (durdu0 ? "" : pistBilgi(se, h)) + eskiSaat + "</div>" +
-      "<div class='h-orta'><div class='h-baslik'><b>" + esc(s.ad) + "</b>" +
-        "<span class='h-info' tabindex='0' title='" + esc(s.acikla) + "'>ⓘ</span>" + durumRozeti(d, st) + "</div>" + bk.html +
+      "<div class='h-zaman'><b>" + esc(tr) + (durdu0 ? "" : " " + tzEt()) + "</b><span>" + esc(gun) + "</span>" + (durdu0 ? "" : pistBilgi(se, h)) + eskiSaat + "</div>" +
+      "<div class='h-orta'><div class='h-baslik'><b>" + esc(sAd(s)) + "</b>" +
+        "<span class='h-info' tabindex='0' title='" + esc(sAc(s)) + "' aria-label='" + esc(sAd(s) + ": " + sAc(s)) + "'>ⓘ</span>" + durumRozeti(d, st) + "</div>" + bk.html +
         ((kaynak === "qualifying" || fpToplam) && acik && detay ? "" : "<div class='h-ozet-satir'>" + ozet + "</div>") +
         (acik && detay ? "<div class='h-detay'>" + detay + "</div>" : "") + dugme + (window.SeansOlaylari ? window.SeansOlaylari.html(h, s, d, st) : "") + (window.TurAnalizi ? window.TurAnalizi.html(h, s, d, st) : "") + (window.Gecisler ? window.Gecisler.html(h, s, d, st) : "") + (window.Pitler ? window.Pitler.html(h, s, d, st) : "") + (window.SeansHava ? window.SeansHava.html(h, s, d, st) : "") + "</div></div>";
   }
@@ -237,14 +247,14 @@
 
   // ---------- UI v3: seçili seans paneli (yalnız sunum; durum/veri/fetch mantığı değişmez) ----------
   var V3 = window.V3;
-  var A7 = [["olay", "OLAYLAR", "SeansOlaylari", "so"], ["tur", "TURLAR", "TurAnalizi", "ta"], ["gecis", "GEÇİŞ", "Gecisler", "gc"], ["pit", "PİT", "Pitler", "pt"], ["hava", "HAVA", "SeansHava", "sh"]];
+  var A7 = [["olay", ["OLAYLAR", "EVENTS"], "SeansOlaylari", "so"], ["tur", ["TURLAR", "LAPS"], "TurAnalizi", "ta"], ["gecis", ["GEÇİŞ", "OVERTAKES"], "Gecisler", "gc"], ["pit", ["PİT", "PIT STOPS"], "Pitler", "pt"], ["hava", ["HAVA", "WEATHER"], "SeansHava", "sh"]];
   function a7Liste(h, s, d, st) {       // yalnız bu seansa uygulanabilir (modülün kendi koşulu) olanlar; modül html'i boşsa sekme yok
     var out = [];
     A7.forEach(function (m) {
       var mod = window[m[2]];
       if (!mod) { return; }
       var x = ""; try { x = mod.html(h, s, d, st); } catch (e) { x = ""; }
-      if (x) { out.push({ k: m[0], ad: m[1], mod: m[2], on: m[3], html: x }); }
+      if (x) { out.push({ k: m[0], ad: L(m[1][0], m[1][1]), mod: m[2], on: m[3], html: x }); }
     });
     return out;
   }
@@ -263,20 +273,20 @@
       });
     }
     var o = modDurum("SeansOlaylari", h, s);
-    if (o && o.veri && o.veri.ozet && o.veri.ozet.kritik > 0) { c.push(V3.cip(o.veri.ozet.kritik, "KRİTİK OLAY")); }
+    if (o && o.veri && o.veri.ozet && o.veri.ozet.kritik > 0) { c.push(V3.cip(o.veri.ozet.kritik, L("KRİTİK OLAY", RD.cogul(o.veri.ozet.kritik, "CRITICAL EVENT", "CRITICAL EVENTS")))); }
     var g = modDurum("Gecisler", h, s);
-    if (g && g.veri && g.veri.ozet && g.veri.ozet.toplam > 0) { c.push(V3.cip(g.veri.ozet.toplam, "GEÇİŞ KAYDI")); }
+    if (g && g.veri && g.veri.ozet && g.veri.ozet.toplam > 0) { c.push(V3.cip(g.veri.ozet.toplam, L("GEÇİŞ KAYDI", RD.cogul(g.veri.ozet.toplam, "OVERTAKE", "OVERTAKES")))); }
     var p = modDurum("Pitler", h, s);
-    if (p && p.veri && p.veri.ozet && p.veri.ozet.toplam > 0) { c.push(V3.cip(p.veri.ozet.toplam, "PİT")); }
+    if (p && p.veri && p.veri.ozet && p.veri.ozet.toplam > 0) { c.push(V3.cip(p.veri.ozet.toplam, L("PİT", RD.cogul(p.veri.ozet.toplam, "PIT STOP", "PIT STOPS")))); }
     var w = modDurum("SeansHava", h, s), wo = w && (w.ozet || (w.veri && w.veri.ozet));
-    if (wo && wo.hava && wo.hava.min != null) { c.push(V3.cip(wo.hava.min === wo.hava.max ? derece(wo.hava.min) : derece(wo.hava.min) + "–" + derece(wo.hava.max), "HAVA")); }
-    if (wo && wo.yagis && wo.yagis.goruldu) { c.push(V3.cip("YAĞIŞ", "KAYDI VAR")); }
+    if (wo && wo.hava && wo.hava.min != null) { c.push(V3.cip(wo.hava.min === wo.hava.max ? derece(wo.hava.min) : derece(wo.hava.min) + "–" + derece(wo.hava.max), L("HAVA", "WEATHER"))); }
+    if (wo && wo.yagis && wo.yagis.goruldu) { c.push(V3.cip(L("YAĞIŞ", "RAIN"), L("KAYDI VAR", "RECORDED"))); }
     return c;
   }
   function durumMetni(h, s, bd, pp) {   // şeridin tek satırı: MEVCUT çıktılardan (geri sayım / durum özeti / bekleme mesajı)
     var d = bd.d, st = bd.st, se = efektifSeans(s, st);
-    if (d === "yaklasan" && !programDurdu(st)) { return "<span class='h-geri'>Başlamasına " + geriSayim(se.baslangic) + "</span>"; }
-    if (d === "canli") { return st && st.ozet ? esc(st.ozet) : "Seans saat hesabına göre sürüyor olmalı."; }
+    if (d === "yaklasan" && !programDurdu(st)) { return "<span class='h-geri'>" + L("Başlamasına ", "Starts in ") + geriSayim(se.baslangic) + "</span>"; }
+    if (d === "canli") { return st && st.ozet ? esc(st.ozet) : L("Seans saat hesabına göre sürüyor olmalı.", "Based on the schedule, the session should be under way."); }
     if (d === "sonuc-bekleniyor" || (!pp.sonuc && pp.ozet && (d === "bitti" || d === "tamamlandi"))) { return pp.ozet.replace(/<[^>]+>/g, ""); }
     return "";
   }
@@ -285,7 +295,7 @@
     var info = bk.html.split("<div class='bk ").slice(1).filter(function (x) { return x.indexOf("bk-info") === 0; });
     var ek = info.some(function (x) { return /class='bk-(ek|eski)'/.test(x) || /class='bk-metin'>[^<]{101,}/.test(x); }), acik = !!S.bkAcik[key];
     return "<div class='v3-bk" + (acik ? " acik" : "") + "'>" + bk.html +
-      (ek ? "<button type='button' class='h-ac v3-mini' data-act='bk' data-key='" + esc(key) + "' aria-expanded='" + acik + "'>" + (acik ? "DARALT" : "DETAY") + "</button>" : "") + "</div>";
+      (ek ? "<button type='button' class='h-ac v3-mini' data-act='bk' data-key='" + esc(key) + "' aria-expanded='" + acik + "'>" + (acik ? L("DARALT", "SHOW LESS") : L("DETAY", "DETAILS")) + "</button>" : "") + "</div>";
   }
   function feedPanel(h, s) {            // Race Feed: MEVCUT depodan salt-okunur; son 5 önemli not + [TÜMÜNÜ GÖSTER]. Yeni fetch/timer yok.
     var ol = feedOlaylari(h, s) || [];
@@ -296,8 +306,9 @@
       // 3.3.0: seans canlıyken (veya kapanış payındayken) muhabir paylaşımı yoksa bunu açıkça söyle; seans dışında boş panel çizilmez
       var oc = null; try { oc = window.FeedCanli ? FeedCanli.pollOturumu() : null; } catch (e) { oc = null; }
       if (oc && oc.raceKey === feedAnahtari(h, s)) {
-        return "<section class='v3-feed' aria-label='Race Feed'><div class='v3-feed-ust'><b>RACE FEED</b><span>0 not</span></div>" +
-          "<p class='h-not' data-feed-bos>Canlı kaynaklarda (" + esc(feedKaynakAdlari()) + ") bu seans için henüz paylaşım yok. Bu, seansta bir şey olmadığı anlamına gelmez.</p></section>";
+        return "<section class='v3-feed' aria-label='Race Feed'><div class='v3-feed-ust'><b>RACE FEED</b><span>" + L("0 not", "0 notes") + "</span></div>" +
+          "<p class='h-not' data-feed-bos>" + L("Canlı kaynaklarda (" + esc(feedKaynakAdlari()) + ") bu seans için henüz paylaşım yok. Bu, seansta bir şey olmadığı anlamına gelmez.",
+                                               "No posts yet for this session from the live sources (" + esc(feedKaynakAdlari()) + "). That does not mean nothing has happened.") + "</p></section>";
       }
       return "";
     }
@@ -308,8 +319,8 @@
       ol.forEach(function (o) { if (gor.length < 5 && gor.indexOf(o) < 0) { gor.push(o); } });
       gor = ol.filter(function (o) { return gor.indexOf(o) >= 0; });
     }
-    var ozet = ol.length + " not" + (yuksek ? " · " + yuksek + " yüksek öncelikli" : "");
-    var dugme = ol.length > 5 || S.feedPAcik ? "<button type='button' class='h-ac v3-mini' data-act='feedp' aria-expanded='" + !!S.feedPAcik + "'>" + (S.feedPAcik ? "DARALT" : "TÜMÜNÜ GÖSTER (" + ol.length + ")") + "</button>" : "";
+    var ozet = ol.length + L(" not", RD.cogul(ol.length, " note", " notes")) + (yuksek ? " · " + yuksek + L(" yüksek öncelikli", " high priority") : "");
+    var dugme = ol.length > 5 || S.feedPAcik ? "<button type='button' class='h-ac v3-mini' data-act='feedp' aria-expanded='" + !!S.feedPAcik + "'>" + (S.feedPAcik ? L("DARALT", "SHOW LESS") : L("TÜMÜNÜ GÖSTER (", "SHOW ALL (") + ol.length + ")") + "</button>" : "";
     return "<section class='v3-feed' aria-label='Race Feed'><div class='v3-feed-ust'><b>RACE FEED</b><span>" + esc(ozet) + "</span>" + dugme + "</div>" +
       "<div class='tl'>" + gor.map(function (o) { return U.olaySatiri(o, olayTakimlari(o)); }).join("") + "</div></section>";
   }
@@ -325,7 +336,7 @@
       top = sn.liste.slice(0, 3).map(function (r) { return "<div class='h-fp3'>" + U.pozRozet(r.metin || r.sira) + " " + U.pilotHucresi(r.kod, r.ad) + " " + takim(r.takim) + " <span class='h-sure'>" + esc(r.sure || r.durum || "") + "</span></div>"; }).join("");
     }
     var tam = pp.detay;
-    var dugme = tam ? "<button type='button' class='h-ac v3-mini' data-act='ac' data-key='" + esc(key) + "' aria-expanded='" + acik + "'>" + (acik ? "DARALT" : "TÜM SONUÇLAR" + (toplam > 3 ? " (" + toplam + ")" : "")) + "</button>" : "";
+    var dugme = tam ? "<button type='button' class='h-ac v3-mini' data-act='ac' data-key='" + esc(key) + "' aria-expanded='" + acik + "'>" + (acik ? L("DARALT", "SHOW LESS") : L("TÜM SONUÇLAR", "ALL RESULTS") + (toplam > 3 ? " (" + toplam + ")" : "")) + "</button>" : "";
     return (acik && tam ? "<div class='h-detay'>" + tam + "</div>" : "<div class='h-ozet-satir'>" + top + "</div>") + dugme;
   }
   function panelSeans(h, s) {
@@ -334,8 +345,8 @@
     var pp = sonucParcalari(h, s, bd, bk, true);
     var et = durumEtiketi(d, st);
     var durdu0 = programDurdu(st);
-    var tr = durdu0 ? "—" : V.saatYaz(se.baslangic, ANA), gun = V.kisaGunYaz(se.baslangic, ANA);
-    var eskiSaat = (durdu0 || (st && st.efektif)) ? "<small class='bk-eskizaman'>planlı <s>" + esc(V.saatYaz(s.baslangic, ANA)) + "</s></small>" : "";
+    var tr = durdu0 ? "—" : V.saatYaz(se.baslangic, ANA), gun = kisaGun(se.baslangic);
+    var eskiSaat = (durdu0 || (st && st.efektif)) ? "<small class='bk-eskizaman'>" + L("planlı", "scheduled") + " <s>" + esc(V.saatYaz(s.baslangic, ANA)) + "</s></small>" : "";
     var kartSinif = st && (st.durum === "DELAYED" || st.durum === "RED_FLAG" || st.durum === "SESSION_STOPPED" || st.durum === "POSTPONED" || st.durum === "CANCELLED") ? "h-durdu" : d;
     var ton = et[1];
     var sekmeler = a7Liste(h, s, d, st), aktif = "sonuc", govde = "";
@@ -347,11 +358,11 @@
       } else { govde = sonucVar ? sonucSekmesi(h, s, pp, key) : ""; }
     }
     else { govde = sekmeler.filter(function (x) { return x.k === aktif; })[0].html; }
-    var tabs = sekmeler.length ? V3.sekmeler([{ k: "sonuc", ad: "SONUÇ" }].concat(sekmeler), aktif, "psek", "Seans ayrıntıları") + "<div class='v3-sek-govde' data-v3-sek='" + esc(aktif) + "'>" + govde + "</div>" : (govde ? "<div class='v3-sek-govde'>" + govde + "</div>" : "");
-    var neden = (d === "yaklasan" || d === "canli") && !durdu0 ? V3.neden(s.acikla) : "";
+    var tabs = sekmeler.length ? V3.sekmeler([{ k: "sonuc", ad: L("SONUÇ", "RESULT") }].concat(sekmeler), aktif, "psek", L("Seans ayrıntıları", "Session details")) + "<div class='v3-sek-govde' data-v3-sek='" + esc(aktif) + "'>" + govde + "</div>" : (govde ? "<div class='v3-sek-govde'>" + govde + "</div>" : "");
+    var neden = (d === "yaklasan" || d === "canli") && !durdu0 ? V3.neden(sAc(s)) : "";
     return "<div class='h-seans h-v3 h-" + kartSinif + " hz-" + ton + "'>" +
-      "<header class='v3-ph'><div class='v3-ph-sol'><div class='h-baslik'><b>" + esc(s.ad) + "</b><span class='h-info' tabindex='0' title='" + esc(s.acikla) + "'>ⓘ</span></div>" +
-        "<div class='h-zaman v3-tarih'><b>" + esc(tr) + "</b><span>" + esc(gun) + "</span>" + (durdu0 ? "" : pistBilgi(se, h)) + eskiSaat + "</div></div>" +
+      "<header class='v3-ph'><div class='v3-ph-sol'><div class='h-baslik'><b>" + esc(sAd(s)) + "</b><span class='h-info' tabindex='0' title='" + esc(sAc(s)) + "' aria-label='" + esc(sAd(s) + ": " + sAc(s)) + "'>ⓘ</span></div>" +
+        "<div class='h-zaman v3-tarih'><b>" + esc(tr) + (durdu0 ? "" : " " + tzEt()) + "</b><span>" + esc(gun) + "</span>" + (durdu0 ? "" : pistBilgi(se, h)) + eskiSaat + "</div></div>" +
         V3.durum(durumRozeti(d, st), durumMetni(h, s, bd, pp), ton) + "</header>" +
       V3.cipSerit(ozetCipleri(h, s, pp)) + bkKapsa(bk, key) + neden + tabs + feedPanel(h, s) + "</div>";
   }
@@ -375,11 +386,11 @@
 
   // ---------- Sayfa gövdeleri ----------
   // ---- UI STYLE PASS v2 (yalnız sunum): hero + seans mini takvim gridi. Durum/veri/fetch mantığı değişmez. ----
-  function buyuk(x) { return String(x == null ? "" : x).toLocaleUpperCase("tr").replace(/SPRİNT/g, "SPRINT"); }   // İngilizce sabit terim: SPRINT
+  function buyuk(x) { return RD.dil() === "en" ? String(x == null ? "" : x).toLocaleUpperCase("en-GB") : String(x == null ? "" : x).toLocaleUpperCase("tr").replace(/SPRİNT/g, "SPRINT"); }   // İngilizce sabit terim: SPRINT
   function tarihAraligi(h) {
     var l = (h.seanslar || []).slice().sort(function (p, q) { return p.baslangic - q.baslangic; });
     if (!l.length) { return ""; }
-    function p(d) { var g = String(V.kisaGunYaz(d, ANA) || "").split(/\s+/); return { g: g[0], a: g[1] }; }
+    function p(d) { var g = V.gunParcalari(d, ANA, true); return { g: g.gun, a: g.ay }; }
     var x = p(l[0].baslangic), y = p(l[l.length - 1].baslangic);
     if (!x.g || !y.g) { return ""; }
     return buyuk(x.a === y.a ? x.g + "–" + y.g + " " + x.a : x.g + " " + x.a + "–" + y.g + " " + y.a);
@@ -387,7 +398,7 @@
   function pistSvg(id) {
     var PS = window.PistSiluetleri;
     if (!PS || !PS.YOL || !PS.YOL[id]) { return ""; }
-    return "<div class='h-hero-sag'><svg class='h-pist-svg' viewBox='0 0 300 200' role='img' aria-label='Pist silueti (dekoratif çizim)' preserveAspectRatio='xMidYMid meet'>" +
+    return "<div class='h-hero-sag'><svg class='h-pist-svg' viewBox='0 0 300 200' role='img' aria-label='" + L("Pist silueti (dekoratif çizim)", "Circuit outline (decorative)") + "' preserveAspectRatio='xMidYMid meet'>" +
            "<path class='h-hat-alt' d='" + PS.YOL[id] + "'/><path class='h-hat' d='" + PS.YOL[id] + "'/></svg></div>";
   }
   function pistGorunen(h) {      // ham anahtar (ör. "marina_bay") yerine insan okunur pist adı; yalnız görüntü
@@ -402,34 +413,34 @@
     var bay = U.bayrak(h.ulke), toplam = S.yarislar && S.yarislar.length ? " / " + S.yarislar.length : "";
     var tarih = tarihAraligi(h), svg = pistSvg(h.pistId);
     return "<div class='kap yk h-ust h-hero'><div class='yk-ust'>" +
-        "<span class='yk-tur'>TUR " + h.tur + toplam + (h.sprintMi ? " <span class='h-sprint-r'>SPRINT</span>" : "") + "</span>" +
-        "<select class='h-sec' data-act='sec' aria-label='Hafta sonu seç'>" + secimler() + "</select>" +
-        "<button class='yenile h-yenile' data-act='yenile'>Yenile</button></div>" +
+        "<span class='yk-tur'>" + L("TUR ", "ROUND ") + h.tur + toplam + (h.sprintMi ? " <span class='h-sprint-r'>SPRINT</span>" : "") + "</span>" +
+        "<select class='h-sec' data-act='sec' aria-label='" + L("Hafta sonu seç", "Choose a race weekend") + "'>" + secimler() + "</select>" +
+        "<button class='yenile h-yenile' data-act='yenile'>" + L("Yenile", "Refresh") + "</button></div>" +
       "<div class='h-hero-g" + (svg ? "" : " h-hero-tek") + "'><div class='h-hero-sol'>" +
         "<div class='yk-yer'>" + bay + "<div><b>" + esc(h.ad) + "</b><span class='alt'>" + esc(pistGorunen(h)) + " · " + esc(sehirG(h.yer)) + ", " + esc(h.ulke) + "</span></div></div>" +
         (tarih ? "<p class='h-hero-meta'>" + esc(tarih) + "</p>" : "") + "</div>" + svg + "</div>" +
-      "<p class='h-not'>Saatler Türkiye saatiyle gösterilir" + (h.pistTz ? "; pist yerel saati küçük yazıyla eklenir." : ".") + "</p>" +
-      (S.hata && S.hata !== "kaynak" ? "<p class='h-uyari'>" + esc(S.hata) + "</p>" : "") +
-      (S.takvimEski ? "<p class='h-uyari h-eski' data-eski-veri>GÜNCEL OLMAYABİLİR · Takvim için son kaydedilen veri gösteriliyor" + (S.takvimT && window.KaynakDurum ? " (son güncelleme " + esc(KaynakDurum.sonGuncelleme(S.takvimT)) + ")" : "") + ".</p>" : "") +
-      (h.hata ? "<p class='h-uyari'>Veri güncellenemedi" + (h.eski ? "; son kaydedilen veri gösteriliyor." : ".") + "</p>" : "") + "</div>";
+      "<p class='h-not'>" + L("Saatler Türkiye saatiyle (TSİ, UTC+3) gösterilir", "Times are shown in Türkiye time (TRT, UTC+3)") + (h.pistTz ? L("; pist yerel saati küçük yazıyla eklenir.", "; local track time appears in small type.") : ".") + "</p>" +
+      (S.hata && S.hata !== "kaynak" ? "<p class='h-uyari'>" + esc(hataMetni(S.hata)) + "</p>" : "") +
+      (S.takvimEski ? "<p class='h-uyari h-eski' data-eski-veri>" + L("GÜNCEL OLMAYABİLİR · Takvim için son kaydedilen veri gösteriliyor", "MAY BE OUT OF DATE · Showing the last saved calendar") + (S.takvimT && window.KaynakDurum ? L(" (son güncelleme ", " (last updated ") + esc(KaynakDurum.sonGuncelleme(S.takvimT)) + ")" : "") + ".</p>" : "") +
+      (h.hata ? "<p class='h-uyari'>" + L("Veri güncellenemedi", "The data could not be updated") + (h.eski ? L("; son kaydedilen veri gösteriliyor.", "; showing the last saved data.") : ".") + "</p>" : "") + "</div>";
   }
 
   // Seans kartındaki kısa durum etiketi: yalnız MEVCUT durum çıktısından (HaftaState/seansDurumu); yeni durum mantığı yok
   function durumEtiketi(d, st) {
     if (st) {
-      if (st.durum === "POSTPONED") { return ["ERTELENDİ", "bekle"]; }
-      if (st.durum === "CANCELLED") { return ["İPTAL", "kirmizi"]; }
-      if (st.durum === "UPCOMING" && st.yeniSaat) { return ["YENİ SAAT", "bekle"]; }
-      if (st.durum === "DELAYED") { return ["GECİKTİ", "bekle"]; }
-      if (st.durum === "RED_FLAG") { return ["KIRMIZI BAYRAK", "kirmizi"]; }
-      if (st.durum === "SESSION_STOPPED") { return ["DURDURULDU", "bekle"]; }
-      if (st.durum === "RESUMED") { return ["YENİDEN BAŞLADI", "live"]; }
-      if (st.durum === "LIVE") { return st.kaynak === "feed" ? ["LIVE", "live"] : ["LIVE TAHMİNİ", "tahmin"]; }   // kırmızı yalnız doğrulanmış canlı
+      if (st.durum === "POSTPONED") { return [L("ERTELENDİ", "POSTPONED"), "bekle"]; }
+      if (st.durum === "CANCELLED") { return [L("İPTAL", "CANCELLED"), "kirmizi"]; }
+      if (st.durum === "UPCOMING" && st.yeniSaat) { return [L("YENİ SAAT", "NEW TIME"), "bekle"]; }
+      if (st.durum === "DELAYED") { return [L("GECİKTİ", "DELAYED"), "bekle"]; }
+      if (st.durum === "RED_FLAG") { return [L("KIRMIZI BAYRAK", "RED FLAG"), "kirmizi"]; }
+      if (st.durum === "SESSION_STOPPED") { return [L("DURDURULDU", "STOPPED"), "bekle"]; }
+      if (st.durum === "RESUMED") { return [L("YENİDEN BAŞLADI", "RESUMED"), "live"]; }
+      if (st.durum === "LIVE") { return st.kaynak === "feed" ? ["LIVE", "live"] : [RD.t("canliTahmini"), "tahmin"]; }   // kırmızı yalnız doğrulanmış canlı
     }
-    if (d === "canli") { return ["LIVE TAHMİNİ", "tahmin"]; }
-    if (d === "tamamlandi") { return ["TAMAMLANDI", "bitti"]; }
-    if (d === "sonuc-bekleniyor") { return ["SONUÇ BEKLENİYOR", "bekle"]; }
-    if (d === "bitti") { return ["BİTTİ", "bitti"]; }
+    if (d === "canli") { return [RD.t("canliTahmini"), "tahmin"]; }
+    if (d === "tamamlandi") { return [L("TAMAMLANDI", "COMPLETED"), "bitti"]; }
+    if (d === "sonuc-bekleniyor") { return [L("SONUÇ BEKLENİYOR", "AWAITING RESULT"), "bekle"]; }
+    if (d === "bitti") { return [L("BİTTİ", "FINISHED"), "bitti"]; }
     return ["", "yaklasan"];
   }
 
@@ -452,33 +463,33 @@
   function cizelge(h, sec) {
     var siradaki = null;     // ilk yaklaşan seans → "SIRADAKİ" vurgusu (mevcut durum çıktısından)
     h.seanslar.forEach(function (s) { if (!siradaki && durumBul(h, s).d === "yaklasan") { siradaki = s.anahtar; } });
-    return "<section class='h-prog' aria-label='Seans programı'><p class='h-prog-bas'>SEANS PROGRAMI</p><div class='h-cizelge' role='group' aria-label='Seans seç'>" + h.seanslar.map(function (s) {
+    return "<section class='h-prog' aria-label='" + L("Seans programı", "Session schedule") + "'><p class='h-prog-bas'>" + L("SEANS PROGRAMI", "SESSION SCHEDULE") + " <span class='h-prog-tz' title='" + esc(RD.t("saatAciklama")) + "'>· " + esc(RD.t("saatBolgesi")) + "</span></p><div class='h-cizelge' role='group' aria-label='" + L("Seans seç", "Choose a session") + "'>" + h.seanslar.map(function (s) {
       var bd = durumBul(h, s), d = bd.d;
       var durdu = bd.st && (bd.st.durum === "DELAYED" || bd.st.durum === "RED_FLAG" || bd.st.durum === "SESSION_STOPPED" || programDurdu(bd.st));
       var et = durumEtiketi(d, bd.st);
       if (durdu) { d = "yaklasan"; }   // gecikme/durdurma/erteleme: canlı vurgusu yok
       var se = efektifSeans(s, bd.st);
-      var saatM = bd.st && bd.st.durum === "POSTPONED" ? "ERT." : (bd.st && bd.st.durum === "CANCELLED" ? "İPT." : V.saatYaz(se.baslangic, ANA));
-      var g = String(V.kisaGunYaz(se.baslangic, ANA) || "").split(/\s+/), gun = g.length === 3 ? g[0] + " " + g[1] + " · " + g[2] : g.join(" ");
+      var saatM = bd.st && bd.st.durum === "POSTPONED" ? L("ERT.", "PPD.") : (bd.st && bd.st.durum === "CANCELLED" ? L("İPT.", "CANC.") : V.saatYaz(se.baslangic, ANA));
+      var gp = V.gunParcalari(se.baslangic, ANA, true), gun = gp.gun ? gp.gun + " " + gp.ay + " · " + gp.hafta : "";
       var secili = sec && sec.anahtar === s.anahtar;
       var onem = s.anahtar === "Race" ? "yaris" : (/Practice/.test(s.anahtar) ? "fp" : "ana");    // hiyerarşi: Yarış > Sıralama/Sprint > Antrenman
-      if (siradaki === s.anahtar && !et[0]) { et = ["SIRADAKİ", "yaklasan"]; }
+      if (siradaki === s.anahtar && !et[0]) { et = [L("SIRADAKİ", "NEXT"), "yaklasan"]; }
       return "<button type='button' class='h-cz h-" + d + " hz-" + et[1] + " h-onem-" + onem + (siradaki === s.anahtar ? " h-siradaki" : "") + (secili ? " h-sec" : "") + "' data-act='seans' data-key='" + esc(s.anahtar) + "' aria-pressed='" + (secili ? "true" : "false") + "'>" +
-        "<span class='h-cz-g'>" + esc(buyuk(gun)) + "</span><b>" + esc(buyuk(s.ad)) + "</b><span class='h-cz-s'>" + esc(saatM) + "</span><i class='h-cz-d'>" + esc(et[0]) + "</i></button>";
+        "<span class='h-cz-g'>" + esc(buyuk(gun)) + "</span><b>" + esc(buyuk(sAd(s))) + "</b><span class='h-cz-s'>" + esc(saatM) + "</span><i class='h-cz-d'>" + esc(et[0]) + "</i></button>";
     }).join("") + "</div></section>";
   }
 
   function aciklamaKarti(h) {
-    var adimlar = h.seanslar.map(function (s) { return "<li><b>" + esc(s.ad) + ":</b> " + esc(s.acikla) + "</li>"; }).join("");
-    return "<details class='h-acikla'" + (S.aciklaAcik ? " open" : "") + " data-act='acikla'><summary>F1 hafta sonu nasıl işliyor?</summary>" +
-      "<p class='h-not'>Bu hafta sonunun gerçek seans sırası:</p><ol>" + adimlar + "</ol></details>";
+    var adimlar = h.seanslar.map(function (s) { return "<li><b>" + esc(sAd(s)) + ":</b> " + esc(sAc(s)) + "</li>"; }).join("");
+    return "<details class='h-acikla'" + (S.aciklaAcik ? " open" : "") + " data-act='acikla'><summary>" + L("F1 hafta sonu nasıl işliyor?", "How does an F1 weekend work?") + "</summary>" +
+      "<p class='h-not'>" + L("Bu hafta sonunun gerçek seans sırası:", "This weekend\u2019s session order:") + "</p><ol>" + adimlar + "</ol></details>";
   }
 
   // Üstteki 5 seans kartı ana program ve ana gezinme; altta YALNIZ seçili seansın detayı (eski gün gün tekrar listesi kaldırıldı)
   function haftaSayfasi(h) {
     var sec = seciliSeans(h);
-    return "<h1>Yarış Haftası</h1>" + ustKart(h) + (BU ? BU.haftaOzeti(h) : "") + cizelge(h, sec) + aciklamaKarti(h) +
-      (sec ? "<section class='h-dp' aria-label='Seçili seans detayı' data-seans='" + esc(sec.anahtar) + "'>" + panelSeans(h, sec) + "</section>" : "");
+    return "<h1>" + L("Yarış Haftası", "Race Weekend") + "</h1>" + ustKart(h) + (BU ? BU.haftaOzeti(h) : "") + cizelge(h, sec) + aciklamaKarti(h) +
+      (sec ? "<section class='h-dp' aria-label='" + L("Seçili seans detayı", "Selected session details") + "' data-seans='" + esc(sec.anahtar) + "'>" + panelSeans(h, sec) + "</section>" : "");
   }
 
   // ---------- Sprint sekmesi: Race Feed notları (Yarış Günü ile AYNI depo; ikinci fetch/poll yok, yalnızca okunur) ----------
@@ -493,7 +504,7 @@
     return cikti.slice(0, 2);
   }
   function sprintFeed(h, sp) {
-    var baslik = "<h2 class='h-gun'>Sprint — Yarış Notları</h2>";
+    var baslik = "<h2 class='h-gun'>" + L("Sprint — Yarış Notları", "Sprint — Race notes") + "</h2>";
     if (!window.RaceFeed || !sp) { return ""; }
     var ol = [];
     try { ol = window.RaceFeed.yukle(h.sezon + "-" + h.tur + "-sprint").olaylar || []; } catch (e) { ol = []; }
@@ -502,7 +513,7 @@
            .sort(function (a, b) { return Date.parse(b.timestamp) - Date.parse(a.timestamp); });
     if (!ol.length) {
       var oncesi = Date.now() < sp.baslangic.getTime() - 60 * 60000;
-      return baslik + "<div class='kap h-feed'><p class='h-not'>" + (oncesi ? "Sprint yaklaşırken ve sürerken Race Feed notları burada görünür." : "Bu Sprint için henüz Race Feed notu yok.") + "</p></div>";
+      return baslik + "<div class='kap h-feed'><p class='h-not'>" + (oncesi ? L("Sprint yaklaşırken ve sürerken Race Feed notları burada görünür.", "Race Feed notes appear here in the run-up to and during the Sprint.") : L("Bu Sprint için henüz Race Feed notu yok.", "No Race Feed notes for this Sprint yet.")) + "</p></div>";
     }
     var gorunen;
     if (S.feedAcik) { gorunen = ol.slice(0, 40); }
@@ -514,17 +525,17 @@
     }
     var liste = gorunen.map(function (o) { return U.olaySatiri(o, olayTakimlari(o)); }).join("");
     var dugme = ol.length > gorunen.length || S.feedAcik
-      ? "<button class='h-ac' data-act='feed' aria-expanded='" + S.feedAcik + "'>" + (S.feedAcik ? "Listeyi daralt" : "Tüm notları göster (" + ol.length + ")") + "</button>" : "";
+      ? "<button class='h-ac' data-act='feed' aria-expanded='" + S.feedAcik + "'>" + (S.feedAcik ? L("Listeyi daralt", "Show fewer") : L("Tüm notları göster (", "Show all notes (") + ol.length + ")") + "</button>" : "";
     return baslik + "<div class='kap h-feed'><div class='tl'>" + liste + "</div>" + dugme +
-           "<p class='h-not'>Kaynak: Race Feed (" + esc(feedKaynakAdlari()) + "). Yarış Günü ile aynı kayıttan gösterilir.</p></div>";
+           "<p class='h-not'>" + L("Kaynak: Race Feed (", "Source: Race Feed (") + esc(feedKaynakAdlari()) + L("). Yarış Günü ile aynı kayıttan gösterilir.", "). Shown from the same record as the Live screen.") + "</p></div>";
   }
 
   function sprintSayfasi(h) {
-    if (!h.sprintMi) { return "<h1>Sprint</h1><p class='h-not'>Seçili hafta sonunda sprint yok.</p>"; }
+    if (!h.sprintMi) { return "<h1>Sprint</h1><p class='h-not'>" + L("Seçili hafta sonunda sprint yok.", "There is no Sprint on the selected weekend.") + "</p>"; }
     var sq = h.seanslar.filter(function (s) { return s.anahtar === "SprintQualifying" || s.anahtar === "SprintShootout"; })[0];
     var sp = h.seanslar.filter(function (s) { return s.anahtar === "Sprint"; })[0];
     return "<h1>Sprint</h1>" + ustKart(h) +
-      "<h2 class='h-gun'>" + esc(sq ? sq.ad : "Sprint Sıralaması") + "</h2>" + (sq ? seansKarti(h, sq, true) : "<p class='h-not'>Bu hafta sonu için takvimde yok.</p>") +
+      "<h2 class='h-gun'>" + esc(sq ? sAd(sq) : L("Sprint Sıralaması", "Sprint Qualifying")) + "</h2>" + (sq ? seansKarti(h, sq, true) : "<p class='h-not'>" + L("Bu hafta sonu için takvimde yok.", "Not on this weekend\u2019s calendar.") + "</p>") +
       "<h2 class='h-gun'>Sprint</h2>" + seansKarti(h, sp, true) + sprintFeed(h, sp);
   }
 
@@ -532,11 +543,12 @@
   function cizHafta() {
     var a = document.getElementById("sekme-hafta"), b = document.getElementById("sekme-sprint");
     if (!a || !b) { return; }
+    RD.langYaz(a); RD.langYaz(b);
     if (!S.hafta) {
-      var msg = S.hata === "kaynak" && window.KaynakDurum ? KaynakDurum.kart() :
-        S.hata ? "<p class='h-uyari'>" + esc(S.hata) + "</p><button class='yenile' data-act='yenile'>Yeniden dene</button>" :
-        (S.takvimYok ? "<p class='h-not'>" + esc(S.takvimYok) + " takvimi henüz yayınlanmadı. Takvim yayınlanınca ilk yarış haftası burada görünür.</p>" : "<p class='h-not'>Yükleniyor...</p>");
-      a.innerHTML = "<h1>Yarış Haftası</h1>" + msg; b.innerHTML = "<h1>Sprint</h1>" + msg;
+      var msg = S.hata === "kaynak" && window.KaynakDurum ? KaynakDurum.kart(null, true) :
+        S.hata ? "<p class='h-uyari'>" + esc(hataMetni(S.hata)) + "</p><button class='yenile' data-act='yenile'>" + L("Yeniden dene", "Try again") + "</button>" :
+        (S.takvimYok ? "<p class='h-not'>" + L(esc(S.takvimYok) + " takvimi henüz yayınlanmadı. Takvim yayınlanınca ilk yarış haftası burada görünür.", "The " + esc(S.takvimYok) + " calendar has not been published yet. The first race weekend will appear here once it is.") + "</p>" : "<p class='h-not'>" + L("Yükleniyor...", "Loading…") + "</p>");
+      a.innerHTML = "<h1>" + L("Yarış Haftası", "Race Weekend") + "</h1>" + msg; b.innerHTML = "<h1>Sprint</h1>" + msg;
       return;
     }
     if (S.aktifSayfa !== "sprint") { a.innerHTML = haftaSayfasi(S.hafta); }
@@ -586,7 +598,7 @@
           S.hafta = V.haftaKur(v, "f1");
           sprintDugmesi();
         }
-      } catch (e) { S.hata = window.KaynakDurum && KaynakDurum.hataMi(e) ? "kaynak" : "Takvim şu an alınamadı."; S.hazir = null; }   // 3.0.10: teknik metin yok
+      } catch (e) { S.hata = window.KaynakDurum && KaynakDurum.hataMi(e) ? "kaynak" : "takvim"; S.hazir = null; }   // 3.0.10: teknik metin yok
     })();
     return S.hazir;
   }
@@ -658,6 +670,11 @@
   });
 
   document.addEventListener("f1-feed-guncel", function () { if (S.hafta && S.aktifSayfa) { cizHafta(); } });
+  // E2: dil değişince açık sayfa (Program/Sprint) yerinde yeniden çizilir; sekme, seçili seans ve açık paneller korunur. Yeni veri isteği yok.
+  document.addEventListener("ru-dil-degisti", function () {
+    RD.langYaz(document.getElementById("sekme-hafta")); RD.langYaz(document.getElementById("sekme-sprint"));
+    if (S.aktifSayfa) { cizHafta(); }
+  });
 
   window.YarisHaftasi = { hazirla: hazirla, ac: ac, durdur: durdur, sonAltSekme: sonAltSekme, sonAltSekmeYaz: sonAltSekmeYaz, _durum: S };
 })();

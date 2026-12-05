@@ -155,7 +155,7 @@ with sync_playwright() as p:
     pg.unroute(re.compile(r"api\.open-meteo\.com")); pg.route(re.compile(r"api\.open-meteo\.com"), om_rota(True))
     pg.goto(URL); ilerle(pg, 10); tik(pg, "#nv4-hafta", 12)
     es = pg.evaluate("(()=>{const k=document.getElementById('hv4-program');return {uy:(k.querySelector('.hv-eski')||{}).textContent||'',et:[...k.querySelectorAll('.hv-vitrin .hv-et')].map(x=>x.textContent),sk:[...k.querySelectorAll('.hv-sk-k')].map(x=>x.textContent),sic:!!k.querySelector('.hv-sic'),olc:!!k.querySelector('.hv-vitrin .hv-et-olcum')}})()")
-    kontrol("R10 servis yok + önbellekte eski tahmin: 'Güncel değil' uyarısı ve alınma zamanı, etiket 'TAHMİN · GÜNCEL DEĞİL', şerit 'ESKİ TAHMİN', ölçüm gibi gösterilmez", "Güncel değil." in es["uy"] and "TR'de alındı" in es["uy"] and es["et"] == ["TAHMİN · GÜNCEL DEĞİL"] and set(es["sk"]) <= {"ESKİ TAHMİN", ""} and es["sic"] and not es["olc"], es)
+    kontrol("R10 servis yok + önbellekte eski tahmin: 'Güncel değil' uyarısı ve alınma zamanı, etiket 'TAHMİN · GÜNCEL DEĞİL', şerit 'ESKİ TAHMİN', ölçüm gibi gösterilmez", "Güncel değil." in es["uy"] and ("TSİ'de alındı" in es["uy"] or "TR'de alındı" in es["uy"]) and es["et"] == ["TAHMİN · GÜNCEL DEĞİL"] and set(es["sk"]) <= {"ESKİ TAHMİN", ""} and es["sic"] and not es["olc"], es)
     tik(pg, "#cx4-canli", 10)
     kontrol("R11 CANLI kompakt kartta da güncel değil uyarısı", "Güncel değil." in pg.inner_text("#hv4-canli"), pg.inner_text("#hv4-canli")[:200])
     kontrol("R12 hata yok", not errs, errs[:3]); b.close()

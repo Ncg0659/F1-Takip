@@ -50,12 +50,30 @@
   }
 
   // ---- ⓘ ----
+  // E2 (TR/EN): düğme etiketi seçili dilde. Sözlük içeriği (açılan kart) Keşfet aşamasında çevrilecek; şimdilik Türkçe.
+  var AD_EN = { "fp": "free practice", "sprint": "the Sprint", "sq": "Sprint Qualifying", "siralama": "qualifying", "q123": "Q1 / Q2 / Q3", "pole": "pole position",
+    "grid": "the grid", "grid-cezasi": "a grid penalty", "pit-cikisi": "a pit-lane start", "parc-ferme": "parc fermé", "formasyon-turu": "the formation lap",
+    "start": "the start", "safety-car": "the Safety Car", "vsc": "the Virtual Safety Car", "kirmizi-bayrak": "a red flag", "tur-farki": "being lapped",
+    "podyum": "the podium", "en-hizli-tur": "the fastest lap", "dnf": "a DNF", "dns-dsq": "DNS / DSQ", "degisim": "position change", "gap": "the gap",
+    "pozisyon-kazanma": "gaining places", "gecis": "an overtake", "ceza-saniyesi": "a time penalty", "pist-limiti": "track limits", "pit-stop": "a pit stop",
+    "stint": "a stint", "undercut": "the undercut", "overcut": "the overcut", "durus-sayisi": "one-stop / two-stop", "lastik-asinmasi": "tyre wear",
+    "yakit-yuku": "fuel load", "lastik-bilesikleri": "Soft / Medium / Hard", "ara-lastik": "the intermediate tyre", "yagmur-lastigi": "the wet tyre",
+    "isinma": "tyre warm-up", "puan-sistemi": "the points system", "sprint-puani": "Sprint points", "takimlar-sampiyonasi": "the Constructors' Championship",
+    "sampiyonluk-matematigi": "title maths", "cekim": "the slipstream", "pist-turu": "a circuit type" };
+  function etiket(k) {
+    var t = terim(k); if (!t) { return ""; }
+    var R = window.RUDil;
+    return R && R.dil() === "en" ? "What is " + (AD_EN[k] || "this term") + "?" : t.ad + " nedir?";
+  }
+  document.addEventListener("ru-dil-degisti", function () {
+    document.querySelectorAll(".a2-i[data-terim]").forEach(function (b) { var e = etiket(b.getAttribute("data-terim")); if (e) { b.setAttribute("aria-label", e); b.title = e; } });
+  });
   function ikonHtml(k) {
     var t = terim(k); if (!t) { return null; }
     var b = document.createElement("button");
     b.type = "button"; b.className = "a2-i" + (gorulenOku().indexOf(k) >= 0 ? " a2-gorulen" : "");
     b.setAttribute("data-terim", k); b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-label", t.ad + " nedir?"); b.title = t.ad + " nedir?";
+    b.setAttribute("aria-label", etiket(k)); b.title = etiket(k);
     return b;
   }
   function ekle(hedef, k) {
@@ -264,5 +282,5 @@
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", baslat); } else { baslat(); }
 
-  window.Ogren = { isle: isle, tara: tara, mod: modOku, modYaz: modYaz, ac: function (k) { yigin = []; goster({ t: "terim", k: k }); }, sozluk: function () { yigin = []; goster({ t: "sozluk" }); }, lastik: function (k) { yigin = []; goster({ t: "lastik", k: k || "" }); }, kapat: kapat };
+  window.Ogren = { etiket: etiket, isle: isle, tara: tara, mod: modOku, modYaz: modYaz, ac: function (k) { yigin = []; goster({ t: "terim", k: k }); }, sozluk: function () { yigin = []; goster({ t: "sozluk" }); }, lastik: function (k) { yigin = []; goster({ t: "lastik", k: k || "" }); }, kapat: kapat };
 })();

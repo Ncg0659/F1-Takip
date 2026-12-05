@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var OH = window.OvertakesHesap, OV = window.OvertakesVeri, ST = {};
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }   // E2 (TR/EN): v3'te hep Türkçe
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function kimlik(h, s) { return h.sezon + "-" + h.tur + "-" + s.anahtar; }
   function durum(id) { return ST[id] || (ST[id] = { acik: false, tumu: false, durum: null, veri: null }); }
@@ -9,29 +11,29 @@
   function tamAd(im, no) { var i = im && im[no]; return i && i.ad ? " " + esc(i.ad) : ""; }
   function saat(ms) { try { return new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ms)); } catch (e) { return ""; } }
   function gecisSatir(e, im) {
-    var zaman = e.lapNumber != null ? "Tur " + e.lapNumber : saat(e.ms);
+    var zaman = e.lapNumber != null ? L("Tur ", "Lap ") + e.lapNumber : saat(e.ms);
     return "<li class='gc-sat'><span class='gc-zaman'>" + esc(zaman) + "</span><span class='gc-metin'><b>" + esc(ad(im, e.overtakingDriverNumber)) + " → " + esc(ad(im, e.overtakenDriverNumber)) + "</b>" +
-      (e.position != null ? " <span>P" + e.position + "'e yükseldi</span>" : "") + "</span></li>";
+      (e.position != null ? " <span>" + L("P" + e.position + "'e yükseldi", "up to P" + e.position) + "</span>" : "") + "</span></li>";
   }
   function govde(id, h, s) {
     var d = durum(id);
-    if (d.durum === "yukleniyor") { return "<p class='gc-not'>Yükleniyor…</p>"; }
-    if (d.durum && d.durum !== "ok") { return "<p class='gc-not'>" + esc(OH.durumMesaji(d.durum)) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='gc-btn' data-gc-act='tekrar' type='button'>Yeniden dene</button>" : ""); }
+    if (d.durum === "yukleniyor") { return "<p class='gc-not'>" + L("Yükleniyor…", "Loading…") + "</p>"; }
+    if (d.durum && d.durum !== "ok") { return "<p class='gc-not'>" + esc(OH.durumMesaji(d.durum)) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='gc-btn' data-gc-act='tekrar' type='button'>" + L("Yeniden dene", "Try again") + "</button>" : ""); }
     if (!d.veri) { return ""; }
     var v = d.veri, im = v.isimler, oz = v.ozet;
     var ilk = oz.enCokGecis.map(function (p, i) {
-      return "<li class='gc-pilot'><span class='gc-no'>" + (i + 1) + "</span><b>" + esc(ad(im, p.driverNumber)) + "</b>" + tamAd(im, p.driverNumber) + " <span class='gc-say'>— " + p.yapilan + " geçiş kaydı" + (p.yapilanGecis ? " · " + p.yapilanGecis + " geçilme kaydı" : "") + "</span></li>";
+      return "<li class='gc-pilot'><span class='gc-no'>" + (i + 1) + "</span><b>" + esc(ad(im, p.driverNumber)) + "</b>" + tamAd(im, p.driverNumber) + " <span class='gc-say'>— " + L(p.yapilan + " geçiş kaydı", p.yapilan + (p.yapilan === 1 ? " overtake" : " overtakes")) + (p.yapilanGecis ? " · " + L(p.yapilanGecis + " geçilme kaydı", "overtaken " + p.yapilanGecis + (p.yapilanGecis === 1 ? " time" : " times")) : "") + "</span></li>";
     }).join("");
     var liste = d.tumu ? d.gecisler : oz.sonGecisler;
-    return "<p class='gc-toplam'>Toplam: <b>" + oz.toplam + "</b> geçiş kaydı</p>" +
-      (ilk ? "<p class='gc-bas'>En çok geçiş kaydı</p><ol class='gc-liste'>" + ilk + "</ol>" : "") +
-      "<p class='gc-bas'>" + (d.tumu ? "Tüm geçişler (kronolojik)" : "Son geçişler") + "</p><ul class='gc-liste'>" + liste.map(function (e) { return gecisSatir(e, im); }).join("") + "</ul>" +
-      (oz.toplam > oz.sonGecisler.length ? "<button class='gc-btn' data-gc-act='tumu' type='button' aria-expanded='" + d.tumu + "'>" + (d.tumu ? "Yalnızca son geçişleri göster" : "Tüm geçişleri göster (" + oz.toplam + ")") + "</button>" : "") +
-      "<p class='gc-not'>OpenF1 kayıtlarına göre; pit ve ceza kaynaklı sıra değişimlerini de içerebilir, eksik olabilir.</p><p class='gc-kaynak'>Kaynak: OpenF1 / Overtakes</p>";
+    return "<p class='gc-toplam'>" + L("Toplam", "Total") + ": <b>" + oz.toplam + "</b> " + L("geçiş kaydı", oz.toplam === 1 ? "overtake" : "overtakes") + "</p>" +
+      (ilk ? "<p class='gc-bas'>" + L("En çok geçiş kaydı", "Most overtakes") + "</p><ol class='gc-liste'>" + ilk + "</ol>" : "") +
+      "<p class='gc-bas'>" + (d.tumu ? L("Tüm geçişler (kronolojik)", "All overtakes (in order)") : L("Son geçişler", "Latest overtakes")) + "</p><ul class='gc-liste'>" + liste.map(function (e) { return gecisSatir(e, im); }).join("") + "</ul>" +
+      (oz.toplam > oz.sonGecisler.length ? "<button class='gc-btn' data-gc-act='tumu' type='button' aria-expanded='" + d.tumu + "'>" + (d.tumu ? L("Yalnızca son geçişleri göster", "Show latest overtakes only") : L("Tüm geçişleri göster (", "Show all overtakes (") + oz.toplam + ")") + "</button>" : "") +
+      "<p class='gc-not'>" + L("OpenF1 kayıtlarına göre; pit ve ceza kaynaklı sıra değişimlerini de içerebilir, eksik olabilir.", "Based on OpenF1 records; may include position changes from pit stops and penalties, and may be incomplete.") + "</p><p class='gc-kaynak'>" + L("Kaynak", "Source") + ": OpenF1 / Overtakes</p>";
   }
   function blok(id, h, s) {
     var d = durum(id);
-    return "<button class='gc-ac' data-gc-act='ac' type='button' aria-expanded='" + d.acik + "'>" + (d.acik ? "Geçişler ▴" : "Geçişler ▾") + "</button>" + (d.acik ? "<div class='gc-govde'>" + govde(id, h, s) + "</div>" : "");
+    return "<button class='gc-ac' data-gc-act='ac' type='button' aria-expanded='" + d.acik + "'>" + L("Geçişler", "Overtakes") + (d.acik ? " ▴" : " ▾") + "</button>" + (d.acik ? "<div class='gc-govde'>" + govde(id, h, s) + "</div>" : "");
   }
   function html(h, s, dd, st) {
     if (!OH || !OV || !OH.SEANSLAR[s.anahtar]) { return ""; }

@@ -15,9 +15,9 @@
   "use strict";
   var ANA = { bugun: "ana", sezon: "ana", hafta: "hafta", sprint: "hafta", gun: "hafta", yaris: "analiz", profil: "analiz", sampiyonlar: "analiz", grafik: "analiz", ozet: "analiz", diger: "kesfet" };
   var CTX = {
-    hafta: [["program", "PROGRAM"], ["sprint", "SPRINT"], ["canli", "CANLI"]],
-    analiz: [["yaris", "YARIŞ"], ["pilotlar", "PİLOTLAR & TAKIMLAR"], ["pistler", "PİSTLER"], ["grafikler", "GRAFİKLER"], ["tahmin", "TAHMİN"], ["ozet", "SEZON ÖZETİ"], ["serilerk", "SERİLER"]],
-    kesfet: [["ogren", "ÖĞREN"], ["seriler", "SERİLER"]]
+    hafta: ["program", "sprint", "canli"],
+    analiz: ["yaris", "pilotlar", "pistler", "grafikler", "tahmin", "ozet", "serilerk"],
+    kesfet: ["ogren", "seriler"]
   };
   var HEDEF = { ozet: "ozet", program: "hafta", sprint: "sprint", canli: "gun", yaris: "yaris", pilotlar: "profil", pistler: "profil", grafikler: "grafik", tahmin: "grafik", seriler: "diger", serilerk: "diger", ogren: "diger" };
   var KISAYOL = { serilerk: 1 };                      // alt menüde başka ana sekmeye giden kısayol (vurgulanmaz)
@@ -27,8 +27,8 @@
     analiz: "<path d='M4 20V10M10 20V4M16 20v-8M22 20H2'/>",
     kesfet: "<circle cx='12' cy='12' r='9'/><path d='M15 9l-2 5-5 1 2-5z'/>"
   };
-  var AD = { ana: "ANA SAYFA", hafta: "YARIŞ HAFTASI", analiz: "ANALİZ", kesfet: "KEŞFET" };
-  var KISA = { ana: "ANA SAYFA", hafta: "YARIŞ HAFTASI", analiz: "ANALİZ", kesfet: "KEŞFET" };
+  var T = window.RUDil.t;
+  var ANA_SEKMELER = ["ana", "hafta", "analiz", "kesfet"];
   var S = { sekme: null, ctx: null, seg: null, canli: null, imza: null, tik: 0, kuruldu: false, haftaSon: "program", istek: null };
 
   function $(id) { return document.getElementById(id); }
@@ -55,15 +55,15 @@
     if (S.kuruldu) { return true; }
     var eski = $("nav-v3"); if (!eski || !eski.parentNode) { return false; }
     var nav = document.createElement("div");
-    nav.id = "nav-v4"; nav.setAttribute("role", "navigation"); nav.setAttribute("aria-label", "Ana menü");
-    nav.innerHTML = ["ana", "hafta", "analiz", "kesfet"].map(function (k) {
-      return "<button type='button' id='nv4-" + k + "' data-nv4='" + k + "' aria-label='" + AD[k] + "'>" +
+    nav.id = "nav-v4"; nav.setAttribute("role", "navigation"); nav.setAttribute("aria-label", T("anaMenu"));
+    nav.innerHTML = ANA_SEKMELER.map(function (k) {
+      return "<button type='button' id='nv4-" + k + "' data-nv4='" + k + "' aria-label='" + T(k) + "'>" +
         "<svg class='nv4-ik' viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>" + IK[k] + "</svg>" +
-        "<span class='nv4-u'>" + AD[k] + "</span><span class='nv4-k'>" + KISA[k] + "</span>" +
+        "<span class='nv4-u'>" + T(k) + "</span><span class='nv4-k'>" + T(k) + "</span>" +
         (k === "hafta" ? "<span class='nv4-durum' id='nv4-durum' hidden></span>" : "") + "</button>";
     }).join("");
-    var ctx = document.createElement("div"); ctx.id = "ctx-v4"; ctx.setAttribute("role", "navigation"); ctx.setAttribute("aria-label", "Alt menü"); ctx.hidden = true;
-    var seg = document.createElement("div"); seg.id = "seg-v4"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Bölüm seçimi"); seg.hidden = true;
+    var ctx = document.createElement("div"); ctx.id = "ctx-v4"; ctx.setAttribute("role", "navigation"); ctx.setAttribute("aria-label", T("altMenu")); ctx.hidden = true;
+    var seg = document.createElement("div"); seg.id = "seg-v4"; seg.setAttribute("role", "group"); seg.setAttribute("aria-label", T("bolumSecimi")); seg.hidden = true;
     eski.parentNode.insertBefore(nav, eski);
     var ectx = $("ctx-v3"); var sonra = ectx && ectx.parentNode === eski.parentNode ? ectx.nextSibling : eski.nextSibling;
     eski.parentNode.insertBefore(ctx, sonra); eski.parentNode.insertBefore(seg, ctx.nextSibling);
@@ -74,12 +74,12 @@
     sol.setAttribute("data-nv4-logo", "1"); sol.setAttribute("role", "button"); sol.setAttribute("tabindex", "0"); sol.setAttribute("aria-label", window.RUDil ? window.RUDil.t("anaSayfa") : "Race Unfolded — ana sayfa");
     var vars = window.__V4_VARSAYILAN === true;   // Aşama 6: v4 varsayılansa "önizleme" dili yok; yalnız sayfa sonunda eski düzene dönüş bağlantısı
     if (!vars) {
-      var cip = document.createElement("a"); cip.id = "nv4-onizleme"; cip.href = "?nav=v3"; cip.className = "nv4-onizleme"; cip.innerHTML = "<span>v4</span><span class='nv4-oz-u'>ÖNİZLEME</span><span>· ÇIK</span>";
-      cip.title = "Yayındaki görünüme dön"; sol.parentNode.insertBefore(cip, sol.nextSibling);
+      var cip = document.createElement("a"); cip.id = "nv4-onizleme"; cip.href = "?nav=v3"; cip.className = "nv4-onizleme";
+      sol.parentNode.insertBefore(cip, sol.nextSibling);
     }
     if (!$("nv4-cikis")) {                         // mobil: üst çubuk dar → çıkış bağlantısı sayfa sonunda
       var alt = document.createElement("p"); alt.id = "nv4-cikis"; alt.className = "nv4-cikis" + (vars ? " nv4-cikis-hep" : "");
-      alt.innerHTML = vars ? "Yeni görünüm (v4) · <a href='?nav=v3'>Eski görünümü kullan</a>" : "v4 önizleme açık · <a href='?nav=v3'>Yayındaki görünüme dön</a>"; document.body.appendChild(alt);
+      document.body.appendChild(alt);
     }
   }
 
@@ -119,21 +119,21 @@
   function yaz() {
     var ana = ANA[S.sekme] || null;
     var liste = (ana && CTX[ana] ? CTX[ana] : []).filter(function (x) {
-      if (x[0] === "sprint") { return sprintVar(); }
-      if (x[0] === "tahmin") { return tahminVar(); }
-      if (x[0] === "ozet") { return ozetVar(); }
+      if (x === "sprint") { return sprintVar(); }
+      if (x === "tahmin") { return tahminVar(); }
+      if (x === "ozet") { return ozetVar(); }
       return true;
     });
     var sl = [];
-    var imza = [ana, S.ctx, S.seg, liste.map(function (x) { return x[0]; }).join(",")].join("|");
+    var imza = [ana, S.ctx, S.seg, liste.join(",")].join("|");
     if (imza === S.imza) { return; }
     S.imza = imza;
     var c = $("ctx-v4"), g = $("seg-v4");
     c.hidden = !liste.length;
     c.innerHTML = liste.map(function (x) {
-      var a = x[0] === S.ctx;
-      if (KISAYOL[x[0]]) { return "<button type='button' id='cx4-" + x[0] + "' data-cx4='" + x[0] + "' class='cx4-kisayol' aria-label='" + x[1] + " — KEŞFET bölümünde aç'>" + x[1] + "<span aria-hidden='true'>↗</span></button>"; }
-      return "<button type='button' id='cx4-" + x[0] + "' data-cx4='" + x[0] + "'" + (a ? " aria-current='page'" : "") + ">" + x[1] + "</button>";
+      var a = x === S.ctx, ad = T(KISAYOL[x] ? "seriler" : x);
+      if (KISAYOL[x]) { return "<button type='button' id='cx4-" + x + "' data-cx4='" + x + "' class='cx4-kisayol' aria-label='" + T("kesfetteAc", { ad: ad }) + "'>" + ad + "<span aria-hidden='true'>↗</span></button>"; }
+      return "<button type='button' id='cx4-" + x + "' data-cx4='" + x + "'" + (a ? " aria-current='page'" : "") + ">" + ad + "</button>";
     }).join("");
     yatayOrtala(c);
     g.hidden = !sl.length;
@@ -170,12 +170,42 @@
     var c = canliOku(); if (c === S.canli) { return; }
     S.canli = c;
     d.hidden = !c; d.className = "nv4-durum" + (c ? " nv4-" + c : "");
-    d.textContent = c === "live" ? "LIVE" : (c === "tahmin" ? "LIVE TAHMİNİ" : "");
-    b.setAttribute("aria-label", AD.hafta + (c === "live" ? " — canlı seans (Race Feed doğruladı); dokun: CANLI" : c === "tahmin" ? " — canlı seans tahmini (saate göre, doğrulanmadı); dokun: CANLI" : ""));
+    d.textContent = c === "live" ? "LIVE" : (c === "tahmin" ? T("canliTahmini") : "");
+    b.setAttribute("aria-label", T("hafta") + (c === "live" ? T("canliDogrulandi") : c === "tahmin" ? T("canliOlasi") : ""));
     b.setAttribute("data-canli", c || "");
   }
 
+  function dilYaz() {
+    if (!v4() || !$("nav-v4")) { return; }
+    $("nav-v4").setAttribute("aria-label", T("anaMenu"));
+    $("ctx-v4").setAttribute("aria-label", T("altMenu"));
+    $("seg-v4").setAttribute("aria-label", T("bolumSecimi"));
+    ANA_SEKMELER.forEach(function (k) {
+      var b = $("nv4-" + k);
+      b.setAttribute("aria-label", T(k));
+      b.querySelector(".nv4-u").textContent = T(k);
+      b.querySelector(".nv4-k").textContent = T(k);
+    });
+    var logo = document.querySelector("#rc-bar .rc-sol[data-nv4-logo]");
+    if (logo) { logo.setAttribute("aria-label", T("anaSayfa")); }
+    var vars = window.__V4_VARSAYILAN === true;
+    var cip = $("nv4-onizleme"), alt = $("nv4-cikis");
+    if (cip) {
+      cip.title = T("yayindakiGorunum");
+      cip.innerHTML = "<span>v4</span><span class='nv4-oz-u'>" + T("onizleme") + "</span><span>· " + T("cik") + "</span>";
+    }
+    if (alt) {
+      alt.innerHTML = T(vars ? "yeniGorunum" : "onizlemeAcik") + " · <a href='?nav=v3'>" +
+        T(vars ? "eskiGorunum" : "yayindakiGorunum") + "</a>";
+    }
+    S.imza = null;
+    S.canli = undefined;
+    yaz();
+    durumYaz();
+  }
+
   // ---------- olaylar ----------
+  document.addEventListener("ru-dil-degisti", dilYaz);
   document.addEventListener("f1-sekme", function (e) { render(e.detail); });
   document.addEventListener("click", function (e) {
     if (!v4()) { return; }
@@ -226,7 +256,7 @@
     if (!kur()) { return; }
     logoKur();
     var a = gorunen(); if (a) { render(a); }
-    durumYaz();
+    dilYaz();
     if (window.MutationObserver) {
       var sb = $("btn-sprint"); if (sb) { new MutationObserver(function () { S.imza = null; yaz(); }).observe(sb, { attributes: true, attributeFilter: ["hidden"] }); }
       var tp = $("tp-analiz"); if (tp) { new MutationObserver(function () { S.imza = null; yaz(); }).observe(tp, { attributes: true, attributeFilter: ["hidden"], childList: true }); }

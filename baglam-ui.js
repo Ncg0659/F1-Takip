@@ -42,7 +42,8 @@
     return bul(function () { return HB.programDurumu(ctx(hafta), seans.anahtar, simdi); }, null);
   }
 
-  function seansAdi(hafta, anahtar) { var s = (hafta.seanslar || []).filter(function (x) { return x.anahtar === anahtar; })[0]; return s ? s.ad : anahtar; }
+  function seansAdi(hafta, anahtar) { var s = (hafta.seanslar || []).filter(function (x) { return x.anahtar === anahtar; })[0]; return s ? (s.adDil || s.ad) : anahtar; }
+  function L(tr, en) { return kok.RUDil && kok.RUDil.L ? kok.RUDil.L(tr, en) : tr; }   // E2 (TR/EN)
   function planliBas(hafta, anahtar) { var s = (hafta.seanslar || []).filter(function (x) { return x.anahtar === anahtar; })[0]; return s ? s.baslangic.getTime() : null; }
 
   function html(kartlar, hafta, opts) {
@@ -75,7 +76,7 @@
     simdi = simdi == null ? Date.now() : simdi;
     var l = bul(function () { return HB.kartlar(ctx(hafta), { tip: "hafta" }, simdi); }, []);
     if (!l.length) { return ""; }
-    return "<div class='bk-hafta' role='status'><div class='bk-hafta-baslik'>Program değişikliği</div>" + html(l, hafta, { kisa: true }) + "</div>";
+    return "<div class='bk-hafta' role='status'><div class='bk-hafta-baslik'>" + L("Program değişikliği", "Schedule change") + "</div>" + html(l, hafta, { kisa: true }) + "</div>";
   }
 
   // Aktif hafta sonu: seansları ±24 saat içinde olan yarış (profil ekranları yalnızca o hafta sonunun bilgisini gösterir)
@@ -99,7 +100,7 @@
     var ekran = tip === "pilot" ? { tip: "pilot", kod: id } : (tip === "takim" ? { tip: "takim", ad: id } : { tip: "pist", id: id });
     var l = bul(function () { return HB.kartlar(ctx(h), ekran, simdi); }, []);
     if (!l.length) { return ""; }
-    return "<section class='bk-profil' aria-label='Bu hafta sonu için güncel bilgi'><h3 class='bk-profil-baslik'>Bu hafta sonu · " + String(h.ad || "").replace(/[<>&]/g, "") + "</h3>" + html(l, h, {}) + "</section>";
+    return "<section class='bk-profil' aria-label='" + L("Bu hafta sonu için güncel bilgi", "Latest information for this weekend") + "'><h3 class='bk-profil-baslik'>" + L("Bu hafta sonu · ", "This weekend · ") + String(h.ad || "").replace(/[<>&]/g, "") + "</h3>" + html(l, h, {}) + "</section>";
   }
 
   kok.BaglamUI = { ctx: ctx, program: program, seansKartlari: seansKartlari, haftaOzeti: haftaOzeti, profil: profil, aktifHafta: aktifHafta };

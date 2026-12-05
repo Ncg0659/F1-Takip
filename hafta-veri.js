@@ -9,10 +9,12 @@
 
   // ---------- Saat biçimleme (Intl; sabit offset yok) ----------
   var onbellekFmt = {};
-  function fmt(tz, secenek, anahtar) {
-    var k = tz + "|" + anahtar;
+  function yerel() { try { return window.RUDil && window.RUDil.locale ? window.RUDil.locale() : "tr-TR"; } catch (e) { return "tr-TR"; } }   // E2: EN görünümde en-GB (v3 hep tr-TR)
+  function fmt(tz, secenek, anahtar, dilli) {
+    var l = dilli ? yerel() : "tr-TR";                      // dilli: yalnız çevrilen ekranlar (E2 Yarış Haftası) ister; diğerleri Türkçe kalır
+    var k = l + "|" + tz + "|" + anahtar;
     if (!onbellekFmt[k]) {
-      try { onbellekFmt[k] = new Intl.DateTimeFormat("tr-TR", Object.assign({ timeZone: tz }, secenek)); }
+      try { onbellekFmt[k] = new Intl.DateTimeFormat(l, Object.assign({ timeZone: tz }, secenek)); }
       catch (e) { onbellekFmt[k] = null; }
     }
     return onbellekFmt[k];
@@ -25,13 +27,21 @@
     var f = fmt(tz, { year: "numeric", month: "2-digit", day: "2-digit" }, "gunkey");
     return f ? f.format(tarih) : "";
   }
-  function gunYaz(tarih, tz) {
-    var f = fmt(tz, { weekday: "long", day: "numeric", month: "long" }, "gun");
+  function gunYaz(tarih, tz, dilli) {
+    var f = fmt(tz, { weekday: "long", day: "numeric", month: "long" }, "gun", dilli);
     return f ? f.format(tarih) : "";
   }
-  function kisaGunYaz(tarih, tz) {
-    var f = fmt(tz, { weekday: "short", day: "numeric", month: "short" }, "kisagun");
+  function kisaGunYaz(tarih, tz, dilli) {
+    var f = fmt(tz, { weekday: "short", day: "numeric", month: "short" }, "kisagun", dilli);
     return f ? f.format(tarih) : "";
+  }
+  // Kısa gün parçaları (dil sırasından bağımsız): { hafta: "Paz"/"Sun", gun: "11", ay: "Eki"/"Oct" }
+  function gunParcalari(tarih, tz, dilli) {
+    var f = fmt(tz, { weekday: "short", day: "numeric", month: "short" }, "kisagun", dilli);
+    if (!f) { return { hafta: "", gun: "", ay: "" }; }
+    var o = { hafta: "", gun: "", ay: "" };
+    f.formatToParts(tarih).forEach(function (x) { if (x.type === "weekday") { o.hafta = x.value; } else if (x.type === "day") { o.gun = x.value; } else if (x.type === "month") { o.ay = x.value; } });
+    return o;
   }
   function tzKisaAd(tarih, tz) {
     var f = fmt(tz, { timeZoneName: "short", hour: "2-digit" }, "tzad");
@@ -49,6 +59,15 @@
   // ---------- Hafta modeli ----------
   function tarihZaman(d, t) { return new Date(d + "T" + (t || "12:00:00Z")); }
 
+  // E2: ad/acikla her zaman Türkçe (çevrilmemiş ekranlar, testler, Race Feed eşleşmesi). adDil/aciklaDil seçili dile göre okunur
+  // (getter, numaralandırılabilir → Object.assign kopyası o anki dili alır); yalnız çevrilen ekranlar (Yarış Haftası) kullanır. v3 ve RUDil yoksa Türkçe.
+  function seansAdlari(seans, tur) {
+    function en() { try { return !!(window.RUDil && window.RUDil.dil() === "en"); } catch (e) { return false; } }
+    seans.ad = tur.ad; seans.acikla = tur.acikla; seans.adEn = tur.adEn || tur.ad;
+    Object.defineProperty(seans, "adDil", { enumerable: true, configurable: true, get: function () { return en() && tur.adEn ? tur.adEn : tur.ad; } });
+    Object.defineProperty(seans, "aciklaDil", { enumerable: true, configurable: true, get: function () { return en() && tur.aciklaEn ? tur.aciklaEn : tur.acikla; } });
+    return seans;
+  }
   // yarisKaydi: Jolpica takvim kaydı. seriKodu: "f1"
   function haftaKur(yarisKaydi, seriKodu) {
     var ayar = SA[seriKodu || "f1"];
@@ -60,13 +79,13 @@
       if (!k || !k.date || !k.time) { return; } // saati olmayan seans gösterilmez
       var tur = ayar.seanslar[anahtar];
       var bas = tarihZaman(k.date, k.time);
-      seanslar.push({ anahtar: anahtar, ad: tur.ad, kisa: tur.kisa, acikla: tur.acikla, sonucKaynagi: tur.sonucKaynagi, saglayici: tur.saglayici || "jolpica",
-                      baslangic: bas, bitis: new Date(bas.getTime() + tur.sureDk * 60000) });
+      seanslar.push(seansAdlari({ anahtar: anahtar, kisa: tur.kisa, sonucKaynagi: tur.sonucKaynagi, saglayici: tur.saglayici || "jolpica",
+                      baslangic: bas, bitis: new Date(bas.getTime() + tur.sureDk * 60000) }, tur));
     });
     var yt = ayar.seanslar.Race;
     var ybas = tarihZaman(yarisKaydi.date, yarisKaydi.time);
-    seanslar.push({ anahtar: "Race", ad: yt.ad, kisa: yt.kisa, acikla: yt.acikla, sonucKaynagi: yt.sonucKaynagi, saglayici: "jolpica",
-                    baslangic: ybas, bitis: new Date(ybas.getTime() + yt.sureDk * 60000) });
+    seanslar.push(seansAdlari({ anahtar: "Race", kisa: yt.kisa, sonucKaynagi: yt.sonucKaynagi, saglayici: "jolpica",
+                    baslangic: ybas, bitis: new Date(ybas.getTime() + yt.sureDk * 60000) }, yt));
     seanslar.sort(function (a, b) { return a.baslangic - b.baslangic; });
     var sprintMi = seanslar.some(function (s) { return s.anahtar === "Sprint"; });
     return {
@@ -280,7 +299,7 @@
     haftaKur: haftaKur, varsayilanTur: varsayilanTur, seansDurumu: seansDurumu, bekleSuresiDoldu: bekleSuresiDoldu,
     siralamaCoz: siralamaCoz, yarisCoz: yarisCoz, gridCezalari: gridCezalari,
     haftaYukle: haftaYukle, kaynakYukle: kaynakYukle, bekleBaslat: bekleBaslat, takvimYukle: takvimYukle,
-    saatYaz: saatYaz, gunYaz: gunYaz, kisaGunYaz: kisaGunYaz, gunAnahtari: gunAnahtari, pistSaati: pistSaati,
+    saatYaz: saatYaz, gunYaz: gunYaz, kisaGunYaz: kisaGunYaz, gunParcalari: gunParcalari, gunAnahtari: gunAnahtari, pistSaati: pistSaati,
     ANA_TZ: ANA_TZ, kaynakSeans: kaynakSeans, openf1Isle: openf1Isle
   };
 })();

@@ -1,32 +1,204 @@
-/* Race Unfolded — dil sözlüğü (TR/EN altyapısının ilk adımı).
-   • Şimdilik yalnız marka metinleri buradadır; ekranların geri kalanı Türkçe (tam çeviri: docs/race-unfolded/TR-EN-ENVANTER.md).
-   • Varsayılan dil: tr. Önizleme: adres sonuna ?dil=en (yalnız o açılış; kalıcı ayar yazılmaz, html lang değişmez).
-   • Marka adı iki dilde de "Race Unfolded"; çevrilmez.
-   • Ağ isteği, zamanlayıcı, depolama YOK. */
+/* Race Unfolded — TR/EN sözlüğü ve ortak biçimleyiciler. */
 (function () {
   "use strict";
   var METIN = {
     tr: {
+      dilSecimi: "Arayüz dili",
+      anaMenu: "Ana menü",
+      altMenu: "Alt menü",
+      bolumSecimi: "Bölüm seçimi",
+      ana: "ANA SAYFA",
+      hafta: "YARIŞ HAFTASI",
+      analiz: "ANALİZ",
+      kesfet: "KEŞFET",
+      program: "PROGRAM",
+      sprint: "SPRINT",
+      canli: "CANLI",
+      yaris: "YARIŞ",
+      pilotlar: "PİLOTLAR & TAKIMLAR",
+      pistler: "PİSTLER",
+      grafikler: "GRAFİKLER",
+      tahmin: "TAHMİN",
+      ozet: "SEZON ÖZETİ",
+      seriler: "SERİLER",
+      ogren: "ÖĞREN",
+      kesfetteAc: "{ad} — KEŞFET bölümünde aç",
+      canliTahmini: "LIVE TAHMİNİ",
+      canliDogrulandi: " — canlı seans (Race Feed doğruladı); dokun: CANLI",
+      canliOlasi: " — canlı seans tahmini (saate göre, doğrulanmadı); dokun: CANLI",
+      onizleme: "ÖNİZLEME",
+      cik: "ÇIK",
+      yeniGorunum: "Yeni görünüm (v4)",
+      onizlemeAcik: "v4 önizleme açık",
+      eskiGorunum: "Eski görünümü kullan",
+      yayindakiGorunum: "Yayındaki görünüme dön",
+      saatBolgesi: "TSİ",
+      saatAciklama: "Türkiye saati (UTC+3)",
+      temaDegistir: "Tema değiştir",
+      temaAd: "Koyu / Açık",
+      ogrenDugme: "Öğren",
+      ogrenYardim: "Öğren: açıklama modu ve sözlük",
+      favori: "Favori pilot",
+      favoriSec: "Favori pilot seç",
+      favoriKisa: "Favori seç",
+      secilmedi: "Seçilmedi",
+      arama: "Ara",
+      hizliAra: "Hızlı ara",
+      aramaDugme: "Ara: pilot, takım, yarış, pist, terim, bölüm",
+      aramaUzun: "Pilot, takım, yarış, pist, terim veya bölüm ara",
+      aramaKisa: "Pilot, takım, pist, terim…",
+      aramayiKapat: "Aramayı kapat",
+      aramaSonuclari: "Arama sonuçları",
+      gezin: "gezin",
+      ac: "aç",
+      kapat: "kapat",
+      geri: "Geri",
+      kapatDugme: "Kapat",
+      yukleniyor: "Yükleniyor…",
+      bolumHata: "Bu bölüm şu anda yüklenemedi.",
+      icerikHata: "İçerik şu anda yüklenemedi.",
+      tekrar: "Tekrar dene",
+      hizliErisim: "Hızlı erişim",
+      aramaBos: "“{sorgu}” için sonuç yok.",
+      aramaOneri: "Pilot, takım, yarış, pist, terim veya bölüm adı deneyin.",
+      aramaVeri: "Pilot ve takım listesi, Güncel Sezon verisi yüklenince eklenir.",
+      sonucYok: "Sonuç yok",
+      sonucTek: "{sayi} sonuç",
+      sonucCok: "{sayi} sonuç",
       marka: "Race Unfolded",
       altBaslik: "Formula 1 yarış analizleri ve sezon arşivi",
       anaSayfa: "Race Unfolded — ana sayfa",
       bagimsiz: "Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir."
     },
     en: {
+      dilSecimi: "Interface language",
+      anaMenu: "Main navigation",
+      altMenu: "Section navigation",
+      bolumSecimi: "Section selection",
+      ana: "HOME",
+      hafta: "RACE WEEKEND",
+      analiz: "ANALYSIS",
+      kesfet: "EXPLORE",
+      program: "SCHEDULE",
+      sprint: "SPRINT",
+      canli: "LIVE",
+      yaris: "RACE",
+      pilotlar: "DRIVERS & TEAMS",
+      pistler: "CIRCUITS",
+      grafikler: "CHARTS",
+      tahmin: "PREDICTIONS",
+      ozet: "SEASON REVIEW",
+      seriler: "SERIES",
+      ogren: "LEARN",
+      kesfetteAc: "{ad} — open in Explore",
+      canliTahmini: "EST. LIVE",
+      canliDogrulandi: " — live session confirmed by Race Feed; open Live",
+      canliOlasi: " — estimated live session based on schedule; open Live",
+      onizleme: "PREVIEW",
+      cik: "EXIT",
+      yeniGorunum: "New layout (v4)",
+      onizlemeAcik: "v4 preview enabled",
+      eskiGorunum: "Use classic layout",
+      yayindakiGorunum: "Return to current layout",
+      saatBolgesi: "TRT",
+      saatAciklama: "Türkiye time (UTC+3)",
+      temaDegistir: "Switch theme",
+      temaAd: "Dark / Light",
+      ogrenDugme: "Learn",
+      ogrenYardim: "Learn: explanations and glossary",
+      favori: "Favourite driver",
+      favoriSec: "Choose a favourite driver",
+      favoriKisa: "Choose favourite",
+      secilmedi: "None selected",
+      arama: "Search",
+      hizliAra: "Quick search",
+      aramaDugme: "Search drivers, teams, races, circuits, terms or sections",
+      aramaUzun: "Search drivers, teams, races, circuits, terms or sections",
+      aramaKisa: "Driver, team, circuit, term…",
+      aramayiKapat: "Close search",
+      aramaSonuclari: "Search results",
+      gezin: "navigate",
+      ac: "open",
+      kapat: "close",
+      geri: "Back",
+      kapatDugme: "Close",
+      yukleniyor: "Loading…",
+      bolumHata: "This section could not be loaded.",
+      icerikHata: "This content could not be loaded.",
+      tekrar: "Try again",
+      hizliErisim: "Quick access",
+      aramaBos: "No results for “{sorgu}”.",
+      aramaOneri: "Try a driver, team, race, circuit, term or section name.",
+      aramaVeri: "Drivers and teams appear once current-season data loads.",
+      sonucYok: "No results",
+      sonucTek: "{sayi} result",
+      sonucCok: "{sayi} results",
       marka: "Race Unfolded",
       altBaslik: "Formula 1 race analysis and season archive",
       anaSayfa: "Race Unfolded — home",
       bagimsiz: "Race Unfolded is an independent fan project and is not affiliated with Formula 1, the FIA or any team."
     }
   };
-  var aktif = "tr";
-  try {
-    var q = new URLSearchParams(window.location.search).get("dil");
-    if (q && METIN[q]) { aktif = q; }
-  } catch (e) { /* eski tarayıcı: tr */ }
-  function t(anahtar) {
-    var m = METIN[aktif] || METIN.tr;
-    return m[anahtar] != null ? m[anahtar] : (METIN.tr[anahtar] != null ? METIN.tr[anahtar] : anahtar);
+  var kok = document.documentElement;
+  var anahtar = "ru-dil";
+  function v4() { return kok.getAttribute("data-v4") === "1"; }
+  function gecerli(ad) { return ad === "tr" || ad === "en"; }
+  var tercih = "tr", onizleme;
+  try { var kayit = localStorage.getItem(anahtar); if (gecerli(kayit)) { tercih = kayit; } } catch (e) {}
+  try { onizleme = new URLSearchParams(location.search).get("dil"); } catch (e) {}
+  function dil() { return v4() ? (gecerli(onizleme) ? onizleme : tercih) : "tr"; }
+  function locale() { return dil() === "en" ? "en-GB" : "tr-TR"; }
+  function t(ad, alanlar) {
+    var metin = METIN[dil()][ad] || METIN.tr[ad] || ad;
+    return alanlar ? metin.replace(/\{(\w+)\}/g, function (m, k) {
+      return Object.prototype.hasOwnProperty.call(alanlar, k) ? alanlar[k] : m;
+    }) : metin;
   }
-  window.RUDil = { dil: function () { return aktif; }, t: t, diller: Object.keys(METIN), _metin: METIN };
+  function sec(ad) {
+    if (!v4() || !gecerli(ad)) { return; }
+    tercih = ad;
+    try { localStorage.setItem(anahtar, ad); } catch (e) {}
+    if (onizleme != null) {
+      onizleme = null;
+      try {
+        var url = new URL(location.href);
+        url.searchParams.delete("dil");
+        history.replaceState(history.state, "", url);
+      } catch (e) {}
+    }
+    uygula();
+  }
+  function uygula() {
+    kok.lang = dil();
+    document.dispatchEvent(new CustomEvent("ru-dil-degisti"));
+  }
+  kok.lang = dil();
+  new MutationObserver(uygula).observe(kok, { attributes: true, attributeFilter: ["data-v4"] });
+  function tarih(deger, secenekler) {
+    return new Intl.DateTimeFormat(locale(), Object.assign({}, secenekler, { timeZone: "Europe/Istanbul" })).format(deger);
+  }
+  var saatBicimi = {};
+  function saat(deger) {
+    var l = locale();
+    if (!saatBicimi[l]) { saatBicimi[l] = new Intl.DateTimeFormat(l, { timeZone: "Europe/Istanbul", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+    return saatBicimi[l].format(deger);
+  }
+  // ---- E2 yardımcıları (Yarış Haftası) ----
+  // L(tr, en): yerinde iki dilli metin (tek kullanımlık ekran metinleri için; ortak terimler METIN'de). v3'te dil() hep "tr".
+  function L(tr, en) { return dil() === "en" && en != null ? en : tr; }
+  var hmBicimi = {};
+  function saatHM(deger) {                         // HH:MM, her iki dilde Türkiye saati
+    var l = locale();
+    if (!hmBicimi[l]) { hmBicimi[l] = new Intl.DateTimeFormat(l, { timeZone: "Europe/Istanbul", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }); }
+    return hmBicimi[l].format(deger);
+  }
+  // Bölüm kökünün lang niteliği: çevrilen bölümler seçili dili, çevrilmeyenler "tr" taşır (CSS büyük harf kuralı için)
+  function langYaz(el) { if (el) { el.setAttribute("lang", dil()); } }
+  function cogul(n, tek, cok) { return dil() === "en" ? (Number(n) === 1 ? tek : cok) : tek; }
+  window.RUDil = {
+    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat, L: L, locale: locale, v4: v4, saatHM: saatHM, langYaz: langYaz, cogul: cogul,
+    sayi: function (deger, secenekler) { return new Intl.NumberFormat(locale(), secenekler).format(deger); },
+    buyuk: function (metin) { return metin.toLocaleUpperCase(locale()); },
+    diller: Object.keys(METIN), _metin: METIN
+  };
 })();

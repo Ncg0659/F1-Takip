@@ -19,6 +19,9 @@
   var GUVEN_YOK = "Güven seviyesi için yeterli geçmiş veri yok";   // motor UNRELIABLE döndürürse seviye gösterilmez
   var NOT = "Tahminler mevcut verilere dayalı olasılıklardır; sonuç garantisi değildir.";
   var GUVEN_NOT = "Güven, mevcut veri kapsamını gösterir.";
+  // E2 (TR/EN): yalnız Program'daki kısa kart (dl=true) seçili dilde; ANALİZ paneli sonraki aşamada (Türkçe kalır)
+  function L2(dl, tr, en) { return dl && window.RUDil ? RUDil.L(tr, en) : tr; }
+  var MOD_EN = { PRE_WEEKEND: "BEFORE THE WEEKEND", POST_QUALIFYING: "AFTER QUALIFYING" }, GUVEN_EN = { HIGH: "HIGH", MEDIUM: "MEDIUM", LOW: "LOW" };
   var BEKLE_YUKSELT = 5 * 60 * 1000, BEKLE_HATA = 2 * 60 * 1000, ACILIS_TIK = 6, SEYREK_TIK = 5;
   var S = { sonuc: {}, deneme: {}, devam: {}, acik: {}, html: { bugun: null, analiz: null }, tick: 0, gozlendi: false, tv: null, kuyruk: Promise.resolve(), hava: {}, sayac: { istek: 0, liste: [] } };
 
@@ -149,13 +152,13 @@
   function pilotHtml(p) { return bul(function () { return F1UI.pilotHucresi(p.kod, p.ad); }, esc(p.ad)); }
   function pozHtml(n) { return bul(function () { return F1UI.pozRozet(String(n)); }, "<b>" + n + "</b>"); }
   function bar(p, maks) { var w = maks > 0 ? Math.max(0, Math.min(100, Math.round(p / maks * 100))) : 0; return "<i class='tp-bar' aria-hidden='true'><b style='width:" + w + "%'></b></i>"; }
-  function modEtiket(st, t) {
-    return "<span class='tp-mod' data-mod='" + esc(st.mod) + "'>" + esc(MOD_ETIKET[st.mod] || st.mod) + "</span>" +
-           (t.basladi ? "<span class='tp-sabit' title='Yarış başladı; tahmin yarış öncesi verilerle sabit'>YARIŞ ÖNCESİ · SABİT</span>" : "");
+  function modEtiket(st, t, dl) {
+    return "<span class='tp-mod' data-mod='" + esc(st.mod) + "'>" + esc(L2(dl, MOD_ETIKET[st.mod] || st.mod, MOD_EN[st.mod] || st.mod)) + "</span>" +
+           (t.basladi ? "<span class='tp-sabit' title='" + esc(L2(dl, "Yarış başladı; tahmin yarış öncesi verilerle sabit", "The race has started; the prediction stays fixed on pre-race data")) + "'>" + L2(dl, "YARIŞ ÖNCESİ · SABİT", "PRE-RACE · FIXED") + "</span>" : "");
   }
-  function guvenHtml(sev) {
-    if (!GUVEN_ETIKET[sev]) { return "<p class='tp-guven tp-guven-ik' data-guven='UNRELIABLE'><span class='tp-g-ik' aria-hidden='true'>ⓘ</span> <b class='tp-g-d tp-g-yok'>" + esc(GUVEN_YOK) + "</b></p>"; }   // tek küçük ⓘ satırı
-    return "<p class='tp-guven' data-guven='" + esc(sev) + "'><span class='tp-g-et'>Güven:</span> <b class='tp-g-d'>" + esc(GUVEN_ETIKET[sev] || sev) + "</b><small>" + esc(GUVEN_NOT) + "</small></p>";
+  function guvenHtml(sev, dl) {
+    if (!GUVEN_ETIKET[sev]) { return "<p class='tp-guven tp-guven-ik' data-guven='UNRELIABLE'><span class='tp-g-ik' aria-hidden='true'>ⓘ</span> <b class='tp-g-d tp-g-yok'>" + esc(L2(dl, GUVEN_YOK, "Not enough past data for a confidence level")) + "</b></p>"; }   // tek küçük ⓘ satırı
+    return "<p class='tp-guven' data-guven='" + esc(sev) + "'><span class='tp-g-et'>" + L2(dl, "Güven:", "Confidence:") + "</span> <b class='tp-g-d'>" + esc(L2(dl, GUVEN_ETIKET[sev] || sev, GUVEN_EN[sev] || sev)) + "</b><small>" + esc(L2(dl, GUVEN_NOT, "Confidence reflects how much data is available.")) + "</small></p>";
   }
 
   function kartHtml(t, st) {
@@ -165,12 +168,12 @@
       var p = pilotBilgi(st, s.driver);
       return "<li data-driver='" + esc(s.driver) + "'>" + pozHtml(i + 1) + "<span class='bg-std-p tp-p'>" + pilotHtml(p) + bar(s.winProbability, maks) + "</span><span class='tp-y'>" + pct(s.winProbability) + "</span></li>";
     }).join("");
-    return "<section class='tp-kart' id='tp-kart' data-mod='" + esc(st.mod) + "' aria-label='Yarış tahmini'>" +
-      "<p class='tp-ust'><b class='tp-baslik'>YARIŞ TAHMİNİ</b>" + modEtiket(st, t) + "</p>" +
-      "<ol class='bg-std tp-top' aria-label='Kazanma olasılığı, ilk üç'>" + li + "</ol>" +
-      guvenHtml(genelGuven(st.pred)) +
-      "<div class='tp-cta'><button type='button' class='bg-btn tp-btn' data-tp-git='analiz'>DETAYLI TAHMİN <span aria-hidden='true'>→</span></button></div>" +
-      "<p class='tp-not'>" + esc(NOT) + "</p></section>";
+    return "<section class='tp-kart' id='tp-kart' data-mod='" + esc(st.mod) + "' aria-label='" + L2(1, "Yarış tahmini", "Race prediction") + "'>" +
+      "<p class='tp-ust'><b class='tp-baslik'>" + L2(1, "YARIŞ TAHMİNİ", "RACE PREDICTION") + "</b>" + modEtiket(st, t, 1) + "</p>" +
+      "<ol class='bg-std tp-top' aria-label='" + L2(1, "Kazanma olasılığı, ilk üç", "Chance of winning, top three") + "'>" + li + "</ol>" +
+      guvenHtml(genelGuven(st.pred), 1) +
+      "<div class='tp-cta'><button type='button' class='bg-btn tp-btn' data-tp-git='analiz'>" + L2(1, "DETAYLI TAHMİN", "FULL PREDICTION") + " <span aria-hidden='true'>→</span></button></div>" +
+      "<p class='tp-not'>" + esc(L2(1, NOT, "Predictions are probabilities based on the available data; they don't guarantee a result.")) + "</p></section>";
   }
 
   // Seans/yarış canlıyken BUGÜN'de tahmin tek satır (ekranın yarısını kaplamaz); "AÇ" ile tam kart. Değerler aynı (sabit tahmin korunur).
@@ -178,9 +181,9 @@
   function kompaktHtml(t, st) {
     var l = st.pred.suruculer.slice(0, 3); if (!l.length) { return ""; }
     var ozet = l.map(function (s) { var p = pilotBilgi(st, s.driver); return "<span class='tp-k-p'><b>" + esc(p.kod || s.driver) + "</b> " + pct(s.winProbability) + "</span>"; }).join("<span class='tp-k-ayr' aria-hidden='true'>·</span>");
-    return "<section class='tp-kart tp-kompakt' id='tp-kart' data-mod='" + esc(st.mod) + "' data-kompakt='1' aria-label='Yarış tahmini (özet)'>" +
-      "<p class='tp-ust'><b class='tp-baslik'>YARIŞ TAHMİNİ</b>" + modEtiket(st, t) + "</p>" +
-      "<p class='tp-k-satir'><span class='tp-k-l'>" + ozet + "</span><button type='button' class='tp-k-ac' data-tp-kompakt aria-expanded='false'>AÇ</button></p></section>";
+    return "<section class='tp-kart tp-kompakt' id='tp-kart' data-mod='" + esc(st.mod) + "' data-kompakt='1' aria-label='" + L2(1, "Yarış tahmini (özet)", "Race prediction (summary)") + "'>" +
+      "<p class='tp-ust'><b class='tp-baslik'>" + L2(1, "YARIŞ TAHMİNİ", "RACE PREDICTION") + "</b>" + modEtiket(st, t, 1) + "</p>" +
+      "<p class='tp-k-satir'><span class='tp-k-l'>" + ozet + "</span><button type='button' class='tp-k-ac' data-tp-kompakt aria-expanded='false'>" + L2(1, "AÇ", "OPEN") + "</button></p></section>";
   }
   function nedenHtml(s) {
     var r = (s.reasons || []).slice(0, 5);
@@ -235,7 +238,7 @@
       if (kb && sb && !sb.hidden) {
         var t = hedefBul(now, true), st = t && !t.gizle ? S.sonuc[anahtar(t)] : null;
         var kmp = st && seansAktif(now);
-        yaz(kb, "bugun", st ? (kmp && !S.kompaktAcik ? kompaktHtml(t, st) : kartHtml(t, st).replace("</p><ol", (kmp ? "<button type='button' class='tp-k-ac' data-tp-kompakt aria-expanded='true'>DARALT</button>" : "") + "</p><ol")) : "");
+        yaz(kb, "bugun", st ? (kmp && !S.kompaktAcik ? kompaktHtml(t, st) : kartHtml(t, st).replace("</p><ol", (kmp ? "<button type='button' class='tp-k-ac' data-tp-kompakt aria-expanded='true'>" + L2(1, "DARALT", "SHOW LESS") + "</button>" : "") + "</p><ol")) : "");
       }
       if (ka && sg && !sg.hidden) {
         var t2 = hedefBul(now, false), st2 = t2 ? S.sonuc[anahtar(t2)] : null;
@@ -283,6 +286,7 @@
     S.gozlendi = true; new MutationObserver(tik).observe(e, { childList: true, characterData: true, subtree: true });
   }
   function hazir() { saatGozle(); }
+  document.addEventListener("ru-dil-degisti", function () { S.html.bugun = null; ciz(); });   // E2: kısa kart dili (hesap yok, istek yok)
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", hazir); } else { hazir(); }
   window.TahminUI = { hedefBul: hedefBul, tetikle: tetikle, ciz: ciz, MOD_ETIKET: MOD_ETIKET, GUVEN_ETIKET: GUVEN_ETIKET, NOT: NOT, _durum: S };
 })();

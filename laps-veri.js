@@ -76,12 +76,14 @@
     return d > 0 ? d + ":" + s : kalan.toFixed(3);
   }
   function sektorYaz(sn) { return sn == null ? "—" : sn.toFixed(3); }
-  function hizYaz(v) { return v == null ? "—" : Math.round(v) + " km/s"; }
+  function hizYaz(v) { return v == null ? "—" : Math.round(v) + (kok && kok.RUDil && kok.RUDil.dil() === "en" ? " km/h" : " km/s"); }
 
   var MESAJ = { yayimlanmadi: "Tur verisi henüz yayımlanmadı.", hata: "OpenF1 tur verisine şu anda ulaşılamıyor." };
+  var MESAJ_EN = { yayimlanmadi: "Lap data has not been published yet.", hata: "OpenF1 lap data can't be reached right now." };   // E2 (TR/EN): yalnız tarayıcıda RUDil "en" iken
+  function msj() { return kok && kok.RUDil && kok.RUDil.dil() === "en" ? MESAJ_EN : MESAJ; }
   function durumMesaji(d) {
-    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return MESAJ.yayimlanmadi; }
-    if (d === "hata" || d === "kisit") { return MESAJ.hata; }
+    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return msj().yayimlanmadi; }
+    if (d === "hata" || d === "kisit") { return msj().hata; }
     return "";
   }
 

@@ -2,6 +2,7 @@
    İlke: ÖZET ÖNCE — DETAY TALEP EDİLİNCE. Durum/veri/fetch/zamanlayıcı YOK; hiçbir DOM'a kendiliğinden dokunmaz.
    Kullanım: window.V3.durum / cip / metrik / sekmeler / neden / acord  (hepsi HTML dizgesi döner). */
 (function () {
+  function L(tr, en) { return window.RUDil && window.RUDil.L ? window.RUDil.L(tr, en) : tr; }   // E2: varsayılan etiketler TR/EN
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   // A) DURUM ŞERİDİ — rozet (HTML, mevcut durum çıktısından) + tek satır metin; ton: live|kirmizi|bekle|bitti|yaklasan
@@ -15,7 +16,7 @@
   }
   function cipSerit(cipler, etiket) {      // data-imza: değişiklik denetimi için (innerHTML serileştirmesi dizgeyle eşleşmez)
     var h = cipler.join("");
-    return "<div class='v3-cipler' role='list' aria-label='" + esc(etiket || "Özet") + "' data-imza='" + esc(h) + "'>" + h + "</div>";
+    return "<div class='v3-cipler' role='list' aria-label='" + esc(etiket || L("Özet", "Summary")) + "' data-imza='" + esc(h) + "'>" + h + "</div>";
   }
   // C) METRİK KAROSU — küçük teknik sayı + label
   function metrik(deger, label) {
@@ -24,7 +25,7 @@
   // D) TEK-SEÇİLİ DETAY PANELİ — sekme çubuğu; yalnız aktif olanın içeriği DOM'a konur (çağıran taraf)
   //    liste: [{ k, ad }]; aktif: k; act: data-act değeri
   function sekmeler(liste, aktif, act, etiket) {
-    return "<div class='v3-sekmeler' role='tablist' aria-label='" + esc(etiket || "Ayrıntı") + "'>" + liste.map(function (t) {
+    return "<div class='v3-sekmeler' role='tablist' aria-label='" + esc(etiket || L("Ayrıntı", "Details")) + "'>" + liste.map(function (t) {
       var a = t.k === aktif;
       return "<button type='button' role='tab' class='v3-sek" + (a ? " aktif" : "") + "' data-act='" + esc(act) + "' data-v='" + esc(t.k) + "' aria-selected='" + a + "'>" + esc(t.ad) + "</button>";
     }).join("") + "</div>";
@@ -32,7 +33,7 @@
   // E) "NEDEN ÖNEMLİ?" MİNİ KARTI — 1–2 satır
   function neden(metin, baslik) {
     if (!metin) { return ""; }
-    return "<aside class='v3-neden'><b>" + esc(baslik || "Neden önemli?") + "</b><p>" + esc(metin) + "</p></aside>";
+    return "<aside class='v3-neden'><b>" + esc(baslik || L("Neden önemli?", "Why it matters")) + "</b><p>" + esc(metin) + "</p></aside>";
   }
   // F) STANDART ACCORDION / DISCLOSURE — özet satırı görünür, gövde talep edilince
   //    attrs: ek öznitelik dizgesi (örn. "data-act='x'"); icerikHtml güvenilir HTML

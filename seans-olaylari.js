@@ -4,32 +4,34 @@
   "use strict";
   var RC = window.RaceControl, RV = window.RaceControlVeri;
   var ST = {};                                    // anahtar → { acik, tumu, durum, veri }
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }   // E2 (TR/EN): v3'te hep Türkçe
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function kimlik(h, s) { return h.sezon + "-" + h.tur + "-" + s.anahtar; }
   function durum(id) { return ST[id] || (ST[id] = { acik: false, tumu: false, durum: null, veri: null }); }
 
   function satirHtml(e, ctx) {
     var r = RC.satir(e, ctx);
-    var saat = "<time class='so-saat'>" + esc(r.saat || "") + (r.yerel ? "<small>pist " + esc(r.yerel) + "</small>" : "") + "</time>";
+    var saat = "<time class='so-saat'>" + esc(r.saat || "") + (r.yerel ? "<small>" + L("pist ", "track ") + esc(r.yerel) + "</small>" : "") + "</time>";
     return "<li class='so-sat so-" + esc(r.siddet) + "' data-tip='" + esc(r.tip) + "'>" + saat + "<span class='so-ikon' aria-hidden='true'>" + r.ikon + "</span>" +
-      "<span class='so-metin'><b>" + esc(r.baslik) + "</b>" + (r.metin ? " <span>" + esc(r.metin) + "</span>" : "") + (r.ham ? "<small class='so-ham'>" + esc(r.ham) + "</small>" : "") + "</span></li>";
+      "<span class='so-metin'><b>" + esc(r.baslik) + "</b>" + (r.metin ? " <span" + (window.RUDil && RUDil.dil() === "en" ? " lang='en' data-ozgun='1'" : "") + ">" + esc(r.metin) + "</span>" : "") + (r.ham ? "<small class='so-ham'>" + esc(r.ham) + "</small>" : "") + "</span></li>";
   }
   function govde(id, h, s) {
     var d = durum(id), ctx = { pistTz: h.pistTz, seansAd: s.ad };
-    if (d.durum === "yukleniyor") { return "<p class='so-not'>Yükleniyor…</p>"; }
+    if (d.durum === "yukleniyor") { return "<p class='so-not'>" + L("Yükleniyor…", "Loading…") + "</p>"; }
     if (d.durum && d.durum !== "ok") {
       var m = RC.durumMesaji(d.durum);
-      return "<p class='so-not'>" + esc(m) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='so-btn' data-so-act='tekrar' type='button'>Yeniden dene</button>" : "");
+      return "<p class='so-not'>" + esc(m) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='so-btn' data-so-act='tekrar' type='button'>" + L("Yeniden dene", "Try again") + "</button>" : "");
     }
     if (!d.veri) { return ""; }
     var tum = RC.listelenen(d.veri.olaylar), liste = d.tumu ? tum : RC.kritikler(d.veri.olaylar, 5);
     return "<ul class='so-liste'>" + liste.map(function (e) { return satirHtml(e, ctx); }).join("") + "</ul>" +
-      (tum.length > liste.length || d.tumu ? "<button class='so-btn' data-so-act='tumu' type='button' aria-expanded='" + d.tumu + "'>" + (d.tumu ? "Önemlileri göster" : "Tüm olayları göster (" + tum.length + ")") + "</button>" : "") +
-      "<p class='so-kaynak'>Kaynak: OpenF1 / Race Control</p>";
+      (tum.length > liste.length || d.tumu ? "<button class='so-btn' data-so-act='tumu' type='button' aria-expanded='" + d.tumu + "'>" + (d.tumu ? L("Önemlileri göster", "Show key events") : L("Tüm olayları göster (", "Show all events (") + tum.length + ")") + "</button>" : "") +
+      "<p class='so-kaynak'>" + L("Kaynak", "Source") + ": OpenF1 / Race Control</p>";
   }
   function blok(id, h, s) {
     var d = durum(id);
-    return "<button class='so-ac' data-so-act='ac' type='button' aria-expanded='" + d.acik + "'>" + (d.acik ? "Seans Olayları ▴" : "Seans Olayları ▾") + "</button>" +
+    return "<button class='so-ac' data-so-act='ac' type='button' aria-expanded='" + d.acik + "'>" + L("Seans Olayları", "Session events") + (d.acik ? " ▴" : " ▾") + "</button>" +
       (d.acik ? "<div class='so-govde'>" + govde(id, h, s) + "</div>" : "");
   }
   // hafta-ui.js seansKarti içinde çağrılır: yalnızca tamamlanmış seans için kutu döner
