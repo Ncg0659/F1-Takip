@@ -192,7 +192,7 @@
       var bar = document.createElement("div");
       bar.id = "rc-bar"; bar.className = "rc-bar";
       // Marka: Race Unfolded (logo dosyaları marka/race-unfolded/web/; çizim kaynak SVG'den, yeniden çizilmedi). Metinler dil.js (RUDil).
-      var RD = window.RUDil, alt = RD ? RD.t("altBaslik") : "Formula 1 yarış analizleri ve sezon arşivi", ad = RD ? RD.t("marka") : "Race Unfolded";
+      var RD = window.RUDil, ad = RD.t("marka");
       var LG = "marka/race-unfolded/web/";
       bar.innerHTML = "<div class='rc-sol'><span class='ru-marka' role='img' aria-label='" + ad + "'>" +
                       "<img class='ru-logo ru-logo-k' src='" + LG + "ru-logo-koyu-zemin.svg' alt='' width='1744' height='124' decoding='async'>" +
@@ -200,15 +200,51 @@
                       "<img class='ru-simge' src='" + LG + "ru-simge.svg' alt='' width='530' height='124' decoding='async'></span></div>" +      // 4.0.1: "RACE CONTROL" etiketi ve ayraç kaldırıldı
                       "<div class='rc-sag'><span class='rc-nokta'></span><span id='rc-saat'>--:--:--</span><span class='rc-yerel'>LOCAL</span></div>";
       nav.parentNode.insertBefore(bar, nav);
-      var satir = document.createElement("p"); satir.id = "ru-alt-satir"; satir.className = "ru-alt-satir"; satir.textContent = alt;
-      nav.parentNode.insertBefore(satir, nav);                       // alt başlık logonun altında ayrı satır (logoya eklenmez)
+      var altBar = document.createElement("div");
+      altBar.className = "ru-alt-bar";
+      var satir = document.createElement("p"); satir.id = "ru-alt-satir"; satir.className = "ru-alt-satir";
+      var secim = document.createElement("select"); secim.id = "ru-dil-sec"; secim.className = "ru-dil-sec";
+      secim.innerHTML = "<option value='tr' lang='tr'>TR</option><option value='en' lang='en'>EN</option>";
+      secim.addEventListener("change", function () { RD.sec(secim.value); });
+      altBar.appendChild(satir);
+      altBar.appendChild(secim);
+      nav.parentNode.insertBefore(altBar, nav);
       if (!document.getElementById("ru-bagimsiz")) {                 // marka kuralı: bağımsız taraftar projesi notu (sayfa sonu)
         var not = document.createElement("p"); not.id = "ru-bagimsiz"; not.className = "ru-bagimsiz";
-        not.textContent = RD ? RD.t("bagimsiz") : "Race Unfolded bağımsız bir taraftar projesidir; Formula 1, FIA veya takımlarla bağlantılı değildir.";
+        not.textContent = RD.t("bagimsiz");
         document.body.appendChild(not);
       }
-      var saatYaz = function () { var e = document.getElementById("rc-saat"); if (e) { e.textContent = new Date().toLocaleTimeString("tr-TR"); } };
-      saatYaz(); setInterval(saatYaz, 1000);
+      var saat = document.getElementById("rc-saat"), bolge = bar.querySelector(".rc-yerel");
+      function v4() { return document.documentElement.getAttribute("data-v4") === "1"; }
+      function saatYaz() {
+        var simdi = new Date();
+        saat.textContent = v4() ? RD.saat(simdi) : simdi.toLocaleTimeString("tr-TR");
+        if (v4()) { saat.setAttribute("aria-label", RD.t("saatAciklama") + " " + saat.textContent); }
+        else { saat.removeAttribute("aria-label"); }
+      }
+      function dilYaz() {
+        satir.textContent = RD.t("altBaslik");
+        document.getElementById("ru-bagimsiz").textContent = RD.t("bagimsiz");
+        secim.value = RD.dil();
+        secim.setAttribute("aria-label", RD.t("dilSecimi"));
+        bolge.textContent = v4() ? RD.t("saatBolgesi") : "LOCAL";
+        bolge.title = v4() ? RD.t("saatAciklama") : "";
+        var tema = document.getElementById("btn-tema");
+        if (tema) {
+          tema.title = RD.t("temaDegistir");
+          tema.setAttribute("aria-label", RD.t("temaDegistir"));
+          var temaAdi = tema.querySelector(".nav-ad");
+          if (temaAdi) { temaAdi.textContent = RD.t("temaAd"); }
+        }
+        var favori = document.getElementById("favori-sec");
+        if (favori) {
+          favori.setAttribute("aria-label", RD.t("favori"));
+          if (favori.options[0]) { favori.options[0].text = RD.t("secilmedi"); }
+        }
+        saatYaz();
+      }
+      document.addEventListener("ru-dil-degisti", dilYaz);
+      dilYaz(); setInterval(saatYaz, 1000);
     }
     // Yarış adları İngilizce: büyük harfe çevirirken Türkçe i/İ kuralı uygulanmasın
     var gb = document.getElementById("gun-baslik"); if (gb) { gb.setAttribute("lang", "en"); }
@@ -222,7 +258,7 @@
     });
     var tb = document.getElementById("btn-tema");
     if (tb && !tb.querySelector(".ik")) {
-      tb.innerHTML = "<span class='tema-ik tema-ay'>" + ikon("moon", 16) + "</span><span class='tema-ik tema-gunes'>" + ikon("sun", 16) + "</span><span class='nav-ad'>Koyu / Açık</span>";
+      tb.innerHTML = "<span class='tema-ik tema-ay'>" + ikon("moon", 16) + "</span><span class='tema-ik tema-gunes'>" + ikon("sun", 16) + "</span><span class='nav-ad'>" + window.RUDil.t("temaAd") + "</span>";
     }
     // Bölüm başlıkları
     var hler = document.querySelectorAll("h2");

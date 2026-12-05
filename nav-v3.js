@@ -75,6 +75,7 @@
   });
 
   // ================= FAZ 2: top bar yerleşimi (yalnız bayrak açıkken; aynı elementler taşınır, kopya YOK) =================
+  var T = window.RUDil.t;
   var Y = { ilk: {}, kuruldu: false, ac: null };
   function v3() { return document.documentElement.getAttribute("data-nav") === "v3"; }
   function mk(tag, id, cls, html) { var e = document.createElement(tag); if (id) { e.id = id; } if (cls) { e.className = cls; } if (html) { e.innerHTML = html; } return e; }
@@ -99,11 +100,11 @@
   }
   function favYaz() {
     var s = $("favori-sec"), ad = $("nv-fav-ad"), b = $("nv-fav"); if (!s || !ad || !b) { return; }
-    var t = "Favori seç", tam = "Favori pilot seç";
+    var t = T("favoriKisa"), tam = T("favoriSec");
     if (s.value) {
       var k = null; try { k = sezonPilotlar.filter(function (x) { return x.Driver.driverId === s.value; })[0]; } catch (e) {}
       var o = s.options[s.selectedIndex], nm = o ? o.text : "";
-      t = (k && k.Driver.code) || (nm.split(" ").pop() || "").slice(0, 3).toUpperCase() || "★"; tam = "Favori pilot: " + nm;
+      t = (k && k.Driver.code) || (nm.split(" ").pop() || "").slice(0, 3).toUpperCase() || "★"; tam = T("favori") + ": " + nm;
     }
     if (ad.textContent !== t) { ad.textContent = t; } b.classList.toggle("nv-on", !!s.value); b.title = tam; b.setAttribute("aria-label", tam);
   }
@@ -120,7 +121,7 @@
     tasi($("btn-tema"), sag, sag.querySelector(".rc-nokta"));
     tasi($("favori-sec"), $("nv-fav-pop"));
     var ub = document.querySelector(".a2-ustbar"); if (ub) { tasi(ub, $("nv-ogren-pop")); }
-    favYaz();
+    aracDiliYaz();
   }
   function geriAl() {
     kapat();
@@ -151,6 +152,22 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && Y.ac) { var b = $("nv-" + Y.ac); kapat(); if (b) { try { b.focus(); } catch (x) {} } }
   });
+
+  function aracDiliYaz() {
+    var ogren = $("nv-ogren"), favori = $("nv-fav-pop");
+    if (!ogren || !favori) { return; }
+    var etiketler = [
+      [ogren.querySelector(".nv-tb-ad"), T("ogrenDugme")],
+      [$("nv-ogren-pop").querySelector(".nv-pop-b"), T("ogren")],
+      [favori.querySelector(".nv-pop-b"), window.RUDil.buyuk(T("favori"))]
+    ];
+    etiketler.forEach(function (x) { if (x[0].textContent !== x[1]) { x[0].textContent = x[1]; } });
+    ogren.title = T("ogrenYardim");
+    $("nv-ogren-pop").setAttribute("aria-label", T("ogrenDugme"));
+    favori.setAttribute("aria-label", T("favori"));
+    favYaz();
+  }
+  document.addEventListener("ru-dil-degisti", aracDiliYaz);
 
   function hazir() {
     var a = gorunen(); if (a) { render(a); }

@@ -12,6 +12,10 @@
   :root[data-tema="koyu"] .ru-logo-k, :root:not([data-tema="koyu"]) .ru-logo-a { display: block; }
   .ru-simge { display: none; }
 }
+.ru-alt-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.ru-dil-sec { display:none; }
+html[data-v4="1"] .ru-dil-sec { display:block; flex:none; min-width:54px; min-height:44px; margin:0 0 4px; padding:0 5px; color:var(--yazi); background:transparent; border:1px solid var(--cizgi); border-radius:8px; font:inherit; font-size:.75rem; }
+.ru-dil-sec:focus-visible { outline:2px solid var(--vurgu); outline-offset:2px; }
 .ru-bagimsiz { margin: 28px 12px 10px; text-align: center; font-size: .72rem; line-height: 1.45; color: var(--soluk); }
 
 /* Giriş animasyonu (motion-v2): eski "F1 TAKİP" yazısı yerine logo dosyası; eğim yok, yalnız yukarı kalkış. */

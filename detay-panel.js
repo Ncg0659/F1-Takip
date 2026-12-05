@@ -15,6 +15,7 @@
    Yığın: en çok 3 seviye (SEVIYE_MAX). Dolu yığında yeni açılış en üst seviyenin yerini alır.
    Esc: bir seviye geri (ilk seviyede kapatır). Panel dışına tıklama: tüm yığını kapatır. Kapanınca odak açan öğeye döner. */
 (function () {
+  var T = window.RUDil.t;
   var SEVIYE_MAX = 3;
   var yigin = [];          // { id, baslik, alt, lang, yukle, durum, icerik, hata }
   var acan = null, donusFn = null, dlg = null, belirtec = 0;
@@ -29,9 +30,9 @@
     dlg.id = "dp-panel"; dlg.className = "dp-panel";
     dlg.setAttribute("aria-labelledby", "dp-baslik");
     dlg.innerHTML = "<div class='dp-ic'><header class='dp-bas'>" +
-      "<button type='button' class='dp-geri' data-dp='geri' aria-label='Geri' hidden>‹</button>" +
+      "<button type='button' class='dp-geri' data-dp='geri' aria-label='" + T("geri") + "' hidden>‹</button>" +
       "<div class='dp-baslik-kutu'><div class='dp-yol' id='dp-yol' hidden></div><h2 id='dp-baslik' class='dp-baslik' tabindex='-1'></h2><div class='dp-alt' id='dp-alt'></div></div>" +
-      "<button type='button' class='dp-kapat' data-dp='kapat' aria-label='Kapat'>×</button></header>" +
+      "<button type='button' class='dp-kapat' data-dp='kapat' aria-label='" + T("kapatDugme") + "'>×</button></header>" +
       "<div class='dp-govde' id='dp-govde' aria-live='polite'></div></div>";
     document.body.appendChild(dlg);
     dlg.addEventListener("click", function (e) {
@@ -86,14 +87,14 @@
   function tembelYukle(kut, fn) {
     var t = ++belirtec; kut._t = t; kut._fn = fn;
     kut.setAttribute("aria-busy", "true");
-    kut.innerHTML = "<p class='dp-yuk'>Yükleniyor…</p>";
+    kut.innerHTML = "<p class='dp-yuk'>" + T("yukleniyor") + "</p>";
     Promise.resolve().then(fn).then(function (ic) {
       if (kut._t !== t) { return; }
       kut.innerHTML = ""; kut.removeAttribute("aria-busy"); icerikKur(kut, ic); tara(kut);
     }, function () {
       if (kut._t !== t) { return; }
       kut.removeAttribute("aria-busy");
-      kut.innerHTML = "<p class='dp-hata' role='alert'>Bu bölüm şu anda yüklenemedi.</p><button type='button' class='dp-eylem' data-dp='tekrar'>Tekrar dene</button>";
+      kut.innerHTML = "<p class='dp-hata' role='alert'>" + T("bolumHata") + "</p><button type='button' class='dp-eylem' data-dp='tekrar'>" + T("tekrar") + "</button>";
     });
   }
   function tekrar(b) {
@@ -112,12 +113,15 @@
     d.querySelector("#dp-alt").textContent = f.alt || "";
     var yol = d.querySelector("#dp-yol");
     if (yigin.length > 1) { yol.hidden = false; yol.textContent = yigin.map(function (x) { return x.baslik; }).slice(0, -1).join(" › "); } else { yol.hidden = true; yol.textContent = ""; }
-    d.querySelector(".dp-geri").hidden = yigin.length < 2;
+    var geriDugme = d.querySelector(".dp-geri");
+    geriDugme.hidden = yigin.length < 2;
+    geriDugme.setAttribute("aria-label", T("geri"));
+    d.querySelector(".dp-kapat").setAttribute("aria-label", T("kapatDugme"));
     d.setAttribute("data-seviye", String(yigin.length));
     var g = d.querySelector("#dp-govde"); g.innerHTML = ""; g.scrollTop = 0;
     if (f.durum === "hazir") { g.appendChild(f.icerik); tara(f.icerik); }
-    else if (f.durum === "hata") { g.innerHTML = "<p class='dp-hata' role='alert'>İçerik şu anda yüklenemedi.</p><button type='button' class='dp-eylem' data-dp='tekrar'>Tekrar dene</button>"; }
-    else { g.innerHTML = "<p class='dp-yuk'>Yükleniyor…</p>"; }
+    else if (f.durum === "hata") { g.innerHTML = "<p class='dp-hata' role='alert'>" + T("icerikHata") + "</p><button type='button' class='dp-eylem' data-dp='tekrar'>" + T("tekrar") + "</button>"; }
+    else { g.innerHTML = "<p class='dp-yuk'>" + T("yukleniyor") + "</p>"; }
     g.setAttribute("aria-busy", f.durum === "yukleniyor" ? "true" : "false");
     if (odak !== false) { bas.focus({ preventScroll: true }); }
   }

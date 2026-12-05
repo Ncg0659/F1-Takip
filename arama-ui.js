@@ -6,7 +6,7 @@
    Gelecek: pist aksiyonu AramaMerkezi.kaydet("pist", fn) ile değiştirilir (A5 Pist Profili); başka modüle bağımlılık yoktur. */
 (function () {
   "use strict";
-  var AH = window.AramaHesap;
+  var AH = window.AramaHesap, T = window.RUDil.t;
   if (!AH) { return; }
   var C = { dlg: null, input: null, liste: null, durum: null, btn: null, indeks: [], sonuc: [], aktif: -1, opener: null, sorgu: "", gidiyor: false, kayitli: {} };
 
@@ -106,8 +106,33 @@
       { id: "favori", ad: "Favori pilot seç", alt: "Karşılaştırma ve hesaplayıcıda başlangıç pilotu", kelimeler: ["favori", "favori pilot"], aksiyon: { t: "favori" } }
     ];
     if (sprintVar()) { L.splice(1, 0, { id: "sprint", ad: "Sprint", alt: "Sprint hafta sonu sonuçları", kelimeler: ["sprint yarışı", "sq", "sprint sıralaması"] }); }
+    if (ingilizce()) {
+      L.forEach(function (b) {
+        var en = BOLUM_EN[b.id];
+        b.kelimeler = b.kelimeler.concat(b.ad, b.alt);
+        b.ad = en[0]; b.alt = en[1];
+      });
+    }
     return L;
   }
+  var BOLUM_EN = {
+    hafta: ["Race Weekend", "Weekend schedule and session results"],
+    sezon: ["Current Season", "Calendar and driver and team standings"],
+    profil: ["Drivers & Circuits", "Driver comparison and this season's circuits"],
+    grafik: ["Charts", "Standings progression, form and circuit analyses"],
+    lastik: ["Tyre Guide", "Tyre compounds and strategy terms"],
+    lastikstrateji: ["Race Analysis · Tyre strategy", "Tyre strategy under Race Analysis"],
+    yaris: ["Race Analysis", "Lap times, pit stops and race results"],
+    gun: ["Race Day", "Live race-day coverage"],
+    sampiyonlar: ["Champions", "World champions since 1950"],
+    diger: ["Other Series", "F2 and F3"],
+    sozluk: ["Glossary · What does this mean?", "Short explanations of terms"],
+    tema: ["Switch theme", "Light and dark appearance"],
+    favori: ["Choose a favourite driver", "Default driver for comparisons and the calculator"],
+    sprint: ["Sprint", "Sprint weekend results"]
+  };
+  var KAT_EN = { pilot:"DRIVER", takim:"TEAM", yaris:"RACE", pist:"CIRCUIT", bolum:"SECTION", terim:"TERM" };
+  function ingilizce() { return window.RUDil.dil() === "en"; }
   var HIZLI = ["hafta", "sezon", "profil", "grafik", "lastik"];
 
   function indeksOlustur() {
@@ -208,13 +233,13 @@
   function kur() {
     if (C.dlg) { return; }
     var d = document.createElement("dialog");
-    d.id = "ar-palet"; d.className = "ar-palet"; d.setAttribute("aria-label", "Hızlı ara");
+    d.id = "ar-palet"; d.className = "ar-palet"; d.setAttribute("aria-label", T("hizliAra"));
     d.innerHTML = "<div class='ar-ic'>" +
       "<div class='ar-ust'><span class='ar-ara-ikon'>" + svg("ara", 20) + "</span>" +
-      "<input type='text' id='ar-girdi' class='ar-girdi' role='combobox' aria-expanded='true' aria-controls='ar-liste' aria-autocomplete='list' aria-label='Pilot, takım, yarış, pist, terim veya bölüm ara' placeholder='Pilot, takım, yarış, pist, terim veya bölüm ara' autocomplete='off' autocapitalize='off' spellcheck='false' enterkeyhint='go'>" +
-      "<button type='button' class='ar-kapat' id='ar-kapat' aria-label='Aramayı kapat'>Esc</button></div>" +
-      "<ul class='ar-liste' id='ar-liste' role='listbox' aria-label='Arama sonuçları'></ul>" +
-      "<div class='ar-alt' id='ar-ipucu' aria-hidden='true'><span><kbd>↑</kbd><kbd>↓</kbd> gezin</span><span><kbd>Enter</kbd> aç</span><span><kbd>Esc</kbd> kapat</span></div>" +
+      "<input type='text' id='ar-girdi' class='ar-girdi' role='combobox' aria-expanded='true' aria-controls='ar-liste' aria-autocomplete='list' autocomplete='off' autocapitalize='off' spellcheck='false' enterkeyhint='go'>" +
+      "<button type='button' class='ar-kapat' id='ar-kapat'>Esc</button></div>" +
+      "<ul class='ar-liste' id='ar-liste' role='listbox'></ul>" +
+      "<div class='ar-alt' id='ar-ipucu' aria-hidden='true'><span><kbd>↑</kbd><kbd>↓</kbd> <b></b></span><span><kbd>Enter</kbd> <b></b></span><span><kbd>Esc</kbd> <b></b></span></div>" +
       "<div class='ar-durum' id='ar-durum' role='status' aria-live='polite'></div></div>";
     document.body.appendChild(d);
     C.dlg = d; C.input = d.querySelector("#ar-girdi"); C.liste = d.querySelector("#ar-liste"); C.durum = d.querySelector("#ar-durum");
@@ -240,7 +265,7 @@
     var ust = s.alt_satir ? "↳ " : "";
     return "<li role='option' id='ar-o-" + i + "' class='ar-o" + (s.alt_satir ? " ar-iliski" : "") + (i === C.aktif ? " aktif" : "") + "' data-i='" + i + "' data-tur='" + esc(s.tur) + "' aria-selected='" + (i === C.aktif) + "'>" +
       "<span class='ar-ik'>" + svg(s.tur) + "</span><span class='ar-tx'><span class='ar-bas'>" + ust + esc(s.baslik) + "</span>" +
-      "<span class='ar-meta'><b class='ar-et'>" + esc(s.etiket) + "</b>" + (s.alt ? " · " + esc(s.alt) : "") + "</span></span></li>";
+      "<span class='ar-meta'><b class='ar-et'>" + esc(ingilizce() ? KAT_EN[s.tur] || s.etiket : s.etiket) + "</b>" + (s.alt ? " · " + esc(s.alt) : "") + "</span></span></li>";
   }
 
   function ciz() {
@@ -250,17 +275,17 @@
       HIZLI.forEach(function (id) {
         var k = b.filter(function (x) { return x.id === id; })[0]; if (k) { liste.push({ tur: "bolum", etiket: "BÖLÜM", baslik: k.baslik, alt: k.alt, aksiyon: k.aksiyon, alt_satir: false }); }
       });
-      bos = "<li class='ar-grup' role='presentation'>Hızlı erişim</li>";
+      bos = "<li class='ar-grup' role='presentation'>" + T("hizliErisim") + "</li>";
     } else { liste = AH.ara(C.indeks, q, 10); }
     C.sonuc = liste; C.aktif = liste.length ? 0 : -1;
     var h = bos + liste.map(satirHtml).join("");
     if (!liste.length) {
-      h = "<li class='ar-yok' role='presentation'>“" + esc(q) + "” için sonuç yok.<span>Pilot, takım, yarış, pist, terim veya bölüm adı deneyin.</span></li>";
+      h = "<li class='ar-yok' role='presentation'>" + esc(T("aramaBos", { sorgu: q })) + "<span>" + T("aramaOneri") + "</span></li>";
     }
-    if (C.veriNotu) { h += "<li class='ar-not' role='presentation'>Pilot ve takım listesi, Güncel Sezon verisi yüklenince eklenir.</li>"; }
+    if (C.veriNotu) { h += "<li class='ar-not' role='presentation'>" + T("aramaVeri") + "</li>"; }
     C.liste.innerHTML = h;
     C.input.setAttribute("aria-activedescendant", C.aktif >= 0 ? "ar-o-" + C.aktif : "");
-    C.durum.textContent = !q ? "" : (liste.length ? liste.length + " sonuç" : "Sonuç yok");
+    C.durum.textContent = !q ? "" : (liste.length ? T(liste.length === 1 ? "sonucTek" : "sonucCok", { sayi: window.RUDil.sayi(liste.length) }) : T("sonucYok"));
   }
 
   function aktifYap(i, kaydir) {
@@ -304,7 +329,7 @@
     C.opener = a && a !== document.body && a.closest && a.closest("dialog[open]") ? a : (C.btn || a);
     C.indeks = indeksOlustur();
     C.sorgu = ""; C.input.value = "";
-    C.input.placeholder = bul(function () { return window.matchMedia("(max-width:480px)").matches; }, false) ? "Pilot, takım, pist, terim…" : "Pilot, takım, yarış, pist, terim veya bölüm ara";
+    dilYaz();
     try { C.dlg.showModal(); } catch (e) { C.dlg.setAttribute("open", ""); }
     ciz();
     C.input.focus();
@@ -317,14 +342,33 @@
     var sag = document.querySelector("#rc-bar .rc-sag"), nav = document.querySelector("body > nav");
     if (!sag && !nav) { return false; }
     var b = document.createElement("button");
-    b.type = "button"; b.id = "btn-ara"; b.className = "ar-btn"; b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-label", "Ara: pilot, takım, yarış, pist, terim, bölüm"); b.title = "Ara (Ctrl/⌘ + K)";
-    b.innerHTML = svg("ara", 18) + "<span class='ar-btn-ad'>Ara</span>";
+    b.type = "button"; b.id = "btn-ara"; b.className = "ar-btn"; b.setAttribute("aria-haspopup", "dialog");
+    b.innerHTML = svg("ara", 18) + "<span class='ar-btn-ad'></span>";
     b.addEventListener("click", ac);
     if (sag) { var nokta = sag.querySelector(".rc-nokta"); sag.insertBefore(b, nokta || sag.firstChild); sag.classList.add("ar-sag"); }   // üst global header (Race Control çubuğu)
     else { nav.appendChild(b); }                                                                           // yedek: üst çubuk yoksa menüde
     C.btn = b;
+    dilYaz();
     return true;
   }
+  function dilYaz() {
+    if (C.btn) {
+      C.btn.setAttribute("aria-label", T("aramaDugme"));
+      C.btn.title = T("arama") + " (Ctrl/⌘ + K)";
+      C.btn.querySelector(".ar-btn-ad").textContent = T("arama");
+    }
+    if (!C.dlg) { return; }
+    C.dlg.setAttribute("aria-label", T("hizliAra"));
+    C.input.setAttribute("aria-label", T("aramaUzun"));
+    C.input.placeholder = T(bul(function () { return window.matchMedia("(max-width:480px)").matches; }, false) ? "aramaKisa" : "aramaUzun");
+    C.dlg.querySelector("#ar-kapat").setAttribute("aria-label", T("aramayiKapat"));
+    C.liste.setAttribute("aria-label", T("aramaSonuclari"));
+    Array.prototype.forEach.call(C.dlg.querySelectorAll("#ar-ipucu b"), function (el, i) {
+      el.textContent = T(["gezin", "ac", "kapat"][i]);
+    });
+    if (C.dlg.open) { C.indeks = indeksOlustur(); ciz(); }
+  }
+  document.addEventListener("ru-dil-degisti", dilYaz);
   function btnDene(n) { if (!btnKur() && n < 40) { setTimeout(function () { btnDene(n + 1); }, 100); } }
 
   document.addEventListener("keydown", function (e) {
