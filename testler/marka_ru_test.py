@@ -77,11 +77,11 @@ with sync_playwright() as p:
             if w in (390, 1280) and tema == "koyu":
                 kontrol("B %d px: bağımsız proje notu ve ana sayfa erişilebilir adı" % w, g["not"] and "bağımsız bir taraftar projesidir" in g["not"] and g["aria"] == "Race Unfolded — ana sayfa", g)
             cx.close()
-    # EN önizleme (yalnız marka metinleri; kalıcı ayar yazılmaz)
+    # EN önizleme (ortak arayüz; kalıcı ayar yazılmaz)
     cx, pg, hata = ac(b, 1440, "koyu", "?nav=v4&dil=en")
     g = pg.evaluate(GORUNEN)
-    kontrol("E1 ?dil=en: alt başlık ve not İngilizce, html lang tr kalır, dil ayarı depoya yazılmaz",
-            g["satirMetin"] == EN and "independent fan project" in (g["not"] or "") and pg.evaluate("document.documentElement.lang") == "tr"
+    kontrol("E1 ?dil=en: alt başlık ve not İngilizce, html lang en olur, dil ayarı depoya yazılmaz",
+            g["satirMetin"] == EN and "independent fan project" in (g["not"] or "") and pg.evaluate("document.documentElement.lang") == "en"
             and pg.evaluate("Object.keys(localStorage).filter(k=>/dil|lang/i.test(k)).length") == 0 and not hata, (g, hata))
     cx.close()
     cx, pg, hata = ac(b, 390, "koyu", "?nav=v4&dil=en")

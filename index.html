@@ -242,12 +242,12 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   </div>
   <div id="ctx-v3" role="group" aria-label="Alt bölümler" hidden></div>
   <div class="favbar">Favori pilot: <select id="favori-sec"><option value="">Seçilmedi</option></select></div>
-  <section id="sekme-bugun" hidden aria-label="Bugün">
+  <section id="sekme-bugun" lang="tr" hidden aria-label="Bugün">
     <h1 class="bg-sr">Bugün</h1>
     <div id="bg-kok"></div>
     <div id="tp-bugun"></div>
   </section>
-  <section id="sekme-sampiyonlar" hidden>
+  <section id="sekme-sampiyonlar" lang="tr" hidden>
   <h1>Dünya Şampiyonları</h1>
   <p>1950'den bugüne pilot şampiyonları.</p>
   <input id="ara" placeholder="Pilot veya takım ara">
@@ -360,7 +360,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 </script>
   </section>
 
-  <section id="sekme-sezon">
+  <section id="sekme-sezon" lang="tr">
     <h1 id="sezon-baslik">Güncel Sezon</h1>
     <div class="sonraki" id="sonraki">Takvim yükleniyor...</div>
     <div id="a2-takvim"></div>
@@ -389,7 +389,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     </div>
   </section>
 
-  <section id="sekme-profil" hidden>
+  <section id="sekme-profil" lang="tr" hidden>
     <h1>Pilot karşılaştırma</h1>
     <p>İki pilotu yan yana kıyasla.</p>
     <select id="pilot-a"></select>
@@ -405,7 +405,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     </table></div>
   </section>
 
-  <section id="sekme-grafik" hidden>
+  <section id="sekme-grafik" lang="tr" hidden>
     <div id="tp-analiz"></div>
     <div id="a3-merkez"></div>
     <h1>Puan grafiği</h1>
@@ -413,12 +413,12 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     <div class="grafik"><canvas id="puan-grafik"></canvas></div>
   </section>
 
-  <section id="sekme-ozet" hidden aria-label="Sezon özeti"><div id="oz-kok"></div></section>
+  <section id="sekme-ozet" lang="tr" hidden aria-label="Sezon özeti"><div id="oz-kok"></div></section>
   <section id="a43-bilmen" class="bm" hidden aria-labelledby="bm-b"></section>
-  <section id="sekme-hafta" hidden></section>
-  <section id="sekme-sprint" hidden></section>
+  <section id="sekme-hafta" lang="tr" hidden></section>
+  <section id="sekme-sprint" lang="tr" hidden></section>
 
-  <section id="sekme-yaris" hidden>
+  <section id="sekme-yaris" lang="tr" hidden>
     <h1>Yarış analizi</h1>
     <div id="yv-hero"><div class="yv-hero-g">
       <div class="yv-sol">
@@ -460,7 +460,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     </div>
   </section>
 
-  <section id="sekme-gun" hidden>
+  <section id="sekme-gun" lang="tr" hidden>
     <h1 id="gun-baslik">Yarış günü</h1>
     <div class="sonraki" id="gun-kutu">Yarış bilgisi hazırlanıyor…</div>
     <div id="gun-v3-ozet"><div id="gun-v3-durum"><div id="gun-v3-serit"></div><div id="gun-baglam"></div></div><div id="gun-v3-cipler"></div></div>
@@ -493,7 +493,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     </div></details>
   </section>
 
-  <section id="sekme-diger" hidden>
+  <section id="sekme-diger" lang="tr" hidden>
     <h1>Diğer seriler</h1>
     <nav id="seri-dugmeleri"></nav>
     <div class="sonraki" id="seri-bilgi">Yükleniyor...</div>
@@ -1020,7 +1020,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 
   function favoriHazirla() {
     const sec = document.getElementById("favori-sec");
-    sec.innerHTML = "<option value=''>Seçilmedi</option>" + sezonPilotlar.map(function (k) {
+    sec.innerHTML = "<option value=''>" + window.RUDil.t("secilmedi") + "</option>" + sezonPilotlar.map(function (k) {
       return "<option value='" + k.Driver.driverId + "'>" + k.Driver.givenName + " " + k.Driver.familyName + "</option>";
     }).join("");
     sec.value = favoriPilot();
