@@ -163,7 +163,8 @@
         iliskili: ["gecis"], kaynak: F1, dogrulama: "ikincil" }
     },
     // Tablo başlığı metni -> terim anahtarı ("Stop" ve "Süre" gibi belirsiz başlıklar bilinçli olarak yok; pit tablosu için lastik rehberi bağlantısı var)
-    baslikEsler: { "Start": "grid", "Değişim": "degisim", "Puan": "puan-sistemi", "En hızlı tur": "en-hizli-tur", "Stop": "pit-stop" },
+    baslikEsler: { "Start": "grid", "Değişim": "degisim", "Puan": "puan-sistemi", "En hızlı tur": "en-hizli-tur", "Stop": "pit-stop",
+                   "Grid": "grid", "Change": "degisim", "Pts": "puan-sistemi", "Points": "puan-sistemi", "Fastest lap": "en-hizli-tur" },   // E2: İngilizce tablo başlıkları
     // Yorum cümlelerinde işaretlenecek sözcükler (kalıp -> terim). Her kutuda terim başına en çok bir kez.
     yorumEsler: [["pole", "pole"], ["tur geride", "tur-farki"], ["tamamlayamadı", "dnf"], ["başlayamadı", "dns-dsq"], ["en hızlı tur", "en-hizli-tur"], ["yer kazanan", "pozisyon-kazanma"]]
   };

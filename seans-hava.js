@@ -3,6 +3,8 @@
 (function () {
   "use strict";
   var H = window.SeansHavaHesap, V = window.SeansHavaVeri, ST = {};
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }   // E2 (TR/EN): v3'te hep Türkçe
+
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function kimlik(h, s) { return h.sezon + "-" + h.tur + "-" + s.anahtar; }
   function durum(id) { return ST[id] || (ST[id] = { acik: false, durum: null, ozet: null }); }
@@ -10,33 +12,33 @@
   function olcum(baslik, o) {
     if (!o) { return ""; }
     var s = [];
-    if (o.airTemperature != null) { s.push("Hava " + H.derece(o.airTemperature)); }
-    if (o.trackTemperature != null) { s.push("Pist " + H.derece(o.trackTemperature)); }
-    if (o.humidity != null) { s.push("Nem " + H.yuzde(o.humidity)); }
-    if (o.pressure != null) { s.push("Basınç " + o.pressure.toFixed(1) + " mbar"); }
-    if (o.windSpeed != null) { s.push("Rüzgâr " + H.ruzgar(o.windSpeed) + (o.windDirection != null ? " · " + H.yonYaz(o.windDirection) : "")); }
-    else if (o.windDirection != null) { s.push("Rüzgâr yönü " + H.yonYaz(o.windDirection)); }
-    if (o.rainfall != null) { s.push("Yağış: " + H.yagisYaz(o.rainfall)); }
+    if (o.airTemperature != null) { s.push(L("Hava ", "Air ") + H.derece(o.airTemperature)); }
+    if (o.trackTemperature != null) { s.push(L("Pist ", "Track ") + H.derece(o.trackTemperature)); }
+    if (o.humidity != null) { s.push(L("Nem ", "Humidity ") + H.yuzde(o.humidity)); }
+    if (o.pressure != null) { s.push(L("Basınç ", "Pressure ") + o.pressure.toFixed(1) + " mbar"); }
+    if (o.windSpeed != null) { s.push(L("Rüzgâr ", "Wind ") + H.ruzgar(o.windSpeed) + (o.windDirection != null ? " · " + H.yonYaz(o.windDirection) : "")); }
+    else if (o.windDirection != null) { s.push(L("Rüzgâr yönü ", "Wind direction ") + H.yonYaz(o.windDirection)); }
+    if (o.rainfall != null) { s.push(L("Yağış: ", "Rain: ") + H.yagisYaz(o.rainfall)); }
     return "<div class='sh-olcum'><p class='sh-bas'>" + esc(baslik) + " <small>" + esc(saat(o.ms)) + "</small></p><ul class='sh-liste'>" + s.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   }
   function aralik(a, f) { return a ? (a.min === a.max ? f(a.min) : f(a.min) + " – " + f(a.max)) : null; }
   function govde(id) {
     var d = durum(id);
-    if (d.durum === "yukleniyor") { return "<p class='sh-not'>Yükleniyor…</p>"; }
-    if (d.durum && d.durum !== "ok") { return "<p class='sh-not'>" + esc(H.durumMesaji(d.durum)) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='sh-btn' data-sh-act='tekrar' type='button'>Yeniden dene</button>" : ""); }
+    if (d.durum === "yukleniyor") { return "<p class='sh-not'>" + L("Yükleniyor…", "Loading…") + "</p>"; }
+    if (d.durum && d.durum !== "ok") { return "<p class='sh-not'>" + esc(H.durumMesaji(d.durum)) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='sh-btn' data-sh-act='tekrar' type='button'>" + L("Yeniden dene", "Try again") + "</button>" : ""); }
     if (!d.ozet) { return ""; }
     var o = d.ozet, ayni = o.baslangic && o.bitis && o.baslangic.ms === o.bitis.ms, ek = [];
     var h = aralik(o.hava, H.derece), p = aralik(o.pist, H.derece);
-    if (h) { ek.push("Hava " + h); } if (p) { ek.push("Pist " + p); } if (o.maxRuzgar != null) { ek.push("En yüksek rüzgâr " + H.ruzgar(o.maxRuzgar)); }
-    var yg = o.yagis.olcumVar ? (o.yagis.goruldu ? "Yağış kaydı var (" + o.yagis.yagisliKayit + " / " + o.yagis.kayit + " ölçüm)" : "Yağış kaydı yok (" + o.yagis.kayit + " ölçüm)") : null;
-    return "<p class='sh-not'>Seans içi OpenF1 ölçümleri (gerçekleşen). Hafta tahmini (Open-Meteo) değildir.</p>" +
-      (ayni ? olcum("Ölçüm", o.baslangic) : olcum("Başlangıç", o.baslangic) + olcum("Bitiş", o.bitis)) +
-      ((ek.length || yg) ? "<div class='sh-olcum'><p class='sh-bas'>Seans boyunca</p><ul class='sh-liste'>" + ek.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + (yg ? "<li>" + esc(yg) + "</li>" : "") + "</ul></div>" : "") +
-      "<p class='sh-kaynak'>Kaynak: OpenF1 / Weather</p>";
+    if (h) { ek.push(L("Hava ", "Air ") + h); } if (p) { ek.push(L("Pist ", "Track ") + p); } if (o.maxRuzgar != null) { ek.push(L("En yüksek rüzgâr ", "Strongest wind ") + H.ruzgar(o.maxRuzgar)); }
+    var yg = o.yagis.olcumVar ? (o.yagis.goruldu ? L("Yağış kaydı var (" + o.yagis.yagisliKayit + " / " + o.yagis.kayit + " ölçüm)", "Rain recorded (" + o.yagis.yagisliKayit + " of " + o.yagis.kayit + " readings)") : L("Yağış kaydı yok (" + o.yagis.kayit + " ölçüm)", "No rain recorded (" + o.yagis.kayit + " readings)")) : null;
+    return "<p class='sh-not'>" + L("Seans içi OpenF1 ölçümleri (gerçekleşen). Hafta tahmini (Open-Meteo) değildir.", "OpenF1 readings taken during the session (actual conditions), not the weekend forecast (Open-Meteo).") + "</p>" +
+      (ayni ? olcum(L("Ölçüm", "Reading"), o.baslangic) : olcum(L("Başlangıç", "Start"), o.baslangic) + olcum(L("Bitiş", "End"), o.bitis)) +
+      ((ek.length || yg) ? "<div class='sh-olcum'><p class='sh-bas'>" + L("Seans boyunca", "During the session") + "</p><ul class='sh-liste'>" + ek.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + (yg ? "<li>" + esc(yg) + "</li>" : "") + "</ul></div>" : "") +
+      "<p class='sh-kaynak'>" + L("Kaynak", "Source") + ": OpenF1 / Weather</p>";
   }
   function blok(id) {
     var d = durum(id);
-    return "<button class='sh-ac' data-sh-act='ac' type='button' aria-expanded='" + d.acik + "'>" + (d.acik ? "Seans Hava Koşulları ▴" : "Seans Hava Koşulları ▾") + "</button>" + (d.acik ? "<div class='sh-govde'>" + govde(id) + "</div>" : "");
+    return "<button class='sh-ac' data-sh-act='ac' type='button' aria-expanded='" + d.acik + "'>" + L("Seans Hava Koşulları", "Session weather") + (d.acik ? " ▴" : " ▾") + "</button>" + (d.acik ? "<div class='sh-govde'>" + govde(id) + "</div>" : "");
   }
   function html(h, s, dd, st) {
     if (!H || !V || !H.SEANSLAR[s.anahtar]) { return ""; }

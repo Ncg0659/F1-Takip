@@ -158,19 +158,23 @@
   }
 
   // Race Feed olayı -> zaman çizelgesi kartı. takimlar: bu olaydaki pilotların takım adları (index.html hesaplar)
+  // E2 (TR/EN): EN görünümde (yalnız v4) gönderi metni KAYNAKTAKİ özgün hâliyle (originalText) gösterilir ve data-ozgun ile işaretlenir;
+  // yalnız arayüz etiketleri çevrilir. TR görünüm ve v3 eskisi gibi (motorun Türkçe metni textTr). Saat v4'te Türkiye saatiyle.
   function olaySatiri(o, takimlar) {
     var k = KATEGORI[o.category] || KATEGORI_NOTR;
-    var saat = new Date(o.timestamp).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    var RD = window.RUDil, en = !!(RD && RD.dil() === "en");
+    var saat = RD && RD.v4() ? RD.saatHM(new Date(o.timestamp)) : new Date(o.timestamp).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    var ozgun = en && o.originalText ? o.originalText : null;
     var rozetler = "";
-    if (o.translationFallback) { rozetler += "<span class='rozet'>EN</span>"; }
-    if (o.status === "unconfirmed") { rozetler += "<span class='rozet'>Doğrulanmadı</span>"; }
+    if (o.translationFallback && !en) { rozetler += "<span class='rozet'>EN</span>"; }
+    if (o.status === "unconfirmed") { rozetler += "<span class='rozet'>" + (en ? "Unconfirmed" : "Doğrulanmadı") + "</span>"; }
     var tk = (takimlar || []).map(takimRozeti).join("");
     return "<div class='tl-oge" + (o.priority === "high" ? " yuksek" : "") + "' style='--kc:" + k.renk + "'>" +
              "<div class='tl-ust'><span class='tl-saat'>" + saat + "</span><span class='tl-nokta'>·</span>" +
                "<span class='tl-kat'>" + ikon(k.ikon, 14) + esc(o.category) + "</span>" + rozetler + "</div>" +
-             "<div class='tl-metin'>" + esc(o.textTr) + "</div>" +
+             (ozgun ? "<div class='tl-metin' lang='en' data-ozgun='1'>" + esc(ozgun) + "</div>" : "<div class='tl-metin'>" + esc(o.textTr) + "</div>") +
              "<div class='tl-alt'>" + tk + "<a href='" + esc(o.sourceUrl) + "' target='_blank' rel='noopener'>" + esc(o.sourceName) + "</a>" +
-               (o.ekKaynaklar && o.ekKaynaklar.length ? o.ekKaynaklar.map(function (q) { return " · <a href='" + esc(q.url) + "' target='_blank' rel='noopener' title='Aynı olayı bu kaynak da bildirdi'>" + esc(q.ad) + "</a>"; }).join("") : "") + "</div>" +
+               (o.ekKaynaklar && o.ekKaynaklar.length ? o.ekKaynaklar.map(function (q) { return " · <a href='" + esc(q.url) + "' target='_blank' rel='noopener' title='" + (en ? "This source reported the same event" : "Aynı olayı bu kaynak da bildirdi") + "'>" + esc(q.ad) + "</a>"; }).join("") : "") + "</div>" +
            "</div>";
   }
 

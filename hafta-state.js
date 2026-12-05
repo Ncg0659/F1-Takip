@@ -9,6 +9,9 @@
 (function (kok) {
   "use strict";
   var DK = 60000;
+  // E2 (TR/EN): üretilen cümleler seçili dilde (tarayıcıda RUDil). Node / RUDil yoksa Türkçe → mevcut birim testleri aynı.
+  function L(tr, en) { var R = kok && kok.RUDil; return R && R.L ? R.L(tr, en) : tr; }
+  function tz() { var R = kok && kok.RUDil; return R && R.t ? R.t("saatBolgesi") : "TR"; }
 
   // Planlı faz pencereleri (seans başlangıcından dakika): [ad, başlangıç, bitiş]. Aralar: bölümler arası bekleme.
   var FAZ_PLANI = {
@@ -94,10 +97,10 @@
 
   function nedenTr(t) {
     var n = [];
-    if (/\b(rain\w*|downpour|wet)\b/i.test(t)) { n.push("yoğun yağmur"); }
-    if (/\baquaplan\w*|standing water\b/i.test(t)) { n.push("su birikintisi (aquaplaning)"); }
-    if (/\binspect\w*|track check\b/i.test(t)) { n.push("pist kontrolü"); }
-    if (/\bmedical car\b/i.test(t)) { n.push("medical car pist turu"); }
+    if (/\b(rain\w*|downpour|wet)\b/i.test(t)) { n.push(L("yoğun yağmur", "heavy rain")); }
+    if (/\baquaplan\w*|standing water\b/i.test(t)) { n.push(L("su birikintisi (aquaplaning)", "standing water (aquaplaning)")); }
+    if (/\binspect\w*|track check\b/i.test(t)) { n.push(L("pist kontrolü", "track inspection")); }
+    if (/\bmedical car\b/i.test(t)) { n.push(L("medical car pist turu", "medical car lap")); }
     return n;
   }
 
@@ -180,9 +183,9 @@
     // ÖNCELİK: doğrulanmış program değişikliği (hafta-baglam.js `program`) > Race Feed durumu > faz tahmini > saat tahmini. Sonuç verisi her zaman kazanır (COMPLETED).
     var prog = g.program && g.program.tip && g.program.tip !== "SCHEDULED" ? g.program : null;
     if (prog && !(g.sonucVar || g.eski === "tamamlandi")) {
-      if (prog.tip === "CANCELLED") { return programKarti("CANCELLED", "Seans iptal edildi.", prog); }
-      if (prog.tip === "POSTPONED") { return programKarti("POSTPONED", "Ertelendi. Yeni başlangıç saati bekleniyor.", prog); }
-      if (prog.tip === "DELAYED") { return programKarti("DELAYED", "Başlangıç gecikti. Yeni başlangıç saati bekleniyor.", prog); }
+      if (prog.tip === "CANCELLED") { return programKarti("CANCELLED", L("Seans iptal edildi.", "The session has been cancelled."), prog); }
+      if (prog.tip === "POSTPONED") { return programKarti("POSTPONED", L("Ertelendi. Yeni başlangıç saati bekleniyor.", "Postponed. A new start time is awaited."), prog); }
+      if (prog.tip === "DELAYED") { return programKarti("DELAYED", L("Başlangıç gecikti. Yeni başlangıç saati bekleniyor.", "The start has been delayed. A new start time is awaited."), prog); }
       if (prog.tip === "NEW_TIME_CONFIRMED" && prog.yeniBaslangic != null) {
         // Yeni saat kesin: tüm hesap (UPCOMING / faz / feed / saat) YENİ saate göre yapılır; planlı eski saat artık hiçbir durumu tetiklemez
         var s0 = g.seans, sim0 = g.simdi == null ? Date.now() : g.simdi, sure0 = s0.bitis.getTime() - s0.baslangic.getTime();
@@ -191,7 +194,7 @@
         var r = durum({ seans: seans2, simdi: sim0, sonucVar: false, eski: sim0 < yb ? "yaklasan" : (sim0 < ybit ? "canli" : "sonuc-bekleniyor"), olaylar: g.olaylar });
         if (r.durum === "DELAYED" && r.kaynak === "feed" && sim0 < yb) { r = { durum: "UPCOMING", kaynak: "saat", faz: null, tahmini: false, uzamis: false, ozet: "", satirlar: [], chip: r.chip || null, sonKontrol: null, enAz: null }; }
         r.efektif = { baslangic: seans2.baslangic, bitis: seans2.bitis }; r.program = prog;
-        if (r.durum === "UPCOMING") { r.yeniSaat = true; r.kaynak = "program"; r.ozet = "Yeni başlangıç saati açıklandı."; }
+        if (r.durum === "UPCOMING") { r.yeniSaat = true; r.kaynak = "program"; r.ozet = L("Yeni başlangıç saati açıklandı.", "A new start time has been announced."); }
         return r;
       }
     }
@@ -226,20 +229,20 @@
       if ((fd.tip === "RED_FLAG" || fd.tip === "SESSION_STOPPED") && fd.pistSonra != null && !yarisTipi(s.anahtar) && !fd.restartAciklandi) {
         if (simdi < bit + UZAMA_DK * DK) {
           cikti.durum = "LIVE"; cikti.kaynak = "saat"; cikti.tahmini = true; cikti.kirmiziSonrasi = true;
-          cikti.ozet = "Kırmızı bayrak sonrası pistte yeni olaylar bildirildi; seans büyük olasılıkla yeniden başladı (tahmini).";
-          cikti.satirlar.push("Son kırmızı bayrak notu: " + saatTr(fd.ts) + " TR"); return ekSatirlar(cikti, Object.assign({}, fd, { ts: null }), simdi, bit);
+          cikti.ozet = L("Kırmızı bayrak sonrası pistte yeni olaylar bildirildi; seans büyük olasılıkla yeniden başladı (tahmini).", "New on-track activity has been reported since the red flag, so the session has most likely resumed (estimate).");
+          cikti.satirlar.push(L("Son kırmızı bayrak notu: ", "Last red-flag note: ") + saatTr(fd.ts) + " " + tz()); return ekSatirlar(cikti, Object.assign({}, fd, { ts: null }), simdi, bit);
         }
         cikti.durum = "RESULT_PENDING"; cikti.kaynak = "saat"; return cikti;
       }
-      if (fd.tip === "RED_FLAG") { cikti.durum = "RED_FLAG"; cikti.restartAciklandi = !!fd.restartAciklandi; cikti.ozet = fd.restartAciklandi ? "Kırmızı bayrak: yeniden başlama açıklandı; yarış henüz yeniden başlamadı." : "Kırmızı bayrak: seans durduruldu. Yeniden başlama bekleniyor."; return ekSatirlar(cikti, fd, simdi, bit); }
-      if (fd.tip === "SESSION_STOPPED") { cikti.durum = "SESSION_STOPPED"; cikti.restartAciklandi = !!fd.restartAciklandi; cikti.ozet = fd.restartAciklandi ? "Seans durduruldu: yeniden başlama açıklandı; henüz yeniden başlamadı." : "Seans durduruldu. Yeniden başlama bekleniyor."; return ekSatirlar(cikti, fd, simdi, bit); }
-      if (fd.tip === "RESUMED") { cikti.durum = "RESUMED"; cikti.ozet = "Seans yeniden başladı."; return ekSatirlar(cikti, fd, simdi, bit); }
+      if (fd.tip === "RED_FLAG") { cikti.durum = "RED_FLAG"; cikti.restartAciklandi = !!fd.restartAciklandi; cikti.ozet = fd.restartAciklandi ? L("Kırmızı bayrak: yeniden başlama açıklandı; yarış henüz yeniden başlamadı.", "Red flag: a restart time has been announced, but the session has not resumed yet.") : L("Kırmızı bayrak: seans durduruldu. Yeniden başlama bekleniyor.", "Red flag: the session has been stopped. Waiting for the restart."); return ekSatirlar(cikti, fd, simdi, bit); }
+      if (fd.tip === "SESSION_STOPPED") { cikti.durum = "SESSION_STOPPED"; cikti.restartAciklandi = !!fd.restartAciklandi; cikti.ozet = fd.restartAciklandi ? L("Seans durduruldu: yeniden başlama açıklandı; henüz yeniden başlamadı.", "Session stopped: a restart has been announced, but it has not resumed yet.") : L("Seans durduruldu. Yeniden başlama bekleniyor.", "The session has been stopped. Waiting for the restart."); return ekSatirlar(cikti, fd, simdi, bit); }
+      if (fd.tip === "RESUMED") { cikti.durum = "RESUMED"; cikti.ozet = L("Seans yeniden başladı.", "The session has resumed."); return ekSatirlar(cikti, fd, simdi, bit); }
       if (fd.tip === "ENDED") { cikti.durum = "RESULT_PENDING"; return cikti; }
       if (fd.tip === "LIVE") {
         // gerçek başlangıç biliniyorsa planlı bitiş ona göre kayar; yine de süre dolduysa sonuç beklenir
         var efBit = fd.gercekBas != null ? Math.max(bit, fd.gercekBas + sureMs + uzMs) : bit;
         if (simdi > efBit + UZAMA_DK * DK) { cikti.durum = "RESULT_PENDING"; cikti.kaynak = "saat"; cikti.tahmini = true; return cikti; }
-        cikti.durum = "LIVE"; cikti.ozet = "Seans sürüyor (Race Feed'e göre)."; return ekSatirlar(cikti, fd, simdi, bit);
+        cikti.durum = "LIVE"; cikti.ozet = L("Seans sürüyor (Race Feed'e göre).", "The session is under way (according to Race Feed)."); return ekSatirlar(cikti, fd, simdi, bit);
       }
     }
 
@@ -249,13 +252,13 @@
       if (f && simdi < son) {
         // GERÇEK faz verisi yok (ücretsiz kaynaklarda SQ/Q canlı faz bilgisi gelmez): bu yalnızca planlı saate göre TAHMİNDİR, kesin iddia değildir
         cikti.durum = "LIVE"; cikti.kaynak = "faz"; cikti.faz = Object.assign({}, f, { tahmini: true, kaynak: "plan" }); cikti.fazTahmini = true;
-        cikti.ozet = f.tip === "aktif" ? f.id + " planlı saate göre sürüyor olmalı (tahmini)."
-                                       : f.id + " planlı saate göre bitmiş olmalı · " + f.sonraki + " bekleniyor (tahmini).";
+        cikti.ozet = f.tip === "aktif" ? L(f.id + " planlı saate göre sürüyor olmalı (tahmini).", f.id + " should be under way based on the schedule (estimate).")
+                                       : L(f.id + " planlı saate göre bitmiş olmalı · " + f.sonraki + " bekleniyor (tahmini).", f.id + " should have finished based on the schedule · " + f.sonraki + " is next (estimate).");
         return cikti;
       }
       if (simdi < son + UZAMA_DK * DK) {
         cikti.durum = "LIVE"; cikti.kaynak = "faz"; cikti.faz = f ? Object.assign({}, f, { tahmini: true, kaynak: "plan" }) : f; cikti.fazTahmini = true; cikti.uzamis = true;
-        cikti.ozet = "Planlı bitiş geçti; seans uzamış olabilir (gecikme/kırmızı bayrak). Sonuç gelince otomatik güncellenir.";
+        cikti.ozet = L("Planlı bitiş geçti; seans uzamış olabilir (gecikme/kırmızı bayrak). Sonuç gelince otomatik güncellenir.", "The scheduled finish has passed; the session may have run long (delay or red flag). This updates automatically once the result arrives.");
         return cikti;
       }
       cikti.durum = "RESULT_PENDING"; cikti.faz = null; return cikti;      // sonuç beklenirken faz iddiası yok
@@ -264,35 +267,35 @@
     // ---- 3) Saat tabanlı tahmin (FP, Sprint, Race; feed yok) ----
     if (simdi < bit) {
       cikti.durum = "LIVE"; cikti.kaynak = "saat";
-      cikti.ozet = uzMs && simdi >= bit - uzMs ? "Seans " + fd.uzatmaDk + " dakika uzatıldı (Race Feed); uzatılmış süreye göre sürüyor olmalı." : "Seans saat hesabına göre sürüyor olmalı.";
+      cikti.ozet = uzMs && simdi >= bit - uzMs ? L("Seans " + fd.uzatmaDk + " dakika uzatıldı (Race Feed); uzatılmış süreye göre sürüyor olmalı.", "The session was extended by " + fd.uzatmaDk + " minutes (Race Feed) and should still be under way.") : L("Seans saat hesabına göre sürüyor olmalı.", "Based on the schedule, the session should be under way.");
       return cikti;
     }
     // 3.3.0: Antrenmanda planlı bitiş geçti ama muhabirler bu seans için yazmaya devam ediyor ve "bitti" işareti yok → kesin bitiş ilan edilmez (kısa pay)
     if (!yarisTipi(s.anahtar) && fd && fd.notSayisi && fd.tip !== "ENDED" && simdi < bit + UZAMA_DK * DK) {
       cikti.durum = "LIVE"; cikti.kaynak = "saat"; cikti.uzamis = true;
-      cikti.ozet = "Planlı bitiş geçti; seans uzamış olabilir. Sonuç gelince otomatik güncellenir."; return cikti;
+      cikti.ozet = L("Planlı bitiş geçti; seans uzamış olabilir. Sonuç gelince otomatik güncellenir.", "The scheduled finish has passed; the session may have run long. This updates automatically once the result arrives."); return cikti;
     }
     cikti.durum = "RESULT_PENDING"; return cikti;
   }
 
   function delayedKart(c, fd, simdi, bit) {
     c.durum = "DELAYED"; c.kaynak = "feed"; c.tahmini = false; c.sonKontrol = fd.sonKontrol; c.enAz = fd.enAz;
-    c.ozet = "Başlangıç gecikti. Yeni başlangıç saati bekleniyor.";
+    c.ozet = L("Başlangıç gecikti. Yeni başlangıç saati bekleniyor.", "The start has been delayed. A new start time is awaited.");
     return ekSatirlar(c, fd, simdi, bit);
   }
   function saatTr(ms) {
     try { return new Date(ms).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Istanbul" }); } catch (e) { return ""; }
   }
   function ekSatirlar(c, fd, simdi, bit) {
-    if (fd.uzatmaDk) { c.satirlar.push("Seans " + fd.uzatmaDk + " dakika uzatıldı (Race Control, muhabir notu)."); }
-    if (fd.sonKontrol) { c.satirlar.push("Bir sonraki pist kontrolü: " + fd.sonKontrol + " local"); }
-    if (fd.enAz) { c.satirlar.push("Start en az " + fd.enAz + " dk daha olmayacak."); }
+    if (fd.uzatmaDk) { c.satirlar.push(L("Seans " + fd.uzatmaDk + " dakika uzatıldı (Race Control, muhabir notu).", "Session extended by " + fd.uzatmaDk + " minutes (Race Control, reporter's note).")); }
+    if (fd.sonKontrol) { c.satirlar.push(L("Bir sonraki pist kontrolü: " + fd.sonKontrol + " local", "Next track inspection: " + fd.sonKontrol + " local time")); }
+    if (fd.enAz) { c.satirlar.push(L("Start en az " + fd.enAz + " dk daha olmayacak.", "No start for at least another " + fd.enAz + " minutes.")); }
     var durdu = c.durum === "DELAYED" || c.durum === "RED_FLAG" || c.durum === "SESSION_STOPPED";
-    if (fd.neden && fd.neden.length && durdu) { c.satirlar.push("Neden: " + fd.neden.join(", ") + "."); }
+    if (fd.neden && fd.neden.length && durdu) { c.satirlar.push(L("Neden: ", "Reason: ") + fd.neden.join(", ") + "."); }
     if (durdu && fd.ts != null) {
-      c.satirlar.push("Son Race Feed notu: " + saatTr(fd.ts) + " TR");
+      c.satirlar.push(L("Son Race Feed notu: ", "Latest Race Feed note: ") + saatTr(fd.ts) + " " + tz());
       // Doğrulanmış gecikme/durdurma sürerken poll, planlı bitişten +3 saate kadar sürer (feed-canli.js uzatılmış pencere). Bu sınır da aşıldıysa poll kapanmıştır → bilgi bayat olabilir
-      if (simdi != null && bit != null && simdi > bit + POLL_UZATMA_MS && simdi - fd.ts > 30 * DK) { c.satirlar.push("Race Feed güncellemesi alınamıyor olabilir; sonuç gelince durum otomatik güncellenir."); }
+      if (simdi != null && bit != null && simdi > bit + POLL_UZATMA_MS && simdi - fd.ts > 30 * DK) { c.satirlar.push(L("Race Feed güncellemesi alınamıyor olabilir; sonuç gelince durum otomatik güncellenir.", "Race Feed updates may not be coming through; the status updates automatically once the result arrives.")); }
     }
     return c;
   }
@@ -312,8 +315,8 @@
   // A) seans sürüyor → "" · B) bitti, sonuç henüz yok → bekleme · C) gerçek ağ/5xx/429/JSON hatası → ulaşılamıyor · D) sonuç → ""
   function sonucMesaji(st, ofDurum, eski) {
     if (st.durum !== "RESULT_PENDING") { return ""; }
-    if (ofDurum === "hata") { return eski ? "OpenF1'e ulaşılamadı. “Yenile” ile tekrar deneyebilirsiniz." : "OpenF1'e şu anda ulaşılamıyor. Tekrar denenecek."; }
-    return eski ? "Sonuç henüz yayımlanmadı. “Yenile” ile tekrar deneyebilirsiniz." : "Sonuç henüz yayımlanmadı. Otomatik olarak tekrar kontrol ediliyor.";
+    if (ofDurum === "hata") { return eski ? L("OpenF1'e ulaşılamadı. “Yenile” ile tekrar deneyebilirsiniz.", "OpenF1 could not be reached. Use “Refresh” to try again.") : L("OpenF1'e şu anda ulaşılamıyor. Tekrar denenecek.", "OpenF1 cannot be reached right now. It will be retried."); }
+    return eski ? L("Sonuç henüz yayımlanmadı. “Yenile” ile tekrar deneyebilirsiniz.", "The result has not been published yet. Use “Refresh” to try again.") : L("Sonuç henüz yayımlanmadı. Otomatik olarak tekrar kontrol ediliyor.", "The result has not been published yet. It is being checked again automatically.");
   }
 
   var API = { durum: durum, feedDurumu: feedDurumu, fazHesapla: fazHesapla, eskiAnahtar: eskiAnahtar, sonucMesaji: sonucMesaji, turBul: turBul,

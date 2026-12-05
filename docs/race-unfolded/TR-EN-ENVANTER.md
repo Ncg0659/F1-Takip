@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: E1 dalında ortak v4 arayüzü TR/EN. Yarış ekranlarının içerik çevirisi E2 ve sonrasında. Kararlar §4'te.
+Durum: E1 ortak v4 arayüzü TR/EN; E2 dalında YARIŞ HAFTASI (Program · Sprint · Canlı) TR/EN. Analiz ve Keşfet sonraki aşamalarda. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
@@ -60,6 +60,11 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 ## 6. Aşamalar (her biri ayrı dal, test, PR, onay)
 1. **E1 Altyapı + ortak menü ve arayüz:** dil düğmesi, biçimleyiciler (`en-GB`, Türkiye saati + etiket), üst çubuk/alt menü/arama/favori/hata ve boş durum metinleri.
 2. **E2 YARIŞ HAFTASI** (program, sprint, canlı ekranlar; yarış hafta sonu dışında fikstürle test edilir).
+   - Yapılan: başlıklar, seans adları (`adEn`; ekranda `s.adDil` / `s.aciklaDil`, `s.ad` hep Türkçe kalır: çevrilmemiş ekranlar ve Race Feed eşleşmesi buna dayanır), tarih (`gunYaz/kisaGunYaz/gunParcalari(..., dilli=true)`), durum etiketleri, boş/hata mesajları, erişilebilirlik metinleri, otomatik durum cümleleri (`hafta-state.js`, `hafta-baglam.js`, `hafta-bilmen.js`), yarış haftası havası, Canlı sekmesi (index.html Yarış Günü + `gun-v3.js`), ticker, seans ayrıntı sekmeleri (olaylar/turlar/geçişler/pit/hava), Program'daki kısa tahmin kartı, kaynak hata kartı (`KaynakDurum.kart(ek, true)`).
+   - Race Feed ve ticker: EN'de kaynak gönderinin özgün metni (`originalText`, `data-ozgun`), arayüz etiketleri çevrilir. Seans olaylarında EN'de OpenF1 Race Control mesajı olduğu gibi. Olay seçimi/durum makinesi Türkçe çeviri üzerinden aynen çalışır.
+   - Kalıp: `RUDil.L(tr, en)`; saf (Node'da test edilen) modüllerde yerel `L` (RUDil yoksa Türkçe). Dil değişince `ru-dil-degisti` olayıyla mevcut veriden yeniden çizim (yeni istek/zamanlayıcı yok), açık sekme korunur.
+   - Kalan (sonraki aşamalar): sözlük açılır kartı içeriği ve "İzlerken öğren" açıklaması (E4), ANALİZ tahmin paneli ve kaynak kartı (E3), elle yazılmış yedek yarış notları (kaynak metin, Türkçe kalır).
+   - Test: `ru_dil_e2_test` (normal, sprint, canlı + Race Feed, veri yok; 390/1100 px; dil değişimi).
 3. **E3 ANALİZ** (yarış, profiller, pistler, grafikler, tahmin, sezon özeti).
    ANA SAYFA kartları E1–E3'te kullandıkları bileşenlerle birlikte çevrilir.
 4. **E4 KEŞFET + statik içerik** (sözlük, biyografiler, seriler).

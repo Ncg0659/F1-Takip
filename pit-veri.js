@@ -55,9 +55,11 @@
   }
 
   var MESAJ = { yayimlanmadi: "Pit verisi henüz yayımlanmadı.", hata: "OpenF1 pit verisine şu anda ulaşılamıyor." };
+  var MESAJ_EN = { yayimlanmadi: "Pit data has not been published yet.", hata: "OpenF1 pit data can't be reached right now." };   // E2 (TR/EN): yalnız tarayıcıda RUDil "en" iken
+  function msj() { return kok && kok.RUDil && kok.RUDil.dil() === "en" ? MESAJ_EN : MESAJ; }
   function durumMesaji(d) {
-    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return MESAJ.yayimlanmadi; }
-    if (d === "hata" || d === "kisit") { return MESAJ.hata; }
+    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return msj().yayimlanmadi; }
+    if (d === "hata" || d === "kisit") { return msj().hata; }
     return "";
   }
   function sikistir(g) { return g.map(function (e) { return [e.ms, e.driverNumber, e.lapNumber, e.laneDuration, e.stopDuration]; }); }

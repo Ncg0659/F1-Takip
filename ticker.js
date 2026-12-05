@@ -13,6 +13,9 @@
   var KRITIK = { SAFETY_CAR: 1, VSC: 1, RED_FLAG: 1, RESTART: 1, PENALTY: 1, INVESTIGATION: 1, TECHNICAL: 1, WEATHER: 1, PIT: 1, POSITION: 1, RESULT: 1 };
   // Çevirisi bulunamayıp ham (İngilizce) metne düşen olaylar için yalnızca sabit etiketi olan kategoriler; diğer yedek (EN) olaylar ticker'a girmez
   var SABIT = { SAFETY_CAR: "Safety Car", VSC: "Sanal Safety Car (VSC)", RED_FLAG: "Kırmızı bayrak", RESTART: "Yeniden başlama açıklandı · yarış henüz başlamadı" };
+  // E2 (TR/EN): EN'de SABIT etiketlerin İngilizcesi; olay seçimi (uygun/YORUM) Türkçe çeviri üzerinden AYNEN sürer, EN yalnız gösterim
+  var SABIT_EN = { SAFETY_CAR: "Safety Car", VSC: "Virtual Safety Car (VSC)", RED_FLAG: "Red flag", RESTART: "Restart announced · the race has not restarted yet" };
+  function L(tr, en) { var R = kok && kok.RUDil; return R && R.L ? R.L(tr, en) : tr; }
   // Sebep/yorum/tahmin içeren ifadeler ticker'a alınmaz (ham olay → kısa bilgi)
   var YORUM = /favori|avantaj|yanlış|kazandırabilir|bekleniyor|muhtemel|olabilir|belki|sanırım|bence|iyi (?:görünüyor|olabilir)|güçlü görünüyor/i;
   var TOP3 = /(^|[^\dA-Za-z])P[123](?!\d)/;
@@ -68,16 +71,18 @@
       oturum++;
       if (simdi - ts > a.yasMs) { return; }                                // çok eski
       var u = uygun(o, a); if (!u) { return; }
-      adaylar.push({ id: o.id || (o.category + "|" + ts), ts: ts, kat: o.category, metin: u.metin, nm: norm(u.metin),
+      // ozgun: kaynak gönderinin özgün metni (EN gösterim); çeviri yedeğine düşmüş olayda sabit EN etiketi
+      var oz = o.translationFallback || !o.originalText ? (SABIT_EN[o.category] || null) : kisalt(o.originalText, a.maxMetin);
+      adaylar.push({ id: o.id || (o.category + "|" + ts), ts: ts, kat: o.category, metin: u.metin, ozgun: oz, nm: norm(u.metin),
                      parmak: o.fingerprint || (o.category + "|" + (o.drivers || []).slice().sort().join(",")), surucu: !!(o.drivers && o.drivers.length) });
     });
     adaylar.sort(function (x, y) { return x.ts - y.ts; });
     var tekil = tekrarAzalt(adaylar, a);
     tekil.sort(function (x, y) { return y.ts - x.ts; });
-    return { gorunen: tekil.slice(0, a.max).map(function (e) { return { id: e.id, ts: e.ts, kat: e.kat, metin: e.metin }; }), oturumOlaySayisi: oturum, elenen: adaylar.length - tekil.length };
+    return { gorunen: tekil.slice(0, a.max).map(function (e) { var g = { id: e.id, ts: e.ts, kat: e.kat, metin: e.metin }; if (e.ozgun) { Object.defineProperty(g, "ozgun", { value: e.ozgun, enumerable: false }); } return g; }), oturumOlaySayisi: oturum, elenen: adaylar.length - tekil.length };
   }
 
-  function yasYaz(ms) { var sn = Math.max(0, Math.floor(ms / 1000)); if (sn < 60) { return "az önce"; } return Math.floor(sn / 60) + " dk"; }
+  function yasYaz(ms) { var sn = Math.max(0, Math.floor(ms / 1000)); if (sn < 60) { return L("az önce", "just now"); } return Math.floor(sn / 60) + L(" dk", " min"); }
 
   var API = { sec: sec, uygun: uygun, tekrarAzalt: tekrarAzalt, yasYaz: yasYaz, norm: norm, KRITIK: KRITIK, SABIT: SABIT, VARSAYILAN: VARSAYILAN };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
@@ -99,15 +104,20 @@
     return bul(function () { return FeedCanli.canli(simdi); }, null);
   }
   var OTURUM_AD = { FirstPractice: "ANTRENMAN 1", SecondPractice: "ANTRENMAN 2", ThirdPractice: "ANTRENMAN 3", SprintQualifying: "SPRINT SIRALAMASI", SprintShootout: "SPRINT SIRALAMASI", Sprint: "SPRINT", Qualifying: "SIRALAMA", Race: "YARIŞ" };
+  var OTURUM_AD_EN = { FirstPractice: "PRACTICE 1", SecondPractice: "PRACTICE 2", ThirdPractice: "PRACTICE 3", SprintQualifying: "SPRINT QUALIFYING", SprintShootout: "SPRINT QUALIFYING", Sprint: "SPRINT", Qualifying: "QUALIFYING", Race: "RACE" };
+  function en() { return L(false, true); }
+  function gMetin(e) { return en() && e.ozgun ? e.ozgun : e.metin; }        // görünen olay metni: EN'de kaynak gönderi olduğu gibi
   function oturumAd(m) {
-    var ad = OTURUM_AD[m.oturum] || "YARIŞ";
+    var ad = (en() ? OTURUM_AD_EN[m.oturum] : OTURUM_AD[m.oturum]) || L("YARIŞ", "RACE");
     if (m.oturum === "Qualifying" || m.oturum === "SprintQualifying" || m.oturum === "SprintShootout") {     // saat tabanlı faz (Q1-3 / SQ1-3); etiket zaten "TAHMİNİ"
       var f = bul(function () { return HaftaState.fazHesapla(HaftaState.turBul(m.oturum), m.bas, m.simdi); }, null);
       if (f && f.id && f.tip === "aktif") { ad += " " + f.id; }
     }
     return ad;
   }
-  function durumSatiri(m) { var t = (m.oturum === "Sprint" ? "SPRINT" : "YARIŞ") + " — " + (m.durum === "gecikti" ? "BAŞLANGIÇ GECİKTİ" : (m.durum === "ertelendi" ? "ERTELENDİ" : "İPTAL EDİLDİ")); return t + (m.durum !== "iptal" && !(m.durum === "gecikti" && m.yeniSaat) ? " · Yeni saat bekleniyor" : ""); }
+  function durumSatiri(m) {
+    if (en()) { var te = (m.oturum === "Sprint" ? "SPRINT" : "RACE") + " — " + (m.durum === "gecikti" ? "START DELAYED" : (m.durum === "ertelendi" ? "POSTPONED" : "CANCELLED")); return te + (m.durum !== "iptal" && !(m.durum === "gecikti" && m.yeniSaat) ? " · Waiting for a new time" : ""); }
+    var t = (m.oturum === "Sprint" ? "SPRINT" : "YARIŞ") + " — " + (m.durum === "gecikti" ? "BAŞLANGIÇ GECİKTİ" : (m.durum === "ertelendi" ? "ERTELENDİ" : "İPTAL EDİLDİ")); return t + (m.durum !== "iptal" && !(m.durum === "gecikti" && m.yeniSaat) ? " · Yeni saat bekleniyor" : ""); }
   function durumHtml(m) { var t = durumSatiri(m), i = t.indexOf(" · "); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<span class='tk-pr2'>" + esc(t.slice(i)) + "</span>"; }   // yeni saat zaten kesinse "yeni saat bekleniyor" denmez
 
   // Akış, canlı oturumda sekmeden bağımsız sürer (FeedCanli); yine de son poll çok eskiyse (gizli tarayıcı sekmesi vb.) "bekleniyor" denmez
@@ -139,8 +149,8 @@
     var r = sec(ol, { bas: o.bas, simdi: simdi });
     var et = etiketHesapla(o, ol, simdi), gor = r.gorunen, fd = et.fd;
     if (fd && o.oturum === "Race") {                                   // durum satırı: restart AÇIKLANDI (yarış durmuş) ≠ gerçek RESUMED
-      if (fd.restartAciklandi && fd.restartTs != null) { gor = [{ id: "rs-ack", ts: fd.restartTs, kat: "RESTART", metin: "Yarış henüz yeniden başlamadı" }].concat(gor.filter(function (e) { return e.kat !== "RESTART"; })).slice(0, VARSAYILAN.max); }
-      else if (fd.tip === "RESUMED" && fd.ts != null && simdi - fd.ts <= VARSAYILAN.yasMs) { gor = [{ id: "rs-ok", ts: fd.ts, kat: "RESTART", metin: "YARIŞ YENİDEN BAŞLADI" }].concat(gor.filter(function (e) { return e.kat !== "RESTART"; })).slice(0, VARSAYILAN.max); }
+      if (fd.restartAciklandi && fd.restartTs != null) { gor = [{ id: "rs-ack", ts: fd.restartTs, kat: "RESTART", metin: L("Yarış henüz yeniden başlamadı", "The race has not restarted yet") }].concat(gor.filter(function (e) { return e.kat !== "RESTART"; })).slice(0, VARSAYILAN.max); }
+      else if (fd.tip === "RESUMED" && fd.ts != null && simdi - fd.ts <= VARSAYILAN.yasMs) { gor = [{ id: "rs-ok", ts: fd.ts, kat: "RESTART", metin: L("YARIŞ YENİDEN BAŞLADI", "RACE RESUMED") }].concat(gor.filter(function (e) { return e.kat !== "RESTART"; })).slice(0, VARSAYILAN.max); }
     }
     r = { gorunen: gor, oturumOlaySayisi: r.oturumOlaySayisi };
     return { feedYok: !!o.feedYok, bas: o.bas, oturumAnahtar: o.oturum, etiket: et.ad, ton: et.ton, oturum: o.oturum, tur: o.tur, ad: o.ad, anahtar: o.raceKey, olaylar: r.gorunen, oturumOlay: r.oturumOlaySayisi, akis: akisAktif(), hata: bul(function () { return FeedCanli.durum().hata; }, false), simdi: simdi };
@@ -152,9 +162,10 @@
     if (!bar && !nav) { return false; }
     var d = document.createElement("div");
     d.id = "a45-ticker"; d.className = "tk"; d.hidden = true;
+    if (kok.RUDil) { RUDil.langYaz(d); }
     d.innerHTML = "<button type='button' class='tk-btn' id='a45-git'>" +
       "<span class='tk-live' id='a45-live' data-ton='live'><i class='tk-nokta' aria-hidden='true'></i><span id='a45-et'>LIVE</span></span><span class='tk-oturum' id='a45-oturum'></span>" +
-      "<span class='tk-akis' id='a45-akis'></span><span class='tk-git' aria-hidden='true'><span class='tk-git-ad'>Yarış Günü </span>→</span></button>" +
+      "<span class='tk-akis' id='a45-akis'></span><span class='tk-git' aria-hidden='true'><span class='tk-git-ad'>" + L("Yarış Günü ", "Race Day ") + "</span>→</span></button>" +
       "<span class='tk-sr' id='a45-sr' role='status' aria-live='polite' aria-atomic='true'></span>";
     if (bar) { bar.parentNode.insertBefore(d, bar.nextSibling); } else { nav.parentNode.insertBefore(d, nav); }
     S.el = d; S.btn = d.querySelector("#a45-git"); S.akis = d.querySelector("#a45-akis"); S.sr = d.querySelector("#a45-sr"); S.oturum = d.querySelector("#a45-oturum"); S.live = d.querySelector("#a45-live"); S.et = d.querySelector("#a45-et");
@@ -174,11 +185,11 @@
   }
 
   function durumMetni(m) {
-    if (m.feedYok) { return "Seans sürüyor · saat tahmini (bu seans için canlı akış yok)"; }
-    if (m.hata && m.oturumOlay === 0) { return "Canlı akışa şu an ulaşılamıyor"; }
-    if (m.oturumOlay === 0 && m.oturum !== "Race" && m.oturum !== "Sprint") { return "Muhabirlerden bu seans için henüz paylaşım yok"; }   // 3.3.0
-    if (m.oturumOlay === 0) { return "Canlı akış bekleniyor…"; }
-    return "Son 15 dakikada kritik gelişme yok";
+    if (m.feedYok) { return L("Seans sürüyor · saat tahmini (bu seans için canlı akış yok)", "Session in progress · estimated from the schedule (no live feed for this session)"); }
+    if (m.hata && m.oturumOlay === 0) { return L("Canlı akışa şu an ulaşılamıyor", "The live feed can't be reached right now"); }
+    if (m.oturumOlay === 0 && m.oturum !== "Race" && m.oturum !== "Sprint") { return L("Muhabirlerden bu seans için henüz paylaşım yok", "No reporter posts for this session yet"); }   // 3.3.0
+    if (m.oturumOlay === 0) { return L("Canlı akış bekleniyor…", "Waiting for the live feed…"); }
+    return L("Son 15 dakikada kritik gelişme yok", "No key developments in the last 15 minutes");
   }
 
   function ciz(m) {
@@ -194,17 +205,19 @@
       h = m.olaylar.map(function (e, i) {
         var kt = bul(function () { return F1UI.KATEGORI[e.kat].renk; }, null);
         return "<span class='tk-o" + (i === 0 ? " tk-yeni" : "") + "' data-id='" + esc(e.id) + "'" + (kt ? " style='--kc:" + esc(kt) + "'" : "") + "><span class='tk-oi'><i class='tk-kn' aria-hidden='true'></i><b class='tk-yas'>" +
-          esc(yasYaz(m.simdi - e.ts)) + "</b> <span class='tk-m'><span class='tk-mi'>" + (i === 0 ? "<b class='tk-on'>" + esc(oturumAd(m)) + " · </b>" : "") + esc(e.metin) + "</span></span></span></span>";
+          esc(yasYaz(m.simdi - e.ts)) + "</b> <span class='tk-m'><span class='tk-mi'>" + (i === 0 ? "<b class='tk-on'>" + esc(oturumAd(m)) + " · </b>" : "") + (en() && e.ozgun ? "<span lang='en' data-ozgun='1'>" + esc(e.ozgun) + "</span>" : esc(e.metin)) + "</span></span></span></span>";
       }).join("");
     } else { h = "<span class='tk-bos'>" + esc(durumMetni(m)) + "</span>"; }
     var imza = h + "|" + m.oturum;
+    if (kok.RUDil) { RUDil.langYaz(S.el); }
     if (S.akis.getAttribute("data-imza") !== imza) { S.akis.innerHTML = h; S.akis.setAttribute("data-imza", imza); }
     var et = m.etiket || "LIVE", ton = m.ton || "live";
+    if (en()) { et = { "LIVE TAHMİNİ": "LIVE (EST.)", "YENİDEN BAŞLAMA AÇIKLANDI": "RESTART ANNOUNCED" }[et] || et; }
     if (S.et && S.et.textContent !== et) { S.et.textContent = et; }
     if (S.live && S.live.getAttribute("data-ton") !== ton) { S.live.setAttribute("data-ton", ton); }
     S.oturum.textContent = oturumAd(m);
-    if (prg) { S.btn.setAttribute("aria-label", durumSatiri(m) + ". Yarış Günü'nü aç"); }
-    else S.btn.setAttribute("aria-label", et + " " + oturumAd(m).toLocaleLowerCase("tr") + ": " + (m.olaylar.length ? m.olaylar[0].metin : durumMetni(m)) + ". Yarış Günü'nde Race Feed'i aç");
+    if (prg) { S.btn.setAttribute("aria-label", durumSatiri(m) + L(". Yarış Günü'nü aç", ". Open Race Day")); }
+    else S.btn.setAttribute("aria-label", et + " " + oturumAd(m).toLocaleLowerCase(en() ? "en-GB" : "tr") + ": " + (m.olaylar.length ? gMetin(m.olaylar[0]) : durumMetni(m)) + L(". Yarış Günü'nde Race Feed'i aç", ". Open Race Feed on Race Day"));
     if (S.el.hidden) { S.el.hidden = false; }
     sigdir(); kaydir();
     // ekran okuyucu: yalnızca YENİ kritik olay geldiğinde (ilk çizim sessiz)
@@ -212,7 +225,7 @@
     if (S.bildirilen == null) { S.bildirilen = {}; ids.forEach(function (i) { S.bildirilen[i] = 1; }); }
     else {
       var yeni = m.olaylar.filter(function (e) { return !S.bildirilen[e.id]; });
-      if (yeni.length) { yeni.forEach(function (e) { S.bildirilen[e.id] = 1; }); S.sr.textContent = "Canlı: " + yeni[0].metin; }
+      if (yeni.length) { yeni.forEach(function (e) { S.bildirilen[e.id] = 1; }); S.sr.textContent = L("Canlı: ", "Live: ") + gMetin(yeni[0]); }
     }
   }
 
@@ -270,6 +283,10 @@
     (function dene() { if (!kur() && bardan++ < 40) { setTimeout(dene, 100); } else { planla(); } })();
     S.zaman = setInterval(guncelle, ARALIK_MS);                         // yalnızca yerel yeniden değerlendirme (ağsız): canlılık başlangıcı/bitişi ve olay yaşı
     document.addEventListener("f1-feed-guncel", planla);               // Race Feed store güncellenince (FeedCanli/feedPoll yayınlar); DOM gözlemine bağımlılık yok
+    document.addEventListener("ru-dil-degisti", function () {          // E2: dil değişti → etiketler yeniden (ağsız)
+      if (S.el) { var g = S.el.querySelector(".tk-git-ad"); if (g) { g.textContent = L("Yarış Günü ", "Race Day "); } if (S.akis) { S.akis.removeAttribute("data-imza"); } }
+      planla();
+    });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { planla(); } });
   }
 

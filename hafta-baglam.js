@@ -20,25 +20,28 @@
   var ANA_TZ = "Europe/Istanbul";
 
   var TURLER = {
-    SESSION_DELAYED:    { baslik: "BAŞLANGIÇ GECİKTİ", siddet: "warning",  program: true },
-    SESSION_POSTPONED:  { baslik: "ERTELENDİ",         siddet: "critical", program: true },
-    NEW_TIME_CONFIRMED: { baslik: "YENİ SAAT",         siddet: "warning",  program: true },
-    SESSION_CANCELLED:  { baslik: "İPTAL EDİLDİ",      siddet: "critical", program: true },
-    RED_FLAG:           { baslik: "KIRMIZI BAYRAK",    siddet: "critical" },
-    SESSION_STOPPED:    { baslik: "SEANS DURDURULDU",  siddet: "critical" },
-    RESTART:            { baslik: "YENİDEN BAŞLADI",   siddet: "info" },
-    SAFETY_CAR:         { baslik: "SAFETY CAR",        siddet: "warning" },
-    VSC:                { baslik: "VSC",               siddet: "warning" },
-    START_PROCEDURE:    { baslik: "START PROSEDÜRÜ",   siddet: "warning" },
-    SESSION_SHORTENED:  { baslik: "SEANS KISALTILDI",  siddet: "warning" },
-    WEATHER:            { baslik: "HAVA / PİST",       siddet: "warning" },
-    TRACK_CHANGE:       { baslik: "PİST DEĞİŞİKLİĞİ",  siddet: "info" },
-    GRID_PENALTY:       { baslik: "GRİD CEZASI",       siddet: "warning" },
-    PIT_LANE_START:     { baslik: "PİT LANE'DEN START", siddet: "warning" },
-    PENALTY:            { baslik: "RESMİ CEZA",        siddet: "warning" },
-    TECH_UPDATE:        { baslik: "TEKNİK GÜNCELLEME", siddet: "info" },
-    OPERATIONAL:        { baslik: "TAKIM KARARI",      siddet: "info" }
+    SESSION_DELAYED:    { baslik: "BAŞLANGIÇ GECİKTİ", baslikEn: "START DELAYED",      siddet: "warning",  program: true },
+    SESSION_POSTPONED:  { baslik: "ERTELENDİ",         baslikEn: "POSTPONED",          siddet: "critical", program: true },
+    NEW_TIME_CONFIRMED: { baslik: "YENİ SAAT",         baslikEn: "NEW TIME",           siddet: "warning",  program: true },
+    SESSION_CANCELLED:  { baslik: "İPTAL EDİLDİ",      baslikEn: "CANCELLED",          siddet: "critical", program: true },
+    RED_FLAG:           { baslik: "KIRMIZI BAYRAK",    baslikEn: "RED FLAG",           siddet: "critical" },
+    SESSION_STOPPED:    { baslik: "SEANS DURDURULDU",  baslikEn: "SESSION STOPPED",    siddet: "critical" },
+    RESTART:            { baslik: "YENİDEN BAŞLADI",   baslikEn: "RESUMED",            siddet: "info" },
+    SAFETY_CAR:         { baslik: "SAFETY CAR",        baslikEn: "SAFETY CAR",         siddet: "warning" },
+    VSC:                { baslik: "VSC",               baslikEn: "VSC",                siddet: "warning" },
+    START_PROCEDURE:    { baslik: "START PROSEDÜRÜ",   baslikEn: "START PROCEDURE",    siddet: "warning" },
+    SESSION_SHORTENED:  { baslik: "SEANS KISALTILDI",  baslikEn: "SESSION SHORTENED",  siddet: "warning" },
+    WEATHER:            { baslik: "HAVA / PİST",       baslikEn: "WEATHER / TRACK",    siddet: "warning" },
+    TRACK_CHANGE:       { baslik: "PİST DEĞİŞİKLİĞİ",  baslikEn: "TRACK CHANGE",       siddet: "info" },
+    GRID_PENALTY:       { baslik: "GRİD CEZASI",       baslikEn: "GRID PENALTY",       siddet: "warning" },
+    PIT_LANE_START:     { baslik: "PİT LANE'DEN START", baslikEn: "PIT-LANE START",    siddet: "warning" },
+    PENALTY:            { baslik: "RESMİ CEZA",        baslikEn: "OFFICIAL PENALTY",   siddet: "warning" },
+    TECH_UPDATE:        { baslik: "TEKNİK GÜNCELLEME", baslikEn: "TECHNICAL UPDATE",   siddet: "info" },
+    OPERATIONAL:        { baslik: "TAKIM KARARI",      baslikEn: "TEAM DECISION",      siddet: "info" }
   };
+  // E2 (TR/EN): kart başlık/metinleri seçili dilde (tarayıcıda RUDil); Node / RUDil yoksa Türkçe. EN'de Race Feed alıntısı özgün gönderi metninden.
+  function L(tr, en) { var R = kok && kok.RUDil; return R && R.L ? R.L(tr, en) : tr; }
+  function tz() { var R = kok && kok.RUDil; return R && R.t ? R.t("saatBolgesi") : "TR"; }
   var PROG_TIP = { SESSION_DELAYED: "DELAYED", SESSION_POSTPONED: "POSTPONED", NEW_TIME_CONFIRMED: "NEW_TIME_CONFIRMED", SESSION_CANCELLED: "CANCELLED" };
   var TIP_TUR = { DELAYED: "SESSION_DELAYED", POSTPONED: "SESSION_POSTPONED", NEW_TIME_CONFIRMED: "NEW_TIME_CONFIRMED", CANCELLED: "SESSION_CANCELLED" };
   var PILOT_TURLERI = ["GRID_PENALTY", "PIT_LANE_START", "PENALTY", "OPERATIONAL"];
@@ -93,7 +96,7 @@
     var s = seansBul(hafta, anahtar); if (!s) { return null; }
     var b = ms(s.baslangic), e = ms(s.bitis); return { bas: b, bit: e, sure: e - b, ad: s.ad };
   }
-  function seansAdi(hafta, anahtar) { var s = seansBul(hafta, anahtar); return s ? s.ad : (anahtar || "Hafta sonu"); }
+  function seansAdi(hafta, anahtar) { var s = seansBul(hafta, anahtar); return s ? (s.adDil || s.ad) : (anahtar || L("Hafta sonu", "Weekend")); }
 
   // ---------- Statik / resmi girdiler (program-degisiklik.js) ----------
   // { id, sezon, tur, seans, tip, baslik?, metin?, kaynak, zaman, yeniBaslangic?, gecerli?, bitis?, dogrulandi, neden?, pilot?[], takim?[], pist? }
@@ -102,7 +105,7 @@
     var tur = TURLER[tip] ? tip : TIP_TUR[tip];
     if (!tur || !TURLER[tur]) { return null; }
     var ts = ms(g.zaman); if (ts == null) { return null; }
-    var kaynak = g.kaynak || "Uygulama içeriği";
+    var kaynak = g.kaynak || L("Uygulama içeriği", "App content");
     var resmi = /^(fia|formula 1|f1)/i.test(kaynak);
     return olustur({ id: g.id || ("statik-" + tur + "-" + (g.seans || "") + "-" + ts), type: tur, session: g.seans || null, title: g.baslik || null, shortText: g.metin || null,
       source: kaynak, timestamp: ts, effectiveFrom: ms(g.gecerli) != null ? ms(g.gecerli) : ts, revisedTime: ms(g.yeniBaslangic), expiry: ms(g.bitis),
@@ -113,19 +116,19 @@
   // Kart nesnesini tamamlar: başlık/metin varsayılanları, süre sonu
   function olustur(k, hafta) {
     var meta = TURLER[k.type] || { baslik: k.type, siddet: "info" };
-    var o = { id: k.id, type: k.type, severity: k.severity || meta.siddet, session: k.session || null, title: k.title || meta.baslik,
+    var o = { id: k.id, type: k.type, severity: k.severity || meta.siddet, session: k.session || null, title: k.title || L(meta.baslik, meta.baslikEn || meta.baslik),
       shortText: k.shortText || varsayilanMetin(k.type, k.neden), source: k.source, timestamp: iso(k.timestamp), effectiveFrom: iso(k.effectiveFrom != null ? k.effectiveFrom : k.timestamp),
       revisedTime: iso(k.revisedTime), expiry: iso(k.expiry), verified: !!k.verified, kaynakSeviye: k.kaynakSeviye || "feed", neden: k.neden || null,
       hedef: k.hedef || { pilot: [], takim: [], pist: null }, sezon: k.sezon || (hafta && hafta.sezon) || null, tur: k.tur || (hafta && hafta.tur) || null, program: !!meta.program };
     return o;
   }
   function varsayilanMetin(type, neden) {
-    var ek = neden === "hava" ? " Neden: hava koşulları." : "";
+    var ek = neden === "hava" ? L(" Neden: hava koşulları.", " Reason: weather conditions.") : "";
     switch (type) {
-      case "SESSION_DELAYED": return "Başlangıç gecikti. Yeni başlangıç saati bekleniyor." + ek;
-      case "SESSION_POSTPONED": return "Seans ertelendi. Yeni başlangıç saati bekleniyor." + ek;
-      case "NEW_TIME_CONFIRMED": return "Yeni başlangıç saati açıklandı." + ek;
-      case "SESSION_CANCELLED": return "Seans iptal edildi." + ek;
+      case "SESSION_DELAYED": return L("Başlangıç gecikti. Yeni başlangıç saati bekleniyor.", "The start has been delayed. A new start time is awaited.") + ek;
+      case "SESSION_POSTPONED": return L("Seans ertelendi. Yeni başlangıç saati bekleniyor.", "The session has been postponed. A new start time is awaited.") + ek;
+      case "NEW_TIME_CONFIRMED": return L("Yeni başlangıç saati açıklandı.", "A new start time has been announced.") + ek;
+      case "SESSION_CANCELLED": return L("Seans iptal edildi.", "The session has been cancelled.") + ek;
       default: return "";
     }
   }
@@ -218,7 +221,7 @@
     var h = surucuHedef(o, harita);
     function ekle(type, hedefler) {
       l.push(olustur({ id: "feed-" + type + "-" + kendi + "-" + ts + "-" + (h.pilot[0] || ""), type: type, session: kendi, source: "Race Feed (Chris Medland)", timestamp: ts, effectiveFrom: ts, verified: false,
-        kaynakSeviye: "feed", neden: type === "WEATHER" ? "hava" : null, shortText: kisalt(o.textTr || t, 150), hedef: hedefler }, hafta));
+        kaynakSeviye: "feed", neden: type === "WEATHER" ? "hava" : null, shortText: kisalt(L(o.textTr || t, o.originalText || o.textTr || t), 150), hedef: hedefler }, hafta));
     }
     var tam = { pilot: h.pilot, takim: h.takim, pist: hafta.pistId || null };
     if (RE_HAVA_KRITIK.test(t)) { ekle("WEATHER", { pilot: [], takim: [], pist: hafta.pistId || null }); }
@@ -359,8 +362,8 @@
       else if (st.durum === "SESSION_STOPPED") { ekle("SESSION_STOPPED", st.ozet); }
       else if (st.durum === "RESUMED") { ekle("RESTART", st.ozet); }
     }
-    if (st.chip === "SAFETY CAR") { ekle("SAFETY_CAR", "Safety car devrede (Race Feed'e göre)."); }
-    if (st.chip === "VSC") { ekle("VSC", "Sanal safety car (VSC) devrede (Race Feed'e göre)."); }
+    if (st.chip === "SAFETY CAR") { ekle("SAFETY_CAR", L("Safety car devrede (Race Feed'e göre).", "The safety car is out (according to Race Feed).")); }
+    if (st.chip === "VSC") { ekle("VSC", L("Sanal safety car (VSC) devrede (Race Feed'e göre).", "Virtual safety car (VSC) deployed (according to Race Feed).")); }
     // durum satırları (pist kontrolü, neden…) yalnızca ilk kartta gösterilir
     if (l.length && st.satirlar && st.satirlar.length) { l[0].satirlar = st.satirlar.slice(); }
     return l;
@@ -370,26 +373,26 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function kaynakEtiketi(k) {
     var z = k.timestamp ? saatMetni(ms(k.timestamp), ANA_TZ) : null;
-    return "Kaynak: " + esc(k.source) + (z ? " · " + z + " TR" : "") + (k.verified ? " · doğrulandı" : " · gazeteci notu, resmi doğrulama yok");
+    return L("Kaynak: ", "Source: ") + esc(k.source) + (z ? " · " + z + " " + tz() : "") + (k.verified ? L(" · doğrulandı", " · verified") : L(" · gazeteci notu, resmi doğrulama yok", " · reporter's note, not officially confirmed"));
   }
   // opts: { pistTz, planliBas (ms) — yeni saat kartında eski planlı saat ikincil bilgi, seansAd, kisa: true (hafta özeti) }
   function kartHtml(k, opts) {
     opts = opts || {};
-    var ad = esc(String(opts.seansAd || k.session || "").toUpperCase());
+    var R = kok && kok.RUDil, ad = esc(R && R.buyuk ? R.buyuk(String(opts.seansAd || k.session || "")) : String(opts.seansAd || k.session || "").toUpperCase());
     var baslik = (ad ? ad + " — " : "") + esc(k.title);
     var saat = "";
     if (k.revisedTime) {
       var c = saatCifti(ms(k.revisedTime), opts.pistTz);
-      saat = "<div class='bk-saat'><b>" + esc(c.tr) + " TR</b>" + (c.local ? " <span>" + esc(c.local) + " local" + (c.tzAd ? " (" + esc(c.tzAd) + ")" : "") + "</span>" : "") + "</div>";
+      saat = "<div class='bk-saat'><b>" + esc(c.tr) + " " + tz() + "</b>" + (c.local ? " <span>" + esc(c.local) + L(" local", " local time") + (c.tzAd ? " (" + esc(c.tzAd) + ")" : "") + "</span>" : "") + "</div>";
     }
     var eski = "";
     if (opts.planliBas != null && (k.type === "NEW_TIME_CONFIRMED" || k.type === "SESSION_POSTPONED" || k.type === "SESSION_DELAYED") && k.program) {
       var pc = saatCifti(opts.planliBas, opts.pistTz);
-      eski = "<div class='bk-eski'>Planlı saat: " + esc(pc.tr) + " TR" + (pc.local ? " · " + esc(pc.local) + " local" : "") + "</div>";
+      eski = "<div class='bk-eski'>" + L("Planlı saat: ", "Scheduled: ") + esc(pc.tr) + " " + tz() + (pc.local ? " · " + esc(pc.local) + L(" local", " local time") : "") + "</div>";
     }
     var satirlar = (k.satirlar || []).map(function (x) { return "<div class='bk-ek'>" + esc(x) + "</div>"; }).join("");
     if (opts.kisa) {
-      return "<div class='bk bk-" + esc(k.severity) + " bk-kisa' data-bk='" + esc(k.id) + "'><b>" + baslik + "</b>" + (k.revisedTime ? " <span>" + esc(saatCifti(ms(k.revisedTime), opts.pistTz).tr) + " TR</span>" : "") + "</div>";
+      return "<div class='bk bk-" + esc(k.severity) + " bk-kisa' data-bk='" + esc(k.id) + "'><b>" + baslik + "</b>" + (k.revisedTime ? " <span>" + esc(saatCifti(ms(k.revisedTime), opts.pistTz).tr) + " " + tz() + "</span>" : "") + "</div>";
     }
     return "<div class='bk bk-" + esc(k.severity) + " bk-t-" + esc(k.type) + "' role='status' data-bk='" + esc(k.id) + "'>" +
       "<div class='bk-baslik'>" + baslik + "</div>" +

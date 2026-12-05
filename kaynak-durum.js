@@ -172,23 +172,31 @@
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   // Sade kart (teknik metin yok). Hata türüne göre kısa açıklama. ek: ekran başına kısa not (isteğe bağlı).
-  function kartMetni() {
+  // E2 (TR/EN): dilli=true veren ekranlarda (Yarış Haftası) kart seçili dilde; diğer ekranlar (Analiz vb., sonraki aşamalar) Türkçe kalır
+  function en(dilli) { return !!(dilli && kok.RUDil && RUDil.dil() === "en"); }
+  function dugmeMetni(dilli) { return en(dilli) ? (S.deneniyor ? "TRYING…" : "TRY AGAIN") : (S.deneniyor ? "DENENİYOR…" : "YENİDEN DENE"); }
+  function kartMetni(dilli) {
+    if (en(dilli)) {
+      if (S.tur === "429") { return { b: "DATA SOURCE IS BUSY", a: "The Formula 1 data source is briefly not accepting requests. It will try again automatically in a moment." }; }
+      if (S.tur === "baglanti" && cevrimdisi()) { return { b: "NO INTERNET CONNECTION", a: "Tap TRY AGAIN once you are back online." }; }
+      return { b: "CAN'T REACH THE DATA SOURCE", a: "Formula 1 data can't be loaded right now. Please try again in a little while." };
+    }
     if (S.tur === "429") { return { b: "VERİ KAYNAĞI ŞU AN YOĞUN", a: "Formula 1 veri kaynağı kısa süreliğine istek kabul etmiyor. Birazdan kendiliğinden yeniden denenecek." }; }
     if (S.tur === "baglanti" && cevrimdisi()) { return { b: "İNTERNET BAĞLANTISI YOK", a: "Bağlantı gelince YENİDEN DENE'ye dokunabilirsin." }; }
     return { b: "VERİ KAYNAĞINA ULAŞILAMIYOR", a: "Formula 1 verileri şu anda alınamıyor. Biraz sonra tekrar deneyebilirsin." };
   }
-  function kart(ek) {
-    var m = kartMetni();
-    return "<section class='kaynak-hata' role='alert' data-kaynak-kart data-kaynak-tur='" + esc(S.tur || "") + "'>" +
+  function kart(ek, dilli) {
+    var m = kartMetni(dilli);
+    return "<section class='kaynak-hata' role='alert' data-kaynak-kart data-kaynak-tur='" + esc(S.tur || "") + "'" + (dilli ? " data-kaynak-dil='1' lang='" + (en(dilli) ? "en" : "tr") + "'" : "") + ">" +
       "<p class='kaynak-hata-b'>" + m.b + "</p>" +
       "<p class='kaynak-hata-a'>" + m.a + (ek ? " " + esc(ek) : "") + "</p>" +
-      "<button type='button' class='kaynak-hata-d' data-kaynak-yeniden" + (S.deneniyor ? " disabled aria-busy='true'" : "") + ">" + (S.deneniyor ? "DENENİYOR…" : "YENİDEN DENE") + "</button></section>";
+      "<button type='button' class='kaynak-hata-d' data-kaynak-yeniden" + (S.deneniyor ? " disabled aria-busy='true'" : "") + ">" + dugmeMetni(dilli) + "</button></section>";
   }
   function kartlariGuncelle() {
     try {
       var l = document.querySelectorAll("[data-kaynak-yeniden]");
       for (var i = 0; i < l.length; i++) {
-        l[i].disabled = !!S.deneniyor; l[i].textContent = S.deneniyor ? "DENENİYOR…" : "YENİDEN DENE";
+        l[i].disabled = !!S.deneniyor; l[i].textContent = dugmeMetni(!!l[i].closest("[data-kaynak-dil]"));
         if (S.deneniyor) { l[i].setAttribute("aria-busy", "true"); } else { l[i].removeAttribute("aria-busy"); }
       }
     } catch (e) { /* önemsiz */ }

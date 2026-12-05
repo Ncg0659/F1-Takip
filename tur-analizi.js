@@ -8,32 +8,34 @@
   function kimlik(h, s) { return h.sezon + "-" + h.tur + "-" + s.anahtar; }
   function durum(id) { return ST[id] || (ST[id] = { acik: false, tumu: false, durum: null, veri: null, ozetler: null }); }
   var QSEANS = { Qualifying: 1, SprintQualifying: 1, SprintShootout: 1 };
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }   // E2 (TR/EN): v3'te hep Türkçe
+
 
   function satir(p, isimler, sira) {
     var im = isimler && isimler[p.driverNumber], ad = im && im.kod ? im.kod : "#" + p.driverNumber, e = p.enHizli;
     var ust = "<span class='ta-no'>" + sira + "</span><b class='ta-pilot'>" + esc(ad) + "</b>" + (im && im.takim ? " <small class='ta-takim'>" + esc(im.takim) + "</small>" : "") +
       "<span class='ta-sure'>" + (e ? LH.sureYaz(e.lapDuration) : "—") + "</span>";
     var alt = e ? "<span>S1 " + LH.sektorYaz(e.sector1) + "</span><span>S2 " + LH.sektorYaz(e.sector2) + "</span><span>S3 " + LH.sektorYaz(e.sector3) + "</span>" +
-      "<span>Speed trap " + LH.hizYaz(p.maxStSpeed) + "</span><span>" + p.sureliTur + " süreli tur</span>"
-      : "<span>Süreli tur yok</span><span>Speed trap " + LH.hizYaz(p.maxStSpeed) + "</span>";
+      "<span>Speed trap " + LH.hizYaz(p.maxStSpeed) + "</span><span>" + L(p.sureliTur + " süreli tur", p.sureliTur + (p.sureliTur === 1 ? " timed lap" : " timed laps")) + "</span>"
+      : "<span>" + L("Süreli tur yok", "No timed laps") + "</span><span>Speed trap " + LH.hizYaz(p.maxStSpeed) + "</span>";
     return "<li class='ta-sat'><div class='ta-ust'>" + ust + "</div><div class='ta-alt'>" + alt + "</div></li>";
   }
   function govde(id, h, s) {
     var d = durum(id);
-    if (d.durum === "yukleniyor") { return "<p class='ta-not'>Yükleniyor…</p>"; }
+    if (d.durum === "yukleniyor") { return "<p class='ta-not'>" + L("Yükleniyor…", "Loading…") + "</p>"; }
     if (d.durum && d.durum !== "ok") {
-      return "<p class='ta-not'>" + esc(LH.durumMesaji(d.durum)) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='ta-btn' data-ta-act='tekrar' type='button'>Yeniden dene</button>" : "");
+      return "<p class='ta-not'>" + esc(LH.durumMesaji(d.durum)) + "</p>" + (d.durum === "hata" || d.durum === "kisit" ? "<button class='ta-btn' data-ta-act='tekrar' type='button'>" + L("Yeniden dene", "Try again") + "</button>" : "");
     }
     if (!d.veri) { return ""; }
     var p = d.ozetler, liste = d.tumu ? p : p.slice(0, 3);
-    return "<p class='ta-not'>En hızlı turlara göre sıralı · S1/S2/S3 en hızlı turun sektörleri" + (QSEANS[s.anahtar] ? " · Q/SQ etap (Q1/Q2/Q3) ayrımı yapılmaz" : "") + "</p>" +
+    return "<p class='ta-not'>" + L("En hızlı turlara göre sıralı · S1/S2/S3 en hızlı turun sektörleri", "Ordered by fastest lap · S1/S2/S3 are the sectors of that lap") + (QSEANS[s.anahtar] ? L(" · Q/SQ etap (Q1/Q2/Q3) ayrımı yapılmaz", " · Q1/Q2/Q3 parts are not separated") : "") + "</p>" +
       "<ol class='ta-liste'>" + liste.map(function (x, i) { return satir(x, d.veri.isimler, i + 1); }).join("") + "</ol>" +
-      (p.length > 3 ? "<button class='ta-btn' data-ta-act='tumu' type='button' aria-expanded='" + d.tumu + "'>" + (d.tumu ? "İlk 3 pilotu göster" : "Tüm pilotları göster (" + p.length + ")") + "</button>" : "") +
-      "<p class='ta-kaynak'>Kaynak: OpenF1 / Laps</p>";
+      (p.length > 3 ? "<button class='ta-btn' data-ta-act='tumu' type='button' aria-expanded='" + d.tumu + "'>" + (d.tumu ? L("İlk 3 pilotu göster", "Show top 3 drivers") : L("Tüm pilotları göster (", "Show all drivers (") + p.length + ")") + "</button>" : "") +
+      "<p class='ta-kaynak'>" + L("Kaynak", "Source") + ": OpenF1 / Laps</p>";
   }
   function blok(id, h, s) {
     var d = durum(id);
-    return "<button class='ta-ac' data-ta-act='ac' type='button' aria-expanded='" + d.acik + "'>" + (d.acik ? "Tur Analizi ▴" : "Tur Analizi ▾") + "</button>" + (d.acik ? "<div class='ta-govde'>" + govde(id, h, s) + "</div>" : "");
+    return "<button class='ta-ac' data-ta-act='ac' type='button' aria-expanded='" + d.acik + "'>" + L("Tur Analizi", "Lap analysis") + (d.acik ? " ▴" : " ▾") + "</button>" + (d.acik ? "<div class='ta-govde'>" + govde(id, h, s) + "</div>" : "");
   }
   function html(h, s, d, st) {
     if (!LH || !LV) { return ""; }

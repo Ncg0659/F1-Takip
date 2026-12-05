@@ -14,17 +14,17 @@
   function mod360(x) { return ((x % 360) + 360) % 360; }
 
   var KOD = [
-    [[0], "acik", "Açık"], [[1], "azbulut", "Az bulutlu"], [[2], "parcali", "Parçalı bulutlu"], [[3], "kapali", "Kapalı"],
-    [[45, 48], "sis", "Sisli"], [[51, 53, 55, 56, 57], "cisenti", "Çisenti"], [[61, 63, 65, 66, 67], "yagmur", "Yağmurlu"],
-    [[71, 73, 75, 77, 85, 86], "kar", "Karlı"], [[80, 81, 82], "saganak", "Sağanak"], [[95, 96, 99], "firtina", "Gök gürültülü fırtına"]
-  ];
+    [[0], "acik", "Açık", "Clear"], [[1], "azbulut", "Az bulutlu", "Mainly clear"], [[2], "parcali", "Parçalı bulutlu", "Partly cloudy"], [[3], "kapali", "Kapalı", "Overcast"],
+    [[45, 48], "sis", "Sisli", "Fog"], [[51, 53, 55, 56, 57], "cisenti", "Çisenti", "Drizzle"], [[61, 63, 65, 66, 67], "yagmur", "Yağmurlu", "Rain"],
+    [[71, 73, 75, 77, 85, 86], "kar", "Karlı", "Snow"], [[80, 81, 82], "saganak", "Sağanak", "Showers"], [[95, 96, 99], "firtina", "Gök gürültülü fırtına", "Thunderstorm"]
+  ];   // 4. alan: İngilizce ad (E2; seçimi arayüz yapar, bu modül saf kalır)
   function kosul(kod, gunduz) {
     var k = sayi(kod); if (k == null) { return null; }
     for (var i = 0; i < KOD.length; i++) {
       if (KOD[i][0].indexOf(k) >= 0) {
         var tip = KOD[i][1];
         if (gunduz === false && (tip === "acik" || tip === "azbulut")) { tip = tip === "acik" ? "gece" : "gecebulut"; }
-        return { tip: tip, ad: KOD[i][2], kod: k };
+        return { tip: tip, ad: KOD[i][2], adEn: KOD[i][3], kod: k };
       }
     }
     return null;
@@ -58,8 +58,9 @@
     return mod360(k + g + 180);
   }
 
-  var Y8 = [["K", "kuzey"], ["KD", "kuzeydoğu"], ["D", "doğu"], ["GD", "güneydoğu"], ["G", "güney"], ["GB", "güneybatı"], ["B", "batı"], ["KB", "kuzeybatı"]];
-  function yon8(d) { var n = sayi(d); if (n == null) { return null; } var i = Math.round(mod360(n) / 45) % 8; return { kisa: Y8[i][0], ad: Y8[i][1] }; }
+  var Y8 = [["K", "kuzey", "N", "north"], ["KD", "kuzeydoğu", "NE", "north-east"], ["D", "doğu", "E", "east"], ["GD", "güneydoğu", "SE", "south-east"],
+            ["G", "güney", "S", "south"], ["GB", "güneybatı", "SW", "south-west"], ["B", "batı", "W", "west"], ["KB", "kuzeybatı", "NW", "north-west"]];
+  function yon8(d) { var n = sayi(d); if (n == null) { return null; } var i = Math.round(mod360(n) / 45) % 8; return { kisa: Y8[i][0], ad: Y8[i][1], kisaEn: Y8[i][2], adEn: Y8[i][3] }; }
   function msKmh(x) { var n = sayi(x); return n == null ? null : n * 3.6; }
 
   var API = { kosul: kosul, seansTahmini: seansTahmini, ruzgarAci: ruzgarAci, kuzeyAci: kuzeyAci, yon8: yon8, msKmh: msKmh, KOD: KOD };

@@ -470,26 +470,26 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       <div class="sonuc" id="gun-notlar">Yarış notları hazırlanıyor…</div>
     </div>
     <div id="gun-detay">
-      <div id="gun-detay-baslik">YARIŞ SONUCU</div>
+      <div id="gun-detay-baslik" data-gl="sonucB">YARIŞ SONUCU</div>
       <div id="gun-v3-sek"></div>
       <div id="gun-sonuc-panel">
         <p id="gun-sonuc-metin">Yarış başlayınca burada sonuçlar için kontrol edilir.</p>
         <div class="kap"><table>
-          <thead><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>Start</th><th>Değişim</th><th>Puan</th></tr></thead>
+          <thead id="gun-sonuc-bas"><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>Start</th><th>Değişim</th><th>Puan</th></tr></thead>
           <tbody id="gun-sonuc-govde"></tbody>
         </table></div>
       </div>
       <div id="gun-a7-panel" hidden></div>
     </div>
     <aside id="gun-ogren" hidden></aside>
-    <details id="gun-dev" class="v3-acord"><summary><span class="v3-ab">YENİLEME</span></summary><div class="v3-ag">
+    <details id="gun-dev" class="v3-acord"><summary><span class="v3-ab" data-gl="yenileme">YENİLEME</span></summary><div class="v3-ag">
       <div class="not" id="feed-kontrol">
-        <button class="yenile" id="feed-yenile">Notları yenile</button>
-        <label><input type="checkbox" id="feed-test"> Test: zaman filtresini kapat</label>
+        <button class="yenile" id="feed-yenile" data-gl="notYenile">Notları yenile</button>
+        <label><input type="checkbox" id="feed-test"> <span data-gl="test">Test: zaman filtresini kapat</span></label>
       </div>
       <details id="feed-debug" hidden><summary>Debug</summary><pre id="feed-debug-metin"></pre></details>
       <p class="not" id="gun-not"></p>
-      <button class="yenile" id="gun-yenile">Şimdi yenile</button>
+      <button class="yenile" id="gun-yenile" data-gl="simdi">Şimdi yenile</button>
     </div></details>
   </section>
 
@@ -622,10 +622,11 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       document.dispatchEvent(new CustomEvent("f1-sezon-durumu", { detail: window.SezonDurumu }));
       // Yarış Günü: sonsuz "hazırlanıyor" yerine anlamlı durum (yalnızca metin; istek yok)
       const gk = document.getElementById("gun-kutu"), gn = document.getElementById("gun-notlar");
-      if (gk && !gunYaris) { gk.textContent = "Yarış bilgisi şu an alınamadı."; }
+      if (gk && !gunYaris) { gk.textContent = GUN_YER["gun-kutu-yok"][0]; }
       const gh = document.getElementById("gun-hava");
-      if (gh && !gunYaris) { gh.textContent = "Hava verisi, yarış bilgisi alındığında gösterilir."; }
-      if (gn && !gunYaris) { gn.textContent = "Yarış notları, yarış bilgisi alındığında burada görünecek."; }
+      if (gh && !gunYaris) { gh.textContent = GUN_YER["gun-hava-yok"][0]; }
+      if (gn && !gunYaris) { gn.textContent = GUN_YER["gun-notlar-yok"][0]; }
+      gunStatikDil();      // E2: seçili dile çevir
     }
   }
 
@@ -1056,6 +1057,25 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   // Bugünkü (12 saat öncesi/sonrası) yarışı bul; yoksa sıradakini al
   // Yarış Günü, son yarışta kalır; bir sonraki yarış kendi gününde (start'tan 12 saat önce) açılır.
   // Hafta sonunun ilk seansı (mevcut takvim verisinden; yoksa yarıştan 3 gün önce). Yeni istek yok.
+  // E2 (TR/EN): Yarış Günü (Canlı) metinleri seçili dilde; v3'te hep Türkçe. Saatler iki dilde Türkiye saati (+ saat dilimi etiketi).
+  function GL(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function gunTz() { return window.RUDil ? RUDil.t("saatBolgesi") : "TSİ"; }
+  const GUN_STATIK = { sonucB: ["YARIŞ SONUCU", "RACE RESULT"], yenileme: ["YENİLEME", "REFRESH"], notYenile: ["Notları yenile", "Refresh notes"],
+                       test: ["Test: zaman filtresini kapat", "Test: turn off the time filter"], simdi: ["Şimdi yenile", "Refresh now"] };
+  const GUN_YER = { "gun-baslik": ["Yarış günü", "Race Day"], "gun-kutu": ["Yarış bilgisi hazırlanıyor…", "Preparing race information…"],
+                    "gun-kutu-yok": ["Yarış bilgisi şu an alınamadı.", "Race information can't be loaded right now."],
+                    "gun-hava-yok": ["Hava verisi, yarış bilgisi alındığında gösterilir.", "Weather will appear once race information is loaded."],
+                    "gun-notlar-yok": ["Yarış notları, yarış bilgisi alındığında burada görünecek.", "Race notes will appear here once race information is loaded."], "gun-hava": ["Hava verisi hazırlanıyor…", "Preparing weather data…"],
+                    "gun-notlar": ["Yarış notları hazırlanıyor…", "Preparing race notes…"], "gun-sonuc-metin": ["Yarış başlayınca burada sonuçlar için kontrol edilir.", "Results will be checked here once the race starts."] };
+  function gunStatikDil() {
+    const kok = document.getElementById("sekme-gun"); if (!kok) { return; }
+    if (window.RUDil) { RUDil.langYaz(kok); }
+    kok.querySelectorAll("[data-gl]").forEach(function (e) { const m = GUN_STATIK[e.getAttribute("data-gl")]; if (m) { e.textContent = GL(m[0], m[1]); } });
+    Object.keys(GUN_YER).forEach(function (k) { const e = document.getElementById(k.replace(/-yok$/, "")), m = GUN_YER[k]; if (e && !e.children.length && (e.textContent === m[0] || e.textContent === m[1])) { e.textContent = GL(m[0], m[1]); } });
+    const bas = ["Sıra", "Pilot", "Takım", "Start", "Değişim", "Puan"], basEn = ["Pos", "Driver", "Team", "Grid", "Change", "Pts"];
+    document.querySelectorAll("#gun-sonuc-bas th").forEach(function (th, i) { if (bas[i]) { th.textContent = GL(bas[i], basEn[i]); } });
+  }
+  gunStatikDil();
   function gunHaftaBasi(y) {
     try {
       const h = window.HaftaVeri ? HaftaVeri.haftaKur(y) : null;
@@ -1124,21 +1144,10 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     gunSonucGeldi = false;
     gunBaslangicAni = Date.now();
     gunYaris = gunYarisiSec();
+    gunStatikDil();
     const kutu = document.getElementById("gun-kutu");
-    if (!gunYaris) { kutu.textContent = "Bu sezonda yaklaşan yarış yok."; return; }
-    document.getElementById("gun-baslik").textContent = gunYaris.raceName;
-    const yer = sehirG(gunYaris.Circuit.circuitName) + " - " + sehirG(gunYaris.Circuit.Location.locality) + ", " + gunYaris.Circuit.Location.country;
-    const baslangic = gunBas().toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-    const lok = gunYaris.Circuit.Location;
-    let pistGor = gunYaris.Circuit.circuitName;     // ham anahtar (ör. marina_bay) yerine insan okunur ad: mevcut ortak yardımcı
-    try { if (window.SezonTakvim && window.SezonTakvim.pistGorunen) { pistGor = window.SezonTakvim.pistGorunen(gunYaris) || sehirG(lok.locality); } } catch (e) {}
-    kutu.innerHTML = "<div class='yk g3-hero'><div class='g3-hero-g'><div class='g3-hero-sol'>" +
-                     "<div class='yk-ust'><span class='yk-tur'>TUR " + gunYaris.round + " <small>/ " + sezonYarislar.length +
-                     "</small></span><span id='yk-durumlar' class='yk-durumlar'></span></div>" +
-                     "<div class='yk-yer'>" + F1UI.bayrak(lok.country) + "<div><b>" + F1UI.esc(pistGor) +
-                     "</b><span class='alt'>" + F1UI.esc(sehirG(lok.locality) + ", " + lok.country) + "</span></div></div>" +
-                     "<div class='g3-meta'><span>START</span><b>" + baslangic + "</b></div>" +
-                     "<div class='sayac' id='gun-sayac'></div></div><div id='gun-v3-pist' class='g3-pist'></div></div></div>";
+    if (!gunYaris) { kutu.textContent = GL("Bu sezonda yaklaşan yarış yok.", "No upcoming races this season."); return; }
+    gunHeroCiz();
     gunBekleCiz();
     gunNotlariCiz();
     feedBaslat();
@@ -1146,6 +1155,24 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     gunSaatZamanlayici = setInterval(gunSaatGuncelle, 1000);
     gunVeriGuncelle();
     gunVeriZamanlayici = setInterval(gunVeriGuncelle, 60000);   // 60 saniyede bir
+  }
+  function gunHeroCiz() {
+    const kutu = document.getElementById("gun-kutu");
+    if (!gunYaris || !kutu) { return; }
+    document.getElementById("gun-baslik").textContent = gunYaris.raceName;
+    // v4: Türkiye saati + saat dilimi etiketi (TR/EN); v3 eski biçim aynen
+    const baslangic = window.RUDil && RUDil.v4() ? RUDil.tarih(gunBas(), { day: "numeric", month: "long" }) + " " + RUDil.saatHM(gunBas()) + " " + gunTz()
+                                                 : gunBas().toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    const lok = gunYaris.Circuit.Location;
+    let pistGor = gunYaris.Circuit.circuitName;     // ham anahtar (ör. marina_bay) yerine insan okunur ad: mevcut ortak yardımcı
+    try { if (window.SezonTakvim && window.SezonTakvim.pistGorunen) { pistGor = window.SezonTakvim.pistGorunen(gunYaris) || sehirG(lok.locality); } } catch (e) {}
+    kutu.innerHTML = "<div class='yk g3-hero'><div class='g3-hero-g'><div class='g3-hero-sol'>" +
+                     "<div class='yk-ust'><span class='yk-tur'>" + GL("TUR ", "ROUND ") + gunYaris.round + " <small>/ " + sezonYarislar.length +
+                     "</small></span><span id='yk-durumlar' class='yk-durumlar'></span></div>" +
+                     "<div class='yk-yer'>" + F1UI.bayrak(lok.country) + "<div><b>" + F1UI.esc(pistGor) +
+                     "</b><span class='alt'>" + F1UI.esc(sehirG(lok.locality) + ", " + lok.country) + "</span></div></div>" +
+                     "<div class='g3-meta'><span>START</span><b>" + baslangic + "</b></div>" +
+                     "<div class='sayac' id='gun-sayac'></div></div><div id='gun-v3-pist' class='g3-pist'></div></div></div>";
   }
 
   // Yarış başlamadan: basit bekleme durumu (mevcut seans/saat dilimi verisinden; yeni istek yok)
@@ -1188,13 +1215,13 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     try {
       const bas = gunBas(), HV = window.HaftaVeri, h = HV.haftaKur(gunYaris);
       const tr = HV.ANA_TZ || "Europe/Istanbul";
-      satirlar = "<div>" + F1UI.esc(HV.gunYaz(bas, tr)) + " · " + F1UI.esc(HV.saatYaz(bas, tr)) + " TR</div>";
+      satirlar = "<div>" + F1UI.esc(HV.gunYaz(bas, tr, true)) + " · " + F1UI.esc(HV.saatYaz(bas, tr)) + " " + (window.RUDil && RUDil.v4() ? gunTz() : "TR") + "</div>";
       const pist = HV.pistSaati(bas, h.pistTz);
-      if (pist) { satirlar += "<div class='not'>pist " + F1UI.esc(pist) + "</div>"; }
+      if (pist) { satirlar += "<div class='not'>" + GL("pist ", "track ") + F1UI.esc(pist) + "</div>"; }
     } catch (e) {}
     const d = document.createElement("div");
     d.id = "gun-bekle"; d.className = "not"; d.style.margin = "8px 0 0";
-    d.innerHTML = "<b>Yarış henüz başlamadı</b>" + satirlar;
+    d.innerHTML = "<b>" + GL("Yarış henüz başlamadı", "The race has not started yet") + "</b>" + satirlar;
     (kutu.querySelector('.g3-hero-sol') || kutu).appendChild(d);
   }
 
@@ -1218,6 +1245,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     } catch (e) { return null; }
   }
   const GUN_FEED_YAZI = { POSTPONED: "Yarış ertelendi - yeni başlangıç saati bekleniyor", CANCELLED: "Yarış iptal edildi", DELAYED: "Başlangıç gecikti - yeni başlangıç saati bekleniyor", RED_FLAG: "Kırmızı bayrak - seans durduruldu", SESSION_STOPPED: "Seans durduruldu", RESUMED: "Seans yeniden başladı" };
+  const GUN_FEED_YAZI_EN = { POSTPONED: "Race postponed - waiting for a new start time", CANCELLED: "Race cancelled", DELAYED: "Start delayed - waiting for a new start time", RED_FLAG: "Red flag - session suspended", SESSION_STOPPED: "Session stopped", RESUMED: "Session resumed" };
   const GUN_FEED_ROZET = { POSTPONED: ["bekle", "Postponed"], CANCELLED: ["kirmizi", "Cancelled"], DELAYED: ["bekle", "Delayed"], RED_FLAG: ["kirmizi", "Red flag"], SESSION_STOPPED: ["sc", "Stopped"], RESUMED: ["live", "Resumed"] };
 
   function gunSaatGuncelle() {
@@ -1229,15 +1257,15 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     gunBaglamCiz();
     const fst = gunSonucGeldi ? null : gunFeedDurumu();
     if (fst) {
-      el.textContent = GUN_FEED_YAZI[fst.durum] + (fst.sonKontrol ? " (sonraki pist kontrolü: " + fst.sonKontrol + " local)" : "");
+      el.textContent = GL(GUN_FEED_YAZI[fst.durum], GUN_FEED_YAZI_EN[fst.durum]) + (fst.sonKontrol ? GL(" (sonraki pist kontrolü: " + fst.sonKontrol + " local)", " (next track inspection: " + fst.sonKontrol + " local time)") : "");
     } else if (fark > 0) {
-      el.textContent = "Start'a kalan: " + sureYaz(fark);
+      el.textContent = GL("Start'a kalan: ", "Time to the start: ") + sureYaz(fark);
     } else if (gunSonucGeldi) {
-      el.textContent = "Yarış bitti, sonuçlar yayımlandı";
+      el.textContent = GL("Yarış bitti, sonuçlar yayımlandı", "The race is over and the results are out");
     } else if (-fark < 3 * 3600) {
-      el.textContent = "Yarış sürüyor - geçen süre " + sureYaz(-fark);
+      el.textContent = GL("Yarış sürüyor - geçen süre ", "Race in progress - elapsed time ") + sureYaz(-fark);
     } else {
-      el.textContent = "Yarış bitti, sonuçlar bekleniyor";
+      el.textContent = GL("Yarış bitti, sonuçlar bekleniyor", "The race is over, waiting for the results");
     }
     gunDurumCiz();
     try { if (window.GunV3) { GunV3.render(); } } catch (e) {}
@@ -1258,26 +1286,27 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       else { r.push(["live", "Live", ""]); }
     }
     const hv = document.getElementById("gun-hava");
-    if (hv && !gunSonucGeldi && Number(hv.dataset.yagmur) >= 50) { r.push(["yagmur", "Rain risk", "Önümüzdeki 3 saatte %" + hv.dataset.yagmur]); }
+    if (hv && !gunSonucGeldi && Number(hv.dataset.yagmur) >= 50) { r.push(["yagmur", "Rain risk", GL("Önümüzdeki 3 saatte %" + hv.dataset.yagmur, hv.dataset.yagmur + "% over the next 3 hours")]); }
     const html = r.map(function (x) { return "<span class='dr " + x[0] + "' title='" + x[2] + "'>" + x[1].toUpperCase() + "</span>"; }).join("");
     if (kap.dataset.son !== html) { kap.dataset.son = html; kap.innerHTML = html; }
   }
 
   function havaYazisi(kod) {
-    if (kod === 0) { return "açık"; }
-    if (kod <= 3) { return "parçalı bulutlu"; }
-    if (kod === 45 || kod === 48) { return "sisli"; }
-    if (kod >= 51 && kod <= 57) { return "çisenti"; }
-    if (kod >= 61 && kod <= 67) { return "yağmurlu"; }
-    if (kod >= 80 && kod <= 82) { return "sağanak"; }
-    if (kod >= 95) { return "gök gürültülü fırtına"; }
-    return "değişken";
+    if (kod === 0) { return GL("açık", "clear"); }
+    if (kod <= 3) { return GL("parçalı bulutlu", "partly cloudy"); }
+    if (kod === 45 || kod === 48) { return GL("sisli", "foggy"); }
+    if (kod >= 51 && kod <= 57) { return GL("çisenti", "drizzle"); }
+    if (kod >= 61 && kod <= 67) { return GL("yağmurlu", "rain"); }
+    if (kod >= 80 && kod <= 82) { return GL("sağanak", "showers"); }
+    if (kod >= 95) { return GL("gök gürültülü fırtına", "thunderstorm"); }
+    return GL("değişken", "changeable");
   }
 
   // Hava verisi hiç gelmediyse sonsuz "hazırlanıyor" yerine kısa açıklama (mevcut veri varsa dokunmaz; yeni istek yok)
   function gunHavaYedek() {
     const hv = document.getElementById("gun-hava");
-    if (hv && !hv.querySelector(".g3-hava") && hv.textContent !== "Hava verisi henüz alınamadı.") { hv.textContent = "Hava verisi henüz alınamadı."; }
+    const m = GL("Hava verisi henüz alınamadı.", "Weather data is not available yet.");
+    if (hv && !hv.querySelector(".g3-hava") && hv.textContent !== m) { hv.textContent = m; }
   }
   async function gunHavaGuncelle() {
     const konum = gunYaris.Circuit.Location;
@@ -1285,7 +1314,12 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
                   "&current=temperature_2m,precipitation,weather_code,wind_speed_10m,cloud_cover&hourly=precipitation_probability&forecast_days=1&timezone=auto";
     const cevap = await fetch(adres);
     if (!cevap.ok) { throw new Error("Hava servisi cevabı: " + cevap.status); }
-    const v = await cevap.json();
+    gunHavaSon = await cevap.json();
+    gunHavaCiz();
+  }
+  let gunHavaSon = null;      // son hava cevabı: dil değişince yeni istek atılmadan yeniden çizilir
+  function gunHavaCiz() {
+    const v = gunHavaSon; if (!v) { return; }
     // Bu saatten sonraki 3 saatin en yüksek yağmur ihtimali
     const i = Math.max(0, v.hourly.time.findIndex(function (t) { return t >= v.current.time; }));
     const ihtimal = Math.max.apply(null, v.hourly.precipitation_probability.slice(i, i + 3));
@@ -1293,26 +1327,27 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     const kod = c.weather_code;
     const ust = kod >= 95 ? "zap" : (kod >= 51 ? "rain" : (kod === 0 ? "sun" : "cloud"));
     const yag = Number(c.precipitation) || 0;
-    const pist = yag > 0 ? "Islak" : (ihtimal >= 50 ? "Nemlenebilir" : "Kuru");
+    const pist = yag > 0 ? GL("Islak", "Wet") : (ihtimal >= 50 ? GL("Nemlenebilir", "May turn damp") : GL("Kuru", "Dry"));
     const sayi = function (x, birim) { return (x === undefined || x === null) ? "-" : Math.round(x) + birim; };
+    const yuzde = GL("%" + ihtimal, ihtimal + "%");
     const el = document.getElementById("gun-hava");
     el.dataset.yagmur = ihtimal; el.dataset.yagis = yag; el.dataset.sicak = Math.round(c.temperature_2m);
     el.innerHTML = "<div class='g3-hava'><span class='g3-hava-ad'>" + F1UI.ikon(ust) + "<b>" + Math.round(c.temperature_2m) + "°C</b> " + havaYazisi(kod) + "</span>" +
-      "<span>Yağmur <b>%" + ihtimal + "</b></span>" + (yag > 0 ? "<span>Yağış <b>" + yag + " mm</b></span>" : "") +
-      "<span>Rüzgâr <b>" + sayi(c.wind_speed_10m, " km/sa") + "</b></span><span>Pist <b>" + pist + "</b></span></div>";
+      "<span>" + GL("Yağmur", "Rain") + " <b>" + yuzde + "</b></span>" + (yag > 0 ? "<span>" + GL("Yağış", "Precipitation") + " <b>" + yag + " mm</b></span>" : "") +
+      "<span>" + GL("Rüzgâr", "Wind") + " <b>" + sayi(c.wind_speed_10m, GL(" km/sa", " km/h")) + "</b></span><span>" + GL("Pist", "Track") + " <b>" + pist + "</b></span></div>";
     gunDurumCiz();
   }
 
   async function gunSonucGuncelle() {
     const metin = document.getElementById("gun-sonuc-metin");
-    if (yarisZamani(gunYaris) > new Date()) { metin.textContent = "Yarış henüz başlamadı."; return; }
+    if (yarisZamani(gunYaris) > new Date()) { metin.textContent = GL("Yarış henüz başlamadı.", "The race has not started yet."); return; }
     if (gunSonucGeldi) { return; }
     const m = await jsonAl(SEZON + "/" + gunYaris.round + "/results/?limit=30");
     const kayit = m.RaceTable.Races[0];
-    if (!kayit) { metin.textContent = "Resmî sonuçlar henüz yayımlanmadı. Her dakika tekrar kontrol ediliyor."; return; }
+    if (!kayit) { metin.textContent = GL("Resmî sonuçlar henüz yayımlanmadı. Her dakika tekrar kontrol ediliyor.", "Official results have not been published yet. Checking again every minute."); return; }
     gunSonucGeldi = true;
-    const p = kayit.Results.slice(0, 3).map(function (r) { return r.Driver.familyName; });
-    metin.textContent = "Podyum: 1. " + p[0] + ", 2. " + p[1] + ", 3. " + p[2];
+    gunPodyum = kayit.Results.slice(0, 3).map(function (r) { return r.Driver.familyName; });
+    gunPodyumYaz();
     document.getElementById("gun-sonuc-govde").innerHTML = kayit.Results.map(function (r) {
       return "<tr><td class='sezon'>" + F1UI.pozRozet(r.positionText) + "</td><td>" + F1UI.pilotHucresi(r.Driver.code, r.Driver.givenName + " " + r.Driver.familyName) +
              "</td><td>" + F1UI.takimRozeti(r.Constructor.name) + "</td><td class='sayi'>" + (Number(r.grid) > 0 ? r.grid : "Pit") +
@@ -1322,17 +1357,31 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     try { if (window.GunV3) { GunV3.sonucAyarla(kayit.Results); GunV3.render(); } } catch (e) {}
   }
 
+  let gunPodyum = null;
+  function gunPodyumYaz() {
+    const metin = document.getElementById("gun-sonuc-metin"), p = gunPodyum; if (!metin || !p) { return; }
+    metin.textContent = GL("Podyum: ", "Podium: ") + "1. " + p[0] + ", 2. " + p[1] + ", 3. " + p[2];
+  }
   async function gunVeriGuncelle() {
     const not = document.getElementById("gun-not");
     not.classList.add("yenileniyor");
     let hatalar = [];
     try { await gunHavaGuncelle(); } catch (h) { hatalar.push(h.message); gunHavaYedek(); }
     try { await gunSonucGuncelle(); } catch (h) { hatalar.push(h.message); }
-    const saat = new Date().toLocaleTimeString("tr-TR");
-    not.textContent = "Son güncelleme: " + saat + (hatalar.length ? " | Hata: " + hatalar.join("; ") : "");
+    const saat = window.RUDil && RUDil.v4() ? RUDil.saat(new Date()) + " " + gunTz() : new Date().toLocaleTimeString("tr-TR");
+    not.textContent = GL("Son güncelleme: ", "Last updated: ") + saat + (hatalar.length ? GL(" | Hata: ", " | Error: ") + hatalar.join("; ") : "");
     setTimeout(function () { not.classList.remove("yenileniyor"); }, 900);
   }
   document.getElementById("gun-yenile").addEventListener("click", function () { if (gunYaris) { gunVeriGuncelle(); feedPoll(); } });
+  // E2: dil değişince Yarış Günü mevcut veriden yeniden çizilir (yeni istek / zamanlayıcı yok; açık sekme korunur)
+  document.addEventListener("ru-dil-degisti", function () {
+    gunStatikDil();
+    if (!gunBasladi || !gunYaris) { return; }
+    gunHeroCiz(); gunBekleCiz(); gunNotlariCiz(); gunHavaCiz(); gunPodyumYaz();
+    const sm = document.getElementById("gun-sonuc-metin");
+    if (sm && !gunSonucGeldi && yarisZamani(gunYaris) > new Date()) { sm.textContent = GL("Yarış henüz başlamadı.", "The race has not started yet."); }
+    gunSaatGuncelle();
+  });
   // ---- Diğer seriler (F2, F3, Formula E): diger-seriler.js dosyasından ----
   let seciliSeri = "f2";
 
@@ -1394,9 +1443,11 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   function motorSurumu() { return window.RaceFeed ? (window.RaceFeed.MOTOR_SURUM || 0) : 0; }
   function motorUyarisi() {
     if (motorSurumu() >= GEREKLI_MOTOR) { return ""; }
-    return "<div class='olay' style='border-left:4px solid var(--vurgu);padding-left:8px'><b>Eski ya da eksik notlar-motor.js yüklü</b> (yüklü sürüm: " +
+    return GL("<div class='olay' style='border-left:4px solid var(--vurgu);padding-left:8px'><b>Eski ya da eksik notlar-motor.js yüklü</b> (yüklü sürüm: " +
            motorSurumu() + ", gerekli: " + GEREKLI_MOTOR + "). Güncel dosyayı index.html ile aynı klasöre koy ve sayfayı sert yenile (Cmd+Shift+R). " +
-           "Bu yüzden notlar İngilizce görünebilir.</div>";
+           "Bu yüzden notlar İngilizce görünebilir.</div>",
+           "<div class='olay' style='border-left:4px solid var(--vurgu);padding-left:8px'><b>An old or incomplete notlar-motor.js is loaded</b> (loaded version: " +
+           motorSurumu() + ", required: " + GEREKLI_MOTOR + "). Reload the page to get the current file.</div>");
   }
 
   function feedDurdur() { clearInterval(feedZamanlayici); feedZamanlayici = null; }
@@ -1493,23 +1544,25 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       if (!sec.length) { sec = olaylar.slice(0, 3); }                  // hiç önemli olay yoksa boş kalmasın
       let gor = acik ? olaylar.slice(0, 40) : olaylar.filter(function (o) { return sec.indexOf(o) >= 0; });
       const tum = Math.min(olaylar.length, 40);
-      const dugme = (acik || tum > gor.length) ? "<button type='button' class='g3-mini' data-gun-feed aria-expanded='" + acik + "'>" + (acik ? "DARALT" : "TÜMÜNÜ GÖSTER") + "</button>" : "";
-      kutu.innerHTML = uyari + "<div class='g3-feed-ust'><b>RACE FEED</b><span>" + olaylar.length + " not" + (yuksek.length ? " · " + yuksek.length + " önemli" : "") + "</span>" + dugme + "</div>" +
+      const dugme = (acik || tum > gor.length) ? "<button type='button' class='g3-mini' data-gun-feed aria-expanded='" + acik + "'>" + (acik ? GL("DARALT", "SHOW LESS") : GL("TÜMÜNÜ GÖSTER", "SHOW ALL")) + "</button>" : "";
+      const notS = GL(olaylar.length + " not", olaylar.length + (olaylar.length === 1 ? " note" : " notes")) + (yuksek.length ? GL(" · " + yuksek.length + " önemli", " · " + yuksek.length + " key") : "");
+      kutu.innerHTML = uyari + "<div class='g3-feed-ust'><b>RACE FEED</b><span>" + notS + "</span>" + dugme + "</div>" +
         "<div class='tl'>" + gor.map(function (o) { return F1UI.olaySatiri(o, olayTakimlari(o)); }).join("") + "</div>";
       try { if (window.GunV3) { GunV3.satirlar(kutu); } } catch (e) {}
       return;
     }
     // Yarış başlamadan: eski yarışın notları/elle notlar gösterilmez
-    if (gunYaris && yarisZamani(gunYaris) > new Date()) { kutu.innerHTML = uyari + "<span class='not'>Canlı yarış notları yarış başladığında burada görünecek.</span>"; return; }
+    if (gunYaris && yarisZamani(gunYaris) > new Date()) { kutu.innerHTML = uyari + "<span class='not'>" + GL("Canlı yarış notları yarış başladığında burada görünecek.", "Live race notes will appear here once the race starts.") + "</span>"; return; }
     // Otomatik not yoksa: eski (elle yazılmış) notlar yedek olarak gösterilir
     const n = window.YARIS_NOTLARI;
-    if (!n || !n.notlar.length) { kutu.innerHTML = uyari + "Henüz canlı yarış notu bulunamadı."; return; }
+    if (!n || !n.notlar.length) { kutu.innerHTML = uyari + GL("Henüz canlı yarış notu bulunamadı.", "No live race notes yet."); return; }
     // UI v3: elle yazılmış yedek notlar da kompakt: ilk 3 + [TÜM FEED]
     const yAcik = !!(window.GunV3 && GunV3.feedAcik());
     const yGor = yAcik ? n.notlar : n.notlar.slice(0, 3);
-    const yDugme = (yAcik || n.notlar.length > 3) ? "<button type='button' class='g3-mini' data-gun-feed aria-expanded='" + yAcik + "'>" + (yAcik ? "DARALT" : "TÜM FEED (" + n.notlar.length + ")") + "</button>" : "";
-    kutu.innerHTML = uyari + "<div class='g3-feed-ust'><b>RACE FEED</b><span>canlı not yok · elle yazılmış notlar</span>" + yDugme + "</div>" +
-                     "<div class='tl-yedek'><ul>" + yGor.map(function (m) { return "<li>" + m + "</li>"; }).join("") +
+    const yDugme = (yAcik || n.notlar.length > 3) ? "<button type='button' class='g3-mini' data-gun-feed aria-expanded='" + yAcik + "'>" + (yAcik ? GL("DARALT", "SHOW LESS") : GL("TÜM FEED (", "FULL FEED (") + n.notlar.length + ")") + "</button>" : "";
+    // elle yazılmış notlar kaynak metindir (Türkçe): olduğu gibi gösterilir, lang='tr'
+    kutu.innerHTML = uyari + "<div class='g3-feed-ust'><b>RACE FEED</b><span>" + GL("canlı not yok · elle yazılmış notlar", "no live notes · manually written notes") + "</span>" + yDugme + "</div>" +
+                     "<div class='tl-yedek' lang='tr' data-ozgun='1'><ul>" + yGor.map(function (m) { return "<li>" + m + "</li>"; }).join("") +
                      "</ul>" + (yAcik ? "<span class='not'>Son güncelleme: " + n.guncelleme + " (elle güncellenir)</span>" : "") + "</div>";
   }
   // UI turu: uygulama Güncel Sezon ile açılır (kayıtlı bir ana sekme sistemi yoktur; yalnızca Yarış alt sekmesi hatırlanır, o aynen sürer)
