@@ -378,7 +378,7 @@
   // opts: { pistTz, planliBas (ms) — yeni saat kartında eski planlı saat ikincil bilgi, seansAd, kisa: true (hafta özeti) }
   function kartHtml(k, opts) {
     opts = opts || {};
-    var R = kok && kok.RUDil, ad = esc(R && R.buyuk ? R.buyuk(String(opts.seansAd || k.session || "")) : String(opts.seansAd || k.session || "").toUpperCase());
+    var ad = esc(String(opts.seansAd || k.session || "").toUpperCase());   // toUpperCase: "Sprint" TR'de de SPRINT kalır
     var baslik = (ad ? ad + " — " : "") + esc(k.title);
     var saat = "";
     if (k.revisedTime) {

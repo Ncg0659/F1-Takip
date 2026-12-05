@@ -61,7 +61,7 @@
     var anahtar = d.anahtar + "|" + d.ton + "|" + d.etiket + "|" + d.baslik;
     if (kap.dataset.k !== anahtar) {
       kap.dataset.k = anahtar;
-      kap.innerHTML = "<span class='g3-kod'>" + esc(window.RUDil ? RUDil.buyuk(d.etiket) : d.etiket.toUpperCase()) + "</span><b class='g3-baslik'>" + esc(d.baslik) + "</b><span class='g3-satir'></span>";
+      kap.innerHTML = "<span class='g3-kod'>" + esc(d.etiket.toUpperCase()) + "</span><b class='g3-baslik'>" + esc(d.baslik) + "</b><span class='g3-satir'></span>";
     }
     blok.setAttribute("data-k", d.anahtar); blok.setAttribute("data-ton", d.ton);
     var s = kap.querySelector(".g3-satir");
