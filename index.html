@@ -1156,22 +1156,31 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     gunVeriGuncelle();
     gunVeriZamanlayici = setInterval(gunVeriGuncelle, 60000);   // 60 saniyede bir
   }
+  function gunBasMetni() {
+    // v4: Türkiye saati + saat dilimi etiketi (TR/EN); v3 eski biçim aynen
+    return window.RUDil && RUDil.v4() ? RUDil.tarih(gunBas(), { day: "numeric", month: "long" }) + " " + RUDil.saatHM(gunBas()) + " " + gunTz()
+                                      : gunBas().toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  }
+  // dil değişince kahraman kartı yeniden kurulmaz (bayrak görseli yeniden istenmez); yalnız metinler güncellenir
+  function gunHeroDil() {
+    const t = document.getElementById("gun-tur-et"), b = document.getElementById("gun-bas-saat");
+    if (t) { t.textContent = GL("TUR ", "ROUND "); }
+    if (b && gunYaris) { b.textContent = gunBasMetni(); }
+  }
   function gunHeroCiz() {
     const kutu = document.getElementById("gun-kutu");
     if (!gunYaris || !kutu) { return; }
     document.getElementById("gun-baslik").textContent = gunYaris.raceName;
-    // v4: Türkiye saati + saat dilimi etiketi (TR/EN); v3 eski biçim aynen
-    const baslangic = window.RUDil && RUDil.v4() ? RUDil.tarih(gunBas(), { day: "numeric", month: "long" }) + " " + RUDil.saatHM(gunBas()) + " " + gunTz()
-                                                 : gunBas().toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    const baslangic = gunBasMetni();
     const lok = gunYaris.Circuit.Location;
     let pistGor = gunYaris.Circuit.circuitName;     // ham anahtar (ör. marina_bay) yerine insan okunur ad: mevcut ortak yardımcı
     try { if (window.SezonTakvim && window.SezonTakvim.pistGorunen) { pistGor = window.SezonTakvim.pistGorunen(gunYaris) || sehirG(lok.locality); } } catch (e) {}
     kutu.innerHTML = "<div class='yk g3-hero'><div class='g3-hero-g'><div class='g3-hero-sol'>" +
-                     "<div class='yk-ust'><span class='yk-tur'>" + GL("TUR ", "ROUND ") + gunYaris.round + " <small>/ " + sezonYarislar.length +
+                     "<div class='yk-ust'><span class='yk-tur'><span id='gun-tur-et'>" + GL("TUR ", "ROUND ") + "</span>" + gunYaris.round + " <small>/ " + sezonYarislar.length +
                      "</small></span><span id='yk-durumlar' class='yk-durumlar'></span></div>" +
                      "<div class='yk-yer'>" + F1UI.bayrak(lok.country) + "<div><b>" + F1UI.esc(pistGor) +
                      "</b><span class='alt'>" + F1UI.esc(sehirG(lok.locality) + ", " + lok.country) + "</span></div></div>" +
-                     "<div class='g3-meta'><span>START</span><b>" + baslangic + "</b></div>" +
+                     "<div class='g3-meta'><span>START</span><b id='gun-bas-saat'>" + baslangic + "</b></div>" +
                      "<div class='sayac' id='gun-sayac'></div></div><div id='gun-v3-pist' class='g3-pist'></div></div></div>";
   }
 
@@ -1377,7 +1386,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   document.addEventListener("ru-dil-degisti", function () {
     gunStatikDil();
     if (!gunBasladi || !gunYaris) { return; }
-    gunHeroCiz(); gunBekleCiz(); gunNotlariCiz(); gunHavaCiz(); gunPodyumYaz();
+    gunHeroDil(); gunBekleCiz(); gunNotlariCiz(); gunHavaCiz(); gunPodyumYaz();
     const sm = document.getElementById("gun-sonuc-metin");
     if (sm && !gunSonucGeldi && yarisZamani(gunYaris) > new Date()) { sm.textContent = GL("Yarış henüz başlamadı.", "The race has not started yet."); }
     gunSaatGuncelle();

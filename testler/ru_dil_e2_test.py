@@ -132,6 +132,13 @@ with sync_playwright() as p:
         foto(pg, "C-canli-%d-en" % w)
         pg.evaluate("sekmeAc('hafta')"); ilerle(pg, 8)
         kalintiKontrol("C5 %d EN Program (yarış sürerken)" % w, kalinti(pg, PROG))
+        # dil değişimi ağ isteği başlatmaz (Program ve Canlı, yarış sürerken): saat ilerletilmeden yalnız dil değiştirilir
+        istek = []
+        pg.on("request", lambda r: istek.append(r.url) if r.url.startswith("http") and r.resource_type in ("fetch", "xhr", "script", "document", "websocket", "eventsource") else None)   # veri/API istekleri (bayrak görseli tarayıcı önbelleğinden gelir)
+        for ek in ("hafta", "gun"):
+            pg.evaluate("sekmeAc('%s')" % ek); pg.wait_for_timeout(300); istek.clear()
+            for d in ("tr", "en", "tr", "en"): pg.select_option("#ru-dil-sec", d); pg.wait_for_timeout(250)
+            kontrol("C6 %d dil değişimi (%s) yeni veri/API isteği yok" % (w, ek), not istek, istek[:5])
         foto(pg, "C-program-%d-en" % w); b.close()
 
     # ===== B) veri yok, EN =====
