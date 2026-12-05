@@ -100,6 +100,8 @@ with sync_playwright() as p:
         t = pg.evaluate("document.getElementById('sekme-hafta').innerText")
         kontrol("N3 %d EN seans adları İngilizce (Practice 1 · Qualifying · Race)" % w, all(x.upper() in t.upper() for x in ("Practice 1", "Qualifying", "Race")), t[:300])
         kontrol("N4 %d EN tarih en-GB (SAT/SUN + NOV) ve saat dilimi etiketi TRT" % w, bool(re.search(r"\b\d{1,2} NOV · (SAT|SUN|FRI)\b", t)) and "TRT" in t, t[:400])
+        hv = pg.evaluate("(document.getElementById('hv4-program')||{}).innerText||''")
+        kontrol("N4b %d EN hava kartı tarihi 'SAT 28 NOV' sırasında" % w, bool(re.search(r"\b(SAT|SUN|FRI) \d{1,2} NOV\b", hv)) and not re.search(r"\b\d{1,2} NOV (SAT|SUN|FRI)\b", hv), hv[:200])
         kontrol("N5 %d taşma yok" % w, tasma(pg) <= 0, tasma(pg))
         kontrol("N6 %d JS hatası yok" % w, not errs, errs[:3])
         foto(pg, "N-program-%d-en" % w); b.close()

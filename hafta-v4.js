@@ -33,7 +33,7 @@
     try { new Intl.DateTimeFormat(RD.locale(), { timeZone: "Europe/Istanbul", day: "numeric", month: "short", weekday: "short" }).formatToParts(new Date(ms)).forEach(function (x) { if (x.type === "day") { o.gun = x.value; } else if (x.type === "month") { o.ay = x.value; } else if (x.type === "weekday") { o.hafta = x.value; } }); } catch (e) { /* boş */ }
     return o;
   }
-  function gunTR(ms) { var p = gunParca(ms); return RD.buyuk(p.gun + " " + p.ay + " " + p.hafta); }   // TR "28 KAS CMT" · EN "28 NOV SAT"
+  function gunTR(ms) { var p = gunParca(ms); return RD.buyuk(L(p.gun + " " + p.ay + " " + p.hafta, p.hafta + " " + p.gun + " " + p.ay)); }   // TR "28 KAS CMT" · EN "SAT 28 NOV"
   function yuvar(x) { return x == null ? null : Math.round(x); }
   function yuzde(x) { return L("%" + yuvar(x), yuvar(x) + "%"); }
   function ondalik(x) { return Number(x).toFixed(1); }                     // TR görünüm aynen (33.1); en-GB de nokta kullanır
