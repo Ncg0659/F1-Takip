@@ -66,8 +66,9 @@
   function ac(s, sessionKey, meetingKey) {
     return (s || []).map(function (a) { return { sessionKey: sessionKey, meetingKey: meetingKey != null ? meetingKey : null, date: new Date(a[0]).toISOString(), ms: a[0], driverNumber: a[1], lapNumber: a[2], laneDuration: a[3], stopDuration: a[4] }; });
   }
-  function stopYaz(sn) { return sn == null ? null : sn.toFixed(2) + " sn"; }
-  function laneYaz(sn) { return sn == null ? null : sn.toFixed(1) + " sn"; }
+  function snB() { return kok && kok.RUDil && kok.RUDil.dil() === "en" ? " s" : " sn"; }   // E2: EN birim "s"
+  function stopYaz(sn) { return sn == null ? null : sn.toFixed(2) + snB(); }
+  function laneYaz(sn) { return sn == null ? null : sn.toFixed(1) + snB(); }
 
   var API = { normalize: normalize, pilotOzetleri: pilotOzetleri, enKisaStoplar: enKisaStoplar, ozet: ozet, durumMesaji: durumMesaji, MESAJ: MESAJ, sikistir: sikistir, ac: ac, stopYaz: stopYaz, laneYaz: laneYaz, SEANSLAR: SEANSLAR };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
