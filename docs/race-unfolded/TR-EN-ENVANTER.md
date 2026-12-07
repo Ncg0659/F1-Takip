@@ -1,8 +1,8 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: 5 Aralık 2026. Bu belge yalnız **plan ve envanterdir**; çeviri henüz yapılmadı. Kararlar §4'te.
+Durum: E1 dalında ortak v4 arayüzü TR/EN. Yarış ekranlarının içerik çevirisi E2 ve sonrasında. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
-Önizleme: adres sonuna `?dil=en` (yalnız bu metinler değişir, kalıcı ayar yazılmaz).
+Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
 ## 1. Ölçek (kaba sayım, 5 Aralık 2026)
 - JS dosyalarında Türkçe karakter içeren ~**2.500** dize (Türkçe karaktersiz Türkçe metinler bu sayıya girmez; gerçek sayı daha yüksek).
@@ -53,7 +53,7 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 ## 5. Önerilen teknik yol
 - `dil.js` sözlüğü ekran ekran genişletilir (anahtar → `tr`/`en`); metin dosyaya gömülmez, `RUDil.t("anahtar", {yer: tutucu})`.
 - Ortak biçimleyiciler: `RUDil.tarih()`, `RUDil.saat()`, `RUDil.sayi()`, `RUDil.buyuk()`; dosyalardaki doğrudan `tr-TR` çağrıları bunlara taşınır.
-- Dil seçimi: v4 üst çubukta TR/EN düğmesi, cihazda kalıcı (`ru-dil`). Mevcut `f1-*` kayıt anahtarları değişmez. Saatler her iki dilde `Europe/Istanbul`; EN biçimleyici `en-GB`.
+- Dil seçimi: v4 başlık satırında TR/EN seçici, cihazda kalıcı (`ru-dil`). Mevcut `f1-*` kayıt anahtarları değişmez. Saatler her iki dilde `Europe/Istanbul`; EN biçimleyici `en-GB`.
 - Statik içerik dosyaları: `icerik-*.en.js` eşleri (yalnız seçilen dilde yüklenir, ağ maliyeti artmaz).
 - Test: her ekranın TR ve EN ekran görüntüsü; "EN ekranda Türkçe karakter kaldı mı" taraması; mevcut TR testleri değişmeden geçmeli.
 
@@ -67,5 +67,5 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 6. **E6 Son kontrol:** iPhone'da iki dilde tam tur, PWA adı/açıklaması.
 
 ## 7. Açık konular
-- Saat dilimi etiketinin kesin metni (E1'de iki öneriyle gösterilecek).
+- Saat dilimi etiketi TR’de **TSİ**, EN’de **TRT**. Tam açıklamada Türkiye saati ve UTC+3 belirtilir.
 - Site adresi/repo adı değişikliği ileride istenirse ayrı geçiş planı (kullanıcı verisi ve PWA kısayolları).
