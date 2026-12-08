@@ -16,3 +16,7 @@ Bu testler `bash testler/calistir.sh` çekirdek listesinde değil. Kendi klasör
 | `a7-v3/*_ui_test.py` | Çıktı yok | — | `uyarla.py` ile çalıştırılan yardımcı dosyalar; tek başına sonuç basmıyor. |
 
 Olası ortak neden: bu testler 4.0.0 öncesinde yazıldı ve `v3_sabitle` sarmalayıcısı olmadan v4 varsayılan düzende açılıyor. Düzeltme ayrı bir test bakım işi olarak planlanmalı.
+
+## Çekirdek pakette tarihe bağlı hata (9 Aralık 2026)
+- `motion_v2_test` · 19/20 · "BUGÜN pisti bulundu": sezon bittiği için BUGÜN ekranında pist çizimi yok (`#sekme-bugun .bg-hat` bulunmuyor). `main` (d2215be) üzerinde aynı sonuç alındı; E2'den kaynaklanmıyor. Sezon arası fikstürüyle test bakımı ayrı iş.
+- Aynı turda çekirdek paketin kalan 36 dosyası E2 dalında (8423270) tamamen geçti.
