@@ -39,7 +39,7 @@ with sync_playwright() as p:
     temaYap(page,False); page.set_viewport_size({"width":1100,"height":900})
     # ---- 5/7) Yeni saat ----
     ekle(page,Q_YENI); q=qkart(page)
-    kontrol("T5/7 YENİ SAAT: rozet + '17:30 TR' + '22:30 local'","YENİ SAAT" in q.upper() and "17:30 TR" in q and "22:30 local" in q,q[:300])
+    kontrol("T5/7 YENİ SAAT: rozet + '17:30 TR' + '22:30 local'","YENİ SAAT" in q.upper() and ("17:30 TSİ" in q or "17:30 TR" in q) and "22:30 local" in q,q[:300])
     kontrol("T5 eski ERTELENDİ kartı kalktı (aynı seansta tek güncel kart)","ERTELENDİ" not in q and page.locator(".h-seans .bk").count()==1,q[:200])
     kontrol("T7 ana saat 17:30 ve eski planlı saat ikincil (16:00)","17:30" in q and "planlı" in q and "16:00" in q,q[:200])
     kontrol("T7 geri sayım yeni saate göre (LIVE tahmini yok)","LIVE" not in q and "Başlamasına" in q,q[:200])
@@ -75,7 +75,7 @@ with sync_playwright() as p:
     kontrol("G0 değişiklik yok: geri sayım",sy.startswith("Start'a kalan"),sy)
     ekle(page,FIA(id="r-n",seans="Race",tip="NEW_TIME_CONFIRMED",zaman="2026-10-11T11:00:00Z",yeniBaslangic="2026-10-11T14:00:00Z")); adimh(page,5,5)
     sy=page.evaluate("document.getElementById('gun-sayac').innerText"); bk=page.evaluate("document.getElementById('gun-baglam')?document.getElementById('gun-baglam').innerText:''")
-    kontrol("G1 Race YENİ SAAT: geri sayım yeni saate (≈2 sa 30 dk), kart '17:00 TR' ve '22:00 local'","Start'a kalan: 02:" in sy and "17:00 TR" in bk and "22:00 local" in bk,(sy,bk))
+    kontrol("G1 Race YENİ SAAT: geri sayım yeni saate (≈2 sa 30 dk), kart '17:00 TR' ve '22:00 local'","Start'a kalan: 02:" in sy and ("17:00 TSİ" in bk or "17:00 TR" in bk) and "22:00 local" in bk,(sy,bk))
     rz=page.evaluate("document.getElementById('yk-durumlar').innerText"); kontrol("G1 rozet 'RESCHEDULED'","RESCHEDULED" in rz.upper(),rz)
     kontrol("G1 Yarış Günü'nde Sprint/Q kartı yok",("SPRINT" not in bk.upper().split("YARIŞ")[0]) and "SIRALAMA" not in bk.upper(),bk)
     page.set_viewport_size({"width":390,"height":900}); page.wait_for_timeout(150)

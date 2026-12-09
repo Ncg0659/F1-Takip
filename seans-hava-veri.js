@@ -52,17 +52,19 @@
   }
 
   var MESAJ = { yayimlanmadi: "Seans hava verisi henüz yayımlanmadı.", hata: "OpenF1 hava verisine şu anda ulaşılamıyor." };
+  var MESAJ_EN = { yayimlanmadi: "Session weather data has not been published yet.", hata: "OpenF1 weather data can't be reached right now." };   // E2 (TR/EN): yalnız tarayıcıda RUDil "en" iken
+  function msj() { return kok && kok.RUDil && kok.RUDil.dil() === "en" ? MESAJ_EN : MESAJ; }
   function durumMesaji(d) {
-    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return MESAJ.yayimlanmadi; }
-    if (d === "hata" || d === "kisit") { return MESAJ.hata; }
+    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return msj().yayimlanmadi; }
+    if (d === "hata" || d === "kisit") { return msj().hata; }
     return "";
   }
   // Biçim: tek rüzgâr birimi m/s (OpenF1 belgesindeki birim; dönüşüm yapılmaz)
   function derece(x) { return x == null ? null : x.toFixed(1) + "°C"; }
-  function yuzde(x) { return x == null ? null : "%" + Math.round(x); }
+  function yuzde(x) { return x == null ? null : (kok && kok.RUDil && kok.RUDil.dil() === "en" ? Math.round(x) + "%" : "%" + Math.round(x)); }
   function ruzgar(x) { return x == null ? null : x.toFixed(1) + " m/s"; }
   function yonYaz(x) { return x == null ? null : Math.round(x) + "°"; }
-  function yagisYaz(x) { return x === true ? "Var" : (x === false ? "Yok" : null); }
+  function yagisYaz(x) { var en = kok && kok.RUDil && kok.RUDil.dil() === "en"; return x === true ? (en ? "Yes" : "Var") : (x === false ? (en ? "No" : "Yok") : null); }
 
   var API = { normalize: normalize, ozet: ozet, durumMesaji: durumMesaji, MESAJ: MESAJ, derece: derece, yuzde: yuzde, ruzgar: ruzgar, yonYaz: yonYaz, yagisYaz: yagisYaz, yagis: yagis, SEANSLAR: SEANSLAR };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }

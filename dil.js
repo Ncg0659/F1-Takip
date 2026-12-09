@@ -183,8 +183,20 @@
     if (!saatBicimi[l]) { saatBicimi[l] = new Intl.DateTimeFormat(l, { timeZone: "Europe/Istanbul", hourCycle: "h23", hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
     return saatBicimi[l].format(deger);
   }
+  // ---- E2 yardımcıları (Yarış Haftası) ----
+  // L(tr, en): yerinde iki dilli metin (tek kullanımlık ekran metinleri için; ortak terimler METIN'de). v3'te dil() hep "tr".
+  function L(tr, en) { return dil() === "en" && en != null ? en : tr; }
+  var hmBicimi = {};
+  function saatHM(deger) {                         // HH:MM, her iki dilde Türkiye saati
+    var l = locale();
+    if (!hmBicimi[l]) { hmBicimi[l] = new Intl.DateTimeFormat(l, { timeZone: "Europe/Istanbul", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }); }
+    return hmBicimi[l].format(deger);
+  }
+  // Bölüm kökünün lang niteliği: çevrilen bölümler seçili dili, çevrilmeyenler "tr" taşır (CSS büyük harf kuralı için)
+  function langYaz(el) { if (el) { el.setAttribute("lang", dil()); } }
+  function cogul(n, tek, cok) { return dil() === "en" ? (Number(n) === 1 ? tek : cok) : tek; }
   window.RUDil = {
-    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat,
+    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat, L: L, locale: locale, v4: v4, saatHM: saatHM, langYaz: langYaz, cogul: cogul,
     sayi: function (deger, secenekler) { return new Intl.NumberFormat(locale(), secenekler).format(deger); },
     buyuk: function (metin) { return metin.toLocaleUpperCase(locale()); },
     diller: Object.keys(METIN), _metin: METIN

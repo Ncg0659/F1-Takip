@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: E1 dalında ortak v4 arayüzü TR/EN. Yarış ekranlarının içerik çevirisi E2 ve sonrasında. Kararlar §4'te.
+Durum: E1 ortak v4 arayüzü TR/EN; E2 dalında YARIŞ HAFTASI (Program · Sprint · Canlı) TR/EN. Analiz ve Keşfet sonraki aşamalarda. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
@@ -60,11 +60,32 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 ## 6. Aşamalar (her biri ayrı dal, test, PR, onay)
 1. **E1 Altyapı + ortak menü ve arayüz:** dil düğmesi, biçimleyiciler (`en-GB`, Türkiye saati + etiket), üst çubuk/alt menü/arama/favori/hata ve boş durum metinleri.
 2. **E2 YARIŞ HAFTASI** (program, sprint, canlı ekranlar; yarış hafta sonu dışında fikstürle test edilir).
-3. **E3 ANALİZ** (yarış, profiller, pistler, grafikler, tahmin, sezon özeti).
-   ANA SAYFA kartları E1–E3'te kullandıkları bileşenlerle birlikte çevrilir.
-4. **E4 KEŞFET + statik içerik** (sözlük, biyografiler, seriler).
-5. **E5 Şablon cümle motorları** (Ne oldu?, Yarışı Kaçırdıysan, Hikâye, ticker, bağlamsal bilgi).
-6. **E6 Son kontrol:** iPhone'da iki dilde tam tur, PWA adı/açıklaması.
+   - Yapılan: başlıklar, seans adları (`adEn`; ekranda `s.adDil` / `s.aciklaDil`, `s.ad` hep Türkçe kalır: çevrilmemiş ekranlar ve Race Feed eşleşmesi buna dayanır), tarih (`gunYaz/kisaGunYaz/gunParcalari(..., dilli=true)`), durum etiketleri, boş/hata mesajları, erişilebilirlik metinleri, otomatik durum cümleleri (`hafta-state.js`, `hafta-baglam.js`, `hafta-bilmen.js`), yarış haftası havası, Canlı sekmesi (index.html Yarış Günü + `gun-v3.js`), ticker, seans ayrıntı sekmeleri (olaylar/turlar/geçişler/pit/hava), Program'daki kısa tahmin kartı, kaynak hata kartı (`KaynakDurum.kart(ek, true)`).
+   - Race Feed ve ticker: EN'de kaynak gönderinin özgün metni (`originalText`, `data-ozgun`), arayüz etiketleri çevrilir. Seans olaylarında EN'de OpenF1 Race Control mesajı olduğu gibi. Olay seçimi/durum makinesi Türkçe çeviri üzerinden aynen çalışır.
+   - Kalıp: `RUDil.L(tr, en)`; saf (Node'da test edilen) modüllerde yerel `L` (RUDil yoksa Türkçe). Dil değişince `ru-dil-degisti` olayıyla mevcut veriden yeniden çizim (yeni istek/zamanlayıcı yok), açık sekme korunur.
+   - Kalan (sonraki aşamalar): sözlük açılır kartı içeriği ve "İzlerken öğren" açıklaması (E4), ANALİZ tahmin paneli ve Analiz'deki kaynak kartı (E3), elle yazılmış yedek yarış notları (E4, aşağıdaki plan).
+   - Test: `ru_dil_e2_test` (normal, sprint, canlı + Race Feed, veri yok; 390/1100 px; dil değişimi; EN hava kartı tarihi "SAT 28 NOV").
+   - Birleştirme sırası: PR #21 (E1) → PR #22 (E2). E2 dalı E1'in üstünde; #21 birleşince #22 yalnız E2 değişikliklerini gösterir.
+
+### Kalan aşamalar (5 Aralık 2026 güncel sıra; bağlantılı çeviriler aynı fazda, küçük revizyon döngüsü yok)
+3. **E3 ANA SAYFA + ANALİZ + bunların cümle motorları (tek faz):** ana sayfa kartları (hero, puan durumu, sıradaki yarış, senaryo), ANALİZ (yarış, pilot/takım/pist profilleri, grafikler, tahmin paneli ve şampiyonluk bloğu, sezon özeti, şampiyonlar arşivi), Analiz'deki kaynak kartı ve şablon cümle motorları (Ne oldu?, Yarışı Kaçırdıysan, Hikâye, strateji ve yorum metinleri). Gerekçe: aynı bileşenleri ve cümle motorlarını paylaşıyorlar; ayrı fazlarda yarım kalan ekranlar oluşur.
+4. **E4 KEŞFET + statik içerik (tek faz):** sözlük (terimler, açılır kart, "İzlerken öğren" açıklaması), öğren/rehberler, lastik rehberi, biyografiler, seriler ekranı; `icerik-*.en.js` eşleri (yalnız seçili dilde yüklenir). Elle yazılmış yedek yarış notları da bu fazda iki dilli olur (plan aşağıda).
+5. **E5 Son kontrol + tek sürüm (tek faz):** tüm ekranlarda EN Türkçe kalıntı taraması, PWA adı/açıklaması, iPhone'da iki dilde tam tur, v4 geçiş testi, sürüm/önbellek eşitleme (`surum_esitle.py`). Sürüm numarası bütün TR/EN çalışması bitince bir kez yükseltilir.
+   Eski plandaki ayrı "şablon cümle motorları" fazı kaldırıldı: motorlar kullanıldıkları ekranla birlikte çevrilir (E2'de Yarış Haftası, E3'te Analiz/Ana Sayfa).
+
+### Elle yazılmış yedek yarış notları — iki dil planı (E4)
+- Bugün: `YARIS_NOTLARI.notlar` Türkçe dizgiler; EN görünümde kaynak metin olarak Türkçe gösteriliyor (`lang='tr'`, `data-ozgun`).
+- Hedef biçim: her not düz metin (eski biçim, geriye uyumlu) **veya** `{ tr: "...", en: "..." }`. Ekran seçili dildeki metni gösterir; EN metni yoksa Türkçe metin "TR" rozetiyle gösterilir (uydurma/otomatik çeviri yok).
+- `guncelleme` alanı tarih olarak tutulur, ekranda `RUDil.tarih` ile biçimlenir. Not ekleme talimatı dokümana eklenir.
+- Test: TR/EN gösterim, eski düz metin biçimi, EN eksikken TR yedeği.
+
+### Korunan kurallar (tüm fazlar)
+- Türkçe varsayılan; tercih cihazda (`ru-dil`); v3 hep Türkçe.
+- Dil değişimi yeni API isteği veya zamanlayıcı başlatmaz; yalnız mevcut veriden yeniden çizim (`ru-dil-degisti`).
+- Veri motorları (Race Feed seçimi, durum makinesi, tahmin, sonuç akışı) Türkçe iç anahtarlarla aynen çalışır; dil yalnız gösterim katmanındadır.
+- Race Unfolded tasarımı (kart-v4, polish-v4) değişmez; çeviri metin uzunluğu taşma testiyle denetlenir.
+- Sürüm numarası yalnız E5'te.
+- Paket dışı eski test hataları: `docs/race-unfolded/ESKI-TEST-HATALARI.md` (kapsam dışı, ayrı iş).
 
 ## 7. Açık konular
 - Saat dilimi etiketi TR’de **TSİ**, EN’de **TRT**. Tam açıklamada Türkiye saati ve UTC+3 belirtilir.

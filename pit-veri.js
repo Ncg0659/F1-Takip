@@ -55,17 +55,20 @@
   }
 
   var MESAJ = { yayimlanmadi: "Pit verisi henüz yayımlanmadı.", hata: "OpenF1 pit verisine şu anda ulaşılamıyor." };
+  var MESAJ_EN = { yayimlanmadi: "Pit data has not been published yet.", hata: "OpenF1 pit data can't be reached right now." };   // E2 (TR/EN): yalnız tarayıcıda RUDil "en" iken
+  function msj() { return kok && kok.RUDil && kok.RUDil.dil() === "en" ? MESAJ_EN : MESAJ; }
   function durumMesaji(d) {
-    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return MESAJ.yayimlanmadi; }
-    if (d === "hata" || d === "kisit") { return MESAJ.hata; }
+    if (d === "bos" || d === "yayimlanmadi" || d === "oturum-yok" || d === "yok-meeting") { return msj().yayimlanmadi; }
+    if (d === "hata" || d === "kisit") { return msj().hata; }
     return "";
   }
   function sikistir(g) { return g.map(function (e) { return [e.ms, e.driverNumber, e.lapNumber, e.laneDuration, e.stopDuration]; }); }
   function ac(s, sessionKey, meetingKey) {
     return (s || []).map(function (a) { return { sessionKey: sessionKey, meetingKey: meetingKey != null ? meetingKey : null, date: new Date(a[0]).toISOString(), ms: a[0], driverNumber: a[1], lapNumber: a[2], laneDuration: a[3], stopDuration: a[4] }; });
   }
-  function stopYaz(sn) { return sn == null ? null : sn.toFixed(2) + " sn"; }
-  function laneYaz(sn) { return sn == null ? null : sn.toFixed(1) + " sn"; }
+  function snB() { return kok && kok.RUDil && kok.RUDil.dil() === "en" ? " s" : " sn"; }   // E2: EN birim "s"
+  function stopYaz(sn) { return sn == null ? null : sn.toFixed(2) + snB(); }
+  function laneYaz(sn) { return sn == null ? null : sn.toFixed(1) + snB(); }
 
   var API = { normalize: normalize, pilotOzetleri: pilotOzetleri, enKisaStoplar: enKisaStoplar, ozet: ozet, durumMesaji: durumMesaji, MESAJ: MESAJ, sikistir: sikistir, ac: ac, stopYaz: stopYaz, laneYaz: laneYaz, SEANSLAR: SEANSLAR };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
