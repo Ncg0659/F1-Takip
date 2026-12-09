@@ -17,6 +17,9 @@
 
   function A32() { return kok && kok.SezonHesapA32 ? kok.SezonHesapA32 : (typeof require !== "undefined" ? require("./sezon-hesap-a32.js") : null); }
   function sayi(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  // E3 (TR/EN): etiket ve metin seçili dilde (RUDil yoksa — Node testleri, v3 — Türkçe). anahtar alanları dilden bağımsız.
+  function L(tr, en) { try { return kok && kok.RUDil && kok.RUDil.L ? kok.RUDil.L(tr, en) : tr; } catch (e) { return tr; } }
+  function poz(n) { return L(n + " sıra", n === 1 ? n + " place" : n + " places"); }
 
   function pilotOzet(r) {
     var d = r.Driver || {}, soyad = d.familyName || "", kod = d.code || soyad.slice(0, 3).toUpperCase();
@@ -57,10 +60,10 @@
 
     var S = [];
     // 1 + 2: kazanan ve podyum (yalnızca sınıflandırılmış P1–P3; DSQ A3.2 durumuyla dışarıda)
-    S.push(satir("kazanan", "Kazanan", [pRef(pil[p1.p]), " yarışı kazandı"]));
+    S.push(satir("kazanan", L("Kazanan", "Winner"), [pRef(pil[p1.p]), L(" yarışı kazandı", " won the race")]));
     var podyum = siniflandirilmis.filter(function (r) { var s = sayi(r.s); return s >= 1 && s <= 3; })
       .sort(function (a, b) { return sayi(a.s) - sayi(b.s); }).map(function (r) { return pil[r.p]; });
-    S.push(satir("podyum", "Podyum", liste(podyum, " · ", 3)));
+    S.push(satir("podyum", L("Podyum", "Podium"), liste(podyum, " · ", 3)));
 
     // 3 (+ opsiyonel gerileyen): A3.2 hesapla → ornek.net ; sıralama A3.2 siraNet
     var h = A.hesapla(mm.model), ids = rows.map(function (r) { return r.p; }), sira = A.siraNet(h, ids);
@@ -69,11 +72,11 @@
       var en = h.pilot[sira[0]].ornek.net, son = h.pilot[sira[sira.length - 1]].ornek.net;
       if (en >= 1) {
         var yl = sira.filter(function (i) { return h.pilot[i].ornek.net === en; }).map(function (i) { return pil[i]; });
-        yuk = satir("yukselen", "En çok yükselen", liste(yl, ", ", ISIM_ESIT).concat([", +" + en + " sıra"]));
+        yuk = satir("yukselen", L("En çok yükselen", "Biggest gainer"), liste(yl, ", ", ISIM_ESIT).concat([", +" + poz(en)]));
       }
       if (son <= -GERILEYEN_ESIK) {
         var gl = sira.filter(function (i) { return h.pilot[i].ornek.net === son; }).map(function (i) { return pil[i]; });
-        ger = satir("gerileyen", "En çok gerileyen", liste(gl, ", ", ISIM_ESIT).concat([", −" + (-son) + " sıra"]));
+        ger = satir("gerileyen", L("En çok gerileyen", "Biggest loser"), liste(gl, ", ", ISIM_ESIT).concat([", −" + poz(-son)]));
       }
     }
     if (yuk) { S.push(yuk); }
@@ -84,12 +87,12 @@
     var disi = tur.DNF.concat(tur.DNS, tur.DSQ), disiSatir = null;
     if (disi.length) {
       var sirali = rows.filter(function (r) { return tur.DNF.concat(tur.DNS, tur.DSQ).some(function (p) { return p.id === r.p; }); }).map(function (r) { return pil[r.p]; });
-      var ilk = disi.length + " pilot finiş göremedi: ";
+      var ilk = L(disi.length + " pilot finiş göremedi: ", disi.length + (disi.length === 1 ? " driver did not finish: " : " drivers did not finish: "));
       var alt = null, turSayisi = ["DNF", "DNS", "DSQ"].filter(function (k) { return tur[k].length; });
       if (turSayisi.length > 1 || tur.DNS.length || tur.DSQ.length) {
         alt = turSayisi.map(function (k) { return k + ": " + tur[k].map(function (p) { return p.ad; }).join(", "); }).join(" · ");
       }
-      disiSatir = satir("disi", "Yarış dışı", [ilk].concat(liste(sirali, ", ", DISI_GOSTER), ["."]), alt);
+      disiSatir = satir("disi", L("Yarış dışı", "Retirements"), [ilk].concat(liste(sirali, ", ", DISI_GOSTER), ["."]), alt);
       S.push(disiSatir);
     }
 
@@ -103,8 +106,8 @@
       });
       if (pr) {
         var d = A.durum(pr), po = pil[pr.p], ps = null;
-        if (d === "SIN") { ps = satir("pole", "Pole", [pRef(po), " · Yarış sonucu: P" + sayi(pr.s)]); }
-        else if (d === "DNF" || d === "DNS" || d === "DSQ") { ps = satir("pole", "Pole", [pRef(po), " · Yarış sonucu: " + d]); }
+        if (d === "SIN") { ps = satir("pole", "Pole", [pRef(po), L(" · Yarış sonucu: P", " · Race result: P") + sayi(pr.s)]); }
+        else if (d === "DNF" || d === "DNS" || d === "DSQ") { ps = satir("pole", "Pole", [pRef(po), L(" · Yarış sonucu: ", " · Race result: ") + d]); }
         if (ps) { S.push(ps); }
       }
     }
@@ -118,8 +121,9 @@
         var SD = null;
         try { SD = (typeof window !== "undefined" && window.SampiyonlukDurumu) ? window.SampiyonlukDurumu.mevcut() : null; } catch (e) { SD = null; }
         var belli = SD && SD.durum === "belli" && SD.sampiyon && a.Driver.driverId === SD.sampiyon.id && Number(a.points) === SD.sampiyon.puan;
-        S.push(satir("sampiyona", "Güncel şampiyona tablosu", belli ? [pRef(A1), " " + SD.sezon + " Dünya Şampiyonu (matematiksel olarak belli). ", pRef(B1), " ile fark " + fark + " puan"]
-                                                                  : [pRef(A1), " lider. ", pRef(B1), " ile fark " + fark + " puan"]));
+        var pt = fark === 1 ? " point" : " points";
+        S.push(satir("sampiyona", L("Güncel şampiyona tablosu", "Championship standings"), belli ? [pRef(A1), L(" " + SD.sezon + " Dünya Şampiyonu (matematiksel olarak belli). ", " " + SD.sezon + " World Champion (mathematically decided). "), pRef(B1), L(" ile fark " + fark + " puan", " is " + fark + pt + " behind")]
+                                                                  : [pRef(A1), L(" lider. ", " leads. "), pRef(B1), L(" ile fark " + fark + " puan", " is " + fark + pt + " behind")]));
       }
     }
 
@@ -131,8 +135,8 @@
     }
 
     var aks = [];
-    if (g.lastik) { aks.push({ id: "lastik", ad: "Lastik stratejisini gör →" }); }
-    if (g.feed) { aks.push({ id: "feed", ad: "Yarış akışını gör →" }); }
+    if (g.lastik) { aks.push({ id: "lastik", ad: L("Lastik stratejisini gör →", "See tyre strategy →") }); }
+    if (g.feed) { aks.push({ id: "feed", ad: L("Yarış akışını gör →", "See race feed →") }); }
     return { durum: "ok", tur: g.tur, satirlar: S, aksiyonlar: aks, metin: S.map(function (s) { return s.metin + (s.alt ? " (" + s.alt + ")" : ""); }).join(" | ") };
   }
 

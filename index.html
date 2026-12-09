@@ -240,21 +240,21 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     <button type="button" id="nav-analiz" data-nav="analiz" aria-label="Analiz"><svg class="nv-ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span class="nv-u">ANALİZ</span></button>
     <button type="button" id="nav-kesfet" data-nav="kesfet" aria-label="Keşfet"><svg class="nv-ik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-5 1 2-5z"/></svg><span class="nv-u">KEŞFET</span></button>
   </div>
-  <div id="ctx-v3" role="group" aria-label="Alt bölümler" hidden></div>
-  <div class="favbar">Favori pilot: <select id="favori-sec"><option value="">Seçilmedi</option></select></div>
-  <section id="sekme-bugun" lang="tr" hidden aria-label="Bugün">
-    <h1 class="bg-sr">Bugün</h1>
+  <div id="ctx-v3" role="group" aria-label="Alt bölümler" data-en-aria-label="Sub-sections" hidden></div>
+  <div class="favbar"><span data-en="Favourite driver:">Favori pilot:</span> <select id="favori-sec"><option value="" data-en="None selected">Seçilmedi</option></select></div>
+  <section id="sekme-bugun" lang="tr" hidden aria-label="Bugün" data-en-aria-label="Today">
+    <h1 class="bg-sr" data-en="Today">Bugün</h1>
     <div id="bg-kok"></div>
     <div id="tp-bugun"></div>
   </section>
   <section id="sekme-sampiyonlar" lang="tr" hidden>
-  <h1>Dünya Şampiyonları</h1>
-  <p>1950'den bugüne pilot şampiyonları.</p>
-  <input id="ara" placeholder="Pilot veya takım ara">
+  <h1 data-en="World Champions">Dünya Şampiyonları</h1>
+  <p data-en="Drivers' champions since 1950.">1950'den bugüne pilot şampiyonları.</p>
+  <input id="ara" placeholder="Pilot veya takım ara" data-en-placeholder="Search drivers or teams">
   <div class="kap">
     <table>
-      <thead><tr><th>Sezon</th><th>Pilot</th><th>Takım</th><th>Puan</th><th>Galibiyet</th></tr></thead>
-      <tbody id="govde"><tr><td colspan="5">Yükleniyor...</td></tr></tbody>
+      <thead><tr><th data-en="Season">Sezon</th><th data-en="Driver">Pilot</th><th data-en="Team">Takım</th><th data-en="Points">Puan</th><th data-en="Wins">Galibiyet</th></tr></thead>
+      <tbody id="govde"><tr><td colspan="5" data-en="Loading…">Yükleniyor...</td></tr></tbody>
     </table>
   </div>
 
@@ -319,7 +319,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       // 3.1.1: teknik hata metni yok; kaynak erişilemiyorsa sade kart + YENİDEN DENE (yüklenen satırlar korunur)
       sampiyonHata = true;
       const eskiK = document.getElementById("sampiyon-kaynak"); if (eskiK) { eskiK.remove(); }
-      govde.insertAdjacentHTML("beforeend", "<tr id='sampiyon-kaynak' class='kaynak-satir'><td colspan='5'>" + (window.KaynakDurum ? KaynakDurum.kart() : "Veri alınamadı.") + "</td></tr>");
+      govde.insertAdjacentHTML("beforeend", "<tr id='sampiyon-kaynak' class='kaynak-satir'><td colspan='5'>" + (window.KaynakDurum ? KaynakDurum.kart(null, true) : "Veri alınamadı.") + "</td></tr>");
     }
   }
   let sampiyonHata = false;
@@ -362,45 +362,45 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 
   <section id="sekme-sezon" lang="tr">
     <h1 id="sezon-baslik">Güncel Sezon</h1>
-    <div class="sonraki" id="sonraki">Takvim yükleniyor...</div>
+    <div class="sonraki" id="sonraki"><span data-en="Loading calendar…">Takvim yükleniyor...</span></div>
     <div id="a2-takvim"></div>
     <section class="ui-hesap" aria-labelledby="ui-hesap-b">
-      <h2 id="ui-hesap-b">Şampiyonluk hesaplayıcı</h2>
-      <label class="ui-hesap-sec" for="hesap-pilot"><span>Pilot seç</span><select id="hesap-pilot"></select></label>
-      <div class="sonuc" id="hesap-sonuc">Yükleniyor...</div>
-      <p class="not">Basit hesap: kalan yarışlarda galibiyet 25 puan, sprint hafta sonlarında ek 8 puan sayılır. Rakiplerin puan alması hesaba katılmaz.</p>
+      <h2 id="ui-hesap-b" data-en="Championship calculator">Şampiyonluk hesaplayıcı</h2>
+      <label class="ui-hesap-sec" for="hesap-pilot"><span data-en="Choose driver">Pilot seç</span><select id="hesap-pilot"></select></label>
+      <div class="sonuc" id="hesap-sonuc"><span data-en="Loading…">Yükleniyor...</span></div>
+      <p class="not" data-en="Simple maths: a win is worth 25 points in each remaining race, plus 8 on sprint weekends. Rivals scoring points is not taken into account.">Basit hesap: kalan yarışlarda galibiyet 25 puan, sprint hafta sonlarında ek 8 puan sayılır. Rakiplerin puan alması hesaba katılmaz.</p>
     </section>
-    <h2>Pilotlar puan durumu</h2>
+    <h2 data-en="Drivers' standings">Pilotlar puan durumu</h2>
     <div class="kap"><table>
-      <thead><tr><th>Sıra</th><th>Pilot</th><th class='pg-tc'>Takım</th><th>Puan</th><th>Gal.</th></tr></thead>
-      <tbody id="pilot-govde"><tr><td colspan="5">Yükleniyor...</td></tr></tbody>
+      <thead><tr><th data-en="Pos">Sıra</th><th data-en="Driver">Pilot</th><th class='pg-tc' data-en="Team">Takım</th><th data-en="Pts">Puan</th><th data-en="Wins">Gal.</th></tr></thead>
+      <tbody id="pilot-govde"><tr><td colspan="5" data-en="Loading…">Yükleniyor...</td></tr></tbody>
     </table></div>
-    <h2>Takımlar puan durumu</h2>
+    <h2 data-en="Constructors' standings">Takımlar puan durumu</h2>
     <div class="kap"><table>
-      <thead><tr><th>Sıra</th><th>Takım</th><th>Puan</th><th>Gal.</th></tr></thead>
-      <tbody id="takim-govde"><tr><td colspan="4">Yükleniyor...</td></tr></tbody>
+      <thead><tr><th data-en="Pos">Sıra</th><th data-en="Team">Takım</th><th data-en="Pts">Puan</th><th data-en="Wins">Gal.</th></tr></thead>
+      <tbody id="takim-govde"><tr><td colspan="4" data-en="Loading…">Yükleniyor...</td></tr></tbody>
     </table></div>
     <div id="a2-eski-takvim">
-    <h2>Takvim</h2>
+    <h2 data-en="Calendar">Takvim</h2>
     <div class="kap"><table>
-      <thead><tr><th>Tur</th><th>Yarış</th><th>Tarih</th></tr></thead>
+      <thead><tr><th data-en="Rd">Tur</th><th data-en="Race">Yarış</th><th data-en="Date">Tarih</th></tr></thead>
       <tbody id="takvim-govde"></tbody>
     </table></div>
     </div>
   </section>
 
   <section id="sekme-profil" lang="tr" hidden>
-    <h1>Pilot karşılaştırma</h1>
-    <p>İki pilotu yan yana kıyasla.</p>
+    <h1 data-en="Driver comparison">Pilot karşılaştırma</h1>
+    <p data-en="Compare two drivers side by side.">İki pilotu yan yana kıyasla.</p>
     <select id="pilot-a"></select>
     <select id="pilot-b"></select>
     <div class="kap"><table>
-      <thead><tr><th>Bilgi</th><th id="baslik-a">-</th><th id="baslik-b">-</th></tr></thead>
-      <tbody id="kiyas-govde"><tr><td colspan="3">Yükleniyor...</td></tr></tbody>
+      <thead><tr><th data-en="Stat">Bilgi</th><th id="baslik-a">-</th><th id="baslik-b">-</th></tr></thead>
+      <tbody id="kiyas-govde"><tr><td colspan="3" data-en="Loading…">Yükleniyor...</td></tr></tbody>
     </table></div>
-    <h2>Sezonun pistleri</h2>
+    <h2 data-en="This season's circuits">Sezonun pistleri</h2>
     <div class="kap"><table>
-      <thead><tr><th>Pist</th><th>Yer</th><th>Yarış</th><th>Harita</th></tr></thead>
+      <thead><tr><th data-en="Circuit">Pist</th><th data-en="Location">Yer</th><th data-en="Race">Yarış</th><th data-en="Map">Harita</th></tr></thead>
       <tbody id="pist-govde"></tbody>
     </table></div>
   </section>
@@ -408,51 +408,51 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   <section id="sekme-grafik" lang="tr" hidden>
     <div id="tp-analiz"></div>
     <div id="a3-merkez"></div>
-    <h1>Puan grafiği</h1>
-    <p id="grafik-durum">İlk 6 pilotun sezon boyunca puan gelişimi.</p>
+    <h1 data-en="Points chart">Puan grafiği</h1>
+    <p id="grafik-durum"><span data-en="Points progression of the top 6 drivers across the season.">İlk 6 pilotun sezon boyunca puan gelişimi.</span></p>
     <div class="grafik"><canvas id="puan-grafik"></canvas></div>
   </section>
 
-  <section id="sekme-ozet" lang="tr" hidden aria-label="Sezon özeti"><div id="oz-kok"></div></section>
+  <section id="sekme-ozet" lang="tr" hidden aria-label="Sezon özeti" data-en-aria-label="Season review"><div id="oz-kok"></div></section>
   <section id="a43-bilmen" class="bm" hidden aria-labelledby="bm-b"></section>
   <section id="sekme-hafta" lang="tr" hidden></section>
   <section id="sekme-sprint" lang="tr" hidden></section>
 
   <section id="sekme-yaris" lang="tr" hidden>
-    <h1>Yarış analizi</h1>
+    <h1 data-en="Race analysis">Yarış analizi</h1>
     <div id="yv-hero"><div class="yv-hero-g">
       <div class="yv-sol">
-        <div class="yv-ust"><span class="yv-turr" id="yv-tur"></span><span id="yv-durum"></span><select id="yaris-sec" aria-label="Yarış seç"></select></div>
+        <div class="yv-ust"><span class="yv-turr" id="yv-tur"></span><span id="yv-durum"></span><select id="yaris-sec" aria-label="Yarış seç" data-en-aria-label="Choose race"></select></div>
         <div class="yv-yer" id="yv-yer"></div>
         <div class="yv-meta" id="yv-meta"></div>
       </div>
       <div id="yv-pist" class="g3-pist" hidden></div>
     </div></div>
-    <p id="yaris-durum">Bir yarış seç.</p>
+    <p id="yaris-durum"><span data-en="Choose a race.">Bir yarış seç.</span></p>
     <div id="yv-cipler"></div>
     <div id="yv-neden"></div>
     <div id="yv-detay">
-      <div id="yv-detay-baslik">YARIŞ ANALİZİ</div>
+      <div id="yv-detay-baslik" data-en="RACE ANALYSIS">YARIŞ ANALİZİ</div>
       <div id="yv-sek"></div>
       <div id="yv-sonuc-panel">
         <div class="kap"><table>
-          <thead><tr><th>Sıra</th><th>Pilot</th><th>Takım</th><th>Start</th><th>Değişim</th><th>Süre / Durum</th><th>Puan</th><th>En hızlı tur</th></tr></thead>
+          <thead><tr><th data-en="Pos">Sıra</th><th data-en="Driver">Pilot</th><th data-en="Team">Takım</th><th data-en="Grid">Start</th><th data-en="+/−">Değişim</th><th data-en="Time / Status">Süre / Durum</th><th data-en="Pts">Puan</th><th data-en="Fastest lap">En hızlı tur</th></tr></thead>
           <tbody id="sonuc-govde"></tbody>
         </table></div>
       </div>
       <div id="yv-a7-panel" hidden></div>
       <div id="yv-pit-ek" hidden>
         <p data-lastik-rehberi></p>
-        <details class="v3-acord" id="yv-pit-tablo"><summary><span class="v3-ab">PİT TABLOSU</span><span class="v3-ao">Jolpica · tur ve süre</span></summary><div class="v3-ag"><div class="kap"><table>
-          <thead><tr><th>Pilot</th><th>Stop</th><th>Tur</th><th>Süre (sn)</th></tr></thead>
+        <details class="v3-acord" id="yv-pit-tablo"><summary><span class="v3-ab" data-en="PIT STOP TABLE">PİT TABLOSU</span><span class="v3-ao" data-en="Jolpica · lap and duration">Jolpica · tur ve süre</span></summary><div class="v3-ag"><div class="kap"><table>
+          <thead><tr><th data-en="Driver">Pilot</th><th>Stop</th><th data-en="Lap">Tur</th><th data-en="Time (s)">Süre (sn)</th></tr></thead>
           <tbody id="pit-govde"></tbody>
         </table></div></div></details>
       </div>
       <div id="yv-tur-ek" hidden>
-        <h2 class="yv-h2">Tur süreleri</h2>
-        <details class="v3-acord" id="yv-tur-grafik"><summary><span class="v3-ab">İKİ PİLOT TUR SÜRESİ GRAFİĞİ</span></summary><div class="v3-ag">
-          <select id="tur-a"></select>
-          <select id="tur-b"></select>
+        <h2 class="yv-h2" data-en="Lap times">Tur süreleri</h2>
+        <details class="v3-acord" id="yv-tur-grafik"><summary><span class="v3-ab" data-en="TWO-DRIVER LAP TIME CHART">İKİ PİLOT TUR SÜRESİ GRAFİĞİ</span></summary><div class="v3-ag">
+          <select id="tur-a" aria-label="Pilot A" data-en-aria-label="Driver A"></select>
+          <select id="tur-b" aria-label="Pilot B" data-en-aria-label="Driver B"></select>
           <p class="not" id="tur-durum"></p>
           <div class="grafik"><canvas id="tur-grafik"></canvas></div>
         </div></details>
@@ -524,7 +524,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   document.addEventListener("f1-kaynak-yeniden", function () {     // YENİDEN DENE (3.1.1): sayfa yenilenmeden sezon verisi yeniden istenir
     if (!sezonHata || sezonYukleniyor) { return; }
     sezonHata = false;
-    document.getElementById("sonraki").textContent = "Takvim yükleniyor...";
+    document.getElementById("sonraki").textContent = GL("Takvim yükleniyor...", "Loading calendar…");
     if (window.SezonDurumu && window.SezonDurumu.hata) { window.SezonDurumu = null; document.dispatchEvent(new CustomEvent("f1-sezon-durumu", { detail: null })); }
     sezonuYukle();
   });
@@ -580,7 +580,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   }
   function bekle2(ms) { return new Promise(function (coz) { setTimeout(coz, ms); }); }
   // Kullanıcıya teknik hata (HTTP/CORS/zaman aşımı) metni gösterilmez (3.1.1)
-  function kaynakMetni(hata, varsayilan) { return window.KaynakDurum && KaynakDurum.hataMi(hata) ? "Veri kaynağına ulaşılamıyor. Biraz sonra tekrar deneyebilirsin." : varsayilan; }
+  function kaynakMetni(hata, varsayilan) { return window.KaynakDurum && KaynakDurum.hataMi(hata) ? GL("Veri kaynağına ulaşılamıyor. Biraz sonra tekrar deneyebilirsin.", "The data source can't be reached. Please try again shortly.") : varsayilan; }
 
   async function sezonuYukle() {
     if (sezonYukleniyor) { return; }                 // art arda tetiklemede çift istek yok
@@ -588,7 +588,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     try { await sezonuYukleIc(); } finally { sezonYukleniyor = false; }
   }
   async function sezonuYukleIc() {
-    document.getElementById("sezon-baslik").textContent = SEZON + " Sezonu";
+    document.getElementById("sezon-baslik").textContent = GL(SEZON + " Sezonu", SEZON + " Season");
     try {
       const takvim = await jsonAl(SEZON + "/races/");
       sezonYarislar = takvim.RaceTable.Races;
@@ -612,11 +612,11 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     } catch (hata) {
       // 3.1.1: teknik metin (HTTP/CORS/zaman aşımı) gösterilmez. Henüz gelmeyen tablolar "Yükleniyor..." da kalmaz.
       sezonHata = true;
-      const kart = window.KaynakDurum ? KaynakDurum.kart() : "Veri alınamadı.";
+      const kart = window.KaynakDurum ? KaynakDurum.kart(null, true) : GL("Veri alınamadı.", "Data could not be loaded.");
       document.getElementById("sonraki").innerHTML = kart;
-      const hs = document.getElementById("hesap-sonuc"); if (hs && /Yükleniyor/.test(hs.textContent)) { hs.textContent = "Veri kaynağına ulaşılamıyor."; }
+      const hs = document.getElementById("hesap-sonuc"); if (hs && /Yükleniyor|Loading/.test(hs.textContent)) { hs.textContent = GL("Veri kaynağına ulaşılamıyor.", "The data source can't be reached."); }
       [["pilot-govde", 5], ["takim-govde", 4], ["takvim-govde", 3], ["kiyas-govde", 3]].forEach(function (x) {
-        const g = document.getElementById(x[0]); if (g && /Yükleniyor|^\s*$/.test(g.textContent)) { g.innerHTML = "<tr class='kaynak-satir'><td colspan='" + x[1] + "'>Veri kaynağına ulaşılamıyor.</td></tr>"; }
+        const g = document.getElementById(x[0]); if (g && /Yükleniyor|Loading|^\s*$/.test(g.textContent)) { g.innerHTML = "<tr class='kaynak-satir'><td colspan='" + x[1] + "'>" + GL("Veri kaynağına ulaşılamıyor.", "The data source can't be reached.") + "</td></tr>"; }
       });
       window.SezonDurumu = { sezon: SEZON, hata: true };       // durum ayrımı: yükleniyor ≠ boş ≠ sezon arası ≠ erişilemiyor
       document.dispatchEvent(new CustomEvent("f1-sezon-durumu", { detail: window.SezonDurumu }));
@@ -641,25 +641,25 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     document.getElementById("takvim-govde").innerHTML = yarislar.map(function (y) {
       const bitti = yarisZamani(y) <= simdi;
       return "<tr style='" + (bitti ? "color:#8a97a6" : "") + "'><td>" + y.round + "</td><td>" +
-             y.raceName + "</td><td>" + yarisZamani(y).toLocaleDateString("tr-TR",
+             y.raceName + "</td><td>" + yarisZamani(y).toLocaleDateString(window.RUDil ? RUDil.locale() : "tr-TR",
              { day: "numeric", month: "long" }) + "</td></tr>";
     }).join("");
 
     const kutu = document.getElementById("sonraki");
-    if (!yarislar.length) { kutu.textContent = ""; document.getElementById("takvim-govde").innerHTML = "<tr class='sezon-bos'><td colspan='3'>" + SEZON + " takvimi henüz yayınlanmadı.</td></tr>"; return; }
-    if (!siradaki) { kutu.textContent = "Bu sezonun yarışları tamamlandı."; return; }
+    if (!yarislar.length) { kutu.textContent = ""; document.getElementById("takvim-govde").innerHTML = "<tr class='sezon-bos'><td colspan='3'>" + GL(SEZON + " takvimi henüz yayınlanmadı.", "The " + SEZON + " calendar has not been published yet.") + "</td></tr>"; return; }
+    if (!siradaki) { kutu.textContent = GL("Bu sezonun yarışları tamamlandı.", "All races this season are complete."); return; }
     const yer = sehirG(siradaki.Circuit.Location.locality) + ", " + siradaki.Circuit.Location.country;
-    kutu.innerHTML = "Sıradaki yarış<br><b>" + siradaki.raceName + "</b><br>" + yer +
+    kutu.innerHTML = GL("Sıradaki yarış", "Next race") + "<br><b>" + siradaki.raceName + "</b><br>" + yer +
                      "<div class='sayac' id='sayac'></div>";
     clearInterval(sayacZamanlayici);
     function guncelle() {
       if (!document.getElementById("sayac")) { return; }      // sekme yeniden çizildi / başka ekran: sayaç yoksa sessizce atla
       let fark = Math.floor((yarisZamani(siradaki) - new Date()) / 1000);
-      if (fark < 0) { document.getElementById("sayac").textContent = "Yarış başladı!"; return; }
+      if (fark < 0) { document.getElementById("sayac").textContent = GL("Yarış başladı!", "Race underway!"); return; }
       const gun = Math.floor(fark / 86400); fark %= 86400;
       const saat = Math.floor(fark / 3600); fark %= 3600;
       const dak = Math.floor(fark / 60);
-      document.getElementById("sayac").textContent = gun + " gün " + saat + " sa " + dak + " dk " + (fark % 60) + " sn";
+      document.getElementById("sayac").textContent = GL(gun + " gün " + saat + " sa " + dak + " dk " + (fark % 60) + " sn", gun + "d " + saat + "h " + dak + "m " + (fark % 60) + "s");
     }
     guncelle();
     sayacZamanlayici = setInterval(guncelle, 1000);
@@ -667,7 +667,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
 
   function puanBos(id, sutun) {        // sezon arası: puan tablosu boş durumu (hata değil)
     const g = document.getElementById(id); if (!g) { return; }
-    g.innerHTML = "<tr class='sezon-bos'><td colspan='" + sutun + "'>" + SEZON + " sezonunda henüz yarış yapılmadı. Puan durumu ilk yarıştan sonra oluşur.</td></tr>";
+    g.innerHTML = "<tr class='sezon-bos'><td colspan='" + sutun + "'>" + GL(SEZON + " sezonunda henüz yarış yapılmadı. Puan durumu ilk yarıştan sonra oluşur.", "No races have been held in " + SEZON + " yet. Standings appear after the first race.") + "</td></tr>";
   }
   function pilotlariCiz(liste) {
     document.getElementById("pilot-govde").innerHTML = liste.map(function (k) {
@@ -710,18 +710,18 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   function kiyasla() {
     const a = sezonPilotlar[document.getElementById("pilot-a").value];
     const b = sezonPilotlar[document.getElementById("pilot-b").value];
-    if (!a || !b) { document.getElementById("kiyas-govde").innerHTML = "<tr class='sezon-bos'><td colspan='3'>Karşılaştırma için " + SEZON + " puan durumu gerekiyor (ilk yarıştan sonra).</td></tr>"; return; }
+    if (!a || !b) { document.getElementById("kiyas-govde").innerHTML = "<tr class='sezon-bos'><td colspan='3'>" + GL("Karşılaştırma için " + SEZON + " puan durumu gerekiyor (ilk yarıştan sonra).", "The comparison needs " + SEZON + " standings (available after the first race).") + "</td></tr>"; return; }
     document.getElementById("baslik-a").textContent = a.Driver.familyName;
     document.getElementById("baslik-b").textContent = b.Driver.familyName;
     function takimAdi(k) { return k.Constructors.length ? k.Constructors[k.Constructors.length - 1].name : "-"; }
     const satirlar = [
-      ["Sıra", a.position, b.position],
-      ["Puan", a.points, b.points],
-      ["Galibiyet", a.wins, b.wins],
-      ["Takım", takimAdi(a), takimAdi(b)],
-      ["Numara", a.Driver.permanentNumber || "-", b.Driver.permanentNumber || "-"],
-      ["Uyruk", a.Driver.nationality, b.Driver.nationality],
-      ["Yaş", yasHesapla(a.Driver.dateOfBirth), yasHesapla(b.Driver.dateOfBirth)]
+      [GL("Sıra", "Position"), a.position, b.position],
+      [GL("Puan", "Points"), a.points, b.points],
+      [GL("Galibiyet", "Wins"), a.wins, b.wins],
+      [GL("Takım", "Team"), takimAdi(a), takimAdi(b)],
+      [GL("Numara", "Number"), a.Driver.permanentNumber || "-", b.Driver.permanentNumber || "-"],
+      [GL("Uyruk", "Nationality"), a.Driver.nationality, b.Driver.nationality],
+      [GL("Yaş", "Age"), yasHesapla(a.Driver.dateOfBirth), yasHesapla(b.Driver.dateOfBirth)]
     ];
     document.getElementById("kiyas-govde").innerHTML = satirlar.map(function (r) {
       return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>";
@@ -729,13 +729,13 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   }
 
   function pistleriCiz() {
-    if (!sezonYarislar.length) { document.getElementById("pist-govde").innerHTML = "<tr class='sezon-bos'><td colspan='4'>" + SEZON + " takvimi yayınlanınca sezonun pistleri burada görünür.</td></tr>"; return; }
+    if (!sezonYarislar.length) { document.getElementById("pist-govde").innerHTML = "<tr class='sezon-bos'><td colspan='4'>" + GL(SEZON + " takvimi yayınlanınca sezonun pistleri burada görünür.", "This season's circuits will appear here once the " + SEZON + " calendar is published.") + "</td></tr>"; return; }
     document.getElementById("pist-govde").innerHTML = sezonYarislar.map(function (y) {
       const p = y.Circuit;
       const harita = "https://www.google.com/maps?q=" + p.Location.lat + "," + p.Location.long;
       return "<tr><td>" + sehirG(p.circuitName) + "</td><td>" + sehirG(p.Location.locality) + ", " + p.Location.country +
-             "</td><td>" + y.raceName + "</td><td><span class='pp-hucre'><a href='" + harita + "' target='_blank'>Haritada aç</a>" +
-             (window.ProfilPist ? "<button type='button' class='pf-btn pp-btn' data-pist='" + p.circuitId + "' aria-label='" + p.circuitName + " pist profilini aç'>Profil</button>" : "") + "</span></td></tr>";
+             "</td><td>" + y.raceName + "</td><td><span class='pp-hucre'><a href='" + harita + "' target='_blank'>" + GL("Haritada aç", "Open map") + "</a>" +
+             (window.ProfilPist ? "<button type='button' class='pf-btn pp-btn' data-pist='" + p.circuitId + "' aria-label='" + GL(p.circuitName + " pist profilini aç", "Open circuit profile: " + p.circuitName) + "'>" + GL("Profil", "Profile") + "</button>" : "") + "</span></td></tr>";
     }).join("");
   }
   // ---- Şampiyonluk hesaplayıcı ----
@@ -761,24 +761,25 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     const ikinci = sezonPilotlar[1];
     const p = sezonPilotlar[document.getElementById("hesap-pilot").value];
     const kutu = document.getElementById("hesap-sonuc");
-    if (!lider || !ikinci || !p) { kutu.textContent = SEZON + " sezonunda henüz yarış yapılmadı. Hesaplayıcı ilk yarıştan sonra çalışır."; return; }
+    if (!lider || !ikinci || !p) { kutu.textContent = GL(SEZON + " sezonunda henüz yarış yapılmadı. Hesaplayıcı ilk yarıştan sonra çalışır.", "No races have been held in " + SEZON + " yet. The calculator works after the first race."); return; }
     const ad = p.Driver.givenName + " " + p.Driver.familyName;
     // ortak şampiyonluk mantığı (sampiyonluk-durum.js): kalan yarış = puan durumunun işlendiği turdan sonraki turlar
     const SD = window.SampiyonlukDurumu ? SampiyonlukDurumu.mevcut() : { durum: "yok" };
     const kalanN = SD.durum !== "yok" ? SD.kalanYaris : kalan.length, spN = SD.durum !== "yok" ? SD.kalanSprint : sprintSayisi, enFazla = SD.durum !== "yok" ? SD.kalanMaks : enCok;
-    let metin = "Kalan: " + kalanN + " yarış (" + spN + " sprint), en fazla " + enFazla + " puan.<br>";
+    const pt = function (n) { return Number(n) === 1 ? " point" : " points"; };
+    let metin = GL("Kalan: " + kalanN + " yarış (" + spN + " sprint), en fazla " + enFazla + " puan.<br>", "Remaining: " + kalanN + (kalanN === 1 ? " race" : " races") + " (" + spN + (spN === 1 ? " sprint" : " sprints") + "), up to " + enFazla + pt(enFazla) + ".<br>");
     if (SD.durum === "belli") {
-      metin += "Şampiyonluk matematiksel olarak belli: " + SD.sampiyon.ad + " " + SEZON + " Dünya Şampiyonu.";
+      metin += GL("Şampiyonluk matematiksel olarak belli: " + SD.sampiyon.ad + " " + SEZON + " Dünya Şampiyonu.", "The title is mathematically decided: " + SD.sampiyon.ad + " is the " + SEZON + " World Champion.");
     } else if (SD.durum === "yok" && lider.points - ikinci.points > enCok) {
-      metin += "Şampiyonluk matematiksel olarak belli: " + lider.Driver.familyName + ".";
+      metin += GL("Şampiyonluk matematiksel olarak belli: " + lider.Driver.familyName + ".", "The title is mathematically decided: " + lider.Driver.familyName + ".");
     } else if (p === lider) {
-      metin += ad + " lider, şampiyonluk henüz kesinleşmedi. İkinciyle fark " + (lider.points - ikinci.points) + " puan.";
+      metin += GL(ad + " lider, şampiyonluk henüz kesinleşmedi. İkinciyle fark " + (lider.points - ikinci.points) + " puan.", ad + " leads; the title is not decided yet. Gap to second: " + (lider.points - ikinci.points) + pt(lider.points - ikinci.points) + ".");
     } else {
       const fark = lider.points - p.points;
       if (Number(p.points) + enFazla >= Number(lider.points)) {
-        metin += ad + " için lidere fark " + fark + " puan. Şampiyonluk matematiksel olarak hâlâ mümkün.";
+        metin += GL(ad + " için lidere fark " + fark + " puan. Şampiyonluk matematiksel olarak hâlâ mümkün.", ad + " is " + fark + pt(fark) + " behind the leader. The title is still mathematically possible.");
       } else {
-        metin += ad + " için lidere fark " + fark + " puan. Matematiksel olarak şampiyonluk şansı bitti.";
+        metin += GL(ad + " için lidere fark " + fark + " puan. Matematiksel olarak şampiyonluk şansı bitti.", ad + " is " + fark + pt(fark) + " behind the leader. The title is no longer mathematically possible.");
       }
     }
     kutu.innerHTML = metin;
@@ -803,7 +804,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     if (grafikBasladi) { return; }
     grafikBasladi = true;
     const durum = document.getElementById("grafik-durum");
-    if (typeof Chart === "undefined") { if (durum) { durum.textContent = "Grafik kütüphanesi yüklenemedi (çevrimdışı olabilir). Bağlantı gelince sayfayı yenile."; } grafikBasladi = false; return; }   // CDN yoksa hata atma
+    if (typeof Chart === "undefined") { if (durum) { durum.textContent = GL("Grafik kütüphanesi yüklenemedi (çevrimdışı olabilir). Bağlantı gelince sayfayı yenile.", "The chart library could not be loaded (you may be offline). Refresh the page once you are back online."); } grafikBasladi = false; return; }   // CDN yoksa hata atma
     const biten = sezonYarislar.filter(function (y) { return yarisZamani(y) < new Date(Date.now() - 3 * 3600 * 1000); });
     const ilk6 = sezonPilotlar.slice(0, 6);
     const renkler = ["#d4161c", "#5b6f86", "#1f7ae0", "#e8a317", "#2e9d57", "#8e44ad"];
@@ -815,11 +816,11 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       type: "line",
       data: { labels: [], datasets: cizgiler },
       options: { maintainAspectRatio: false,
-                 scales: { x: { title: { display: true, text: "Tur" } }, y: { title: { display: true, text: "Puan" } } } }
+                 scales: { x: { title: { display: true, text: GL("Tur", "Round") } }, y: { title: { display: true, text: GL("Puan", "Points") } } } }
     });
     try {
       for (let i = 0; i < biten.length; i++) {
-        durum.textContent = "Yükleniyor: tur " + (i + 1) + " / " + biten.length;
+        durum.textContent = GL("Yükleniyor: tur " + (i + 1) + " / " + biten.length, "Loading: round " + (i + 1) + " / " + biten.length);
         const sonuc = await turPuanlari(biten[i].round);
         grafik.data.labels.push(biten[i].round);
         ilk6.forEach(function (k, j) {
@@ -829,9 +830,9 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
         grafik.update();
         if (!sonuc.hafizadan) { await bekle2(400); }
       }
-      durum.textContent = "İlk 6 pilotun sezon boyunca puan gelişimi.";
+      durum.textContent = GL("İlk 6 pilotun sezon boyunca puan gelişimi.", "Points progression of the top 6 drivers across the season.");
     } catch (hata) {
-      durum.textContent = kaynakMetni(hata, "Grafik şu an yüklenemedi.");
+      durum.textContent = kaynakMetni(hata, GL("Grafik şu an yüklenemedi.", "The chart could not be loaded right now."));
       grafikBasladi = false;
     }
   }
@@ -874,14 +875,14 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
   async function yarisYukle(tur) {
     secilenTur = tur;
     const durum = document.getElementById("yaris-durum");
-    durum.textContent = "Yükleniyor...";
+    durum.textContent = GL("Yükleniyor...", "Loading…");
     try {
       const sonuc = await jsonAl(SEZON + "/" + tur + "/results/?limit=30");
       if (secilenTur !== tur) { return; }
       const sonucYaris = sonuc && sonuc.RaceTable && sonuc.RaceTable.Races && sonuc.RaceTable.Races[0];
       if (!sonucYaris || !sonucYaris.Results) {            // yanıt biçimi beklenenden farklı / sonuç henüz yok: ham JS hatası gösterme, geliştirici logunda kalsın
         console.warn("[yaris] sonuç yanıtında Races/Results yok", tur);
-        durum.textContent = "Bu yarış için sonuç verisi bulunamadı.";
+        durum.textContent = GL("Bu yarış için sonuç verisi bulunamadı.", "No result data was found for this race.");
         return;
       }
       sonuclariCiz(sonucYaris.Results);
@@ -897,18 +898,21 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     } catch (hata) {
       // 3.1.1: teknik metin yok; kaynak erişilemiyorsa kart + YENİDEN DENE (aynı yarış yeniden istenir)
       yarisHata = true;
-      if (window.KaynakDurum && KaynakDurum.hataMi(hata)) { durum.innerHTML = KaynakDurum.kart(); } else { durum.textContent = "Bu yarışın verisi şu an alınamadı."; }
+      if (window.KaynakDurum && KaynakDurum.hataMi(hata)) { durum.innerHTML = KaynakDurum.kart(null, true); } else { durum.textContent = GL("Bu yarışın verisi şu an alınamadı.", "This race's data could not be loaded right now."); }
     }
   }
   let yarisHata = false;
   document.addEventListener("f1-kaynak-yeniden", function () { if (yarisHata && secilenTur != null) { yarisHata = false; yarisYukle(secilenTur); } });
 
-  function sonuclariCiz(liste) {
+  let sonSonucListe = null, sonPitListe = null;
+  function sonuclariCiz(liste, dilSadece) {
+    sonSonucListe = liste;
     yarisPilotlari = liste.map(function (r) {
       return { id: r.Driver.driverId, ad: r.Driver.familyName };
     });
     function durumTr(d) {   // Aşama 6: Jolpica durum metni yalnız ekranda Türkçe (veri değişmez; bilinmeyen durum olduğu gibi kalır)
       d = String(d || ""); if (!d) { return "-"; }
+      if (window.RUDil && RUDil.dil() === "en") { return d; }   // E3: EN görünümde Jolpica'nın özgün İngilizce durum metni
       var m = /^\+(\d+) Laps?$/.exec(d); if (m) { return "+" + m[1] + " tur"; }
       var T = { "Finished": "Bitirdi", "Lapped": "Tur geride", "Retired": "Yarış dışı", "Accident": "Kaza", "Collision": "Çarpışma", "Disqualified": "Diskalifiye",
         "Did not start": "Start almadı", "Withdrew": "Çekildi", "Engine": "Motor", "Gearbox": "Şanzıman", "Hydraulics": "Hidrolik", "Brakes": "Fren",
@@ -916,21 +920,35 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
       return T[d] || d;
     }
     document.getElementById("sonuc-govde").innerHTML = liste.map(function (r) {
-      const hizli = r.FastestLap ? r.FastestLap.Time.time + " (tur " + r.FastestLap.lap + ")" : "-";
+      const hizli = r.FastestLap ? r.FastestLap.Time.time + GL(" (tur " + r.FastestLap.lap + ")", " (lap " + r.FastestLap.lap + ")") : "-";
       return "<tr><td class='sezon'>" + F1UI.pozRozet(r.positionText) + "</td><td>" + F1UI.pilotHucresi(r.Driver.code, r.Driver.givenName + " " + r.Driver.familyName) +
              "</td><td>" + F1UI.takimRozeti(r.Constructor ? r.Constructor.name : "-") +
-             "</td><td class='sayi'>" + (Number(r.grid) > 0 ? r.grid : "Pit") + "</td><td>" + F1UI.farkRozeti(r.grid, r.position) +
+             "</td><td class='sayi'>" + (Number(r.grid) > 0 ? r.grid : GL("Pit", "Pit lane")) + "</td><td>" + F1UI.farkRozeti(r.grid, r.position) +
              "</td><td class='sayi'>" + F1UI.esc(r.Time && r.Time.time ? r.Time.time : durumTr(r.status)) +
              "</td><td class='sayi'>" + (r.points || "0") + "</td><td class='sayi'>" + hizli + "</td></tr>";
     }).join("");
+    if (dilSadece) { return; }                                                   // E3: dil değişimi yalnız tabloyu yeniden yazar (olay/istek yok)
     try { if (window.YorumMotoru) { YorumMotoru.sonuc(liste, { hedef: "yaris", tur: secilenTur }); } } catch (e) {}
     try { document.dispatchEvent(new CustomEvent("f1-yaris-sonuc", { detail: { tur: secilenTur, liste: liste } })); } catch (e) {}   // A3.4b: ek ağ çağrısı yok
   }
+  // E3 (TR/EN): dil değişince bu betiğin çizdiği ekranlar mevcut veriden yeniden yazılır; yeni istek, olay veya zamanlayıcı yok.
+  document.addEventListener("ru-dil-degisti", function () {
+    try {
+      const sb = document.getElementById("sezon-baslik"); if (sb && /^\d{4} (Sezonu|Season)$/.test(sb.textContent)) { sb.textContent = GL(SEZON + " Sezonu", SEZON + " Season"); }
+      if (sezonPilotlar.length && document.getElementById("hesap-pilot").options.length) { hesapla(); kiyasla(); } else if (window.SezonDurumu && window.SezonDurumu.puanYok) { puanBos("pilot-govde", 5); puanBos("takim-govde", 4); hesapla(); kiyasla(); }
+      if (sezonYarislar.length || (window.SezonDurumu && window.SezonDurumu.takvimYok)) { pistleriCiz(); }
+      if (sonSonucListe) { sonuclariCiz(sonSonucListe, true); }
+      if (sonPitListe) { pitleriCiz(sonPitListe, true); }
+      if (turGrafigi) { turGrafigi.options.scales.x.title.text = GL("Tur", "Lap"); turGrafigi.options.scales.y.title.text = GL("Saniye", "Seconds"); turGrafigi.update("none"); }
+      const td = document.getElementById("tur-durum"); if (td && /Pit stop/.test(td.textContent)) { td.textContent = GL("Pit stop turları çizgide yukarı sıçrama olarak görünür.", "Pit stop laps show up as spikes in the line."); }
+    } catch (e) { /* önemsiz: bir sonraki çizimde düzelir */ }
+  });
 
-  function pitleriCiz(liste) {
-    try { document.dispatchEvent(new CustomEvent("f1-yaris-pit", { detail: { tur: secilenTur, liste: liste || [] } })); } catch (e) {}   // A3.4b
+  function pitleriCiz(liste, dilSadece) {
+    sonPitListe = liste;
+    if (!dilSadece) try { document.dispatchEvent(new CustomEvent("f1-yaris-pit", { detail: { tur: secilenTur, liste: liste || [] } })); } catch (e) {}   // A3.4b
     if (!liste.length) {
-      document.getElementById("pit-govde").innerHTML = "<tr><td colspan='4'>Bu yarış için pit stop verisi yok.</td></tr>";
+      document.getElementById("pit-govde").innerHTML = "<tr><td colspan='4'>" + GL("Bu yarış için pit stop verisi yok.", "No pit stop data for this race.") + "</td></tr>";
       return;
     }
     document.getElementById("pit-govde").innerHTML = liste.map(function (p) {
@@ -964,7 +982,7 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
     const tur = secilenTur;
     const durum = document.getElementById("tur-durum");
     const idler = [document.getElementById("tur-a").value, document.getElementById("tur-b").value];
-    durum.textContent = "Tur süreleri yükleniyor...";
+    durum.textContent = GL("Tur süreleri yükleniyor...", "Loading lap times…");
     try {
       const veriler = [];
       for (let i = 0; i < idler.length; i++) {
@@ -986,11 +1004,11 @@ try { if (/[?&]dev=1\b/.test(location.search)) { document.documentElement.setAtt
         type: "line",
         data: { labels: etiketler.map(function (l) { return l.number; }), datasets: setler },
         options: { maintainAspectRatio: false,
-                   scales: { x: { title: { display: true, text: "Tur" } }, y: { title: { display: true, text: "Saniye" } } } }
+                   scales: { x: { title: { display: true, text: GL("Tur", "Lap") } }, y: { title: { display: true, text: GL("Saniye", "Seconds") } } } }
       });
-      durum.textContent = "Pit stop turları çizgide yukarı sıçrama olarak görünür.";
+      durum.textContent = GL("Pit stop turları çizgide yukarı sıçrama olarak görünür.", "Pit stop laps show up as spikes in the line.");
     } catch (hata) {
-      durum.textContent = kaynakMetni(hata, "Tur süreleri şu an alınamadı.");
+      durum.textContent = kaynakMetni(hata, GL("Tur süreleri şu an alınamadı.", "Lap times could not be loaded right now."));
     }
   }
   // ---- Kişiselleştirme: tema ve favori pilot ----

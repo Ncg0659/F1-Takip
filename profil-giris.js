@@ -25,6 +25,7 @@
   }
 
   // A4.2: Pilot & Pist → "Takım profilleri" (ana erişilebilir giriş). Liste dinamik: mevcut constructor sıralamasındaki tüm takımlar.
+  function T(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }   // E3 (TR/EN)
   function takimSirasi() {
     var kok = document.getElementById("sekme-profil"), PT = window.ProfilTakim, F = window.F1UI; if (!kok || !PT || !F) { return; }
     var liste = PV.takimlar ? PV.takimlar() : []; if (!liste.length) { return; }
@@ -34,8 +35,8 @@
       kap = document.createElement("div"); kap.id = "pf-takimlar"; kap.className = "pf-takimlar";
       hedef.parentNode.insertBefore(kap, hedef);
     }
-    kap.innerHTML = "<span class='pf-tbaslik' id='pf-tb'>Takım profilleri</span><span class='pf-tlist' role='group' aria-labelledby='pf-tb'>" +
-      liste.map(function (x) { return "<button type='button' class='pf-tchip' data-pf-tid='" + F.esc(x.id) + "' aria-label='" + F.esc(x.ad) + " takım profilini aç'>" + F.takimRozeti(x.ad) + "</button>"; }).join("") + "</span>";
+    kap.innerHTML = "<span class='pf-tbaslik' id='pf-tb'>" + T("Takım profilleri", "Team profiles") + "</span><span class='pf-tlist' role='group' aria-labelledby='pf-tb'>" +
+      liste.map(function (x) { return "<button type='button' class='pf-tchip' data-pf-tid='" + F.esc(x.id) + "' aria-label='" + F.esc(T(x.ad + " takım profilini aç", "Open team profile: " + x.ad)) + "'>" + F.takimRozeti(x.ad) + "</button>"; }).join("") + "</span>";
     Array.prototype.forEach.call(kap.querySelectorAll("[data-pf-tid]"), function (b) { b.addEventListener("click", function () { PT.ac(b.getAttribute("data-pf-tid"), b); }); });
   }
 
@@ -47,10 +48,13 @@
       if (sel.nextElementSibling && sel.nextElementSibling.hasAttribute("data-pf-profil")) { return; }
       var b = document.createElement("button"); b.type = "button"; b.className = "pf-btn"; b.setAttribute("data-pf-profil", id);
       b.textContent = "Profil"; b.setAttribute("aria-label", (id === "pilot-a" ? "Birinci" : "İkinci") + " pilotun profilini aç");
+      b.setAttribute("data-en", "Profile"); b.setAttribute("data-en-aria-label", (id === "pilot-a" ? "Open first" : "Open second") + " driver's profile");
       sel.parentNode.insertBefore(b, sel.nextSibling);
       b.addEventListener("click", function () { secimdenAc(sel, b); });
     });
     takimSirasi();
+    if (window.RUDil) { RUDil.statik(document.getElementById("sekme-profil")); }
+    document.addEventListener("ru-dil-degisti", function () { if (document.getElementById("pf-takimlar")) { takimSirasi(); } });
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
       var t = e.target; if (!t || !t.closest) { return; }

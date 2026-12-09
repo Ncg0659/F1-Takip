@@ -15,11 +15,21 @@
      • FINISH: kazanan, podyum, gridden en çok yükselen (≥3). Şampiyonluk: yalnız sampiyonluk-durum.js çıktısı (önce / sonra). */
 (function (kok) {
   "use strict";
-  var TERIM = {
+  // E3 (TR/EN): metin seçili dilde; RUDil yoksa (Node testleri, v3) Türkçe. Olay tipleri/anahtarlar dilden bağımsız.
+  function D(tr, en) { try { return kok && kok.RUDil && kok.RUDil.L ? kok.RUDil.L(tr, en) : tr; } catch (e) { return tr; } }
+  function sr(n) { var k = n % 100, s = n % 10; return n + (k >= 11 && k <= 13 ? "th" : s === 1 ? "st" : s === 2 ? "nd" : s === 3 ? "rd" : "th"); }
+  var TERIM_TR = {
     SC: "Güvenlik aracı pistte; araçlar arkasında dizilir, sollama yapılmaz.",
     VSC: "Pilotlar belirlenen delta hızına uyar; sollama yapılmaz.",
     RED: "Seans durduruldu; araçlar pit yoluna döner."
   };
+  var TERIM_EN = {
+    SC: "The safety car is on track; cars queue behind it and overtaking is not allowed.",
+    VSC: "Drivers must stay above a set delta time; no overtaking.",
+    RED: "The session is stopped; cars return to the pit lane."
+  };
+  var TERIM = {};
+  Object.keys(TERIM_TR).forEach(function (k) { Object.defineProperty(TERIM, k, { enumerable: true, get: function () { return D(TERIM_TR[k], TERIM_EN[k]); } }); });
   var SIRA = { START: 0, RED: 1, RESUMED: 1, SC: 1, VSC: 1, DNF: 2, PIT: 3, LIDER: 4, PODYUM: 5, BUYUK: 6, ILK10: 7, FINISH: 8, SAMPIYONLUK: 9 };
   var ONEM = { LIDER: 100, PODYUM: 60, BUYUK: 40, ILK10: 30 };
   var EN_COK_POZ = 8;
@@ -140,22 +150,22 @@
     var gridSira = ids.filter(function (id) { return grid[id]; }).sort(function (a, b) { return grid[a] - grid[b]; });
     var pole = g.pole && P.id[g.pole] ? g.pole : (g.pole ? ids.filter(function (id) { return P.id[id].kod === g.pole; })[0] || null : null);   // driverId ya da 3 harfli kod
     var st1 = S && S[1], l1 = liderOf(st1), satir = [];
-    if (pole) { var pg = P.id[pole]; satir.push("Pole: " + pg.soyad + (pg.grid === 1 ? "" : (pg.pitYolu ? " — sıralamada P1, yarışa pit yolundan başladı" : " — sıralamada P1, gridde " + pd(pg.grid)))); }
-    if (gridSira.length >= 3) { satir.push("Grid ilk 3: " + adlar(P, gridSira.slice(0, 3)).join(" · ")); }
-    var bas = "Yarış başladı", acik1 = "";
+    if (pole) { var pg = P.id[pole]; satir.push("Pole: " + pg.soyad + (pg.grid === 1 ? "" : (pg.pitYolu ? D(" — sıralamada P1, yarışa pit yolundan başladı", " — P1 in qualifying, started from the pit lane") : D(" — sıralamada P1, gridde ", " — P1 in qualifying, lined up ") + pd(pg.grid)))); }
+    if (gridSira.length >= 3) { satir.push(D("Grid ilk 3: ", "Top 3 on the grid: ") + adlar(P, gridSira.slice(0, 3)).join(" · ")); }
+    var bas = D("Yarış başladı", "Race started"), acik1 = "";
     if (l1) {
       var lg = P.id[l1];
-      if (lg.grid === 1) { bas = lg.soyad + " ilk turu önde tamamladı"; }
-      else { bas = lg.soyad + " ilk turda liderliği aldı"; acik1 = (lg.grid ? pdan(lg.grid) + " başladı" : "Pit yolundan başladı") + ", ilk tur sonunda P1'e çıktı."; }
+      if (lg.grid === 1) { bas = D(lg.soyad + " ilk turu önde tamamladı", lg.soyad + " led at the end of lap 1"); }
+      else { bas = D(lg.soyad + " ilk turda liderliği aldı", lg.soyad + " took the lead on lap 1"); acik1 = D((lg.grid ? pdan(lg.grid) + " başladı" : "Pit yolundan başladı") + ", ilk tur sonunda P1'e çıktı.", (lg.grid ? "Started " + pd(lg.grid) : "Started from the pit lane") + " and was P1 at the end of lap 1."); }
     }
     out.push(olay(1, "START", bas, acik1, l1 ? [l1] : (gridSira[0] ? [gridSira[0]] : []), { satirlar: satir }));
 
     // BAYRAKLAR
     bay.forEach(function (b) {
       if (b.tip === "SC" || b.tip === "VSC") {
-        out.push(olay(b.bas, b.tip, b.tip === "SC" ? "Güvenlik aracı" : "Sanal güvenlik aracı", TERIM[b.tip], [], { turBit: b.bit != null && b.bit !== b.bas ? b.bit : null }));
-      } else if (b.tip === "RED") { out.push(olay(b.bas, "RED", "Kırmızı bayrak", TERIM.RED, [])); }
-      else if (b.tip === "RESUMED") { out.push(olay(b.bas, "RESUMED", "Yarış yeniden başladı", "Race Control seansın yeniden başladığını bildirdi.", [])); }
+        out.push(olay(b.bas, b.tip, b.tip === "SC" ? D("Güvenlik aracı", "Safety Car") : D("Sanal güvenlik aracı", "Virtual Safety Car"), TERIM[b.tip], [], { turBit: b.bit != null && b.bit !== b.bas ? b.bit : null }));
+      } else if (b.tip === "RED") { out.push(olay(b.bas, "RED", D("Kırmızı bayrak", "Red flag"), TERIM.RED, [])); }
+      else if (b.tip === "RESUMED") { out.push(olay(b.bas, "RESUMED", D("Yarış yeniden başladı", "Race resumed"), D("Race Control seansın yeniden başladığını bildirdi.", "Race Control announced that the session had resumed."), [])); }
     });
 
     // PİT
@@ -170,17 +180,20 @@
       var ls = stint[p.id] || [], yeni = ls.filter(function (s) { return s.bas === p.tur || s.bas === p.tur + 1; })[0], eski = yeni ? ls[ls.indexOf(yeni) - 1] : null;
       var lastik = yeni && yeni.lastik && eski && eski.lastik ? eski.lastik + " → " + yeni.lastik : null;
       var x = P.id[p.id];
-      var govde = (once != null ? pdan(once) + " pit yaptı" : "Pit yaptı") + (sonra != null ? ", piste " + pd(sonra) + " döndü" : "") + "." + (lastik ? " " + lastik : "");
-      (pitKart[p.tur] = pitKart[p.tur] || []).push({ id: p.id, onemli: onemli, govde: govde, metin: x.soyad + " " + (once != null ? govde : "pit yaptı" + govde.slice(9)), once: once });
+      var en = D("", "x") === "x";
+      var govde = en ? ((once != null ? "Pitted from " + pd(once) : "Pitted") + (sonra != null ? ", rejoined " + pd(sonra) : "") + "." + (lastik ? " " + lastik : ""))
+                     : ((once != null ? pdan(once) + " pit yaptı" : "Pit yaptı") + (sonra != null ? ", piste " + pd(sonra) + " döndü" : "") + "." + (lastik ? " " + lastik : ""));
+      var metin = en ? x.soyad + " " + govde.charAt(0).toLowerCase() + govde.slice(1) : x.soyad + " " + (once != null ? govde : "pit yaptı" + govde.slice(9));
+      (pitKart[p.tur] = pitKart[p.tur] || []).push({ id: p.id, onemli: onemli, govde: govde, metin: metin, once: once });
     });
     Object.keys(pitKart).map(Number).sort(function (a, b) { return a - b; }).forEach(function (t) {
       var l = pitKart[t], sec = l.filter(function (x) { return x.onemli; }).sort(function (a, b) { return (a.once || 99) - (b.once || 99); });
-      var sc = bayrakAktif(bay, t, "SC") ? " (güvenlik aracı sırasında)" : (bayrakAktif(bay, t, "VSC") ? " (VSC sırasında)" : "");
+      var sc = bayrakAktif(bay, t, "SC") ? D(" (güvenlik aracı sırasında)", " (under the Safety Car)") : (bayrakAktif(bay, t, "VSC") ? D(" (VSC sırasında)", " (under the VSC)") : "");
       if (l.length >= 4) {
         if (!sec.length && !sc) { return; }                                                    // önemli pilot yok, bayrak yok: döngü gürültüsü
-        out.push(olay(t, "PIT", l.length + " pilot pite girdi" + sc, "", sec.slice(0, 4).map(function (x) { return x.id; }), { satirlar: sec.slice(0, 4).map(function (x) { return x.metin; }), grup: l.length }));
+        out.push(olay(t, "PIT", D(l.length + " pilot pite girdi", l.length + " drivers pitted") + sc, "", sec.slice(0, 4).map(function (x) { return x.id; }), { satirlar: sec.slice(0, 4).map(function (x) { return x.metin; }), grup: l.length }));
       } else {
-        sec.forEach(function (x) { out.push(olay(t, "PIT", P.id[x.id].soyad + " pite girdi" + sc, x.govde, [x.id])); });
+        sec.forEach(function (x) { out.push(olay(t, "PIT", P.id[x.id].soyad + D(" pite girdi", " pitted") + sc, x.govde, [x.id])); });
       }
     });
 
@@ -196,9 +209,9 @@
         if (L > 1 && lb && la && lb !== la && aktif(P, lb, L)) {
           if (liderPit[L] === la || liderPit[L - 1] === la || (pitTur[la] && (pitTur[la][L] || pitTur[la][L - 1]))) {
             var pk = out.filter(function (o) { return o.tip === "PIT" && (o.tur === L || o.tur === L - 1) && o.pilotlar.indexOf(la) >= 0; })[0];
-            if (pk) { (pk.satirlar = pk.satirlar || (pk.aciklama ? [pk.aciklama] : [])).push(P.id[lb].soyad + " liderliğe geçti."); if (pk.pilotlar.indexOf(lb) < 0) { pk.pilotlar.push(lb); } continue; }
+            if (pk) { (pk.satirlar = pk.satirlar || (pk.aciklama ? [pk.aciklama] : [])).push(P.id[lb].soyad + D(" liderliğe geçti.", " took the lead.")); if (pk.pilotlar.indexOf(lb) < 0) { pk.pilotlar.push(lb); } continue; }
           }
-          aday.push({ tur: L, tip: "LIDER", ids: [lb], metin: [P.id[lb].soyad + " " + pdan(A[lb]) + " P1'e yükseldi."], onem: ONEM.LIDER });
+          aday.push({ tur: L, tip: "LIDER", ids: [lb], metin: [D(P.id[lb].soyad + " " + pdan(A[lb]) + " P1'e yükseldi.", P.id[lb].soyad + " moved up from " + pd(A[lb]) + " to P1.")], onem: ONEM.LIDER });
         }
         var gir = { PODYUM: [], ILK10: [] }, cik = { PODYUM: [], ILK10: [] }, buyuk = [];
         Object.keys(B).forEach(function (id) {
@@ -212,19 +225,19 @@
         });
         ["PODYUM", "ILK10"].forEach(function (t) {
           if (!gir[t].length && !cik[t].length) { return; }
-          var ya = t === "PODYUM" ? "podyuma" : "ilk 10'a", da = t === "PODYUM" ? "podyumdan" : "ilk 10'dan";
-          var m = gir[t].map(function (id) { return P.id[id].soyad + " " + ya + " girdi (" + pd(A[id]) + " → " + pd(B[id]) + ")."; })
-            .concat(cik[t].map(function (id) { return P.id[id].soyad + " " + da + " çıktı (" + pd(A[id]) + " → " + pd(B[id]) + ")."; }));
+          var ya = t === "PODYUM" ? D("podyuma", "the podium places") : D("ilk 10'a", "the top 10"), da = t === "PODYUM" ? D("podyumdan", "the podium places") : D("ilk 10'dan", "the top 10");
+          var m = gir[t].map(function (id) { return P.id[id].soyad + D(" " + ya + " girdi (", " moved into " + ya + " (") + pd(A[id]) + " → " + pd(B[id]) + ")."; })
+            .concat(cik[t].map(function (id) { return P.id[id].soyad + D(" " + da + " çıktı (", " dropped out of " + da + " (") + pd(A[id]) + " → " + pd(B[id]) + ")."; }));
           aday.push({ tur: L, tip: t, ids: gir[t].concat(cik[t]), metin: m, onem: ONEM[t] });
         });
         buyuk.forEach(function (id) {
           var d = A[id] - B[id];
-          aday.push({ tur: L, tip: "BUYUK", ids: [id], metin: [P.id[id].soyad + " bir turda " + Math.abs(d) + " sıra " + (d > 0 ? "yükseldi" : "geriledi") + " (" + pd(A[id]) + " → " + pd(B[id]) + ")."], onem: ONEM.BUYUK + Math.abs(d) });
+          aday.push({ tur: L, tip: "BUYUK", ids: [id], yuk: d > 0, metin: [D(P.id[id].soyad + " bir turda " + Math.abs(d) + " sıra " + (d > 0 ? "yükseldi" : "geriledi"), P.id[id].soyad + (d > 0 ? " gained " : " lost ") + Math.abs(d) + " places in one lap") + " (" + pd(A[id]) + " → " + pd(B[id]) + ")."], onem: ONEM.BUYUK + Math.abs(d) });
         });
       }
     }
     aday.sort(function (a, b) { return b.onem - a.onem || a.tur - b.tur; }).slice(0, EN_COK_POZ).forEach(function (a) {
-      var bas2 = a.tip === "LIDER" ? P.id[a.ids[0]].soyad + " liderliğe geçti" : a.tip === "PODYUM" ? "Podyum sırası değişti" : a.tip === "ILK10" ? "İlk 10 değişti" : P.id[a.ids[0]].soyad + " " + (/yükseldi/.test(a.metin[0]) ? "yükseldi" : "geriledi");
+      var bas2 = a.tip === "LIDER" ? P.id[a.ids[0]].soyad + D(" liderliğe geçti", " took the lead") : a.tip === "PODYUM" ? D("Podyum sırası değişti", "Podium order changed") : a.tip === "ILK10" ? D("İlk 10 değişti", "Top 10 changed") : P.id[a.ids[0]].soyad + " " + (a.yuk ? D("yükseldi", "moved up") : D("geriledi", "dropped back"));
       out.push(olay(a.tur, a.tip, bas2, a.metin.length === 1 ? a.metin[0] : "", a.ids, a.metin.length > 1 ? { satirlar: a.metin } : null));
     });
 
@@ -232,31 +245,31 @@
     ids.forEach(function (id) {
       var x = P.id[id]; if (!x.cekildi) { return; }
       var t = Math.min(N, x.tur + 1), son = S && S[x.tur] && x.tur >= 1 ? S[x.tur][id] : null;
-      out.push(olay(t, "DNF", x.soyad + " yarışı tamamlayamadı", x.tur + " tur tamamladı" + (son ? "; son kayıtlı sırası " + pd(son) : "") + ".", [id]));
+      out.push(olay(t, "DNF", x.soyad + D(" yarışı tamamlayamadı", " retired"), D(x.tur + " tur tamamladı" + (son ? "; son kayıtlı sırası " + pd(son) : "") + ".", "Completed " + x.tur + (x.tur === 1 ? " lap" : " laps") + (son ? "; last recorded position " + pd(son) : "") + "."), [id]));
     });
 
     // FINISH
     if (kazanan) {
       var podyum = ids.filter(function (id) { return P.id[id].bitis && P.id[id].bitis <= 3; }).sort(function (a, b) { return P.id[a].bitis - P.id[b].bitis; });
-      var fs = ["Podyum: " + adlar(P, podyum).join(" · ")];
+      var fs = [D("Podyum: ", "Podium: ") + adlar(P, podyum).join(" · ")];
       var yuk = ids.filter(function (id) { var x = P.id[id]; return x.siniflandi && x.grid && x.bitis; }).map(function (id) { return { id: id, d: P.id[id].grid - P.id[id].bitis }; })
         .sort(function (a, b) { return b.d - a.d; })[0];
-      if (yuk && yuk.d >= 3) { fs.push("Gridden en çok yükselen: " + P.id[yuk.id].soyad + " (" + pd(P.id[yuk.id].grid) + " → " + pd(P.id[yuk.id].bitis) + ", +" + yuk.d + ")"); }
-      ids.filter(function (id) { var x = P.id[id]; return x.pitYolu && x.siniflandi && x.bitis && x.bitis <= 10; }).forEach(function (id) { fs.push(P.id[id].soyad + " pit yolundan başlayıp " + pd(P.id[id].bitis) + " bitirdi"); });
+      if (yuk && yuk.d >= 3) { fs.push(D("Gridden en çok yükselen: ", "Biggest gainer from the grid: ") + P.id[yuk.id].soyad + " (" + pd(P.id[yuk.id].grid) + " → " + pd(P.id[yuk.id].bitis) + ", +" + yuk.d + ")"); }
+      ids.filter(function (id) { var x = P.id[id]; return x.pitYolu && x.siniflandi && x.bitis && x.bitis <= 10; }).forEach(function (id) { fs.push(D(P.id[id].soyad + " pit yolundan başlayıp " + pd(P.id[id].bitis) + " bitirdi", P.id[id].soyad + " started from the pit lane and finished " + pd(P.id[id].bitis))); });
       var kg = P.id[kazanan];
-      out.push(olay(N, "FINISH", kg.soyad + " kazandı", kg.grid ? "Yarışa " + pdan(kg.grid) + " başladı." : "", podyum, { satirlar: fs }));
+      out.push(olay(N, "FINISH", kg.soyad + D(" kazandı", " won"), kg.grid ? D("Yarışa " + pdan(kg.grid) + " başladı.", "Started " + pd(kg.grid) + ".") : "", podyum, { satirlar: fs }));
     }
 
     // ŞAMPİYONLUK (yalnız sampiyonluk-durum.js çıktıları)
     var so = g.samp && g.samp.once, ss = g.samp && g.samp.sonra;
     if (ss && ss.durum && ss.durum !== "yok") {
       var cs = [], bas3, ton = ss.durum === "belli" && (!so || so.durum !== "belli") ? "sampiyon" : null;
-      if (ton) { bas3 = ss.sampiyon.ad + " " + ss.sezon + " Dünya Şampiyonu"; cs.push("Matematiksel olarak belli: fark " + ss.fark + ", kalan en fazla " + ss.kalanMaks + " puan."); }
-      else if (so && so.durum !== "yok" && so.lider && so.lider.id !== ss.lider.id) { bas3 = "Şampiyonada liderlik değişti"; cs.push(so.lider.soyad + " → " + ss.lider.soyad + " (" + ss.lider.puan + " puan, fark " + ss.fark + ")."); }
+      if (ton) { bas3 = D(ss.sampiyon.ad + " " + ss.sezon + " Dünya Şampiyonu", ss.sampiyon.ad + " is the " + ss.sezon + " World Champion"); cs.push(D("Matematiksel olarak belli: fark " + ss.fark + ", kalan en fazla " + ss.kalanMaks + " puan.", "Mathematically decided: gap " + ss.fark + ", only " + ss.kalanMaks + " points left to play for.")); }
+      else if (so && so.durum !== "yok" && so.lider && so.lider.id !== ss.lider.id) { bas3 = D("Şampiyonada liderlik değişti", "Change of championship leader"); cs.push(so.lider.soyad + " → " + ss.lider.soyad + " (" + ss.lider.puan + D(" puan, fark ", " points, gap ") + ss.fark + ")."); }
       else if (so && so.durum !== "yok" && so.ikinci && ss.ikinci && so.ikinci.id === ss.ikinci.id && so.fark !== ss.fark) {
-        bas3 = "Şampiyonada fark " + (ss.fark > so.fark ? "açıldı" : "kapandı"); cs.push(ss.lider.soyad + " – " + ss.ikinci.soyad + ": " + so.fark + " → " + ss.fark + " puan.");
-      } else { bas3 = "Şampiyona: lider " + ss.lider.soyad; cs.push(ss.lider.soyad + " " + ss.lider.puan + " puan; " + ss.ikinci.soyad + " ile fark " + ss.fark + "."); }
-      if (!ton && ss.durum === "acik" && so && so.durum === "acik" && ss.adaySayisi < so.adaySayisi) { cs.push("Şampiyonluk şansı olan pilot sayısı " + so.adaySayisi + " → " + ss.adaySayisi + "."); }
+        bas3 = ss.fark > so.fark ? D("Şampiyonada fark açıldı", "Championship gap grew") : D("Şampiyonada fark kapandı", "Championship gap shrank"); cs.push(ss.lider.soyad + " – " + ss.ikinci.soyad + ": " + so.fark + " → " + ss.fark + D(" puan.", " points."));
+      } else { bas3 = D("Şampiyona: lider ", "Championship: leader ") + ss.lider.soyad; cs.push(D(ss.lider.soyad + " " + ss.lider.puan + " puan; " + ss.ikinci.soyad + " ile fark " + ss.fark + ".", ss.lider.soyad + " on " + ss.lider.puan + " points; " + ss.fark + " clear of " + ss.ikinci.soyad + ".")); }
+      if (!ton && ss.durum === "acik" && so && so.durum === "acik" && ss.adaySayisi < so.adaySayisi) { cs.push(D("Şampiyonluk şansı olan pilot sayısı ", "Drivers still in title contention: ") + so.adaySayisi + " → " + ss.adaySayisi + "."); }
       if (ss.durum === "belli" && !ton) { cs.push(ss.manset + "."); }
       out.push(olay(N, "SAMPIYONLUK", bas3, "", [ss.lider.id], { satirlar: cs, ton: ton || "" }));
     }

@@ -12,7 +12,16 @@
 (function () {
   "use strict";
   var S = { kuruldu: false, mod: null, tik: 0, sonImza: null, serImza: null, senaryo: null };
-  var BOLUM = [["durum", null], ["son", "SON YARIŞ"], ["puan", null], ["senaryo", "SENARYO"], ["takvim", "TAKVİM"], ["seriler", "SERİLER"]];
+  var BOLUM = [["durum", null], ["son", ["SON YARIŞ", "LAST RACE"]], ["puan", null], ["senaryo", ["SENARYO", "SCENARIOS"]], ["takvim", ["TAKVİM", "CALENDAR"]], ["seriler", ["SERİLER", "SERIES"]]];
+  // E3 (TR/EN): ekran metinleri L(tr, en); v3'te RUDil.dil() hep "tr".
+  var RD = window.RUDil, L = RD ? RD.L : function (t) { return t; };
+  function loc() { return RD ? RD.locale() : "tr-TR"; }
+  var AY_TR = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"];
+  function trTarihEn(m) {                                   // "27 Kasım 2026" → en-GB "27 November 2026" (elle yazılmış kayıt tarihi)
+    var x = /^(\d{1,2}) (\S+) (\d{4})$/.exec(String(m || "").trim()); if (!x) { return m; }
+    var a = AY_TR.indexOf(x[2].toLocaleLowerCase("tr")); if (a < 0) { return m; }
+    return new Date(Date.UTC(+x[3], a, +x[1], 12)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  }
   var SERILER = ["f2", "f3"];                       // ana sayfa kısayol kartları (F2, F3); tüm seriler (F4 İtalya, F1 Academy dahil) KEŞFET › SERİLER
 
   function $(id) { return document.getElementById(id); }
@@ -29,13 +38,13 @@
     var av = mk("div", "av4", "av4"); av.setAttribute("data-av4-mod", "normal");
     BOLUM.forEach(function (b) {
       var s = mk("section", "av4-" + b[0], "av4-bolum av4-" + b[0]);
-      if (b[1]) { var h = mk("p", null, "av4-b"); h.id = "av4-b-" + b[0]; h.textContent = b[1]; s.appendChild(h); s.setAttribute("aria-labelledby", h.id); }
+      if (b[1]) { var h = mk("p", null, "av4-b"); h.id = "av4-b-" + b[0]; h.textContent = L(b[1][0], b[1][1]); s.appendChild(h); s.setAttribute("aria-labelledby", h.id); }
       av.appendChild(s);
     });
     var son = $("sonraki"); sz.insertBefore(av, son ? son.nextSibling : sz.firstChild);
     // durum kartı + kısa tahmin
     $("av4-durum").appendChild(kok);
-    $("av4-durum").setAttribute("aria-label", "Durum");
+    $("av4-durum").setAttribute("aria-label", L("Durum", "Status"));
     // puan durumu: iki tablo yan yana (masaüstü)
     var pg = $("pilot-govde"), tg = $("takim-govde");
     [[pg, "av4-puan-p"], [tg, "av4-puan-t"]].forEach(function (x) {
@@ -43,16 +52,16 @@
       var h = kap.previousElementSibling, blok = mk("div", x[1], "av4-puan-blok");
       $("av4-puan").appendChild(blok); if (h && h.tagName === "H2") { blok.appendChild(h); } blok.appendChild(kap);
     });
-    $("av4-puan").setAttribute("aria-label", "Puan durumu");
+    $("av4-puan").setAttribute("aria-label", L("Puan durumu", "Standings"));
     // senaryo
     var hs = sz.querySelector("section.ui-hesap"); if (hs) { $("av4-senaryo").appendChild(hs); }
     // Aşama 4: şampiyonluk tahmini SENARYO ile birleşti — prediction-ui.js bu kaba (#tp-sampiyon) motorun şampiyonluk çıktısını AYNEN yazar
     var tc = mk("div", "tp-sampiyon", "tp-sampiyon"); tc.setAttribute("aria-live", "polite"); $("av4-senaryo").appendChild(tc);
-    var tn = mk("p", null, "av4-tp-not"); tn.textContent = "Olasılıklar tahmin motorundan; sonuç garantisi değildir. Ayrıntılı yarış tahmini: ANALİZ › TAHMİN."; $("av4-senaryo").appendChild(tn);
+    var tn = mk("p", "av4-tp-not", "av4-tp-not"); tn.textContent = tpNot(); $("av4-senaryo").appendChild(tn);
     // takvim
     var tk = $("a2-takvim"), et = $("a2-eski-takvim"); if (tk) { $("av4-takvim").appendChild(tk); } if (et) { $("av4-takvim").appendChild(et); }
     var ac = mk("button", "av4-takvim-ac", "av4-btn av4-takvim-ac"); ac.type = "button"; ac.setAttribute("aria-expanded", "false"); ac.setAttribute("aria-controls", "a2-takvim");
-    ac.innerHTML = "GEÇMİŞ YARIŞLARI DA GÖSTER <span aria-hidden='true'>↓</span>"; $("av4-takvim").appendChild(ac);   // yalnız mobilde görünür (CSS)
+    ac.innerHTML = takvimDugme(false); $("av4-takvim").appendChild(ac);   // yalnız mobilde görünür (CSS)
     $("av4-takvim").setAttribute("data-kisa", "1");
     // son yarış + seriler (yeni kartlar)
     var sk = mk("div", "av4-son-kart", "av4-kart av4-son-kart"); $("av4-son").appendChild(sk);
@@ -60,6 +69,18 @@
     S.kuruldu = true;
     gozle(); guncelle();
     return true;
+  }
+
+  function tpNot() { return L("Olasılıklar tahmin motorundan; sonuç garantisi değildir. Ayrıntılı yarış tahmini: ANALİZ › TAHMİN.", "Probabilities come from the prediction model and are not a guarantee. Detailed race prediction: ANALYSIS › PREDICTIONS."); }
+  function takvimDugme(acik) { return acik ? L("YALNIZ GELECEK YARIŞLAR", "UPCOMING RACES ONLY") + " <span aria-hidden='true'>↑</span>" : L("GEÇMİŞ YARIŞLARI DA GÖSTER", "SHOW PAST RACES TOO") + " <span aria-hidden='true'>↓</span>"; }
+  function dilYaz() {                                       // E3: sabit başlıklar (kurulumda yazılanlar) + yeniden çizim; yeni istek yok
+    if (!S.kuruldu) { return; }
+    BOLUM.forEach(function (b) { var h = $("av4-b-" + b[0]); if (h && b[1]) { h.textContent = L(b[1][0], b[1][1]); } });
+    $("av4-durum").setAttribute("aria-label", L("Durum", "Status")); $("av4-puan").setAttribute("aria-label", L("Puan durumu", "Standings"));
+    var tn = $("av4-tp-not"); if (tn) { tn.textContent = tpNot(); }
+    var ta = $("av4-takvim-ac"); if (ta) { ta.innerHTML = takvimDugme($("av4-takvim").getAttribute("data-kisa") !== "1"); }
+    var av = $("av4"); if (av && RD) { RD.langYaz(av); }
+    S.sonImza = null; S.serImza = null; guncelle();
   }
 
   // ---------- durum (5 mod) ----------
@@ -82,8 +103,8 @@
   }
   function kartDuzelt() {                                   // üst kartta v4'e özgü küçük metin uyumu (yalnız etiket; veri aynı)
     Array.prototype.forEach.call(document.querySelectorAll("#bg-kok .bg-btn[data-git='hafta'], #bg-kok .bg-btn[data-git='gun'], #bg-kok .bg-btn[data-git='sprint']"), function (b) {
-      var tn = b.firstChild; if (tn && tn.nodeType === 3 && /HAFTA SONU'NA GİT/.test(tn.nodeValue)) { tn.nodeValue = tn.nodeValue.replace("HAFTA SONU'NA GİT", "YARIŞ HAFTASI"); }
-      var sm = b.querySelector("small"); if (sm && sm.textContent === "YARIŞ GÜNÜ") { sm.textContent = "CANLI"; }
+      var tn = b.firstChild; if (tn && tn.nodeType === 3 && /HAFTA SONU'NA GİT/.test(tn.nodeValue)) { tn.nodeValue = tn.nodeValue.replace("HAFTA SONU'NA GİT", L("YARIŞ HAFTASI", "RACE WEEKEND")); }
+      var sm = b.querySelector("small"); if (sm && /^(YARIŞ GÜNÜ|RACE DAY)$/.test(sm.textContent)) { sm.textContent = L("CANLI", "LIVE"); }
     });
   }
 
@@ -106,16 +127,16 @@
   function sonYaz() {
     var k = $("av4-son-kart"), b = $("av4-son"); if (!k || !b) { return; }
     var d = sonYaris(); if (!d) { b.hidden = true; S.sonImza = null; return; }
-    var t = d.t, y = d.y, tarih = y && y.date ? bul(function () { return new Date(y.date + "T12:00:00Z").toLocaleDateString("tr-TR", { day: "numeric", month: "long" }); }, y.date) : "";
+    var t = d.t, y = d.y, tarih = y && y.date ? bul(function () { return new Date(y.date + "T12:00:00Z").toLocaleDateString(loc(), { day: "numeric", month: "long" }); }, y.date) : "";
     var yer = y && y.Circuit ? bul(function () { return SezonTakvim.pistGorunen(y); }, y.Circuit.circuitName || "") : "";   // Aşama 6: ham kimlik (ör. "sepang") ekranda görünmez
     var ekler = [];
     if (t.pole) { ekler.push("<span class='av4-ek'><b>POLE</b> " + esc(t.pole.k || t.pole.a) + "</span>"); }
     if (t.sprint) { ekler.push("<span class='av4-ek'><b>SPRINT</b> " + esc(t.sprint.k || t.sprint.a) + "</span>"); }
-    var h = "<div class='av4-son-ust'><p class='av4-son-meta'><span>TUR " + esc(t.tur) + (d.toplam ? " / " + d.toplam : "") + "</span>" + (tarih ? "<span>" + esc(tarih) + "</span>" : "") + "</p>" +
+    var h = "<div class='av4-son-ust'><p class='av4-son-meta'><span>" + L("TUR ", "ROUND ") + esc(t.tur) + (d.toplam ? " / " + d.toplam : "") + "</span>" + (tarih ? "<span>" + esc(tarih) + "</span>" : "") + "</p>" +
       "<h3 class='av4-son-ad' lang='en'>" + esc(t.ad || (y && y.raceName) || "") + "</h3>" + (yer ? "<p class='av4-son-yer' lang='en'>" + esc(yer) + "</p>" : "") + "</div>" +
-      "<ol class='av4-pod' aria-label='Podyum'>" + pilotSat(1, t.kazanan) + pilotSat(2, t.p2) + pilotSat(3, t.p3) + "</ol>" +
+      "<ol class='av4-pod' aria-label='" + L("Podyum", "Podium") + "'>" + pilotSat(1, t.kazanan) + pilotSat(2, t.p2) + pilotSat(3, t.p3) + "</ol>" +
       (ekler.length ? "<p class='av4-ekler'>" + ekler.join("") + "</p>" : "") +
-      "<div class='av4-cta'><button type='button' class='av4-btn' data-av4-git='yaris'>YARIŞ ANALİZİ <span aria-hidden='true'>→</span></button></div>";
+      "<div class='av4-cta'><button type='button' class='av4-btn' data-av4-git='yaris'>" + L("YARIŞ ANALİZİ", "RACE ANALYSIS") + " <span aria-hidden='true'>→</span></button></div>";
     if (S.sonImza !== h) { S.sonImza = h; k.innerHTML = h; }
     b.hidden = false;
   }
@@ -130,23 +151,22 @@
       S.serV4 = {};
       veri.forEach(function (x) { SeriV4.al(x.kod).then(function (d) { if (d && d.kaynak === "wikipedia" && d.pilotlar && d.pilotlar.length > 1) { S.serV4[x.kod] = d; serYaz(); } }, function () {}); });
     }
-    var AYL = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
     var h = veri.map(function (x) {
-      var p = x.pilotlar || [], l1 = p[0], l2 = p[1], bas = "LİDER";
-      var tarih = String(x.guncelleme || "").replace(/\s*\(.*\)\s*$/, "");
+      var p = x.pilotlar || [], l1 = p[0], l2 = p[1], bas = L("LİDER", "LEADER");
+      var tarih = String(x.guncelleme || "").replace(/\s*\(.*\)\s*$/, ""); if (RD && RD.dil() === "en") { tarih = trTarihEn(tarih); }
       var v = S.serV4 && S.serV4[x.kod];
       if (v) {
         l1 = [1, v.pilotlar[0].ad, v.pilotlar[0].takim || "", v.pilotlar[0].puan]; l2 = [2, v.pilotlar[1].ad, "", v.pilotlar[1].puan];
-        if (v.bitti) { bas = "ŞAMPİYON"; }
+        if (v.bitti) { bas = L("ŞAMPİYON", "CHAMPION"); }
         var dt = v.duzenleme ? new Date(v.duzenleme) : null;
-        tarih = dt && !isNaN(dt) ? (dt.getDate() + " " + AYL[dt.getMonth()] + " " + dt.getFullYear() + " · Wikipedia") : "Wikipedia";
-      } else if (/^\s*Sezon bitti/i.test(x.durum || "")) { bas = "ŞAMPİYON"; }
+        tarih = dt && !isNaN(dt) ? (dt.toLocaleDateString(loc(), { day: "numeric", month: "long", year: "numeric" }) + " · Wikipedia") : "Wikipedia";
+      } else if (/^\s*Sezon bitti/i.test(x.durum || "")) { bas = L("ŞAMPİYON", "CHAMPION"); }
       var fark = l1 && l2 && isFinite(l1[3]) && isFinite(l2[3]) ? (l1[3] - l2[3]) : null;
-      return "<button type='button' class='av4-kart av4-ser' data-av4-seri='" + esc(x.kod) + "' aria-label='" + esc(x.ad) + " puan durumunu aç'>" +
+      return "<button type='button' class='av4-kart av4-ser' data-av4-seri='" + esc(x.kod) + "' aria-label='" + esc(L(x.ad + " puan durumunu aç", "Open " + x.ad + " standings")) + "'>" +
         "<span class='av4-ser-ad'>" + esc(x.ad) + "</span>" +
-        (l1 ? "<span class='av4-ser-lider'><small>" + bas + "</small><b>" + esc(l1[1]) + "</b>" + (l1[2] ? "<em>" + esc(l1[2]) + "</em>" : "") + "<strong>" + esc(l1[3]) + " <small>PUAN</small></strong></span>" : "") +
-        (fark != null ? "<span class='av4-ser-fark'>" + esc(l2[1]) + " " + (fark === 0 ? "ile eşit" : fark + " puan geride") + "</span>" : "") +
-        (tarih ? "<span class='av4-ser-tarih'>Son veri güncelleme: " + esc(tarih) + "</span>" : "") +
+        (l1 ? "<span class='av4-ser-lider'><small>" + bas + "</small><b>" + esc(l1[1]) + "</b>" + (l1[2] ? "<em>" + esc(l1[2]) + "</em>" : "") + "<strong>" + esc(l1[3]) + " <small>" + L("PUAN", "PTS") + "</small></strong></span>" : "") +
+        (fark != null ? "<span class='av4-ser-fark'>" + esc(l2[1]) + " " + (fark === 0 ? L("ile eşit", "level on points") : L(fark + " puan geride", fark + " " + (fark === 1 ? "point" : "points") + " behind")) + "</span>" : "") +
+        (tarih ? "<span class='av4-ser-tarih'>" + L("Son veri güncelleme: ", "Data last updated: ") + esc(tarih) + "</span>" : "") +
         "<span class='av4-ser-git' aria-hidden='true'>→</span></button>";
     }).join("");
     if (S.serImza !== h) { S.serImza = h; l.innerHTML = h; }
@@ -172,7 +192,7 @@
     if (!v4()) { return; }
     var ta = e.target.closest && e.target.closest("#av4-takvim-ac");
     if (ta) { var k = $("av4-takvim"), acik = k.getAttribute("data-kisa") !== "1"; k.setAttribute("data-kisa", acik ? "1" : "0"); ta.setAttribute("aria-expanded", acik ? "false" : "true");
-      ta.innerHTML = (acik ? "GEÇMİŞ YARIŞLARI DA GÖSTER <span aria-hidden='true'>↓</span>" : "YALNIZ GELECEK YARIŞLAR <span aria-hidden='true'>↑</span>"); return; }
+      ta.innerHTML = takvimDugme(!acik); return; }
     var g = e.target.closest && e.target.closest("#av4 [data-av4-git]");
     if (g) { if (typeof window.sekmeAc === "function") { window.sekmeAc(g.getAttribute("data-av4-git")); window.scrollTo(0, 0); } return; }
     var s = e.target.closest && e.target.closest("#av4 [data-av4-seri]");
@@ -183,7 +203,8 @@
     }
   });
   ["f1-sekme", "f1-feed-guncel", "f1-sezon-durumu", "f1-yaris-sonuc"].forEach(function (ad) { document.addEventListener(ad, function () { if (v4()) { if (!S.kuruldu) { kur(); } guncelle(); } }); });
-  function hazir() { if (v4()) { kur(); } }
+  document.addEventListener("ru-dil-degisti", dilYaz);
+  function hazir() { if (v4()) { kur(); if (RD && $("av4")) { RD.langYaz($("av4")); } } }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", hazir); } else { hazir(); }
   window.AnaV4 = { kur: kur, guncelle: guncelle, modBul: modBul, _durum: S };
 })();

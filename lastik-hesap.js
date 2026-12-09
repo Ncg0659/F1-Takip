@@ -76,6 +76,7 @@
   // Pit lane süresi (lane_duration) ile durağan süre (stop_duration) ayrı tutulur; hiçbiri diğerinin yerine geçmez.
   var KISA = { soft: "S", medium: "M", hard: "H", inter: "I", wet: "W", bilinmiyor: "?" };
   var ING = { soft: "SOFT", medium: "MEDIUM", hard: "HARD", inter: "INTERMEDIATE", wet: "WET", bilinmiyor: "BİLİNMİYOR" };
+  try { Object.defineProperty(ING, "bilinmiyor", { enumerable: true, get: function () { return L("BİLİNMİYOR", "UNKNOWN"); } }); } catch (e) { /* önemsiz */ }
   function pilotlarJ(sonuc) {
     var l = (sonuc || []).filter(function (r) { return r && r.Driver; }).map(function (r) {
       var pt = String(r.positionText == null ? "" : r.positionText), g = sayi(r.grid);
@@ -133,6 +134,8 @@
     var bilinen = {}; satirlar.forEach(function (s) { s.stintler.forEach(function (x) { bilinen[x.b.k] = 1; }); });
     return { satirlar: satirlar, toplamTur: N, lastikler: Object.keys(bilinen), veriVar: satirlar.some(function (s) { return s.stintler.length; }), uyari: uyari };
   }
+  // E3 (TR/EN): özet cümleleri seçili dilde (RUDil yoksa Türkçe)
+  function L(tr, en) { try { return kok && kok.RUDil && kok.RUDil.L ? kok.RUDil.L(tr, en) : tr; } catch (e) { return tr; } }
   function dizilim(s) { return s.stintler.map(function (x) { return x.b.k; }).join(">"); }
   // En fazla 3 deterministik bilgi. Hesaplanamayan madde hiç üretilmez. Değerlendirme ("en iyi", "yanlış") yok.
   function stratejiOzet(R) {
@@ -141,18 +144,20 @@
     var enUz = null; tam.forEach(function (s) { s.stintler.forEach(function (x) { if (!enUz || x.uzun > enUz.x.uzun) { enUz = { s: s, x: x }; } }); });
     if (enUz && enUz.x.b.k !== "bilinmiyor") {
       var es = tam.filter(function (s) { return s.stintler.some(function (x) { return x.uzun === enUz.x.uzun; }); }).length;   // eşit uzunlukta stint yapan pilot sayısı
-      out.push(es > 1 ? "En uzun stint " + enUz.x.uzun + " tur; " + es + " pilot bu uzunlukta stint yaptı (ör. " + enUz.s.soyad + ", " + ING[enUz.x.b.k] + ", tur " + enUz.x.bas + "–" + enUz.x.bit + ")." :
-        "En uzun stint: " + enUz.s.soyad + ", " + ING[enUz.x.b.k] + " ile " + enUz.x.uzun + " tur (tur " + enUz.x.bas + "–" + enUz.x.bit + ").");
+      out.push(es > 1 ? L("En uzun stint " + enUz.x.uzun + " tur; " + es + " pilot bu uzunlukta stint yaptı (ör. " + enUz.s.soyad + ", " + ING[enUz.x.b.k] + ", tur " + enUz.x.bas + "–" + enUz.x.bit + ").",
+                          "Longest stint: " + enUz.x.uzun + " laps; " + es + " drivers ran a stint this long (e.g. " + enUz.s.soyad + ", " + ING[enUz.x.b.k] + ", laps " + enUz.x.bas + "–" + enUz.x.bit + ").") :
+        L("En uzun stint: " + enUz.s.soyad + ", " + ING[enUz.x.b.k] + " ile " + enUz.x.uzun + " tur (tur " + enUz.x.bas + "–" + enUz.x.bit + ").",
+          "Longest stint: " + enUz.s.soyad + ", " + enUz.x.uzun + " laps on " + ING[enUz.x.b.k] + " (laps " + enUz.x.bas + "–" + enUz.x.bit + ")."));
     }
     var kaz = sat.filter(function (s) { return s.bitis === 1; })[0];
     if (kaz && kaz.stintler.length && tam.indexOf(kaz) >= 0) {
       var d = kaz.stintler.length - 1;
-      out.push(kaz.soyad + " yarışı " + (d === 0 ? "lastik değiştirmeden" : d + " lastik değişimiyle") + " kazandı: " + kaz.stintler.map(function (x) { return ING[x.b.k]; }).join(" → ") + ".");
+      out.push(L(kaz.soyad + " yarışı " + (d === 0 ? "lastik değiştirmeden" : d + " lastik değişimiyle") + " kazandı: ", kaz.soyad + " won " + (d === 0 ? "without changing tyres" : "with " + d + (d === 1 ? " tyre change" : " tyre changes")) + ": ") + kaz.stintler.map(function (x) { return ING[x.b.k]; }).join(" → ") + ".");
     }
     var pod = sat.filter(function (s) { return s.bitis && s.bitis <= 3; });
     if (pod.length === 3 && pod.every(function (s) { return tam.indexOf(s) >= 0; })) {
       var dz = pod.map(dizilim), farkli = dz[0] !== dz[1] && dz[1] !== dz[2] && dz[0] !== dz[2], ayni = dz[0] === dz[1] && dz[1] === dz[2];
-      if (farkli) { out.push("Podyumdaki üç pilot üç farklı lastik dizilimi kullandı."); } else if (ayni) { out.push("Podyumdaki üç pilot aynı lastik dizilimini kullandı."); }
+      if (farkli) { out.push(L("Podyumdaki üç pilot üç farklı lastik dizilimi kullandı.", "The three podium finishers each used a different tyre sequence.")); } else if (ayni) { out.push(L("Podyumdaki üç pilot aynı lastik dizilimini kullandı.", "All three podium finishers used the same tyre sequence.")); }
     }
     return out.slice(0, 3);
   }

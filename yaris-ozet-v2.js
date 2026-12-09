@@ -33,6 +33,9 @@
   }
   function eksikVar() { return KATMAN.some(function (k) { return !S.veri[k[0]] && modul(k[1]) && modul(k[1]).yukle; }); }
 
+  // E3 (TR/EN)
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function n1(n, a, b) { return n === 1 ? a : b; }
   // ---------- çizim ----------
   function kartHtml(c) {
     return "<li class='yo2-k yo2-" + esc(c.anahtar) + "'><span class='yo2-et'>" + F.ikon(IKON[c.anahtar] || "flag", 14) + "<span>" + esc(c.etiket) + "</span></span>" +
@@ -46,49 +49,49 @@
     var d = o.detay, b = "";
     if (d.olaylar && (d.olaylar.satirlar.length || d.olaylar.sari)) {
       var l = d.olaylar.satirlar.map(function (s) { return "<span class='yo2-saat'>" + esc(s.saat) + "</span> " + esc(s.ikon) + " " + esc(s.baslik) + (s.metin ? " — " + esc(s.metin) : ""); });
-      if (d.olaylar.fazla) { l.push(esc("+" + d.olaylar.fazla + " kritik kayıt daha")); }
-      if (d.olaylar.sari) { l.push(esc(d.olaylar.sari + " sarı bayrak kaydı")); }
-      b += bolum("Kritik olaylar", liste(l));
+      if (d.olaylar.fazla) { l.push(esc(L("+" + d.olaylar.fazla + " kritik kayıt daha", "+" + d.olaylar.fazla + " more critical " + n1(d.olaylar.fazla, "event", "events")))); }
+      if (d.olaylar.sari) { l.push(esc(L(d.olaylar.sari + " sarı bayrak kaydı", d.olaylar.sari + n1(d.olaylar.sari, " yellow flag", " yellow flags")))); }
+      b += bolum(L("Kritik olaylar", "Critical events"), liste(l));
     }
     if (d.gecis) {
-      var g = ["Toplam: " + d.gecis.toplam + " geçiş kaydı"].map(esc);
-      d.gecis.pilotlar.slice(0, 3).forEach(function (p) { g.push(esc(p.kod + " için " + p.yapilan + " geçiş kaydı")); });
-      d.gecis.son.forEach(function (s) { g.push(esc("Son kayıtlar: " + s.metin + (s.pozisyon != null ? " (P" + s.pozisyon + ")" : ""))); });
-      b += bolum("Geçiş kayıtları", liste(g) + "<p class='yo2-not'>OpenF1 kayıtları pit/ceza kaynaklı sıra değişimlerini de içerebilir.</p>");
+      var g = [L("Toplam: " + d.gecis.toplam + " geçiş kaydı", "Total: " + d.gecis.toplam + n1(d.gecis.toplam, " overtake", " overtakes"))].map(esc);
+      d.gecis.pilotlar.slice(0, 3).forEach(function (p) { g.push(esc(L(p.kod + " için " + p.yapilan + " geçiş kaydı", p.kod + ": " + p.yapilan + n1(p.yapilan, " overtake", " overtakes")))); });
+      d.gecis.son.forEach(function (s) { g.push(esc(L("Son kayıtlar: ", "Latest: ") + s.metin + (s.pozisyon != null ? " (P" + s.pozisyon + ")" : ""))); });
+      b += bolum(L("Geçiş kayıtları", "Overtakes"), liste(g) + "<p class='yo2-not'>" + L("OpenF1 kayıtları pit/ceza kaynaklı sıra değişimlerini de içerebilir.", "OpenF1 records may also include position changes caused by pit stops or penalties.") + "</p>");
     }
     if (d.pit) {
-      var p = [esc("Toplam: " + d.pit.toplam + " pit kaydı"), esc("Pilot başına: " + d.pit.pilotlar.join(" · "))];
-      d.pit.enKisa.forEach(function (x) { p.push(esc("Kısa stop kaydı: " + x.kod + " " + x.stop)); });
-      if (d.pit.enUzunLane) { p.push(esc("En uzun pit lane süresi: " + d.pit.enUzunLane.kod + " " + d.pit.enUzunLane.lane + " (tur " + d.pit.enUzunLane.tur + ")")); }
-      if (d.pit.stopSuresiYok) { p.push(esc(d.pit.stopSuresiYok + " kayıtta stop süresi yok")); }
-      b += bolum("Pit özeti", liste(p));
+      var p = [esc(L("Toplam: " + d.pit.toplam + " pit kaydı", "Total: " + d.pit.toplam + n1(d.pit.toplam, " pit stop", " pit stops"))), esc(L("Pilot başına: ", "Per driver: ") + d.pit.pilotlar.join(" · "))];
+      d.pit.enKisa.forEach(function (x) { p.push(esc(L("Kısa stop kaydı: ", "Short stop: ") + x.kod + " " + x.stop)); });
+      if (d.pit.enUzunLane) { p.push(esc(L("En uzun pit lane süresi: ", "Longest pit lane time: ") + d.pit.enUzunLane.kod + " " + d.pit.enUzunLane.lane + L(" (tur ", " (lap ") + d.pit.enUzunLane.tur + ")")); }
+      if (d.pit.stopSuresiYok) { p.push(esc(L(d.pit.stopSuresiYok + " kayıtta stop süresi yok", "No stop time for " + d.pit.stopSuresiYok + n1(d.pit.stopSuresiYok, " record", " records")))); }
+      b += bolum(L("Pit özeti", "Pit stop summary"), liste(p));
     }
     if (d.hava) {
       var h = [];
-      if (d.hava.baslangic) { h.push(esc("Başlangıç: " + d.hava.baslangic.metin)); }
-      if (d.hava.bitis) { h.push(esc("Bitiş: " + d.hava.bitis.metin)); }
+      if (d.hava.baslangic) { h.push(esc(L("Başlangıç: ", "Start: ") + d.hava.baslangic.metin)); }
+      if (d.hava.bitis) { h.push(esc(L("Bitiş: ", "Finish: ") + d.hava.bitis.metin)); }
       d.hava.boyunca.forEach(function (x) { h.push(esc(x)); });
-      b += bolum("Hava özeti", liste(h) + "<p class='yo2-not'>Seans içi OpenF1 ölçümleri; hafta tahmini değildir.</p>");
+      b += bolum(L("Hava özeti", "Weather summary"), liste(h) + "<p class='yo2-not'>" + L("Seans içi OpenF1 ölçümleri; hafta tahmini değildir.", "OpenF1 in-session readings, not the weekend forecast.") + "</p>");
     }
     if (d.tur) {
-      var t = d.tur.ilk3.map(function (x, i) { return esc((i + 1) + ". " + x.kod + " " + x.sure + " (tur " + x.tur + ")"); });
-      b += bolum("Tur özeti", liste(t) + "<p class='yo2-not'>" + esc(d.tur.sureliTur + " süreli tur kaydı") + "</p>");
+      var t = d.tur.ilk3.map(function (x, i) { return esc((i + 1) + ". " + x.kod + " " + x.sure + L(" (tur ", " (lap ") + x.tur + ")"); });
+      b += bolum(L("Tur özeti", "Lap summary"), liste(t) + "<p class='yo2-not'>" + esc(L(d.tur.sureliTur + " süreli tur kaydı", d.tur.sureliTur + n1(d.tur.sureliTur, " timed lap", " timed laps"))) + "</p>");
     }
     return b;
   }
 
   function govdeHtml() {
     var o = H.ozet(S.veri), h = "";
-    if (o.hizliTur) { h += "<p class='yo2-hizli'>" + F.ikon("stopwatch", 14) + "<span>" + esc("En hızlı tur kaydı: " + o.hizliTur.kod + " " + o.hizliTur.sure + " (tur " + o.hizliTur.tur + ")") + "</span></p>"; }
+    if (o.hizliTur) { h += "<p class='yo2-hizli'>" + F.ikon("stopwatch", 14) + "<span>" + esc(L("En hızlı tur kaydı: ", "Fastest lap: ") + o.hizliTur.kod + " " + o.hizliTur.sure + L(" (tur ", " (lap ") + o.hizliTur.tur + ")") + "</span></p>"; }
     if (o.kartlar.length) { h += "<ul class='yo2-liste'>" + o.kartlar.map(kartHtml).join("") + "</ul>"; }
     var det = S.acik ? detayHtml(o) : "", aks = "";
     if (S.acik) {
-      if (S.yukleniyor) { det += "<p class='yo2-not' role='status'>OpenF1 kayıtları yükleniyor…</p>"; }
-      else if (!o.var && !det) { det += "<p class='yo2-not'>" + (S.hata ? "OpenF1 seans verilerine şu anda ulaşılamıyor." : "Seans verileri henüz yayımlanmadı.") + "</p>"; }
+      if (S.yukleniyor) { det += "<p class='yo2-not' role='status'>" + L("OpenF1 kayıtları yükleniyor…", "Loading OpenF1 data…") + "</p>"; }
+      else if (!o.var && !det) { det += "<p class='yo2-not'>" + (S.hata ? L("OpenF1 seans verilerine şu anda ulaşılamıyor.", "OpenF1 session data can't be reached right now.") : L("Seans verileri henüz yayımlanmadı.", "Session data has not been published yet.")) + "</p>"; }
     }
     if (S.acik && det) { h += "<div class='yo2-detay'>" + det + "</div>"; }
     if (o.var || eksikVar() || S.acik) {
-      aks = "<div class='yo2-aks'><button type='button' class='yo2-btn' data-yo2-act='" + (S.acik ? "kapat" : "ac") + "' aria-expanded='" + S.acik + "'>" + (S.acik ? "Detayları gizle" : "Detayları göster") + "</button></div>";
+      aks = "<div class='yo2-aks'><button type='button' class='yo2-btn' data-yo2-act='" + (S.acik ? "kapat" : "ac") + "' aria-expanded='" + S.acik + "'>" + (S.acik ? L("Detayları gizle", "Hide details") : L("Detayları göster", "Show details")) + "</button></div>";
     }
     return h + aks;
   }

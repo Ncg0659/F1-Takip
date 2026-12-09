@@ -9,10 +9,16 @@
   var SA = 3600 * 1000, C_PENCERE = 36 * SA, HAFTA_ONCE = 12 * SA;
   var KRITIK = { RED_FLAG: 1, STOPPED: 1, SAFETY_CAR: 1, VSC: 1, DELAYED: 1, POSTPONED: 1, CANCELLED: 1, RESCHEDULED: 1 };
   var CANLI_K = { LIVE: 1, RESUMED: 1, SAFETY_CAR: 1, VSC: 1, RED_FLAG: 1, STOPPED: 1 };
-  var TERIM = { VSC: ["vsc", "VSC · Pilotlar belirlenen delta hızına uyar; sollama yapılmaz."],
-                SAFETY_CAR: ["safety-car", "SC · Güvenlik aracı pistte; araçlar arkasında dizilir, sollama yapılmaz."],
-                RED_FLAG: ["kirmizi-bayrak", "Kırmızı bayrak · Seans durduruldu; araçlar pit yoluna döner."],
-                STOPPED: ["kirmizi-bayrak", "Kırmızı bayrak · Seans durduruldu; araçlar pit yoluna döner."] };
+  var TERIM = { VSC: ["vsc", "VSC · Pilotlar belirlenen delta hızına uyar; sollama yapılmaz.", "VSC · Drivers must stay above a set delta time; no overtaking."],
+                SAFETY_CAR: ["safety-car", "SC · Güvenlik aracı pistte; araçlar arkasında dizilir, sollama yapılmaz.", "SC · The safety car is on track; cars queue behind it and overtaking is not allowed."],
+                RED_FLAG: ["kirmizi-bayrak", "Kırmızı bayrak · Seans durduruldu; araçlar pit yoluna döner.", "Red flag · The session is stopped; cars return to the pit lane."],
+                STOPPED: ["kirmizi-bayrak", "Kırmızı bayrak · Seans durduruldu; araçlar pit yoluna döner.", "Red flag · The session is stopped; cars return to the pit lane."] };
+  // E3 (TR/EN): ekran metinleri L(tr, en); v3'te RUDil.dil() hep "tr" (bu dosya v3 BUGÜN ekranında da çalışır).
+  function RUDil_cogul(n, tek, cok) { return Number(n) === 1 ? tek : cok; }
+  var L = function (tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; };
+  function buyuk(x) { return window.RUDil ? RUDil.buyuk(String(x)) : String(x).toLocaleUpperCase("tr"); }
+  function tzE() { return window.RUDil ? RUDil.t("saatBolgesi") : "TSİ"; }
+  function tzAc() { return window.RUDil ? RUDil.t("saatAciklama") : ""; }
   var UZATMA = 3 * SA, FEED_AKTIF = { LIVE: 1, RESUMED: 1, RED_FLAG: 1, SESSION_STOPPED: 1 }, FEED_K = { RED_FLAG: 1, STOPPED: 1, SAFETY_CAR: 1, VSC: 1, RESUMED: 1 };
   var S = { html: null, tick: 0, istendi: false, liste: {}, gozlendi: false, model: null, feedHepsi: false };
 
@@ -21,7 +27,7 @@
   function esc(x) { return window.F1UI && F1UI.esc ? F1UI.esc(x) : String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function sehir(t) { return bul(function () { return window.SezonTakvim && SezonTakvim.sehirGorunen ? SezonTakvim.sehirGorunen(t) : t; }, t); }
   function tz() { return bul(function () { return HaftaVeri.ANA_TZ; }, "Europe/Istanbul") || "Europe/Istanbul"; }
-  function gunSaat(d) { return (bul(function () { return HaftaVeri.kisaGunYaz(d, tz()); }, "") || "").toLocaleUpperCase("tr") + " · " + (bul(function () { return HaftaVeri.saatYaz(d, tz()); }, "") || ""); }
+  function gunSaat(d) { return buyuk(bul(function () { return HaftaVeri.kisaGunYaz(d, tz(), true); }, "") || "") + " · " + (bul(function () { return HaftaVeri.saatYaz(d, tz()); }, "") || ""); }
   function saat(d) { return bul(function () { return HaftaVeri.saatYaz(d, tz()); }, "") || ""; }
   function tarihZ(y) { return bul(function () { return window.BugunKaynak().zaman(y).getTime(); }, NaN); }
 
@@ -34,8 +40,8 @@
   }
   function pistSvg(y) {
     var id = y.Circuit && y.Circuit.circuitId, PS = window.PistSiluetleri;
-    if (!PS || !PS.YOL || !PS.YOL[id]) { return "<div class='bg-pist bg-pist-yok' role='img' aria-label='Pist silueti hazırlanıyor'></div>"; }
-    return "<svg class='bg-pist' viewBox='0 0 300 200' role='img' aria-label='Pist silueti (dekoratif çizim)' preserveAspectRatio='xMidYMid meet'><path class='bg-hat-alt' d='" + PS.YOL[id] + "'/><path class='bg-hat' d='" + PS.YOL[id] + "'/></svg>";
+    if (!PS || !PS.YOL || !PS.YOL[id]) { return "<div class='bg-pist bg-pist-yok' role='img' aria-label='" + L("Pist silueti hazırlanıyor", "Circuit outline loading") + "'></div>"; }
+    return "<svg class='bg-pist' viewBox='0 0 300 200' role='img' aria-label='" + L("Pist silueti (dekoratif çizim)", "Circuit outline (decorative)") + "' preserveAspectRatio='xMidYMid meet'><path class='bg-hat-alt' d='" + PS.YOL[id] + "'/><path class='bg-hat' d='" + PS.YOL[id] + "'/></svg>";
   }
 
   // ---------- MOD HESABI ----------
@@ -113,43 +119,44 @@
   function sureYaz(ms) {
     var f = Math.max(0, Math.floor(ms / 1000)), g = Math.floor(f / 86400); f %= 86400;
     var sa = Math.floor(f / 3600); f %= 3600; var dk = Math.floor(f / 60), sn = f % 60;
-    return (g ? g + " gün " : "") + (g || sa ? sa + " sa " : "") + dk + " dk " + (sn < 10 ? "0" : "") + sn + " sn";
+    return (g ? g + L(" gün ", "d ") : "") + (g || sa ? sa + L(" sa ", "h ") : "") + dk + L(" dk ", "m ") + (sn < 10 ? "0" : "") + sn + L(" sn", "s");
   }
   function kutular(bas) {
-    var b = [["gun", "GÜN"], ["saat", "SAAT"], ["dk", "DK"], ["sn", "SN"]];
-    return "<div class='bg-sayac' data-bas='" + bas + "' role='timer' aria-label='Yarışa kalan süre'>" + b.map(function (x) { return "<div class='bg-kutu'><span class='bg-sayi' data-u='" + x[0] + "'>--</span><span class='bg-birim'>" + x[1] + "</span></div>"; }).join("") + "</div>";
+    var b = [["gun", L("GÜN", "DAYS")], ["saat", L("SAAT", "HRS")], ["dk", L("DK", "MIN")], ["sn", L("SN", "SEC")]];
+    return "<div class='bg-sayac' data-bas='" + bas + "' role='timer' aria-label='" + L("Yarışa kalan süre", "Time until the race") + "'>" + b.map(function (x) { return "<div class='bg-kutu'><span class='bg-sayi' data-u='" + x[0] + "'>--</span><span class='bg-birim'>" + x[1] + "</span></div>"; }).join("") + "</div>";
   }
   function kod(ton, yazi) { return "<b class='bg-kod bg-ton-" + esc(ton) + "'>" + esc(yazi) + "</b>"; }
   function cta(hedef, ad, ana, alt) { return "<button type='button' class='bg-btn" + (ana ? " bg-btn-ana" : "") + "' data-git='" + esc(hedef) + "'>" + esc(ad) + (alt ? " <small>" + esc(alt) + "</small>" : "") + " <span aria-hidden='true'>→</span></button>"; }
-  function turYazi(y, K) { return "TUR " + esc(y.round) + (K.yarislar.length ? " / " + K.yarislar.length : ""); }
+  function turYazi(y, K) { return L("TUR ", "ROUND ") + esc(y.round) + (K.yarislar.length ? " / " + K.yarislar.length : ""); }
   function sprintMi(h) { return !!(h && h.sprintMi); }
 
   // ---- MOD A ----
   function htmlA(m) {
     var y = m.y, h = m.h, K = m.K, kan = m.kan, tk = m.tk, ton = "yaklasan", etiket = "UPCOMING";
     if (kan && (KRITIK[kan.anahtar] || CANLI_K[kan.anahtar])) { etiket = String(kan.etiket || "").toLocaleUpperCase("en"); ton = kan.ton; }
-    else if (m.aktif || (tk && tk.durum === "canli") || m.canli) { etiket = m.gercek ? "LIVE" : "LIVE TAHMİNİ"; ton = m.gercek ? "live" : "bekle"; }
+    else if (m.aktif || (tk && tk.durum === "canli") || m.canli) { etiket = m.gercek ? "LIVE" : L("LIVE TAHMİNİ", "EST. LIVE"); ton = m.gercek ? "live" : "bekle"; }
     else if (kan && kan.anahtar === "RACE_DAY") { etiket = "RACE DAY"; }
-    if (m.aktif && m.aktif.anahtar !== "Race" && !(kan && KRITIK[kan.anahtar])) { etiket = m.gercek ? "LIVE" : "LIVE TAHMİNİ"; ton = m.gercek ? "live" : "bekle"; }
-    if (kan && !KRITIK[kan.anahtar] && kan.anahtar === "LIVE" && !m.gercek) { etiket = "LIVE TAHMİNİ"; ton = "bekle"; }   // kanonik LIVE yalnız saatten geliyorsa dürüst etiket
+    if (m.aktif && m.aktif.anahtar !== "Race" && !(kan && KRITIK[kan.anahtar])) { etiket = m.gercek ? "LIVE" : L("LIVE TAHMİNİ", "EST. LIVE"); ton = m.gercek ? "live" : "bekle"; }
+    if (kan && !KRITIK[kan.anahtar] && kan.anahtar === "LIVE" && !m.gercek) { etiket = L("LIVE TAHMİNİ", "EST. LIVE"); ton = "bekle"; }   // kanonik LIVE yalnız saatten geliyorsa dürüst etiket
     if (kan && kan.anahtar === "LIVE" && m.gercek) { etiket = "LIVE"; ton = "live"; }   // bugun-v3 gerçek-feed kararı esas (gun-v3 kanonik yalnız Yarış Günü verisine bakar)
     var tahmini = !m.gercek;
     var secili = m.aktif || m.sonraki;
     var ses = "";
     if (secili) {
-      ses = "<div class='bg-ses'><span class='bg-ses-et'>" + (m.aktif ? "ŞU AN" : "SIRADAKİ SEANS") + "</span><b class='bg-ses-ad'>" + esc(String(secili.ad).toLocaleUpperCase("tr").replace(/SPRİNT/g, "SPRINT")) + "</b>" +
-            "<span class='bg-ses-z'>" + esc(gunSaat(secili.baslangic)) + " <small>TR</small></span>" +
-            (m.aktif ? "<span class='bg-ses-sayac" + (tahmini ? " bg-ses-tahmin" : "") + "'>" + (tahmini ? "SAATE GÖRE SÜRÜYOR OLMALI" : "DEVAM EDİYOR") + "</span>" : "<span class='bg-ses-sayac' data-bas='" + secili.baslangic.getTime() + "' data-bicim='s' role='timer'>--</span>") + "</div>";
+      ses = "<div class='bg-ses'><span class='bg-ses-et'>" + (m.aktif ? L("ŞU AN", "NOW") : L("SIRADAKİ SEANS", "NEXT SESSION")) + "</span><b class='bg-ses-ad'>" + esc(buyuk(secili.adDil || secili.ad).replace(/SPRİNT/g, "SPRINT")) + "</b>" +
+            "<span class='bg-ses-z'>" + esc(gunSaat(secili.baslangic)) + " <small title='" + esc(tzAc()) + "'>" + esc(tzE()) + "</small></span>" +
+            (m.aktif ? "<span class='bg-ses-sayac" + (tahmini ? " bg-ses-tahmin" : "") + "'>" + (tahmini ? L("SAATE GÖRE SÜRÜYOR OLMALI", "SHOULD BE RUNNING (BY SCHEDULE)") : L("DEVAM EDİYOR", "IN PROGRESS")) + "</span>" : "<span class='bg-ses-sayac' data-bas='" + secili.baslangic.getTime() + "' data-bicim='s' role='timer'>--</span>") + "</div>";
     }
     // kritik durum: tek satır
     var kr = "";
-    if (kan && KRITIK[kan.anahtar]) { kr = String(kan.baslik || "") + (({ RED_FLAG: "Yeniden başlama bekleniyor", STOPPED: "Yeniden başlama bekleniyor" })[kan.anahtar] ? " · Yeniden başlama bekleniyor" : ""); }
-    else if (tk && tk.durum && tk.durum !== "canli") { kr = (tk.oturum === "Sprint" ? "Sprint" : "Yarış") + " " + ({ gecikti: "başlangıcı gecikti", ertelendi: "ertelendi", iptal: "iptal edildi" })[tk.durum]; }
-    if (!kr && m.canli && !m.aktif && m.now >= m.race.bitis.getTime()) { kr = "Planlı bitiş geçti · yarış sürüyor (Race Feed'e göre)"; }
-    var kritik = kr ? "<p class='bg-kritik' role='status'><b>KRİTİK</b><span>" + esc(kr) + "</span></p>" : "";
+    if (kan && KRITIK[kan.anahtar]) { kr = String(kan.baslik || "") + (({ RED_FLAG: "Yeniden başlama bekleniyor", STOPPED: "Yeniden başlama bekleniyor" })[kan.anahtar] ? L(" · Yeniden başlama bekleniyor", " · Restart awaited") : ""); }
+    else if (tk && tk.durum && tk.durum !== "canli") { kr = L((tk.oturum === "Sprint" ? "Sprint" : "Yarış") + " " + ({ gecikti: "başlangıcı gecikti", ertelendi: "ertelendi", iptal: "iptal edildi" })[tk.durum],
+                                                                      (tk.oturum === "Sprint" ? "Sprint" : "Race") + " " + ({ gecikti: "start delayed", ertelendi: "postponed", iptal: "cancelled" })[tk.durum]); }
+    if (!kr && m.canli && !m.aktif && m.now >= m.race.bitis.getTime()) { kr = L("Planlı bitiş geçti · yarış sürüyor (Race Feed'e göre)", "Scheduled finish passed · race still running (per Race Feed)"); }
+    var kritik = kr ? "<p class='bg-kritik' role='status'><b>" + L("KRİTİK", "CRITICAL") + "</b><span>" + esc(kr) + "</span></p>" : "";
     var te = kan && TERIM[kan.anahtar];       // izlerken öğren: durum rozeti için tek satır (sözlükteki terime bağlı)
-    if (te) { kritik += "<p class='bg-terim'><span>" + esc(te[1]) + "</span> <button type='button' class='a2-baglanti bg-terim-b' data-terim='" + esc(te[0]) + "'>Nedir?</button></p>"; }
-    var zaman = "<ul class='bg-zaman' aria-label='Seans durumu'>" + m.ses.map(function (s, i) {
+    if (te) { kritik += "<p class='bg-terim'><span>" + esc(L(te[1], te[2])) + "</span> <button type='button' class='a2-baglanti bg-terim-b' data-terim='" + esc(te[0]) + "'>" + L("Nedir?", "What is it?") + "</button></p>"; }
+    var zaman = "<ul class='bg-zaman' aria-label='" + L("Seans durumu", "Session status") + "'>" + m.ses.map(function (s, i) {
       return "<li class='bg-z bg-z-" + esc(m.dur[i]) + "'><span class='bg-z-ad'>" + esc(s.kisa) + "</span><span class='bg-z-sa'>" + esc(saat(s.baslangic)) + "</span></li>";
     }).join("") + "</ul>";
     var hero = "<section class='bg-hero bg-ton-b-" + esc(ton) + "' data-mod='A' data-ton='" + esc(ton) + "'><div class='bg-hero-g'><div class='bg-sol'>" +
@@ -158,14 +165,14 @@
     // race feed (yalnız mevcut depoda varsa)
     var fk = feedNotlari(m.K, y, m.hBas, false), fh = S.feedHepsi ? feedNotlari(m.K, y, m.hBas, true) : null, fd = (fh || fk).liste;
     var fDug = "";
-    if (S.feedHepsi) { fDug = "<button type='button' class='bg-feed-dug' data-feed-hepsi aria-expanded='true'>DARALT</button>"; }
-    else if (fk.toplam > fd.length || feedNotlari(m.K, y, m.hBas, true).toplam > fd.length) { fDug = "<button type='button' class='bg-feed-dug' data-feed-hepsi aria-expanded='false'>TÜMÜNÜ GÖSTER</button>"; }
+    if (S.feedHepsi) { fDug = "<button type='button' class='bg-feed-dug' data-feed-hepsi aria-expanded='true'>" + L("DARALT", "SHOW LESS") + "</button>"; }
+    else if (fk.toplam > fd.length || feedNotlari(m.K, y, m.hBas, true).toplam > fd.length) { fDug = "<button type='button' class='bg-feed-dug' data-feed-hepsi aria-expanded='false'>" + L("TÜMÜNÜ GÖSTER", "SHOW ALL") + "</button>"; }
     var feed = fd.length ? "<section class='bg-blok bg-feed' aria-label='Race Feed'><div class='bg-feed-ust'><h3 class='bg-h'>RACE FEED</h3>" + fDug + "</div><ul>" + fd.map(function (e) {
-      return "<li><time>" + esc(saat(new Date(e.ts))) + "</time><span>" + (e.en ? "<b class='bg-feed-en' title='Çeviri bulunamadı: özgün İngilizce not'>EN</b> " : "") + esc(e.metin) + "</span></li>"; }).join("") + "</ul></section>" : "";
+      return "<li><time>" + esc(saat(new Date(e.ts))) + "</time><span>" + (e.en ? "<b class='bg-feed-en' title='" + L("Çeviri bulunamadı: özgün İngilizce not", "Original English note") + "'>EN</b> " : "") + esc(e.metin) + "</span></li>"; }).join("") + "</ul></section>" : "";
     // CTA doğru alt moda
     var a = m.aktif || m.sonraki || m.race, hedef = a.anahtar === "Race" ? "gun" : (a.anahtar === "Sprint" && sprintMi(h) ? "sprint" : "hafta");
     if (m.tk && m.tk.oturum === "Race") { hedef = "gun"; } else if (m.tk && m.tk.oturum === "Sprint") { hedef = "sprint"; }
-    return hero + feed + "<div class='bg-cta'>" + cta(hedef, "HAFTA SONU'NA GİT", true, hedef === "gun" ? "YARIŞ GÜNÜ" : (hedef === "sprint" ? "SPRINT" : "")) + "</div>";
+    return hero + feed + "<div class='bg-cta'>" + cta(hedef, L("HAFTA SONU'NA GİT", "RACE WEEKEND"), true, hedef === "gun" ? L("YARIŞ GÜNÜ", "LIVE") : (hedef === "sprint" ? "SPRINT" : "")) + "</div>";
   }
 
   // ---- sonuç özeti (yalnız mevcut kaynaklardan: SezonTakvim modeli / JolpicaIstemci önbelleği) ----
@@ -197,9 +204,9 @@
     var out = [], s = h.seanslar.filter(function (x) { return x.anahtar === "Race"; })[0]; if (!s) { return out; }
     var d = function (mod) { var id = h.sezon + "-" + h.tur + "-" + s.anahtar, e = bul(function () { return window[mod]._durum[id]; }, null); return e && e.durum === "ok" ? e.veri : null; };
     var o = d("SeansOlaylari"), g = d("Gecisler"), p = d("Pitler");
-    if (o && o.ozet && o.ozet.kritik > 0) { out.push([o.ozet.kritik, "KRİTİK OLAY"]); }
-    if (p && p.ozet && p.ozet.toplam > 0) { out.push([p.ozet.toplam, "PİT"]); }
-    if (g && g.ozet && g.ozet.toplam > 0) { out.push([g.ozet.toplam, "GEÇİŞ KAYDI"]); }
+    if (o && o.ozet && o.ozet.kritik > 0) { out.push([o.ozet.kritik, L("KRİTİK OLAY", RUDil_cogul(o.ozet.kritik, "CRITICAL EVENT", "CRITICAL EVENTS"))]); }
+    if (p && p.ozet && p.ozet.toplam > 0) { out.push([p.ozet.toplam, L("PİT", RUDil_cogul(p.ozet.toplam, "PIT STOP", "PIT STOPS"))]); }
+    if (g && g.ozet && g.ozet.toplam > 0) { out.push([g.ozet.toplam, L("GEÇİŞ KAYDI", RUDil_cogul(g.ozet.toplam, "OVERTAKE", "OVERTAKES"))]); }
     return out;
   }
   // ---- MOD C ----
@@ -207,18 +214,18 @@
     var y = m.y, h = m.h, K = m.K, pd = podyum(K, y), ton = pd ? "bitti" : "bekle";
     var pod = "";
     if (pd) {
-      pod = "<ol class='bg-pod' aria-label='Podyum'>" + pd.p.slice(0, 3).map(function (r, i) {
+      pod = "<ol class='bg-pod' aria-label='" + L("Podyum", "Podium") + "'>" + pd.p.slice(0, 3).map(function (r, i) {
         return "<li class='bg-pod-s'>" + bul(function () { return F1UI.pozRozet(String(i + 1)); }, "<b>" + (i + 1) + "</b>") + "<span class='bg-pod-p'>" + bul(function () { return F1UI.pilotHucresi(r.k, r.a); }, esc(r.a)) + "</span>" + bul(function () { return F1UI.takimRozeti(r.t); }, "") + "</li>";
       }).join("") + "</ol>";
     }
     var hero = "<section class='bg-hero bg-ton-b-" + ton + "' data-mod='C' data-ton='" + ton + "'><div class='bg-hero-g'><div class='bg-sol'>" +
-      "<p class='bg-ust'>" + kod(ton, pd ? "YARIŞ TAMAMLANDI" : "SONUÇLAR BEKLENİYOR") + "<span class='bg-meta'>" + turYazi(y, K) + "</span>" + (sprintMi(h) ? "<span class='bg-sprint'>SPRINT</span>" : "") + "</p>" +
+      "<p class='bg-ust'>" + kod(ton, pd ? L("YARIŞ TAMAMLANDI", "RACE FINISHED") : L("SONUÇLAR BEKLENİYOR", "RESULTS PENDING")) + "<span class='bg-meta'>" + turYazi(y, K) + "</span>" + (sprintMi(h) ? "<span class='bg-sprint'>SPRINT</span>" : "") + "</p>" +
       "<h2 class='bg-ad' lang='en'>" + esc(y.raceName) + "</h2>" + yerHtml(y) + pod + "</div><div class='bg-sag'>" + pistSvg(y) + "</div></div></section>";
     var c = pd ? yorumCumlesi(y, pd) : "", mc = modulCipleri(h);
-    var ne = (c || mc.length) ? "<section class='bg-blok bg-ne' aria-label='Ne oldu?'><h3 class='bg-h'>NE OLDU?</h3>" + (c ? "<p class='bg-cumle'>" + esc(c) + "</p>" : "") +
+    var ne = (c || mc.length) ? "<section class='bg-blok bg-ne' aria-label='" + L("Ne oldu?", "What happened?") + "'><h3 class='bg-h'>" + L("NE OLDU?", "WHAT HAPPENED?") + "</h3>" + (c ? "<p class='bg-cumle'>" + esc(c) + "</p>" : "") +
              (mc.length ? "<p class='bg-cipler'>" + mc.map(function (x) { return "<span class='bg-cip'><b>" + esc(x[0]) + "</b> " + esc(x[1]) + "</span>"; }).join("") + "</p>" : "") + "</section>" : "";
-    var sm = pd ? sampManset() : "", samp = sm ? "<section class='bg-blok bg-sampiyona' aria-label='Şampiyona'><h3 class='bg-h'>ŞAMPİYONA</h3>" + sm + "</section>" : "";
-    return hero + samp + ne + "<div class='bg-cta'>" + cta("yaris", "YARIŞ ANALİZİNE GİT", true) + "</div>";
+    var sm = pd ? sampManset() : "", samp = sm ? "<section class='bg-blok bg-sampiyona' aria-label='" + L("Şampiyona", "Championship") + "'><h3 class='bg-h'>" + L("ŞAMPİYONA", "CHAMPIONSHIP") + "</h3>" + sm + "</section>" : "";
+    return hero + samp + ne + "<div class='bg-cta'>" + cta("yaris", L("YARIŞ ANALİZİNE GİT", "RACE ANALYSIS"), true) + "</div>";
   }
 
   // Şampiyonluk manşeti: ortak mantık (sampiyonluk-durum.js). Hesaplanamıyorsa boş (iddia yok).
@@ -230,37 +237,37 @@
   // ---- MOD B ----
   function htmlB(m) {
     var K = m.K, y = m.y, pil = (K.pilotlar || []).slice(0, 3);
-    var sip = pil.length ? "<section class='bg-blok bg-sampiyona' aria-label='Şampiyona'><h3 class='bg-h'>ŞAMPİYONA</h3>" + sampManset() + "<ol class='bg-std'>" + pil.map(function (r, i) {
+    var sip = pil.length ? "<section class='bg-blok bg-sampiyona' aria-label='" + L("Şampiyona", "Championship") + "'><h3 class='bg-h'>" + L("ŞAMPİYONA", "CHAMPIONSHIP") + "</h3>" + sampManset() + "<ol class='bg-std'>" + pil.map(function (r, i) {
       var d = r.Driver || {}, ad = ((d.givenName || "") + " " + (d.familyName || "")).trim(), tk = r.Constructors && r.Constructors[0] ? r.Constructors[0].name : "";
-      return "<li>" + bul(function () { return F1UI.pozRozet(String(i + 1)); }, "<b>" + (i + 1) + "</b>") + "<span class='bg-std-p'>" + bul(function () { return F1UI.pilotHucresi(d.code || "", ad); }, esc(ad)) + "</span><span class='bg-std-t'>" + (tk ? bul(function () { return F1UI.takimRozeti(tk); }, "") : "") + "</span><span class='bg-std-pt'>" + esc(r.points) + " <small>PUAN</small></span></li>";
+      return "<li>" + bul(function () { return F1UI.pozRozet(String(i + 1)); }, "<b>" + (i + 1) + "</b>") + "<span class='bg-std-p'>" + bul(function () { return F1UI.pilotHucresi(d.code || "", ad); }, esc(ad)) + "</span><span class='bg-std-t'>" + (tk ? bul(function () { return F1UI.takimRozeti(tk); }, "") : "") + "</span><span class='bg-std-pt'>" + esc(r.points) + " <small>" + L("PUAN", "PTS") + "</small></span></li>";
     }).join("") + "</ol></section>" : "";
     if (!y) {
-      return "<section class='bg-hero bg-ton-b-bitti' data-mod='B' data-ton='bitti'><div class='bg-hero-g'><div class='bg-sol'><p class='bg-ust'>" + kod("bitti", "SEZON TAMAMLANDI") + "</p><h2 class='bg-ad'>" + esc(K.sezon) + " Sezonu</h2></div></div></section>" + sip +
-             "<div class='bg-cta'>" + cta("sezon", "SEZONA GİT", true) + "</div>";
+      return "<section class='bg-hero bg-ton-b-bitti' data-mod='B' data-ton='bitti'><div class='bg-hero-g'><div class='bg-sol'><p class='bg-ust'>" + kod("bitti", L("SEZON TAMAMLANDI", "SEASON COMPLETE")) + "</p><h2 class='bg-ad'>" + esc(L(K.sezon + " Sezonu", K.sezon + " Season")) + "</h2></div></div></section>" + sip +
+             "<div class='bg-cta'>" + cta("sezon", L("SEZONA GİT", "SEASON"), true) + "</div>";
     }
     var h = bul(function () { return HaftaVeri.haftaKur(y, "f1"); }, null), bas = tarihZ(y), ilk = h && h.seanslar[0];
-    var tarih = bul(function () { return HaftaVeri.kisaGunYaz(new Date(bas), tz()); }, "");
+    var tarih = bul(function () { return HaftaVeri.kisaGunYaz(new Date(bas), tz(), true); }, "");
     var hero = "<section class='bg-hero bg-ton-b-yaklasan' data-mod='B' data-ton='yaklasan'><div class='bg-hero-g'><div class='bg-sol'>" +
-      "<p class='bg-ust'>" + kod("yaklasan", "SIRADAKİ YARIŞ") + "<span class='bg-meta'>" + turYazi(y, K) + "</span>" + (sprintMi(h) ? "<span class='bg-sprint'>SPRINT</span>" : "") + "</p>" +
+      "<p class='bg-ust'>" + kod("yaklasan", L("SIRADAKİ YARIŞ", "NEXT RACE")) + "<span class='bg-meta'>" + turYazi(y, K) + "</span>" + (sprintMi(h) ? "<span class='bg-sprint'>SPRINT</span>" : "") + "</p>" +
       "<h2 class='bg-ad' lang='en'>" + esc(y.raceName) + "</h2>" + yerHtml(y) +
-      "<p class='bg-tarih'>" + esc(String(tarih).toLocaleUpperCase("tr")) + " · " + esc(saat(new Date(bas))) + " <small>TR</small>" + (ilk ? " <span class='bg-tarih-h'>HAFTA SONU: " + esc(gunSaat(ilk.baslangic)) + "</span>" : "") + "</p>" +
+      "<p class='bg-tarih'>" + esc(buyuk(tarih)) + " · " + esc(saat(new Date(bas))) + " <small title='" + esc(tzAc()) + "'>" + esc(tzE()) + "</small>" + (ilk ? " <span class='bg-tarih-h'>" + L("HAFTA SONU: ", "WEEKEND: ") + esc(gunSaat(ilk.baslangic)) + "</span>" : "") + "</p>" +
       kutular(bas) + "</div><div class='bg-sag'>" + pistSvg(y) + "</div></div></section>";
-    return hero + sip + "<div class='bg-cta'>" + cta("sezon", "SEZONA GİT", false) + cta("hafta", "HAFTA SONU'NA GİT", true) + "</div>";
+    return hero + sip + "<div class='bg-cta'>" + cta("sezon", L("SEZONA GİT", "SEASON"), false) + cta("hafta", L("HAFTA SONU'NA GİT", "RACE WEEKEND"), true) + "</div>";
   }
 
   // ---------- çizim ----------
   function bosHtml() {
     var sd = window.SezonDurumu;
     if (sd && sd.takvimYok) {                                   // sezon arası: yeni sezonun takvimi henüz yayınlanmadı (hata değil)
-      return "<section class='bg-hero bg-ton-b-bitti' data-mod='ara' data-ton='bitti'><div class='bg-sol'><p class='bg-ust'>" + kod("bitti", "SEZON ARASI") + "</p><h2 class='bg-ad'>" + esc(sd.sezon) + " takvimi henüz yayınlanmadı</h2>" +
-        "<p class='bg-tarih'>Takvim yayınlanınca sıradaki yarış ve geri sayım burada görünür.</p></div></section><div class='bg-cta'>" + cta("sampiyonlar", "GEÇMİŞ ŞAMPİYONLAR", false) + cta("sezon", "SEZONA GİT", true) + "</div>";
+      return "<section class='bg-hero bg-ton-b-bitti' data-mod='ara' data-ton='bitti'><div class='bg-sol'><p class='bg-ust'>" + kod("bitti", L("SEZON ARASI", "OFF-SEASON")) + "</p><h2 class='bg-ad'>" + esc(L(sd.sezon + " takvimi henüz yayınlanmadı", "The " + sd.sezon + " calendar has not been published yet")) + "</h2>" +
+        "<p class='bg-tarih'>" + L("Takvim yayınlanınca sıradaki yarış ve geri sayım burada görünür.", "Once the calendar is out, the next race and countdown will appear here.") + "</p></div></section><div class='bg-cta'>" + cta("sampiyonlar", L("GEÇMİŞ ŞAMPİYONLAR", "PAST CHAMPIONS"), false) + cta("sezon", L("SEZONA GİT", "SEASON"), true) + "</div>";
     }
     var KD = window.KaynakDurum;      // 3.0.10: Jolpica erişilemiyor → sonsuz YÜKLENİYOR yerine sade kart + YENİDEN DENE (teknik metin yok)
     if ((sd && sd.hata) || (KD && (KD.erisilemez() || KD.deneniyor()) && !(sd && sd.sezon && !sd.hata))) {
-      return "<div class='bg-kaynak' data-mod='kaynak'>" + KD.kart() + "</div><div class='bg-cta'>" + cta("sampiyonlar", "GEÇMİŞ ŞAMPİYONLAR", false) + cta("sezon", "SEZONA GİT", true) + "</div>";
+      return "<div class='bg-kaynak' data-mod='kaynak'>" + KD.kart(null, true) + "</div><div class='bg-cta'>" + cta("sampiyonlar", L("GEÇMİŞ ŞAMPİYONLAR", "PAST CHAMPIONS"), false) + cta("sezon", L("SEZONA GİT", "SEASON"), true) + "</div>";
     }
-    var hata = ($("sonraki") && /Veri alınamadı/.test($("sonraki").textContent || ""));
-    return "<section class='bg-hero bg-ton-b-bekle' data-mod='bos' data-ton='bekle'><div class='bg-sol'><p class='bg-ust'>" + kod("bekle", hata ? "VERİ YOK" : "YÜKLENİYOR") + "</p><h2 class='bg-ad'>" + (hata ? "Takvim bilgisi şu an alınamadı" : "Bugünün özeti hazırlanıyor") + "</h2></div></section><div class='bg-cta'>" + cta("sezon", "SEZONA GİT", true) + "</div>";
+    var hata = ($("sonraki") && /Veri alınamadı|could not be loaded/.test($("sonraki").textContent || ""));
+    return "<section class='bg-hero bg-ton-b-bekle' data-mod='bos' data-ton='bekle'><div class='bg-sol'><p class='bg-ust'>" + kod("bekle", hata ? L("VERİ YOK", "NO DATA") : L("YÜKLENİYOR", "LOADING")) + "</p><h2 class='bg-ad'>" + (hata ? L("Takvim bilgisi şu an alınamadı", "The calendar can't be loaded right now") : L("Bugünün özeti hazırlanıyor", "Preparing today's summary")) + "</h2></div></section><div class='bg-cta'>" + cta("sezon", L("SEZONA GİT", "SEASON"), true) + "</div>";
   }
   function olustur(now) {
     var m; try { m = modBelirle(now); } catch (e) { m = { mod: "hata" }; }
@@ -281,7 +288,7 @@
       if (e.getAttribute("data-bicim") === "s") { var t = sureYaz(fark); if (e.textContent !== t) { e.textContent = t; } return; }
       var f = Math.floor(fark / 1000), g = Math.floor(f / 86400); f %= 86400; var sa = Math.floor(f / 3600); f %= 3600; var dk = Math.floor(f / 60), sn = f % 60, v = { gun: g, saat: sa, dk: dk, sn: sn };
       Array.prototype.forEach.call(e.querySelectorAll("[data-u]"), function (b) { var u = b.getAttribute("data-u"), t = u === "gun" ? String(v[u]) : (v[u] < 10 ? "0" : "") + v[u]; if (b.textContent !== t) { b.textContent = t; } });
-      e.setAttribute("aria-label", "Yarışa kalan süre: " + g + " gün " + sa + " saat " + dk + " dakika");
+      e.setAttribute("aria-label", L("Yarışa kalan süre: " + g + " gün " + sa + " saat " + dk + " dakika", "Time until the race: " + g + (g === 1 ? " day " : " days ") + sa + (sa === 1 ? " hour " : " hours ") + dk + (dk === 1 ? " minute" : " minutes")));
     });
     return gec;
   }
@@ -296,7 +303,7 @@
   function tikSaat() {                    // mevcut saat çubuğunun saniyelik güncellemesi: sayaç her sn, tam yeniden değerlendirme seyrek
     var sekme = kokSekme(); if (!sekme || sekme.hidden) { return; }
     S.tick++;
-    var beklemede = !S.model || S.model.mod === "bos" || S.model.mod === "hata" || (S.model.mod === "C" && /SONUÇLAR BEKLENİYOR/.test(S.html || ""));
+    var beklemede = !S.model || S.model.mod === "bos" || S.model.mod === "hata" || (S.model.mod === "C" && /SONUÇLAR BEKLENİYOR|RESULTS PENDING/.test(S.html || ""));
     if (beklemede || S.tick % 5 === 0 || sayacYaz()) { ciz(); }
   }
   function saatGozle() {
@@ -316,6 +323,7 @@
   document.addEventListener("f1-sezon-durumu", function () { ciz(); });   // yalnız içerik değiştiyse DOM yenilenir (odak korunur)
   document.addEventListener("f1-kaynak-durum", function () { if (S.model && S.model.mod && S.model.mod !== "hata" && S.model.mod !== "bos") { return; } S.html = null; ciz(); });
   document.addEventListener("f1-yaris-sonuc", function (e) { try { if (e.detail && e.detail.liste) { S.liste[Number(e.detail.tur)] = e.detail.liste; } } catch (x) { /* önemsiz */ } ciz(); });
+  document.addEventListener("ru-dil-degisti", function () { S.html = null; ciz(); });   // E3: mevcut veriden yeniden çizim (istek yok)
   function hazir() { saatGozle(); ciz(); }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", hazir); } else { hazir(); }
   window.BugunV3 = { modBelirle: modBelirle, ciz: ciz, _durum: S };

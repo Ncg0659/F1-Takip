@@ -11,6 +11,9 @@
       PH = K("PitHesap", "./pit-veri.js"), HH = K("SeansHavaHesap", "./seans-hava-veri.js");
   var KRITIK_TIPLER = { RED_FLAG: 1, SESSION_RESUMED: 1, SAFETY_CAR: 1, VSC: 1, PENALTY: 1, CHEQUERED: 1, RESTART: 1 };
   var MAKS_OLAY = 12;
+  // E3 (TR/EN): metinler seçili dilde (RUDil yoksa — Node testleri, v3 — Türkçe)
+  function L(tr, en) { try { return kok && kok.RUDil && kok.RUDil.L ? kok.RUDil.L(tr, en) : tr; } catch (e) { return tr; } }
+  function kay(n, tr, en1, enN) { return n + " " + L(tr, n === 1 ? en1 : enN); }
 
   function ok(x) { return !!(x && x.durum === "ok"); }
   // driver_number → kod: laps/ovt/pit isimler + Race Control olay sürücüleri (kod mesajdan). Bilinmeyen: "#no"
@@ -27,21 +30,21 @@
   function akis(rc) {
     if (!ok(rc) || !rc.ozet) { return null; }
     var o = rc.ozet, p = [];
-    if (o.kirmiziBayrak) { p.push(sayiMetin(o.kirmiziBayrak, "kırmızı bayrak kaydı")); }
-    if (o.safetyCar) { p.push(sayiMetin(o.safetyCar, "Safety Car kaydı")); }
-    if (o.vsc) { p.push(sayiMetin(o.vsc, "VSC kaydı")); }
+    if (o.kirmiziBayrak) { p.push(kay(o.kirmiziBayrak, "kırmızı bayrak kaydı", "red flag", "red flags")); }
+    if (o.safetyCar) { p.push(kay(o.safetyCar, "Safety Car kaydı", "Safety Car period", "Safety Car periods")); }
+    if (o.vsc) { p.push(kay(o.vsc, "VSC kaydı", "VSC period", "VSC periods")); }
     var yb = (o.yenidenBaslama || 0) + (o.restart || 0);
-    if (yb) { p.push(sayiMetin(yb, "yeniden başlama kaydı")); }
-    if (o.ceza) { p.push(sayiMetin(o.ceza, "ceza kaydı")); }
-    if (o.sariBayrak) { p.push(sayiMetin(o.sariBayrak, "sarı bayrak kaydı")); }
-    var satirlar = p.length ? [p.join(" · ")] : ["Kırmızı bayrak, Safety Car veya VSC kaydı yok"];
+    if (yb) { p.push(kay(yb, "yeniden başlama kaydı", "restart", "restarts")); }
+    if (o.ceza) { p.push(kay(o.ceza, "ceza kaydı", "penalty", "penalties")); }
+    if (o.sariBayrak) { p.push(kay(o.sariBayrak, "sarı bayrak kaydı", "yellow flag", "yellow flags")); }
+    var satirlar = p.length ? [p.join(" · ")] : [L("Kırmızı bayrak, Safety Car veya VSC kaydı yok", "No red flag, Safety Car or VSC recorded")];
     if (!o.listelenen && !o.toplam) { return null; }
-    return { anahtar: "akis", etiket: "Yarışın akışı", satirlar: satirlar };
+    return { anahtar: "akis", etiket: L("Yarışın akışı", "How the race unfolded"), satirlar: satirlar };
   }
   function olaylar(rc) {
     if (!ok(rc)) { return null; }
     var l = RC.listelenen(rc.olaylar).filter(function (e) { return KRITIK_TIPLER[e.normalizedType]; });
-    var satirlar = l.slice(0, MAKS_OLAY).map(function (e) { var s = RC.satir(e, { seansAd: "Yarış" }); return { saat: s.saat, ikon: s.ikon, baslik: s.baslik, metin: s.metin }; });
+    var satirlar = l.slice(0, MAKS_OLAY).map(function (e) { var s = RC.satir(e, { seansAd: L("Yarış", "Race") }); return { saat: s.saat, ikon: s.ikon, baslik: s.baslik, metin: s.metin }; });
     return { satirlar: satirlar, fazla: Math.max(0, l.length - MAKS_OLAY), sari: rc.ozet ? rc.ozet.sariBayrak || 0 : 0 };
   }
 
@@ -49,8 +52,8 @@
   function hareket(ovt, m) {
     if (!ok(ovt) || !ovt.gecisler || !ovt.gecisler.length) { return null; }
     var P = OH.pilotSayilari(ovt.gecisler).filter(function (x) { return x.yapilan > 0; });
-    var satirlar = ["Toplam " + ovt.gecisler.length + " geçiş kaydı"].concat(P.slice(0, 2).map(function (x) { return kod(m, x.driverNumber) + " için " + x.yapilan + " geçiş kaydı"; }));
-    return { anahtar: "hareket", etiket: "Pozisyon hareketi", satirlar: satirlar, not: "OpenF1 kayıtları pit/ceza kaynaklı sıra değişimlerini de içerebilir." };
+    var satirlar = [L("Toplam " + ovt.gecisler.length + " geçiş kaydı", ovt.gecisler.length + (ovt.gecisler.length === 1 ? " overtake recorded" : " overtakes recorded"))].concat(P.slice(0, 2).map(function (x) { return L(kod(m, x.driverNumber) + " için " + x.yapilan + " geçiş kaydı", kod(m, x.driverNumber) + ": " + x.yapilan + (x.yapilan === 1 ? " overtake" : " overtakes")); }));
+    return { anahtar: "hareket", etiket: L("Pozisyon hareketi", "Position changes"), satirlar: satirlar, not: L("OpenF1 kayıtları pit/ceza kaynaklı sıra değişimlerini de içerebilir.", "OpenF1 records may also include position changes caused by pit stops or penalties.") };
   }
   function gecisDetay(ovt, m) {
     if (!ok(ovt) || !ovt.gecisler || !ovt.gecisler.length) { return null; }
@@ -64,10 +67,10 @@
   function pitKart(pit, m) {
     if (!ok(pit) || !pit.kayitlar || !pit.kayitlar.length) { return null; }
     var P = PH.pilotOzetleri(pit.kayitlar), ek = PH.enKisaStoplar(pit.kayitlar, 1), en = P[0];
-    var satirlar = [pit.kayitlar.length + " pit kaydı"];
-    if (en) { var esit = P.filter(function (x) { return x.toplamPit === en.toplamPit; }); satirlar[0] += " · En çok: " + esit.slice(0, 2).map(function (x) { return kod(m, x.driverNumber); }).join(", ") + (esit.length > 2 ? " +" + (esit.length - 2) : "") + " (" + en.toplamPit + ")"; }
-    if (ek.length) { satirlar.push("En kısa kayıtlı stop: " + kod(m, ek[0].driverNumber) + " " + PH.stopYaz(ek[0].stopDuration)); }
-    return { anahtar: "pit", etiket: "Pit", satirlar: satirlar };
+    var satirlar = [L(pit.kayitlar.length + " pit kaydı", pit.kayitlar.length + (pit.kayitlar.length === 1 ? " pit stop" : " pit stops"))];
+    if (en) { var esit = P.filter(function (x) { return x.toplamPit === en.toplamPit; }); satirlar[0] += L(" · En çok: ", " · Most: ") + esit.slice(0, 2).map(function (x) { return kod(m, x.driverNumber); }).join(", ") + (esit.length > 2 ? " +" + (esit.length - 2) : "") + " (" + en.toplamPit + ")"; }
+    if (ek.length) { satirlar.push(L("En kısa kayıtlı stop: ", "Shortest recorded stop: ") + kod(m, ek[0].driverNumber) + " " + PH.stopYaz(ek[0].stopDuration)); }
+    return { anahtar: "pit", etiket: L("Pit", "Pit stops"), satirlar: satirlar };
   }
   function pitDetay(pit, m) {
     if (!ok(pit) || !pit.kayitlar || !pit.kayitlar.length) { return null; }
@@ -82,12 +85,12 @@
   function havaKart(hava) {
     if (!ok(hava) || !hava.ozet || !hava.ozet.veriVar) { return null; }
     var o = hava.ozet, s = [], b = o.baslangic, e = o.bitis;
-    if (o.yagis && o.yagis.olcumVar) { s.push(o.yagis.goruldu ? "Seans içinde yağış kaydedildi" : "Seans içinde yağış kaydı yok"); }
-    if (b && e && b.trackTemperature != null && e.trackTemperature != null) { s.push(b.ms === e.ms ? "Pist sıcaklığı " + HH.derece(b.trackTemperature) : "Pist sıcaklığı " + HH.derece(b.trackTemperature) + " → " + HH.derece(e.trackTemperature)); }
-    else if (o.pist) { s.push("Pist sıcaklığı " + HH.derece(o.pist.min) + (o.pist.min === o.pist.max ? "" : " – " + HH.derece(o.pist.max))); }
-    if (b && e && b.airTemperature != null && e.airTemperature != null && b.ms !== e.ms) { s.push("Hava sıcaklığı " + HH.derece(b.airTemperature) + " → " + HH.derece(e.airTemperature)); }
+    if (o.yagis && o.yagis.olcumVar) { s.push(o.yagis.goruldu ? L("Seans içinde yağış kaydedildi", "Rain was recorded during the session") : L("Seans içinde yağış kaydı yok", "No rain recorded during the session")); }
+    if (b && e && b.trackTemperature != null && e.trackTemperature != null) { s.push(b.ms === e.ms ? L("Pist sıcaklığı ", "Track temperature ") + HH.derece(b.trackTemperature) : L("Pist sıcaklığı ", "Track temperature ") + HH.derece(b.trackTemperature) + " → " + HH.derece(e.trackTemperature)); }
+    else if (o.pist) { s.push(L("Pist sıcaklığı ", "Track temperature ") + HH.derece(o.pist.min) + (o.pist.min === o.pist.max ? "" : " – " + HH.derece(o.pist.max))); }
+    if (b && e && b.airTemperature != null && e.airTemperature != null && b.ms !== e.ms) { s.push(L("Hava sıcaklığı ", "Air temperature ") + HH.derece(b.airTemperature) + " → " + HH.derece(e.airTemperature)); }
     if (!s.length) { return null; }
-    return { anahtar: "hava", etiket: "Hava (seans içi OpenF1 ölçümleri)", satirlar: s };
+    return { anahtar: "hava", etiket: L("Hava (seans içi OpenF1 ölçümleri)", "Weather (OpenF1 in-session readings)"), satirlar: s };
   }
   function havaDetay(hava) {
     if (!ok(hava) || !hava.ozet || !hava.ozet.veriVar) { return null; }
@@ -95,18 +98,18 @@
     function olc(b) {
       if (!b) { return null; }
       var s = [];
-      if (b.airTemperature != null) { s.push("Hava " + HH.derece(b.airTemperature)); }
-      if (b.trackTemperature != null) { s.push("Pist " + HH.derece(b.trackTemperature)); }
-      if (b.humidity != null) { s.push("Nem " + HH.yuzde(b.humidity)); }
-      if (b.windSpeed != null) { s.push("Rüzgâr " + HH.ruzgar(b.windSpeed)); }
-      if (b.rainfall != null) { s.push("Yağış: " + HH.yagisYaz(b.rainfall)); }
+      if (b.airTemperature != null) { s.push(L("Hava ", "Air ") + HH.derece(b.airTemperature)); }
+      if (b.trackTemperature != null) { s.push(L("Pist ", "Track ") + HH.derece(b.trackTemperature)); }
+      if (b.humidity != null) { s.push(L("Nem ", "Humidity ") + HH.yuzde(b.humidity)); }
+      if (b.windSpeed != null) { s.push(L("Rüzgâr ", "Wind ") + HH.ruzgar(b.windSpeed)); }
+      if (b.rainfall != null) { s.push(L("Yağış: ", "Rain: ") + HH.yagisYaz(b.rainfall)); }
       return { ms: b.ms, metin: s.join(" · ") };
     }
     var ayni = o.baslangic && o.bitis && o.baslangic.ms === o.bitis.ms, ek = [];
-    if (o.hava) { ek.push("Hava " + HH.derece(o.hava.min) + (o.hava.min === o.hava.max ? "" : " – " + HH.derece(o.hava.max))); }
-    if (o.pist) { ek.push("Pist " + HH.derece(o.pist.min) + (o.pist.min === o.pist.max ? "" : " – " + HH.derece(o.pist.max))); }
-    if (o.maxRuzgar != null) { ek.push("En yüksek rüzgâr " + HH.ruzgar(o.maxRuzgar)); }
-    if (o.yagis && o.yagis.olcumVar) { ek.push(o.yagis.goruldu ? "Yağış kaydı: " + o.yagis.yagisliKayit + " / " + o.yagis.kayit + " ölçüm" : "Yağış kaydı yok (" + o.yagis.kayit + " ölçüm)"); }
+    if (o.hava) { ek.push(L("Hava ", "Air ") + HH.derece(o.hava.min) + (o.hava.min === o.hava.max ? "" : " – " + HH.derece(o.hava.max))); }
+    if (o.pist) { ek.push(L("Pist ", "Track ") + HH.derece(o.pist.min) + (o.pist.min === o.pist.max ? "" : " – " + HH.derece(o.pist.max))); }
+    if (o.maxRuzgar != null) { ek.push(L("En yüksek rüzgâr ", "Peak wind ") + HH.ruzgar(o.maxRuzgar)); }
+    if (o.yagis && o.yagis.olcumVar) { ek.push(o.yagis.goruldu ? L("Yağış kaydı: " + o.yagis.yagisliKayit + " / " + o.yagis.kayit + " ölçüm", "Rain recorded: " + o.yagis.yagisliKayit + " / " + o.yagis.kayit + " readings") : L("Yağış kaydı yok (" + o.yagis.kayit + " ölçüm)", "No rain recorded (" + o.yagis.kayit + " readings)")); }
     return { baslangic: olc(o.baslangic), bitis: ayni ? null : olc(o.bitis), boyunca: ek };
   }
 

@@ -21,6 +21,23 @@
   var GUVEN_NOT = "Güven, mevcut veri kapsamını gösterir.";
   // E2 (TR/EN): yalnız Program'daki kısa kart (dl=true) seçili dilde; ANALİZ paneli sonraki aşamada (Türkçe kalır)
   function L2(dl, tr, en) { return dl && window.RUDil ? RUDil.L(tr, en) : tr; }
+  // E3: tahmin motorunun Türkçe gerekçe metinleri yalnız gösterimde çevrilir (motor ve kayıtlı tahminler değişmez)
+  var NEDEN_EN = { "Son 5 yarış formu güçlü": "Strong form over the last 5 races", "Son 5 yarış formu zayıf": "Weak form over the last 5 races",
+    "Qualifying formu yüksek": "Strong qualifying form", "Qualifying formu düşük": "Weak qualifying form", "Başlangıç sırası ön sırada": "Starting near the front",
+    "Başlangıç sırası arkada": "Starting further back", "Takım formu güçlü": "Strong team form", "Takım formu zayıf": "Weak team form",
+    "Bu pistte geçmiş performansı güçlü": "Strong record at this circuit", "Bu pistte geçmiş performansı zayıf": "Weak record at this circuit",
+    "Takım arkadaşının önünde": "Ahead of their teammate", "Takım arkadaşının gerisinde": "Behind their teammate",
+    "Telemetri hız özeti alanın üstünde": "Telemetry speed summary above the field", "Telemetri hız özeti alanın altında": "Telemetry speed summary below the field",
+    "Bitirme güvenilirliği yüksek": "High finishing reliability", "Reliability riski yüksek": "High reliability risk", "Takım formu yükselişte": "Team form trending up",
+    "Takım formu düşüşte": "Team form trending down", "Veri kapsamı sınırlı": "Limited data coverage", "Puan verisi yok": "No points data",
+    "Matematiksel olarak şampiyonluk dışında": "Mathematically out of the title fight", "Şampiyonluk matematiksel olarak belli": "Title mathematically decided",
+    "Puan sıralamasında lider": "Leads the standings", "Kalan yarışlar için form beklentisi en yüksek": "Best expected form for the remaining races" };
+  function nedenMetin(m) {
+    if (!(window.RUDil && RUDil.dil() === "en")) { return m; }
+    if (NEDEN_EN[m]) { return NEDEN_EN[m]; }
+    var x = /^Lidere (\d+) puan geride$/.exec(m || ""); if (x) { return x[1] + (x[1] === "1" ? " point" : " points") + " behind the leader"; }
+    return m;
+  }
   var MOD_EN = { PRE_WEEKEND: "BEFORE THE WEEKEND", POST_QUALIFYING: "AFTER QUALIFYING" }, GUVEN_EN = { HIGH: "HIGH", MEDIUM: "MEDIUM", LOW: "LOW" };
   var BEKLE_YUKSELT = 5 * 60 * 1000, BEKLE_HATA = 2 * 60 * 1000, ACILIS_TIK = 6, SEYREK_TIK = 5;
   var S = { sonuc: {}, deneme: {}, devam: {}, acik: {}, html: { bugun: null, analiz: null }, tick: 0, gozlendi: false, tv: null, kuyruk: Promise.resolve(), hava: {}, sayac: { istek: 0, liste: [] } };
@@ -187,9 +204,9 @@
   }
   function nedenHtml(s) {
     var r = (s.reasons || []).slice(0, 5);
-    var gh = GUVEN_ETIKET[s.confidenceSeviye] ? "<p class='tp-d-g' data-guven='" + esc(s.confidenceSeviye) + "'>Güven: <b>" + esc(GUVEN_ETIKET[s.confidenceSeviye]) + "</b></p>" : "<p class='tp-d-g' data-guven='UNRELIABLE'>" + esc(GUVEN_YOK) + "</p>";
+    var gh = GUVEN_ETIKET[s.confidenceSeviye] ? "<p class='tp-d-g' data-guven='" + esc(s.confidenceSeviye) + "'>" + L2(1, "Güven:", "Confidence:") + " <b>" + esc(L2(1, GUVEN_ETIKET[s.confidenceSeviye], GUVEN_EN[s.confidenceSeviye])) + "</b></p>" : "<p class='tp-d-g' data-guven='UNRELIABLE'>" + esc(L2(1, GUVEN_YOK, "Not enough past data for a confidence level")) + "</p>";
     return gh +
-      (r.length ? "<ul class='tp-nd'>" + r.map(function (x) { return "<li data-yon='" + esc(x.yon) + "'><span class='tp-yon' aria-hidden='true'>" + (x.yon === "+" ? "+" : "−") + "</span>" + esc(x.metin) + "</li>"; }).join("") + "</ul>" : "<p class='tp-bos'>Belirgin faktör yok.</p>");
+      (r.length ? "<ul class='tp-nd'>" + r.map(function (x) { return "<li data-yon='" + esc(x.yon) + "'><span class='tp-yon' aria-hidden='true'>" + (x.yon === "+" ? "+" : "−") + "</span>" + esc(nedenMetin(x.metin)) + "</li>"; }).join("") + "</ul>" : "<p class='tp-bos'>" + L2(1, "Belirgin faktör yok.", "No standout factors.") + "</p>");
   }
   function panelHtml(t, st) {
     var l = st.pred.suruculer, mw = l[0].winProbability, mp = Math.max.apply(null, l.map(function (s) { return s.podiumProbability; })), mq = Math.max.apply(null, l.map(function (s) { return s.pointsProbability; }));
@@ -202,17 +219,17 @@
         "<td class='tp-c-y'><span class='tp-y'>" + pct(s.pointsProbability) + "</span>" + bar(s.pointsProbability, mq) + "</td></tr>" +
         "<tr class='tp-neden' id='" + esc(nid) + "'" + (ac && !gizle(i) ? "" : " hidden") + "><td colspan='4'>" + nedenHtml(s) + "</td></tr>";
     }).join("");
-    var tablo = "<table class='tp-tablo'><caption class='bg-sr'>Pilot bazında olasılıklar</caption><thead><tr><th scope='col'>Pilot</th><th scope='col'>Kazanma %</th><th scope='col'>Podyum %</th><th scope='col'>Puan %</th></tr></thead><tbody>" + satir + "</tbody></table>" +
-      (l.length > ILK ? "<p class='tp-tumu-p'><button type='button' class='bg-feed-dug tp-tumu' data-tp-tumu aria-expanded='" + (S.tumu ? "true" : "false") + "'>" + (S.tumu ? "İLK 10" : "TÜMÜNÜ GÖSTER (" + l.length + ")") + "</button></p>" : "");
-    return "<section class='tp-panel' id='tp-panel' data-mod='" + esc(st.mod) + "' aria-label='Yarış tahmini ayrıntısı'>" +
-      "<p class='tp-ust'><b class='tp-baslik'>YARIŞ TAHMİNİ</b>" + modEtiket(st, t) + "<span class='tp-meta'>TUR " + esc(t.round) + " / " + esc(t.toplam) + "</span></p>" +
-      "<h2 class='tp-ad' lang='en'>" + esc(t.ad) + "</h2>" + guvenHtml(genelGuven(st.pred)) + tablo + sampiyonHtml(st) +
-      "<p class='tp-not'>" + esc(NOT) + "</p></section>";
+    var tablo = "<table class='tp-tablo'><caption class='bg-sr'>" + L2(1, "Pilot bazında olasılıklar", "Probabilities by driver") + "</caption><thead><tr><th scope='col'>" + L2(1, "Pilot", "Driver") + "</th><th scope='col'>" + L2(1, "Kazanma %", "Win %") + "</th><th scope='col'>" + L2(1, "Podyum %", "Podium %") + "</th><th scope='col'>" + L2(1, "Puan %", "Points %") + "</th></tr></thead><tbody>" + satir + "</tbody></table>" +
+      (l.length > ILK ? "<p class='tp-tumu-p'><button type='button' class='bg-feed-dug tp-tumu' data-tp-tumu aria-expanded='" + (S.tumu ? "true" : "false") + "'>" + (S.tumu ? L2(1, "İLK 10", "TOP 10") : L2(1, "TÜMÜNÜ GÖSTER (", "SHOW ALL (") + l.length + ")") + "</button></p>" : "");
+    return "<section class='tp-panel' id='tp-panel' data-mod='" + esc(st.mod) + "' aria-label='" + L2(1, "Yarış tahmini ayrıntısı", "Race prediction details") + "'>" +
+      "<p class='tp-ust'><b class='tp-baslik'>" + L2(1, "YARIŞ TAHMİNİ", "RACE PREDICTION") + "</b>" + modEtiket(st, t, 1) + "<span class='tp-meta'>" + L2(1, "TUR ", "ROUND ") + esc(t.round) + " / " + esc(t.toplam) + "</span></p>" +
+      "<h2 class='tp-ad' lang='en'>" + esc(t.ad) + "</h2>" + guvenHtml(genelGuven(st.pred), 1) + tablo + sampiyonHtml(st) +
+      "<p class='tp-not'>" + esc(L2(1, NOT, "Predictions are probabilities based on the available data; they don't guarantee a result.")) + "</p></section>";
   }
   function sampiyonHtml(st) {
     var SD = null; try { SD = window.SampiyonlukDurumu ? SampiyonlukDurumu.mevcut() : null; } catch (e) { SD = null; }
     if (SD && SD.durum === "belli") {             // ortak mantık: şampiyon matematiksel olarak belli → olasılık listesi yerine matematiksel sonuç (çelişki yok)
-      return "<section class='tp-ch' id='tp-ch' aria-label='Şampiyonluk'><h3 class='tp-h'>ŞAMPİYONLUK</h3><p class='tp-ch-m'>" + esc(SD.manset) + "</p><p class='tp-alt'>" + esc(SD.kisa) + "</p></section>";
+      return "<section class='tp-ch' id='tp-ch' aria-label='" + L2(1, "Şampiyonluk", "Championship") + "'><h3 class='tp-h'>" + L2(1, "ŞAMPİYONLUK", "CHAMPIONSHIP") + "</h3><p class='tp-ch-m'>" + esc(SD.manset) + "</p><p class='tp-alt'>" + esc(SD.kisa) + "</p></section>";
     }
     var c = st.champ; if (!c || !c.suruculer) { return ""; }
     var gecerli = c.suruculer.filter(function (s) { return typeof s.championshipProbability === "number"; }), ilk = gecerli.filter(function (s) { return s.championshipProbability > 0; }).slice(0, 5);
@@ -222,9 +239,9 @@
       var p = pilotBilgi(st, s.driver);
       return "<li data-driver='" + esc(s.driver) + "'>" + pozHtml(i + 1) + "<span class='bg-std-p tp-p'>" + pilotHtml(p) + bar(s.championshipProbability, maks) + "</span><span class='tp-y'>" + pct(s.championshipProbability) + "</span></li>";
     }).join("");
-    return "<section class='tp-ch' id='tp-ch' aria-label='Şampiyonluk tahmini'><h3 class='tp-h'>ŞAMPİYONLUK TAHMİNİ</h3>" +
+    return "<section class='tp-ch' id='tp-ch' aria-label='" + L2(1, "Şampiyonluk tahmini", "Championship prediction") + "'><h3 class='tp-h'>" + L2(1, "ŞAMPİYONLUK TAHMİNİ", "CHAMPIONSHIP PREDICTION") + "</h3>" +
       "<ol class='bg-std tp-top'>" + li + "</ol>" +
-      (elenen ? "<p class='tp-alt'>Matematiksel olarak şampiyonluk dışında: " + elenen + " pilot</p>" : "") + "</section>";   // şampiyonlukta güven seviyesi gösterilmez (yalnız olasılık)
+      (elenen ? "<p class='tp-alt'>" + L2(1, "Matematiksel olarak şampiyonluk dışında: " + elenen + " pilot", "Mathematically out of the title fight: " + elenen + (elenen === 1 ? " driver" : " drivers")) + "</p>" : "") + "</section>";   // şampiyonlukta güven seviyesi gösterilmez (yalnız olasılık)
   }
 
   // Kısa kartın bulunduğu ekran: v3'te #sekme-bugun (davranış aynı); v4 önizlemesinde PROGRAM'ın ek kabına (#sekme-hafta-v4, data-sekme="hafta") taşınır.
@@ -286,7 +303,7 @@
     S.gozlendi = true; new MutationObserver(tik).observe(e, { childList: true, characterData: true, subtree: true });
   }
   function hazir() { saatGozle(); }
-  document.addEventListener("ru-dil-degisti", function () { S.html.bugun = null; ciz(); });   // E2: kısa kart dili (hesap yok, istek yok)
+  document.addEventListener("ru-dil-degisti", function () { S.html.bugun = null; S.html.analiz = null; S.html.sampiyon = null; ciz(); });   // E2/E3: kısa kart, ayrıntılı panel, şampiyonluk (hesap yok, istek yok)
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", hazir); } else { hazir(); }
   window.TahminUI = { hedefBul: hedefBul, tetikle: tetikle, ciz: ciz, MOD_ETIKET: MOD_ETIKET, GUVEN_ETIKET: GUVEN_ETIKET, NOT: NOT, _durum: S };
 })();

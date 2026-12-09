@@ -9,8 +9,13 @@
 (function () {
   "use strict";
   var H = window.YarisHikaye; if (!H || typeof document === "undefined") { return; }
-  var ETIKET = { START: "START", SC: "SC", VSC: "VSC", RED: "KIRMIZI BAYRAK", RESUMED: "YENİDEN BAŞLADI", PIT: "PİT", LIDER: "LİDERLİK", PODYUM: "PODYUM",
+  var ETIKET_TR = { START: "START", SC: "SC", VSC: "VSC", RED: "KIRMIZI BAYRAK", RESUMED: "YENİDEN BAŞLADI", PIT: "PİT", LIDER: "LİDERLİK", PODYUM: "PODYUM",
                  ILK10: "İLK 10", BUYUK: "POZİSYON", DNF: "DNF", FINISH: "BİTİŞ", SAMPIYONLUK: "ŞAMPİYONLUK" };
+  var ETIKET_EN = { START: "START", SC: "SC", VSC: "VSC", RED: "RED FLAG", RESUMED: "RESUMED", PIT: "PIT", LIDER: "LEAD", PODYUM: "PODIUM",
+                 ILK10: "TOP 10", BUYUK: "POSITION", DNF: "DNF", FINISH: "FINISH", SAMPIYONLUK: "CHAMPIONSHIP" };
+  // E3 (TR/EN)
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function etiket(t) { return L(ETIKET_TR[t], ETIKET_EN[t]) || t; }
   var TERIM = { SC: "safety-car", VSC: "vsc", RED: "kirmizi-bayrak" };
   var S = { tur: null, liste: null, veri: null, durum: "bos", seq: 0, gozlem: null, istek: 0 };
   var BELLEK = {};                                       // sezon-tur → yüklenen veri (oturum içi; tekrar açılınca ağ yok)
@@ -93,14 +98,14 @@
 
   // ---------- çizim ----------
   function kartHtml(o) {
-    var tur = "TUR " + o.tur + (o.turBit ? "–" + o.turBit : "");
-    var te = TERIM[o.tip] ? " <button type='button' class='a2-baglanti yh-terim' data-terim='" + TERIM[o.tip] + "'>Nedir?</button>" : "";
+    var tur = L("TUR ", "LAP ") + o.tur + (o.turBit ? "–" + o.turBit : "");
+    var te = TERIM[o.tip] ? " <button type='button' class='a2-baglanti yh-terim' data-terim='" + TERIM[o.tip] + "'>" + L("Nedir?", "What is it?") + "</button>" : "";
     return "<li class='yh-o' data-tip='" + esc(o.tip) + "'" + (o.fav ? " data-yh-fav='1'" : "") + (o.ton ? " data-ton='" + esc(o.ton) + "'" : "") + ">" +
-      "<p class='yh-ust'><span class='yh-tur'>" + esc(tur) + "</span><span class='yh-tip'>" + esc(ETIKET[o.tip] || o.tip) + "</span></p>" +
+      "<p class='yh-ust'><span class='yh-tur'>" + esc(tur) + "</span><span class='yh-tip'>" + esc(etiket(o.tip)) + "</span></p>" +
       "<p class='yh-b'>" + esc(o.baslik) + "</p>" +
       (o.aciklama ? "<p class='yh-a'>" + esc(o.aciklama) + te + "</p>" : (te ? "<p class='yh-a'>" + te + "</p>" : "")) +
       (o.satirlar && o.satirlar.length ? "<ul class='yh-s'>" + o.satirlar.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" : "") +
-      (o.tip === "PIT" && o.pilotlar[0] && document.getElementById("ls-strateji") ? "<p class='yh-a'><button type='button' class='a2-baglanti yh-ls' data-ls-git='" + esc(o.pilotlar[0]) + "'>Lastik grafiğinde gör</button></p>" : "") + "</li>";
+      (o.tip === "PIT" && o.pilotlar[0] && document.getElementById("ls-strateji") ? "<p class='yh-a'><button type='button' class='a2-baglanti yh-ls' data-ls-git='" + esc(o.pilotlar[0]) + "'>" + L("Lastik grafiğinde gör", "See on tyre chart") + "</button></p>" : "") + "</li>";
   }
   function ciz() {
     var k = kok(); if (!k) { return; }
@@ -109,9 +114,9 @@
     var v = S.veri || {}, r;
     try { r = H.kur({ sonuc: S.liste, pole: v.pole, rc: v.rc, pit: v.pit, stint: v.stint, pozisyon: v.pozisyon, turBas: v.turBas, samp: v.samp, favori: favori() }); }
     catch (e) { r = { olaylar: [], sinirli: true }; }
-    var not = S.durum === "yukleniyor" ? "<p class='yh-not' aria-live='polite'>Olay verisi yükleniyor…</p>" :
-              (S.durum === "hazir" || S.durum === "sinirli") && r.sinirli ? "<p class='yh-not' data-yh-sinirli>Bu yarış için ayrıntılı olay verisi sınırlı.</p>" : "";
-    var h = "<h2 class='yh-baslik' id='yh-b'>YARIŞIN HİKÂYESİ</h2><p class='yh-alt'>Doğrulanmış olaylar, yarış sırasına göre. Tur numarası yarışın (liderin) turudur; pozisyonlar o turun sonundaki kayıttır.</p>" + not +
+    var not = S.durum === "yukleniyor" ? "<p class='yh-not' aria-live='polite'>" + L("Olay verisi yükleniyor…", "Loading event data…") + "</p>" :
+              (S.durum === "hazir" || S.durum === "sinirli") && r.sinirli ? "<p class='yh-not' data-yh-sinirli>" + L("Bu yarış için ayrıntılı olay verisi sınırlı.", "Detailed event data for this race is limited.") + "</p>" : "";
+    var h = "<h2 class='yh-baslik' id='yh-b'>" + L("YARIŞIN HİKÂYESİ", "RACE STORY") + "</h2><p class='yh-alt'>" + L("Doğrulanmış olaylar, yarış sırasına göre. Tur numarası yarışın (liderin) turudur; pozisyonlar o turun sonundaki kayıttır.", "Verified events in race order. Lap numbers are the leader's laps; positions are as recorded at the end of that lap.") + "</p>" + not +
       "<ol class='yh-akis' data-durum='" + esc(S.durum) + "' data-n='" + r.olaylar.length + "'>" + r.olaylar.map(kartHtml).join("") + "</ol>";
     if (k.innerHTML !== h) { k.innerHTML = h; }
   }
@@ -133,5 +138,6 @@
     ciz(); gozle();
   });
   document.addEventListener("f1-favori", function () { if (S.liste) { ciz(); } });
+  document.addEventListener("ru-dil-degisti", function () { if (S.liste) { ciz(); } });   // E3: aynı veriden (bellek; istek yok)
   window.YarisHikayeUI = { _durum: function () { return S; }, ciz: ciz, yukle: yukle };
 })();

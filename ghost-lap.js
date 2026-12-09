@@ -10,6 +10,10 @@
             sonuc: null, durum: "bos", sekme: "delta", seq: 0, donusum: {}, rp: { poz: 0, hiz: 1, oynuyor: false, son: null, raf: 0 } };
   var NO = { istek: 0 };   // test için: replay sırasında istek sayımı TV._sayac üzerinden izlenir
 
+  // E3 (TR/EN): ekran metinleri seçili dilde (v3 hep Türkçe)
+  function T(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function ustHtml() { return "<summary><span class='gl-one-m'><span class='gl-one-et'>" + T("ÖNE ÇIKAN ANALİZ", "FEATURED ANALYSIS") + "</span><b class='gl-one-b'>GHOST LAP</b>" +
+      "<span class='gl-one-a'>" + T("İki pilotun en hızlı turu yan yana: sektör, delta, hız ve pist üzerinde oynatma", "Two drivers' fastest laps side by side: sectors, delta, speed and an on-track replay") + "</span></span><span class='gl-one-ac' aria-hidden='true'>" + T("AÇ", "OPEN") + "</span></summary>"; }
   function esc(x) { return F && F.esc ? F.esc(x) : String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function sezonYili() { try { return typeof SEZON !== "undefined" ? SEZON : new Date().getFullYear(); } catch (e) { return new Date().getFullYear(); } }
   function takvimKaydi(tur) {
@@ -34,8 +38,7 @@
     if (!ust) { return false; }
     var d = document.createElement("details");
     d.id = "gl-ghost"; d.className = "gl gl-one";
-    d.innerHTML = "<summary><span class='gl-one-m'><span class='gl-one-et'>ÖNE ÇIKAN ANALİZ</span><b class='gl-one-b'>GHOST LAP</b>" +
-      "<span class='gl-one-a'>İki pilotun en hızlı turu yan yana: sektör, delta, hız ve pist üzerinde oynatma</span></span><span class='gl-one-ac' aria-hidden='true'>AÇ</span></summary><div class='gl-ic'></div>";
+    d.innerHTML = ustHtml() + "<div class='gl-ic'></div>";
     ust.insertBefore(d, det);
     d.addEventListener("toggle", function () { if (d.open) { ciz(); } else { duraklat(); } });
     d.addEventListener("change", function (e) { var t = e.target; if (!t || !t.getAttribute) { return; } var a = t.getAttribute("data-gl"); if (a) { secim(a, t.value); } else if (t.hasAttribute("data-gl-kaydir")) { kaydir(Number(t.value)); } });
@@ -55,32 +58,32 @@
   function secenekPilot(sec) {
     var fav = favori(), l = G.liste.slice(), isim = function (r) { return (r.Driver.code || "") + " · " + (r.Driver.familyName || ""); };
     l.sort(function (a, b) { var fa = a.Driver.driverId === fav ? 0 : 1, fb = b.Driver.driverId === fav ? 0 : 1; return fa - fb; });   // favori öne; otomatik seçim YOK
-    return "<option value=''>Pilot seç</option>" + l.map(function (r) {
+    return "<option value=''>" + T("Pilot seç", "Choose driver") + "</option>" + l.map(function (r) {
       return "<option value='" + esc(numara(r)) + "'" + (numara(r) === String(sec) ? " selected" : "") + ">" + (r.Driver.driverId === fav ? "★ " : "") + esc(isim(r)) + "</option>";
     }).join("");
   }
   function secenekTur(turlar, sec) {
-    var o = "<option value='fastest'" + (sec === "fastest" ? " selected" : "") + ">En hızlı tur</option>";
+    var o = "<option value='fastest'" + (sec === "fastest" ? " selected" : "") + ">" + T("En hızlı tur", "Fastest lap") + "</option>";
     (turlar || []).filter(function (t) { return t.duration != null && t.duration > 0; }).forEach(function (t) {
-      o += "<option value='" + t.lap + "'" + (String(sec) === String(t.lap) ? " selected" : "") + ">Tur " + t.lap + " · " + GH.sureBic(t.duration) + (t.pitOut ? " (pit çıkışı)" : "") + "</option>";
+      o += "<option value='" + t.lap + "'" + (String(sec) === String(t.lap) ? " selected" : "") + ">" + T("Tur ", "Lap ") + t.lap + " · " + GH.sureBic(t.duration) + (t.pitOut ? T(" (pit çıkışı)", " (out lap)") : "") + "</option>";
     });
     return o;
   }
   function oturumSecenek() {
-    var o = [["Race", "Yarış"], ["Qualifying", "Sıralama"]];
+    var o = [["Race", T("Yarış", "Race")], ["Qualifying", T("Sıralama", "Qualifying")]];
     if (G.kayit && G.kayit.Sprint) { o.push(["Sprint", "Sprint"]); }
     return o.map(function (x) { return "<option value='" + x[0] + "'" + (x[0] === G.anahtar ? " selected" : "") + ">" + x[1] + "</option>"; }).join("");
   }
   function kontroller() {
     return "<div class='gl-form'>" +
-      "<label class='gl-alan gl-tam'><span>Oturum</span><select data-gl='oturum' aria-label='Oturum seç'>" + oturumSecenek() + "</select></label>" +
-      "<label class='gl-alan'><span class='gl-a'>Pilot A</span><select data-gl='A' aria-label='Pilot A'>" + secenekPilot(G.A) + "</select></label>" +
-      "<label class='gl-alan'><span class='gl-b'>Pilot B</span><select data-gl='B' aria-label='Pilot B'>" + secenekPilot(G.B) + "</select></label>" +
-      (G.turlar.A ? "<label class='gl-alan'><span>Tur A</span><select data-gl='lapA' aria-label='Pilot A turu'>" + secenekTur(G.turlar.A, G.lapA) + "</select></label>" : "") +
-      (G.turlar.B ? "<label class='gl-alan'><span>Tur B</span><select data-gl='lapB' aria-label='Pilot B turu'>" + secenekTur(G.turlar.B, G.lapB) + "</select></label>" : "") +
+      "<label class='gl-alan gl-tam'><span>" + T("Oturum", "Session") + "</span><select data-gl='oturum' aria-label='" + T("Oturum seç", "Choose session") + "'>" + oturumSecenek() + "</select></label>" +
+      "<label class='gl-alan'><span class='gl-a'>" + T("Pilot A", "Driver A") + "</span><select data-gl='A' aria-label='" + T("Pilot A", "Driver A") + "'>" + secenekPilot(G.A) + "</select></label>" +
+      "<label class='gl-alan'><span class='gl-b'>" + T("Pilot B", "Driver B") + "</span><select data-gl='B' aria-label='" + T("Pilot B", "Driver B") + "'>" + secenekPilot(G.B) + "</select></label>" +
+      (G.turlar.A ? "<label class='gl-alan'><span>" + T("Tur A", "Lap A") + "</span><select data-gl='lapA' aria-label='" + T("Pilot A turu", "Driver A lap") + "'>" + secenekTur(G.turlar.A, G.lapA) + "</select></label>" : "") +
+      (G.turlar.B ? "<label class='gl-alan'><span>" + T("Tur B", "Lap B") + "</span><select data-gl='lapB' aria-label='" + T("Pilot B turu", "Driver B lap") + "'>" + secenekTur(G.turlar.B, G.lapB) + "</select></label>" : "") +
       "</div>";
   }
-  function mesaj(m, tekrar) { return "<p class='gl-mesaj' role='status'>" + esc(m) + "</p>" + (tekrar ? "<p><button type='button' class='gl-btn' data-gl-tekrar>Tekrar dene</button></p>" : ""); }
+  function mesaj(m, tekrar) { return "<p class='gl-mesaj' role='status'>" + esc(m) + "</p>" + (tekrar ? "<p><button type='button' class='gl-btn' data-gl-tekrar>" + T("Tekrar dene", "Try again") + "</button></p>" : ""); }
 
   // ---------- seçim / yükleme ----------
   function secim(ne, v) {
@@ -153,69 +156,69 @@
     var W = 600, bx = 44, gen = W - bx - 8, a = s.a.prog, b = s.b.prog, ic, etiket;
     if (G.sekme === "delta") {
       var dp = s.delta.noktalar.map(function (p) { return { s: p.s, v: p.delta }; });
-      if (s.delta.neden) { return "<p class='gl-mesaj'>Delta üretilemedi: telemetri örnekleri eksik (kapsam yetersiz). Veri olmayan bölge tahmin edilmez.</p>"; }
-      var ar = aralik(dp, 0, 0); if (!ar) { return "<p class='gl-mesaj'>Delta için yeterli veri yok.</p>"; }
+      if (s.delta.neden) { return "<p class='gl-mesaj'>" + T("Delta üretilemedi: telemetri örnekleri eksik (kapsam yetersiz). Veri olmayan bölge tahmin edilmez.", "Delta unavailable: telemetry samples are incomplete (insufficient coverage). Gaps are not estimated.") + "</p>"; }
+      var ar = aralik(dp, 0, 0); if (!ar) { return "<p class='gl-mesaj'>" + T("Delta için yeterli veri yok.", "Not enough data for a delta.") + "</p>"; }
       var pad = Math.max(0.05, (ar[1] - ar[0]) * 0.1); ar = [ar[0] - pad, ar[1] + pad];
       ic = panelSvg(bx, 10, gen, 200, ar, [GH.bic(ar[0], 2), GH.bic(ar[1], 2)], [{ pts: dp, cls: "gl-l-d" }], true) + xEkseni(bx, gen, 226);
-      return "<svg class='gl-svg' viewBox='0 0 600 236' role='img' aria-label='Delta grafiği: B eksi A, saniye' data-gl-grafik='delta'>" + ic + "</svg>";
+      return "<svg class='gl-svg' viewBox='0 0 600 236' role='img' aria-label='" + T("Delta grafiği: B eksi A, saniye", "Delta chart: B minus A, seconds") + "' data-gl-grafik='delta'>" + ic + "</svg>";
     }
     if (G.sekme === "hiz") {
       var pa = seriV(a, "speed"), pb = seriV(b, "speed"), ah = aralik(pa.concat(pb), 0, null);
-      if (!ah) { return "<p class='gl-mesaj'>Hız verisi yok.</p>"; }
+      if (!ah) { return "<p class='gl-mesaj'>" + T("Hız verisi yok.", "No speed data.") + "</p>"; }
       ic = panelSvg(bx, 10, gen, 200, ah, [Math.round(ah[0]) + "", Math.round(ah[1]) + ""], [{ pts: pa, cls: "gl-l-a" }, { pts: pb, cls: "gl-l-b" }], false) + xEkseni(bx, gen, 226);
-      return "<svg class='gl-svg' viewBox='0 0 600 236' role='img' aria-label='Hız grafiği, km/s' data-gl-grafik='hiz'>" + ic + "</svg>";
+      return "<svg class='gl-svg' viewBox='0 0 600 236' role='img' aria-label='" + T("Hız grafiği, km/s", "Speed chart, km/h") + "' data-gl-grafik='hiz'>" + ic + "</svg>";
     }
     var ta = seriV(a, "throttle"), tb = seriV(b, "throttle"), ba = seriV(a, "brake"), bb = seriV(b, "brake");
-    if (!aralik(ta.concat(tb, ba, bb), 0, 100)) { return "<p class='gl-mesaj'>Gaz/fren verisi yok.</p>"; }
+    if (!aralik(ta.concat(tb, ba, bb), 0, 100)) { return "<p class='gl-mesaj'>" + T("Gaz/fren verisi yok.", "No throttle/brake data.") + "</p>"; }
     ic = panelSvg(bx, 10, gen, 110, [0, 100], ["0", "100"], [{ pts: ta, cls: "gl-l-a" }, { pts: tb, cls: "gl-l-b" }], false) +
          panelSvg(bx, 136, gen, 70, [0, 100], ["0", "100"], [{ pts: ba, cls: "gl-l-a" }, { pts: bb, cls: "gl-l-b" }], false) +
-         "<text x='" + (bx + 4) + "' y='24' class='gl-pbaslik'>Gaz %</text><text x='" + (bx + 4) + "' y='150' class='gl-pbaslik'>Fren</text>" + xEkseni(bx, gen, 226);
-    return "<svg class='gl-svg' viewBox='0 0 600 236' role='img' aria-label='Gaz ve fren grafiği' data-gl-grafik='gaz'>" + ic + "</svg>";
+         "<text x='" + (bx + 4) + "' y='24' class='gl-pbaslik'>" + T("Gaz %", "Throttle %") + "</text><text x='" + (bx + 4) + "' y='150' class='gl-pbaslik'>" + T("Fren", "Brake") + "</text>" + xEkseni(bx, gen, 226);
+    return "<svg class='gl-svg' viewBox='0 0 600 236' role='img' aria-label='" + T("Gaz ve fren grafiği", "Throttle and brake chart") + "' data-gl-grafik='gaz'>" + ic + "</svg>";
   }
   function maks(prog, alan) { var m = null; prog.noktalar.forEach(function (p) { if (p[alan] != null && (m === null || p[alan] > m)) { m = p[alan]; } }); return m; }
 
   function ozet(s) {
     var A = "<span class='gl-a'>" + esc(kod(G.A)) + "</span>", B = "<span class='gl-b'>" + esc(kod(G.B)) + "</span>";
-    var ba = (G.lapA === "fastest" ? "EN HIZLI TUR" : "TUR " + s.a.lap), bb = (G.lapB === "fastest" ? "EN HIZLI TUR" : "TUR " + s.b.lap);
+    var ba = (G.lapA === "fastest" ? T("EN HIZLI TUR", "FASTEST LAP") : T("TUR ", "LAP ") + s.a.lap), bb = (G.lapB === "fastest" ? T("EN HIZLI TUR", "FASTEST LAP") : T("TUR ", "LAP ") + s.b.lap);
     var baslik = ba === bb ? ba : "A: " + ba + " · B: " + bb;
     var sat = function (ad, x, y, f) { return "<tr><th scope='row'>" + ad + "</th><td>" + x + "</td><td>" + y + "</td><td>" + f + "</td></tr>"; };
-    var t = sat("Tur süresi", GH.sureBic(s.a.sure), GH.sureBic(s.b.sure), s.turFarki == null ? "—" : GH.bic(s.turFarki));
+    var t = sat(T("Tur süresi", "Lap time"), GH.sureBic(s.a.sure), GH.sureBic(s.b.sure), s.turFarki == null ? "—" : GH.bic(s.turFarki));
     s.sektorler.forEach(function (k) { t += sat(k.ad, GH.sureBic(k.a), GH.sureBic(k.b), k.fark == null ? "—" : GH.bic(k.fark)); });
     var mA = maks(s.a.prog, "speed"), mB = maks(s.b.prog, "speed");
-    t += sat("Maks. hız (km/s)", mA == null ? "—" : mA, mB == null ? "—" : mB, mA == null || mB == null ? "—" : GH.bic(mB - mA, 0));
+    t += sat(T("Maks. hız (km/s)", "Top speed (km/h)"), mA == null ? "—" : mA, mB == null ? "—" : mB, mA == null || mB == null ? "—" : GH.bic(mB - mA, 0));
     return "<h3 class='gl-baslik' data-gl-baslik>" + baslik + "</h3>" +
-      "<p class='gl-tur'>" + A + " tur " + s.a.lap + (s.a.pitOut ? " (pit çıkışı)" : "") + " · " + B + " tur " + s.b.lap + (s.b.pitOut ? " (pit çıkışı)" : "") + "</p>" +
-      "<div class='gl-delta' data-gl-delta-son>" + (s.delta.son == null ? "Delta: —" : "Tur sonu delta: <b>" + GH.bic(s.delta.son) + " s</b>") + "</div>" +
-      "<p class='gl-not'>Delta = B − A (A referans; + işareti B'nin A'nın gerisinde olduğunu gösterir). Tur başında 0.</p>" +
-      "<div class='gl-kap'><table class='gl-tablo'><thead><tr><th></th><th>" + A + "</th><th>" + B + "</th><th>Fark</th></tr></thead><tbody>" + t + "</tbody></table></div>";
+      "<p class='gl-tur'>" + A + T(" tur ", " lap ") + s.a.lap + (s.a.pitOut ? T(" (pit çıkışı)", " (out lap)") : "") + " · " + B + T(" tur ", " lap ") + s.b.lap + (s.b.pitOut ? T(" (pit çıkışı)", " (out lap)") : "") + "</p>" +
+      "<div class='gl-delta' data-gl-delta-son>" + (s.delta.son == null ? "Delta: —" : T("Tur sonu delta: ", "Delta at the line: ") + "<b>" + GH.bic(s.delta.son) + " s</b>") + "</div>" +
+      "<p class='gl-not'>" + T("Delta = B − A (A referans; + işareti B'nin A'nın gerisinde olduğunu gösterir). Tur başında 0.", "Delta = B − A (A is the reference; a + sign means B is behind A). Zero at the start of the lap.") + "</p>" +
+      "<div class='gl-kap'><table class='gl-tablo'><thead><tr><th></th><th>" + A + "</th><th>" + B + "</th><th>" + T("Fark", "Gap") + "</th></tr></thead><tbody>" + t + "</tbody></table></div>";
   }
 
   // ---------- LOCATION REPLAY ----------
   function replayAlani(s) {
     var sa = GH.replaySeri(s.ra.telemetri), sb = GH.replaySeri(s.rb.telemetri);   // location'ın kendi zaman damgaları (akıcı); yoksa eski eşlenmiş seri
     var baslik = "<h3 class='gl-baslik'>LOCATION REPLAY</h3>";
-    if (!sa.length && !sb.length) { return baslik + "<p class='gl-mesaj' data-gl-replay-yok>Bu turlar için OpenF1 konum verisi yok; replay gösterilmiyor.</p>"; }
+    if (!sa.length && !sb.length) { return baslik + "<p class='gl-mesaj' data-gl-replay-yok>" + T("Bu turlar için OpenF1 konum verisi yok; replay gösterilmiyor.", "No OpenF1 location data for these laps, so no replay is shown.") + "</p>"; }
     var id = G.kayit && G.kayit.Circuit && G.kayit.Circuit.circuitId, yol = PS && PS.YOL && id ? PS.YOL[id] : null;
-    if (!yol) { return baslik + "<p class='gl-mesaj' data-gl-replay-yok>Bu pist için yerel pist çizimi yok; replay gösterilmiyor.</p>"; }
-    var kay = G.oturum.season + "/" + G.oturum.session_key + "/" + id, T = G.donusum[kay];
-    if (!T) {
+    if (!yol) { return baslik + "<p class='gl-mesaj' data-gl-replay-yok>" + T("Bu pist için yerel pist çizimi yok; replay gösterilmiyor.", "No local circuit drawing for this track, so no replay is shown.") + "</p>"; }
+    var kay = G.oturum.season + "/" + G.oturum.session_key + "/" + id, TD = G.donusum[kay];
+    if (!TD) {
       var bulut = (sa.length >= sb.length ? sa : sb);
-      T = GH.pistDonusumu(yol, bulut);
-      if (T.durum === "ok") { G.donusum[kay] = T; }
+      TD = GH.pistDonusumu(yol, bulut);
+      if (TD.durum === "ok") { G.donusum[kay] = TD; }
     }
-    if (T.durum !== "ok") { return baslik + "<p class='gl-mesaj' data-gl-replay-yok>Konum verisi pist çizimiyle eşleştirilemedi; replay gösterilmiyor.</p>"; }
-    s._rp = { sa: sa, sb: sb, T: T, toplam: Math.max((s.a.sure || 0) * 1000, (s.b.sure || 0) * 1000, sa.length ? sa[sa.length - 1].t : 0, sb.length ? sb[sb.length - 1].t : 0) };
+    if (TD.durum !== "ok") { return baslik + "<p class='gl-mesaj' data-gl-replay-yok>" + T("Konum verisi pist çizimiyle eşleştirilemedi; replay gösterilmiyor.", "Location data could not be matched to the circuit drawing, so no replay is shown.") + "</p>"; }
+    s._rp = { sa: sa, sb: sb, T: TD, toplam: Math.max((s.a.sure || 0) * 1000, (s.b.sure || 0) * 1000, sa.length ? sa[sa.length - 1].t : 0, sb.length ? sb[sb.length - 1].t : 0) };
     return baslik +
-      "<div class='gl-pist'><svg class='gl-pist-svg' viewBox='0 0 300 200' role='img' aria-label='Pist üzerinde iki pilotun gerçek OpenF1 konumları' preserveAspectRatio='xMidYMid meet' data-gl-pist>" +
+      "<div class='gl-pist'><svg class='gl-pist-svg' viewBox='0 0 300 200' role='img' aria-label='" + T("Pist üzerinde iki pilotun gerçek OpenF1 konumları", "Real OpenF1 positions of both drivers on track") + "' preserveAspectRatio='xMidYMid meet' data-gl-pist>" +
       "<path class='gl-hat-alt' d='" + yol + "'/><path class='gl-hat' d='" + yol + "'/>" +
       "<g data-gl-isaret='A' class='gl-isaret gl-isa' hidden><circle r='5'/><text y='-8' text-anchor='middle'>A</text></g>" +
       "<g data-gl-isaret='B' class='gl-isaret gl-isb' hidden><circle r='5'/><text y='-8' text-anchor='middle'>B</text></g></svg></div>" +
       "<div class='gl-rp'><div class='gl-rp-1'>" +
-      "<button type='button' class='gl-btn' data-gl-rp='basa' aria-label='Başa dön'>⏮ Başa dön</button>" +
-      "<button type='button' class='gl-btn gl-oynat' data-gl-rp='oynat' aria-pressed='false'>▶ Oynat</button>" +
+      "<button type='button' class='gl-btn' data-gl-rp='basa' aria-label='" + T("Başa dön", "Back to start") + "'>⏮ " + T("Başa dön", "Restart") + "</button>" +
+      "<button type='button' class='gl-btn gl-oynat' data-gl-rp='oynat' aria-pressed='false'>▶ " + T("Oynat", "Play") + "</button>" +
       [0.5, 1, 2].map(function (h) { return "<button type='button' class='gl-btn gl-hiz' data-gl-hiz='" + h + "' aria-pressed='" + (G.rp.hiz === h) + "'>" + h + "×</button>"; }).join("") +
-      "</div><div class='gl-rp-2'><input type='range' class='gl-kaydir' data-gl-kaydir min='0' max='" + Math.round(s._rp.toplam) + "' step='10' value='0' aria-label='Zaman çizgisi'><output class='gl-sure' data-gl-sure>0.0 / " + (s._rp.toplam / 1000).toFixed(1) + " s</output></div></div>" +
-      "<p class='gl-not'>Konumlar OpenF1 x/y ölçümleridir; pist çizgisine yapıştırılmaz. İşaretçi, ölçümler arasında ölçülen noktalardan geçen yumuşak bir eğriyle ilerler; ölçüm boşluğunda gizlenir. Çizim ölçeği/dönüşü yalnız görsel hizalamadır. Turu biten pilot son ölçülen konumunda kalır.</p>";
+      "</div><div class='gl-rp-2'><input type='range' class='gl-kaydir' data-gl-kaydir min='0' max='" + Math.round(s._rp.toplam) + "' step='10' value='0' aria-label='" + T("Zaman çizgisi", "Timeline") + "'><output class='gl-sure' data-gl-sure>0.0 / " + (s._rp.toplam / 1000).toFixed(1) + " s</output></div></div>" +
+      "<p class='gl-not'>" + T("Konumlar OpenF1 x/y ölçümleridir; pist çizgisine yapıştırılmaz. İşaretçi, ölçümler arasında ölçülen noktalardan geçen yumuşak bir eğriyle ilerler; ölçüm boşluğunda gizlenir. Çizim ölçeği/dönüşü yalnız görsel hizalamadır. Turu biten pilot son ölçülen konumunda kalır.", "Positions are OpenF1 x/y readings and are not snapped to the track outline. Markers move along a smooth curve through the measured points and hide during gaps in the data. Scaling/rotation of the drawing is visual alignment only. A driver who has finished the lap stays at the last measured position.") + "</p>";
   }
   function replayCiz() {
     var s = G.sonuc, k = kok(); if (!s || !s._rp || !k) { return; }
@@ -233,7 +236,7 @@
   }
   function guncelleKontrol() {
     var k = kok(); if (!k) { return; }
-    var o = k.querySelector("[data-gl-rp='oynat']"); if (o) { o.textContent = G.rp.oynuyor ? "⏸ Duraklat" : "▶ Oynat"; o.setAttribute("aria-pressed", G.rp.oynuyor ? "true" : "false"); }
+    var o = k.querySelector("[data-gl-rp='oynat']"); if (o) { o.textContent = G.rp.oynuyor ? "⏸ " + T("Duraklat", "Pause") : "▶ " + T("Oynat", "Play"); o.setAttribute("aria-pressed", G.rp.oynuyor ? "true" : "false"); }
     Array.prototype.forEach.call(k.querySelectorAll("[data-gl-hiz]"), function (b) { b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-gl-hiz")) === G.rp.hiz)); });
   }
   function kaydir(ms) {
@@ -267,20 +270,20 @@
     var g = govde(); if (!g) { return; }
     var k = kok(); if (!k.open) { return; }
     var m = "";
-    if (!G.liste.length) { g.innerHTML = mesaj("Bu yarışın pilot listesi henüz yok."); return; }
-    var ust = "<p class='gl-bilgi'>İki pilotun aynı oturumdaki turlarını OpenF1 ölçümleriyle karşılaştırır. Pilot seçilene kadar veri çekilmez.</p>" + kontroller();
-    if (G.durum === "bos") { m = mesaj("Pilot A ve Pilot B seç."); }
-    else if (G.durum === "ayni") { m = mesaj("İki farklı pilot seç."); }
-    else if (G.durum === "yukleniyor") { m = mesaj("Yükleniyor…"); }
-    else if (G.durum === "yayimlanmadi") { m = mesaj("Veri henüz yayımlanmadı."); }
-    else if (G.durum === "oturum-yok") { m = mesaj("Bu oturum için OpenF1 kaydı bulunamadı."); }
-    else if (G.durum === "gecersiz") { m = mesaj("Bu iki tur karşılaştırılamıyor (farklı oturum ya da aynı tur)."); }
-    else if (G.durum === "veri-yok") { m = mesaj("Seçilen turlar için telemetri verisi yok."); }
-    else if (G.durum === "hata") { m = mesaj("Telemetri şu an alınamadı.", true); }
+    if (!G.liste.length) { g.innerHTML = mesaj(T("Bu yarışın pilot listesi henüz yok.", "The driver list for this race is not available yet.")); return; }
+    var ust = "<p class='gl-bilgi'>" + T("İki pilotun aynı oturumdaki turlarını OpenF1 ölçümleriyle karşılaştırır. Pilot seçilene kadar veri çekilmez.", "Compares two drivers' laps from the same session using OpenF1 data. Nothing is downloaded until you pick the drivers.") + "</p>" + kontroller();
+    if (G.durum === "bos") { m = mesaj(T("Pilot A ve Pilot B seç.", "Choose Driver A and Driver B.")); }
+    else if (G.durum === "ayni") { m = mesaj(T("İki farklı pilot seç.", "Choose two different drivers.")); }
+    else if (G.durum === "yukleniyor") { m = mesaj(T("Yükleniyor…", "Loading…")); }
+    else if (G.durum === "yayimlanmadi") { m = mesaj(T("Veri henüz yayımlanmadı.", "Data has not been published yet.")); }
+    else if (G.durum === "oturum-yok") { m = mesaj(T("Bu oturum için OpenF1 kaydı bulunamadı.", "No OpenF1 record was found for this session.")); }
+    else if (G.durum === "gecersiz") { m = mesaj(T("Bu iki tur karşılaştırılamıyor (farklı oturum ya da aynı tur).", "These two laps can't be compared (different session or the same lap).")); }
+    else if (G.durum === "veri-yok") { m = mesaj(T("Seçilen turlar için telemetri verisi yok.", "No telemetry for the selected laps.")); }
+    else if (G.durum === "hata") { m = mesaj(T("Telemetri şu an alınamadı.", "Telemetry could not be loaded right now."), true); }
     else if (G.durum === "ok" && G.sonuc) {
       var s = G.sonuc;
       m = ozet(s) +
-        "<div class='gl-sekme' role='group' aria-label='Grafik'>" + [["delta", "Delta"], ["hiz", "Hız"], ["gaz", "Gaz / Fren"]].map(function (x) { return "<button type='button' class='gl-btn' data-gl-sek='" + x[0] + "' aria-pressed='" + (G.sekme === x[0]) + "'>" + x[1] + "</button>"; }).join("") + "</div>" +
+        "<div class='gl-sekme' role='group' aria-label='" + T("Grafik", "Chart") + "'>" + [["delta", "Delta"], ["hiz", T("Hız", "Speed")], ["gaz", T("Gaz / Fren", "Throttle / Brake")]].map(function (x) { return "<button type='button' class='gl-btn' data-gl-sek='" + x[0] + "' aria-pressed='" + (G.sekme === x[0]) + "'>" + x[1] + "</button>"; }).join("") + "</div>" +
         "<div class='gl-lej'><span class='gl-a'>— " + esc(kod(G.A)) + " (A)</span><span class='gl-b'>- - " + esc(kod(G.B)) + " (B)</span></div>" +
         grafik(s) + "<div class='gl-replay' data-gl-replay>" + replayAlani(s) + "</div>";
     }
@@ -303,5 +306,11 @@
     ciz();
   });
 
+  document.addEventListener("ru-dil-degisti", function () {      // E3: başlık + açık panel mevcut veriden (istek yok; replay konumu korunur)
+    var k = kok(); if (!k) { return; }
+    var s = k.querySelector("summary"), t = document.createElement("div"); t.innerHTML = ustHtml().replace(/^<summary>|<\/summary>$/g, "");
+    if (s) { s.innerHTML = t.innerHTML; }
+    if (k.open) { var oy = G.rp.oynuyor; if (oy) { duraklat(); } ciz(); }
+  });
   window.GhostLap = { _durum: G, _adim: adim, _kaydir: kaydir, _oynat: oynat, _duraklat: duraklat, _istek: NO };
 })();
