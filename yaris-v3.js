@@ -31,7 +31,7 @@
     try { tarih = new Date(y.date + "T12:00:00").toLocaleDateString(window.RUDil ? RUDil.locale() : "tr-TR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
     $("yv-tur").innerHTML = T("TUR ", "ROUND ") + esc(y.round) + (c.toplam >= Number(y.round) ? " <small>/ " + c.toplam + "</small>" : "") + (c.h && c.h.sprintMi ? " <span class='yv-sprint'>SPRINT</span>" : "");
     $("yv-durum").innerHTML = L ? "<span class='dr bitti'>" + T("TAMAMLANDI", "FINISHED") + "</span>" : "";
-    $("yv-yer").innerHTML = window.F1UI.bayrak(lok.country) + "<div><b>" + esc(y.raceName) + "</b><span class='alt'>" + esc(pistAd(y)) + " · " + esc(((window.SezonTakvim && SezonTakvim.sehirGorunen) ? SezonTakvim.sehirGorunen(lok.locality) : lok.locality) + ", " + lok.country) + "</span></div>";
+    $("yv-yer").innerHTML = window.F1UI.bayrak(lok.country) + "<div><b>" + esc(y.raceName) + "</b><span class='alt'>" + esc(pistAd(y)) + " · " + esc(((window.SezonTakvim && SezonTakvim.sehirGorunen) ? SezonTakvim.sehirGorunen(lok.locality) : lok.locality) + ", " + (window.RUDil && RUDil.ulke ? RUDil.ulke(lok.country) : lok.country)) + "</span></div>";
     var m = "<span>" + esc(tarih) + "</span>";
     if (w) { m += "<span><i>" + T("KAZANAN", "WINNER") + "</i> <b>" + esc(ad(w)) + "</b>" + (w.Constructor ? " · " + esc(w.Constructor.name) : "") + "</span>"; }
     if (L && L.length >= 3) { m += "<span><i>" + T("PODYUM", "PODIUM") + "</i> " + L.slice(0, 3).map(function (r) { return esc(r.Driver.familyName); }).join(", ") + "</span>"; }

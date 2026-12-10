@@ -17,6 +17,14 @@ Bu testler `bash testler/calistir.sh` çekirdek listesinde değil. Kendi klasör
 
 Olası ortak neden: bu testler 4.0.0 öncesinde yazıldı ve `v3_sabitle` sarmalayıcısı olmadan v4 varsayılan düzende açılıyor. Düzeltme ayrı bir test bakım işi olarak planlanmalı.
 
-## Çekirdek pakette tarihe bağlı hata (9 Aralık 2026)
+## Çekirdek pakette tarihe bağlı hata (9 Aralık 2026) — ÇÖZÜLDÜ (E5, 11 Aralık 2026)
+- Çözüm: `motion_v2_test` sayfayı sabit test saatiyle açar (`page.clock.set_system_time("2026-11-20T10:00:00Z")`, fikstür takviminin içinde). Yalnız test değişti; production kodu aynı. Sonuç 28/28 (pist bulunduğu için ek pist kontrolleri de koşuyor).
+- Eski kayıt:
 - `motion_v2_test` · 19/20 · "BUGÜN pisti bulundu": sezon bittiği için BUGÜN ekranında pist çizimi yok (`#sekme-bugun .bg-hat` bulunmuyor). `main` (d2215be) üzerinde aynı sonuç alındı; E2'den kaynaklanmıyor. Sezon arası fikstürüyle test bakımı ayrı iş.
 - Aynı turda çekirdek paketin kalan 36 dosyası E2 dalında (8423270) tamamen geçti.
+
+## E5 yeniden ölçümü (11 Aralık 2026, dal `gelistirme/tr-en-e5`, sürüm 4.1.0 öncesi)
+Paket dışı eski testler yeniden koşturuldu; sonuçlar yukarıdaki tabloyla aynı. Hiçbiri dil entegrasyonundan kaynaklanmıyor, bu yüzden TR/EN kapsamı dışında bırakıldı:
+- `baglam_ui_test` 42/43 (G1 rozet 'RESCHEDULED' ↔ 'YENİ SAAT': v3 rozet metni beklentisi), `ticker_prog_test` 26/27 (bsky çağrı sıklığı), `yo2_ui_test` Y15/Y16 (yeniden çizimde OpenF1 çağrısı),
+  `rc_ui_test` ve `hava_ui_test` (v3 düzeni beklentisi, tıklama zaman aşımı), `ticker_unit.js` 59/60 (gerçek saate bağlı).
+- Ortak neden aynı: 4.0.0 öncesi yazılmış, v3 düzenini ve gerçek saati bekleyen testler. Ayrı test bakım işi olarak kalır.
