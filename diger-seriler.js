@@ -1,6 +1,8 @@
 // F2, F3 ve Formula E verileri. Ücretsiz bir canlı API bulunamadığı için elle güncellenen dosya.
 // Güncellemek için: puanları, "guncelleme" tarihini ve "durum" yazısını değiştirmen yeterli.
 // Pilot satırı: [sıra, "Pilot", "Takım", puan]   Takım satırı: [sıra, "Takım", puan]
+// İngilizce (isteğe bağlı): "en" nesnesi aynı alanların İngilizcesi (durum, guncelleme, kaynak, not). Türkçe metni değiştirince "en"i de
+// güncelle; yazmazsan İngilizce ekran Türkçe metni "TR" etiketiyle gösterir (otomatik çeviri/uydurma yok).
 window.DIGER_SERILER = [
   {
     kod: "f2", ad: "Formula 2",
@@ -8,6 +10,10 @@ window.DIGER_SERILER = [
     guncelleme: "27 Kasım 2026 (puanlar resmî tabloyla kontrol edildi)",
     kaynak: "fiaformula2.com resmî pilot puan tablosu (ilk 10 sıra 27 Kasım 2026'da kontrol edildi) · racingnews365.com (Bakü sonrası tam liste)",
     not: "Bakü'den (27 Eylül) bu yana F2 yarışı yapılmadı; bu yüzden puanlar hâlâ günceldir. Câmara, Tsolov'un 7 puan önünde.",
+    en: { durum: "Season in progress. The Lusail round is this weekend (27–29 November); the final round is Yas Island (4–6 December). Points are as of Baku and will change after the Lusail races.",
+          guncelleme: "27 November 2026 (points checked against the official table)",
+          kaynak: "fiaformula2.com official drivers' standings (top 10 checked on 27 November 2026) · racingnews365.com (full list after Baku)",
+          not: "No F2 races have been held since Baku (27 September), so the points are still current. Câmara leads Tsolov by 7 points." },
     pilotlar: [
       [1, "Rafael Câmara", "Invicta Racing", 207], [2, "Nikola Tsolov", "Campos Racing", 200],
       [3, "Alex Dunne", "Rodin Motorsport", 189], [4, "Gabriele Minì", "MP Motorsport", 163],
@@ -35,6 +41,10 @@ window.DIGER_SERILER = [
     guncelleme: "4 Ekim 2026",
     kaynak: "pitdebrief.com (Madrid finali sonrası resmî puan durumu)",
     not: "Pilot listesinde ilk 10 var. Takım adı bazı pilotlar için haberlerden eşleştirildi.",
+    en: { durum: "Season finished; these are the final standings (they will not change). Champion: Ugo Ugochukwu (Campos Racing). Teams' champion: Campos Racing.",
+          guncelleme: "4 October 2026",
+          kaynak: "pitdebrief.com (official standings after the Madrid finale)",
+          not: "The driver list shows the top 10. For some drivers the team name was matched from news reports." },
     pilotlar: [
       [1, "Ugo Ugochukwu", "Campos Racing", 159], [2, "Freddie Slater", "Trident", 145],
       [3, "Tuukka Taponen", "MP Motorsport", 109], [4, "Taito Kato", "ART Grand Prix", 105],

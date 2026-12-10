@@ -199,7 +199,24 @@
   // data-en="…" → metin; data-en-html → iç HTML; data-en-aria-label / data-en-title / data-en-placeholder → nitelik.
   // Türkçe asıl, ilk çağrıda data-tr* olarak saklanır; dil değişince ikisi arasında geçilir (yalnız gösterim, veri yok).
   var NITELIK = ["aria-label", "title", "placeholder"];
-  var E3_BOLUM = ["sekme-bugun", "sekme-sezon", "sekme-yaris", "sekme-profil", "sekme-grafik", "sekme-ozet", "sekme-sampiyonlar"];
+  var E3_BOLUM = ["sekme-bugun", "sekme-sezon", "sekme-yaris", "sekme-profil", "sekme-grafik", "sekme-ozet", "sekme-sampiyonlar", "sekme-diger"];
+  // E4 (TR/EN): statik içerik. Türkçe asıl icerik-*.js; İngilizce eşi icerik-*.en.js → window.ICERIK_EN[bolum][id] (her zaman yüklü, ağ isteği yok).
+  // icerik(bolum, id): yalnız EN görünümde eş kayıt (yoksa null). metin(tr, en): {m, ozgun} — EN'de çeviri yoksa Türkçe asıl, ozgun=true.
+  // ozgunHtml(html): Türkçe aslı lang='tr' + görünür "TR" etiketiyle sarar (uydurma/otomatik çeviri yok).
+  function icerik(bolum, id) {
+    if (dil() !== "en") { return null; }
+    var b = window.ICERIK_EN && window.ICERIK_EN[bolum];
+    if (!b) { return null; }
+    return id == null ? b : (Object.prototype.hasOwnProperty.call(b, id) ? b[id] : null);
+  }
+  function metin(tr, en) {
+    if (dil() !== "en" || tr == null || tr === "") { return { m: tr, ozgun: false }; }
+    if (en != null && en !== "") { return { m: en, ozgun: false }; }
+    return { m: tr, ozgun: true };
+  }
+  function ozgunHtml(html) {
+    return "<span lang='tr' data-ozgun='1'>" + html + "</span><abbr class='ru-dil-tr' lang='en' title='Original Turkish text (no English version yet)'>TR</abbr>";
+  }
   function statik(kok) {
     var en = dil() === "en";
     if (!kok) { E3_BOLUM.forEach(function (id) { langYaz(document.getElementById(id)); }); }   // çevrilen bölümler seçili dili taşır (CSS büyük harf kuralı)
@@ -216,7 +233,7 @@
   document.addEventListener("ru-dil-degisti", function () { statik(); });
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function () { statik(); }); } else { statik(); }
   window.RUDil = {
-    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat, L: L, locale: locale, v4: v4, saatHM: saatHM, langYaz: langYaz, cogul: cogul, statik: statik,
+    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat, L: L, locale: locale, v4: v4, saatHM: saatHM, langYaz: langYaz, cogul: cogul, statik: statik, icerik: icerik, metin: metin, ozgunHtml: ozgunHtml,
     sayi: function (deger, secenekler) { return new Intl.NumberFormat(locale(), secenekler).format(deger); },
     buyuk: function (metin) { return metin.toLocaleUpperCase(locale()); },
     diller: Object.keys(METIN), _metin: METIN

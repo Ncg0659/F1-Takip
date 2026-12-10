@@ -11,6 +11,9 @@
   // E3 (TR/EN): arayüz metinleri seçili dilde. Statik tarihçe / fiziksel tip E4'te çevrilir; EN'de özgün metin lang='tr' data-ozgun ile.
   function T(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
   function EN() { return !!(window.RUDil && RUDil.dil() === "en"); }
+  // E4: statik pist içeriği (tarihçe, fiziksel tip) EN'de icerik-pistler.en.js eşinden; eşte yoksa Türkçe aslı + "TR" etiketi
+  function sec(tr, en) { var x = window.RUDil && RUDil.metin ? RUDil.metin(tr, en) : { m: tr, ozgun: false }; return x.ozgun ? RUDil.ozgunHtml(esc(x.m)) : esc(x.m); }
+  function ic(id) { return (window.RUDil && RUDil.icerik ? RUDil.icerik("pistler", id) : null) || {}; }
   function oz(h) { return EN() ? "<span lang='tr' data-ozgun='1'>" + h + "</span>" : h; }
   var ACIK = null;   // { id, node } — açık panel (dil değişince yeniden yazılır)
   function esc(x) { return F.esc(x); }
@@ -66,7 +69,7 @@
   }
   function teknikHtml(m) {
     if (!m.teknik.length && !m.rekor) { return ""; }
-    var h = "<div class='pf-izgara pp-teknik'>" + m.teknik.map(function (t) { return metrik(t.ad, t.deger, t.ozgun); }).join("") + "</div>";
+    var h = "<div class='pf-izgara pp-teknik'>" + m.teknik.map(function (t) { return t.k === "tip" ? "<div class='pf-m'><span class='pf-mv'>" + sec(t.deger, ic(m.id).fizikselTur) + "</span><span class='pf-ml'>" + esc(t.ad) + "</span></div>" : metrik(t.ad, t.deger, t.ozgun); }).join("") + "</div>";
     if (m.rekor) {
       var r = m.rekor;
       h += "<p class='pp-rekor'><span class='pf-ml'>" + T("Yarış tur rekoru (F1)", "Race lap record (F1)") + "</span><b>" + esc(r.sure) + "</b> — " + esc(r.pilot) + " (" + esc(r.yil) + ")" +
@@ -98,7 +101,7 @@
   function tarihceHtml(m) {
     if (!m.tarihce.length) { return ""; }
     var st = bul(function () { return ICERIK_PISTLER.pistler[m.id]; }, null);
-    return bolum(T("Kısa tarihçe", "Short history"), "<ul class='pf-maddeler'>" + m.tarihce.map(function (x) { return "<li>" + oz(esc(x)) + "</li>"; }).join("") + "</ul>" +
+    return bolum(T("Kısa tarihçe", "Short history"), "<ul class='pf-maddeler'>" + m.tarihce.map(function (x, i) { var e = ic(m.id).tarihce; return "<li>" + sec(x, e && e[i]) + "</li>"; }).join("") + "</ul>" +
       (st ? "<p class='pf-kaynak'>" + T("Kaynak: Formula1.com. Doğrulama: ", "Source: Formula1.com. Verified: ") + esc(dogrTarih(st.dogrulamaTarihi)) + "</p>" : ""));
   }
   function bagl(m) { try { return window.BaglamUI ? BaglamUI.profil("pist", m.id) : ""; } catch (e) { return ""; } }   // aktif hafta sonu bu pistteyse: hava/pist koşulu, pist değişikliği
