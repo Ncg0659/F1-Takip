@@ -417,7 +417,7 @@
         "<select class='h-sec' data-act='sec' aria-label='" + L("Hafta sonu seç", "Choose a race weekend") + "'>" + secimler() + "</select>" +
         "<button class='yenile h-yenile' data-act='yenile'>" + L("Yenile", "Refresh") + "</button></div>" +
       "<div class='h-hero-g" + (svg ? "" : " h-hero-tek") + "'><div class='h-hero-sol'>" +
-        "<div class='yk-yer'>" + bay + "<div><b>" + esc(h.ad) + "</b><span class='alt'>" + esc(pistGorunen(h)) + " · " + esc(sehirG(h.yer)) + ", " + esc(h.ulke) + "</span></div></div>" +
+        "<div class='yk-yer'>" + bay + "<div><b>" + esc(h.ad) + "</b><span class='alt'>" + esc(pistGorunen(h)) + " · " + esc(sehirG(h.yer)) + ", " + esc(window.RUDil && RUDil.ulke ? RUDil.ulke(h.ulke) : h.ulke) + "</span></div></div>" +
         (tarih ? "<p class='h-hero-meta'>" + esc(tarih) + "</p>" : "") + "</div>" + svg + "</div>" +
       "<p class='h-not'>" + L("Saatler Türkiye saatiyle (TSİ, UTC+3) gösterilir", "Times are shown in Türkiye time (TRT, UTC+3)") + (h.pistTz ? L("; pist yerel saati küçük yazıyla eklenir.", "; local track time appears in small type.") : ".") + "</p>" +
       (S.hata && S.hata !== "kaynak" ? "<p class='h-uyari'>" + esc(hataMetni(S.hata)) + "</p>" : "") +

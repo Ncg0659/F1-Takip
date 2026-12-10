@@ -53,3 +53,9 @@ html[data-v4="1"] #yv-hero { border-left-color:var(--v4k-analiz-a); background:l
 /* ---------- 5) v4 varsayılan olduğunda (index.html __V4_VARSAYILAN): eski düzene dönüş bağlantısı masaüstünde de sayfa sonunda ---------- */
 html[data-v4="1"] #nv4-cikis.nv4-cikis-hep { display:block; margin:24px 0 8px; font-family:var(--f-sayi); font-size:.66rem; letter-spacing:.06em; text-align:center; color:var(--soluk); }
 html[data-v4="1"] #nv4-cikis.nv4-cikis-hep a { color:var(--yazi); }
+
+/* E5 (TR/EN): 320 px sınıfı ekranlarda üst çubuk sığsın — sağ blok (düğmeler + saat) 37 px taşıyordu (iki dilde de).
+   Yalnız ≤340 px: saat gizlenir; düğmeler, logo ve dil seçici aynen kalır. */
+@media (max-width: 340px) {
+  html[data-v4="1"] #rc-bar .rc-sag > #rc-saat, html[data-v4="1"] #rc-bar .rc-sag > .rc-nokta { display: none; }
+}

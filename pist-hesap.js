@@ -45,7 +45,7 @@
     if (st.yarisMesafesiKm != null) { o.push({ k: "mesafe", ad: L("Yarış mesafesi", "Race distance"), deger: say(st.yarisMesafesiKm, 3) + " km" }); }
     if (st.ilkGp != null) { o.push({ k: "ilkgp", ad: L("İlk F1 Grand Prix", "First F1 Grand Prix"), deger: String(st.ilkGp) }); }
     if (st.virajSayisi != null) { o.push({ k: "viraj", ad: L("Viraj sayısı", "Corners"), deger: String(st.virajSayisi) }); }
-    if (st.fizikselTur) { o.push({ k: "tip", ad: L("Fiziksel pist tipi", "Physical track type"), deger: st.fizikselTur, ozgun: EN() }); }
+    if (st.fizikselTur) { o.push({ k: "tip", ad: L("Fiziksel pist tipi", "Physical circuit type"), deger: st.fizikselTur, ozgun: EN() }); }
     return o;
   }
 

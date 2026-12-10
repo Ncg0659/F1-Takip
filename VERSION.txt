@@ -1,6 +1,19 @@
 Race Unfolded (eski adı F1 TAKİP)
-Version: 4.0.1
-Release: 4.0.1 — Race Unfolded marka geçişi (yama); v4 görünüm varsayılan, eski v3 görünümü geçici geri dönüş seçeneği
+Version: 4.1.0
+Release: 4.1.0 — Türkçe / İngilizce dil desteği (TR varsayılan); v4 görünüm varsayılan, eski v3 görünümü geçici geri dönüş seçeneği (Türkçe)
+
+4.1.0  (TR/EN dil desteği; yeni özellik veya tasarım değişikliği yok)
+- Başlığın altındaki TR / EN seçici: tercih cihazda saklanır (ru-dil), sayfa yenilenince korunur; Türkçe varsayılan. Eski v3 görünümü her zaman Türkçe.
+- İngilizce kapsam: ortak arayüz (E1), Yarış Haftası — Program, Sprint, Canlı, Race Feed (E2), Ana Sayfa ve Analiz — yarış analizi, kaçırdıysan,
+  hikâye, lastik, Ghost Lap, pilot/takım/pist profilleri, şampiyonlar, grafikler, tahmin + başarı karnesi, sezon özeti (E3), Keşfet — Öğren, Seriler,
+  sözlük (67 terim), lastik rehberi, biyografiler, takım tarihçeleri, pist açıklamaları (E4), son denetim (E5).
+- Dil değişimi yeni veri/API isteği başlatmaz; açık ekran, seçimler ve açık kartlar korunur. Tarih/saat en-GB, saat dilimi etiketi TR'de TSİ, EN'de TRT.
+- Kaynak dilindeki içerik çevrilmez: Race Feed gönderileri özgün metinle, Jolpica'dan gelen ülke/uyruk/yarış durumu EN'de kaynaktaki hâliyle.
+  İngilizcesi bulunmayan statik metin EN'de Türkçe aslı + "TR" etiketiyle gösterilir (uydurma çeviri yok); şu an bütün statik içeriğin İngilizcesi var.
+- Türkçe görünümde Jolpica'dan gelen ülke adları Türkçe (Katar, Singapur, Malezya…). 320 px ekranda üst çubuk sığar (≤340 px'te saat gizlenir).
+- Yeni İngilizce içerik dosyaları (icerik-*.en.js) her zaman yüklenir ve Service Worker önbelleğindedir: çevrimdışı da iki dil çalışır.
+- Sürüm 4.1.0: app-version, bütün ?v= etiketleri, sw.js VERSION (F1-TAKIP-v4.1.0-PWA1) ve PRECACHE eşit; yeni Service Worker eski F1-TAKIP-* önbelleklerini siler.
+- Kullanıcı verisi korunur (f1-* anahtarları değişmedi; yeni anahtar yalnız ru-dil). Site adresi ve repo adı aynı.
 
 4.0.1  (yama: Race Unfolded marka geçişinin yayını; yeni özellik yok)
 - Marka: Race Unfolded logosu (başlık, giriş animasyonu), alt başlık "Formula 1 yarış analizleri ve sezon arşivi", favicon / iPhone / PWA ikonları,

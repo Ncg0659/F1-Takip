@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: E1 ortak arayüz, E2 YARIŞ HAFTASI, E3 ANA SAYFA + ANALİZ TR/EN (main). E4 dalında KEŞFET + statik içerik TR/EN. Kalan: E5 son kontrol + tek sürüm. Kararlar §4'te.
+Durum: **TAMAMLANDI (E1–E5, sürüm 4.1.0).** E1–E4 main'de; E5 (son denetim + 4.1.0) dalı `gelistirme/tr-en-e5`. Final rapor §8'de. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
@@ -97,9 +97,35 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 - Dil değişimi yeni API isteği veya zamanlayıcı başlatmaz; yalnız mevcut veriden yeniden çizim (`ru-dil-degisti`).
 - Veri motorları (Race Feed seçimi, durum makinesi, tahmin, sonuç akışı) Türkçe iç anahtarlarla aynen çalışır; dil yalnız gösterim katmanındadır.
 - Race Unfolded tasarımı (kart-v4, polish-v4) değişmez; çeviri metin uzunluğu taşma testiyle denetlenir.
-- Sürüm numarası yalnız E5'te.
+- Sürüm numarası yalnız E5'te (4.1.0).
 - Paket dışı eski test hataları: `docs/race-unfolded/ESKI-TEST-HATALARI.md` (kapsam dışı, ayrı iş).
 
 ## 7. Açık konular
 - Saat dilimi etiketi TR’de **TSİ**, EN’de **TRT**. Tam açıklamada Türkiye saati ve UTC+3 belirtilir.
 - Site adresi/repo adı değişikliği ileride istenirse ayrı geçiş planı (kullanıcı verisi ve PWA kısayolları).
+
+## 8. Final rapor (E5, 11 Aralık 2026)
+**Kapsam:** v4'ün bütün ekranları TR ve EN: Ana Sayfa, Yarış Haftası (Program, Sprint, Canlı, Race Feed), Analiz (yarış, kaçırdıysan, hikâye, lastik, Ghost Lap,
+pilot/takım/pist profilleri, şampiyonlar, grafikler, tahmin + başarı karnesi, sezon özeti), Keşfet (Öğren, Seriler), sözlük kartı (67 terim) ve lastik rehberi,
+bildirim/hata/durum mesajları, grafik ve erişilebilirlik metinleri. Eski v3 görünümü bilinçli olarak yalnız Türkçe.
+
+**E5 denetimi ve düzeltmeleri**
+- Genel tarama (`ru_dil_e5_test`): 320 / 430 / 768 px × koyu/açık × TR/EN, 20 ekran durumu. EN'de Türkçe kalıntı 0; TR'de yanlışlıkla İngilizce kalan arayüz metni 0.
+- Düzeltilen: TR'de Jolpica'dan gelen ülke adları İngilizce kalıyordu (Yarış Haftası, Yarış Analizi başlığı) → `RUDil.ulke` (TR'de Türkçe, EN'de kaynak hâli).
+- Düzeltilen: 320 px'te üst çubuk 37 px taşıyordu (iki dilde, E1 öncesinden) → ≤340 px'te saat gizlenir (`polish-v4.css`); 768 px EN'de "Choose favourite" 4 px taşırıyordu → "Favourite".
+- Terminoloji: "Physical track type" → "Physical circuit type"; sözlükte "Circuit type" (ekrandaki "Circuit type" ile aynı).
+- Fonksiyonel: TR varsayılan, tercih cihazda (`ru-dil`), yenilemede korunur, v3 Türkçe, gerçek varsayılan açılışta 320–1440 px (8 genişlik) × iki tema × iki dil taşma yok,
+  çevrimdışı EN açılış / Öğren / sözlük kartı önbellekten (İngilizce içerik dosyaları SW önbelleğinde). Dil değişiminde yeni istek olmadığı E2–E4 testlerinde ölçülür.
+- Test bakımı: `motion_v2_test` sabit test saatiyle deterministik (production kodu değişmedi). `nav_v4_final_test` sürüm beklentisi 4.x.
+
+**Bilinçli olarak kaynak dilinde kalanlar (hata değil)**
+- Race Feed gönderileri EN'de özgün (İngilizce) metin; TR'de Türkçe özet. Pist, pilot, takım adları kaynaktaki gibi.
+- EN'de Jolpica'nın İngilizce ülke/uyruk/yarış durumu (Finished, +1 Lap, Accident…); TR'de mevcut Türkçe eşleme.
+- TR sözlükte yayın jargonu olarak bilinçli İngilizce terim adları (Out lap, In lap, Flying lap, Team Principal…) ve "İzlerken öğren" çipleri (Compound, Pit lane, Tyre degradation): yayında duyulan İngilizce terimi öğretir.
+- "RACE FEED", "GHOST LAP" özellik adları iki dilde aynı. PWA manifestosu (ad: Race Unfolded, açıklama Türkçe) dile göre değişemez; varsayılan dil Türkçe.
+- Yedek yarış notları (`yaris-notlari.js`) hiçbir ekranda gösterilmiyor; gösterim yeni özellik olacağı için yapılmadı (§6 planı, kutu kullanılırsa).
+
+**Testler:** `ru_dil_test` (E1), `ru_dil_e2_test`, `ru_dil_e3_test`, `ru_dil_e4_test`, `ru_dil_e5_test` çekirdek pakette.
+**Yapılamayanlar:** Safari/WebKit bu ortamda kurulu değil (paket kurulumu kapalı) → Safari ve gerçek iPhone kontrolü kullanıcıda: `docs/race-unfolded/IPHONE-KONTROL-LISTESI.md`.
+
+**Bakım kuralı:** Yeni ekran metni `RUDil.L(tr, en)` ile yazılır; Türkçe statik içerik (`icerik-*.js`) değişince İngilizce eşi (`icerik-*.en.js`) aynı anahtarla güncellenir; `ru_dil_e4_test` İ1–İ2 eksik eşi yakalar.
