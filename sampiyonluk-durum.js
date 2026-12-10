@@ -16,7 +16,10 @@
     if (p == null) { return null; }
     return { id: d.driverId || null, kod: d.code || null, ad: ((d.givenName || "") + " " + (d.familyName || "")).trim(), soyad: d.familyName || "", puan: p };
   }
-  function buyuk(s) { return String(s || "").toUpperCase(); }   // yabancı ad: "Kimi" → "KIMI" (tr büyük harf "KİMİ" yapardı)
+  function buyuk(s) { return String(s || "").toUpperCase(); }
+  // E3 (TR/EN): metin seçili dilde (RUDil yoksa — Node testleri, v3 — Türkçe). Hesap ve durum anahtarları dilden bağımsız.
+  function L(tr, en) { try { return kok && kok.RUDil && kok.RUDil.L ? kok.RUDil.L(tr, en) : tr; } catch (e) { return tr; } }
+  function pt(n) { return n === 1 ? " point" : " points"; }   // yabancı ad: "Kimi" → "KIMI" (tr büyük harf "KİMİ" yapardı)
 
   // girdi: { sezon, pilotlar: DriverStandings[], puanTuru: number, yarislar: Races[] }
   function hesapla(g) {
@@ -35,11 +38,13 @@
               kalanYaris: kalan.length, kalanSprint: kalanSprint, kalanMaks: kalanMaks, adaySayisi: adaylar.length, sezonBitti: kalan.length === 0 };
     if (belli) {
       o.sampiyon = lider;
-      o.manset = buyuk(lider.ad) + " " + o.sezon + " DÜNYA ŞAMPİYONU";
-      o.kisa = o.sezonBitti ? "Sezon tamamlandı · " + lider.puan + " puan" : "Matematiksel olarak belli · fark " + fark + ", kalan en fazla " + kalanMaks + " puan";
+      o.manset = L(buyuk(lider.ad) + " " + o.sezon + " DÜNYA ŞAMPİYONU", buyuk(lider.ad) + " · " + o.sezon + " WORLD CHAMPION");
+      o.kisa = o.sezonBitti ? L("Sezon tamamlandı · " + lider.puan + " puan", "Season complete · " + lider.puan + pt(lider.puan))
+                           : L("Matematiksel olarak belli · fark " + fark + ", kalan en fazla " + kalanMaks + " puan", "Mathematically decided · gap " + fark + ", only " + kalanMaks + pt(kalanMaks) + " left to play for");
     } else {
-      o.manset = "LİDER " + buyuk(lider.soyad) + " · " + fark + " PUAN ÖNDE";
-      o.kisa = "Kalan " + kalan.length + " yarış" + (kalanSprint ? " + " + kalanSprint + " sprint" : "") + " · en fazla " + kalanMaks + " puan · şampiyonluk şansı olan " + adaylar.length + " pilot";
+      o.manset = L("LİDER " + buyuk(lider.soyad) + " · " + fark + " PUAN ÖNDE", "LEADER " + buyuk(lider.soyad) + " · " + fark + (fark === 1 ? " POINT" : " POINTS") + " AHEAD");
+      o.kisa = L("Kalan " + kalan.length + " yarış" + (kalanSprint ? " + " + kalanSprint + " sprint" : "") + " · en fazla " + kalanMaks + " puan · şampiyonluk şansı olan " + adaylar.length + " pilot",
+                 kalan.length + (kalan.length === 1 ? " race" : " races") + (kalanSprint ? " + " + kalanSprint + (kalanSprint === 1 ? " sprint" : " sprints") : "") + " left · up to " + kalanMaks + pt(kalanMaks) + " available · " + adaylar.length + (adaylar.length === 1 ? " driver" : " drivers") + " still in contention");
     }
     return o;
   }
@@ -71,5 +76,6 @@
     if (el.innerHTML !== html) { el.innerHTML = html; }
   }
   document.addEventListener("f1-sezon-durumu", ciz);
+  document.addEventListener("ru-dil-degisti", ciz);
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", ciz); } else { ciz(); }
 })();

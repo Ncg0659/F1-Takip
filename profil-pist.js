@@ -8,6 +8,11 @@
   var PH = window.PistHesap, DP = window.DetayPanel, F = window.F1UI;
   if (!PH || !DP || !F) { return; }
 
+  // E3 (TR/EN): arayüz metinleri seçili dilde. Statik tarihçe / fiziksel tip E4'te çevrilir; EN'de özgün metin lang='tr' data-ozgun ile.
+  function T(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function EN() { return !!(window.RUDil && RUDil.dil() === "en"); }
+  function oz(h) { return EN() ? "<span lang='tr' data-ozgun='1'>" + h + "</span>" : h; }
+  var ACIK = null;   // { id, node } — açık panel (dil değişince yeniden yazılır)
   function esc(x) { return F.esc(x); }
   function bul(f, d) { try { return f(); } catch (e) { return d; } }
 
@@ -40,13 +45,13 @@
 
   // ---------- çizim ----------
   function tarihYaz(ms) {
-    try { return new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: (window.HaftaVeri && HaftaVeri.ANA_TZ) || "Europe/Istanbul" }); } catch (e) { return ""; }
+    try { return new Date(ms).toLocaleDateString(window.RUDil ? RUDil.locale() : "tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: (window.HaftaVeri && HaftaVeri.ANA_TZ) || "Europe/Istanbul" }); } catch (e) { return ""; }
   }
   function dogrTarih(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "." + m[2] + "." + m[1] : ""; }
   function kod(k) { return k ? "<span class='pp-kod'>" + esc(k.k) + "</span> " + esc(k.a) : ""; }
   function bolum(baslik, ic) { return "<section class='dp-bolum pf-b pp-b'><h3 class='dp-bolum-baslik'>" + esc(baslik) + "</h3>" + ic + "</section>"; }
   function satir(ad, deger) { return deger ? "<div><dt>" + esc(ad) + "</dt><dd>" + deger + "</dd></div>" : ""; }
-  function metrik(ad, deger) { return "<div class='pf-m'><span class='pf-mv'>" + esc(deger) + "</span><span class='pf-ml'>" + esc(ad) + "</span></div>"; }
+  function metrik(ad, deger, ozgun) { return "<div class='pf-m'><span class='pf-mv'>" + (ozgun ? oz(esc(deger)) : esc(deger)) + "</span><span class='pf-ml'>" + esc(ad) + "</span></div>"; }
 
   function sinifRozeti(m) {
     var s2 = m.sinif;
@@ -61,40 +66,40 @@
   }
   function teknikHtml(m) {
     if (!m.teknik.length && !m.rekor) { return ""; }
-    var h = "<div class='pf-izgara pp-teknik'>" + m.teknik.map(function (t) { return metrik(t.ad, t.deger); }).join("") + "</div>";
+    var h = "<div class='pf-izgara pp-teknik'>" + m.teknik.map(function (t) { return metrik(t.ad, t.deger, t.ozgun); }).join("") + "</div>";
     if (m.rekor) {
       var r = m.rekor;
-      h += "<p class='pp-rekor'><span class='pf-ml'>Yarış tur rekoru (F1)</span><b>" + esc(r.sure) + "</b> — " + esc(r.pilot) + " (" + esc(r.yil) + ")" +
-        (r.dogrulama ? " <span class='pf-soluk'>Doğrulama: " + esc(dogrTarih(r.dogrulama)) + "</span>" : "") + "</p>";
+      h += "<p class='pp-rekor'><span class='pf-ml'>" + T("Yarış tur rekoru (F1)", "Race lap record (F1)") + "</span><b>" + esc(r.sure) + "</b> — " + esc(r.pilot) + " (" + esc(r.yil) + ")" +
+        (r.dogrulama ? " <span class='pf-soluk'>" + T("Doğrulama: ", "Verified: ") + esc(dogrTarih(r.dogrulama)) + "</span>" : "") + "</p>";
     }
-    return bolum("Teknik bilgi", h);
+    return bolum(T("Teknik bilgi", "Technical facts"), h);
   }
   function sezonHtml(m) {
     var s = m.sezon; if (!s) { return ""; }
-    if (!s.takvimde) { return bolum("Bu sezon", "<p class='pf-soluk'>Bu pist bu sezonun takviminde yer almıyor.</p>"); }
-    var h = "<dl class='pf-kimlik pp-kimlik'>" + satir("Tur", esc(s.tur)) + satir("Yarış tarihi", s.tarih != null ? esc(tarihYaz(s.tarih)) : null) +
-      satir("Hafta sonu", s.sprintMi ? "Sprint hafta sonu" : "Standart hafta sonu") + "</dl>";
+    if (!s.takvimde) { return bolum(T("Bu sezon", "This season"), "<p class='pf-soluk'>" + T("Bu pist bu sezonun takviminde yer almıyor.", "This circuit is not on this season's calendar.") + "</p>"); }
+    var h = "<dl class='pf-kimlik pp-kimlik'>" + satir(T("Tur", "Round"), esc(s.tur)) + satir(T("Yarış tarihi", "Race date"), s.tarih != null ? esc(tarihYaz(s.tarih)) : null) +
+      satir(T("Hafta sonu", "Weekend"), s.sprintMi ? T("Sprint hafta sonu", "Sprint weekend") : T("Standart hafta sonu", "Standard weekend")) + "</dl>";
     if (s.durum === "biten") {
       var r = s.sonuc;
       if (r) {
-        h += "<dl class='pf-kimlik pp-sonuc'>" + satir("Kazanan", kod(r.kazanan)) +
-          satir("Podyum", [r.kazanan, r.p2, r.p3].filter(Boolean).map(function (x) { return "<span class='pp-kod'>" + esc(x.k) + "</span>"; }).join(" ")) +
-          satir("Pole", kod(r.pole)) + satir("Sprint kazananı", kod(r.sprint)) + "</dl>";
-      } else { h += "<p class='pf-soluk' role='status'>Sonuç henüz yüklenmedi.</p>"; }
+        h += "<dl class='pf-kimlik pp-sonuc'>" + satir(T("Kazanan", "Winner"), kod(r.kazanan)) +
+          satir(T("Podyum", "Podium"), [r.kazanan, r.p2, r.p3].filter(Boolean).map(function (x) { return "<span class='pp-kod'>" + esc(x.k) + "</span>"; }).join(" ")) +
+          satir("Pole", kod(r.pole)) + satir(T("Sprint kazananı", "Sprint winner"), kod(r.sprint)) + "</dl>";
+      } else { h += "<p class='pf-soluk' role='status'>" + T("Sonuç henüz yüklenmedi.", "Result not loaded yet.") + "</p>"; }
     }
-    return bolum("Bu sezon", h);
+    return bolum(T("Bu sezon", "This season"), h);
   }
   function sinifHtml(m) {
     var s = m.sinif; if (!s) { return ""; }
     var g = PH.kisaGerekce(s.gerekce);
-    return bolum("Uygulama içi pist sınıfı", "<p class='pp-sinif'><b>" + esc(s.ad) + "</b></p>" + (g ? "<p class='pf-not'>" + esc(g) + "</p>" : "") +
-      "<p class='pf-not'>Bu sınıflandırma resmî FIA kategorisi değildir.</p>");
+    return bolum(T("Uygulama içi pist sınıfı", "In-app circuit category"), "<p class='pp-sinif'><b>" + esc(s.ad) + "</b></p>" + (g ? "<p class='pf-not'>" + esc(g) + "</p>" : "") +
+      "<p class='pf-not'>" + T("Bu sınıflandırma resmî FIA kategorisi değildir.", "This classification is not an official FIA category.") + "</p>");
   }
   function tarihceHtml(m) {
     if (!m.tarihce.length) { return ""; }
     var st = bul(function () { return ICERIK_PISTLER.pistler[m.id]; }, null);
-    return bolum("Kısa tarihçe", "<ul class='pf-maddeler'>" + m.tarihce.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-      (st ? "<p class='pf-kaynak'>Kaynak: Formula1.com. Doğrulama: " + esc(dogrTarih(st.dogrulamaTarihi)) + "</p>" : ""));
+    return bolum(T("Kısa tarihçe", "Short history"), "<ul class='pf-maddeler'>" + m.tarihce.map(function (x) { return "<li>" + oz(esc(x)) + "</li>"; }).join("") + "</ul>" +
+      (st ? "<p class='pf-kaynak'>" + T("Kaynak: Formula1.com. Doğrulama: ", "Source: Formula1.com. Verified: ") + esc(dogrTarih(st.dogrulamaTarihi)) + "</p>" : ""));
   }
   function bagl(m) { try { return window.BaglamUI ? BaglamUI.profil("pist", m.id) : ""; } catch (e) { return ""; } }   // aktif hafta sonu bu pistteyse: hava/pist koşulu, pist değişikliği
   function icerik(m) { return "<div class='pf-govde pp-govde'>" + bagl(m) + kimlikHtml(m) + teknikHtml(m) + sezonHtml(m) + tarihceHtml(m) + sinifHtml(m) + "</div>"; }
@@ -105,7 +110,7 @@
     var node = document.createElement("div"); node.className = "pf pf-pist";
     var alt = [m.kimlik.sehir, m.kimlik.ulke].filter(Boolean).join(", ");
     return DP.ac({ id: "pist-" + id, baslik: m.kimlik.ad, alt: alt, donus: donus ? function () { return donus; } : null,
-      yukle: async function () { var g = modelAl(id) || m; node.innerHTML = icerik(g); return node; } });
+      yukle: async function () { var g = modelAl(id) || m; node.innerHTML = icerik(g); ACIK = { id: id, node: node }; return node; } });
   }
 
   // ---------- MOBİL: satır içi pist profili (akordeon) ----------
@@ -128,7 +133,7 @@
     var m = id ? modelAl(id) : null;
     if (!m) { return false; }
     accKapat();
-    var ic = "<div class='pf pf-pist pp-acc-ic'><div class='pp-acc-ust'><b>PİST PROFİLİ</b><button type='button' class='pp-acc-kapat' data-pp-kapat aria-label='Pist profilini kapat'>Kapat ×</button></div>" + icerik(m) + "</div>";
+    var ic = "<div class='pf pf-pist pp-acc-ic'><div class='pp-acc-ust'><b>" + T("PİST PROFİLİ", "CIRCUIT PROFILE") + "</b><button type='button' class='pp-acc-kapat' data-pp-kapat aria-label='" + T("Pist profilini kapat", "Close circuit profile") + "'>" + T("Kapat ×", "Close ×") + "</button></div>" + icerik(m) + "</div>";
     var tr = b.closest("tr"), kutu, ev;
     if (tr && tr.parentNode) {
       kutu = document.createElement("tr"); kutu.className = "pp-acc " + (tr.className.match(/pp-k-[a-z]+/) || [""])[0]; kutu.setAttribute("data-ui-pk", "1");
@@ -170,5 +175,9 @@
   }
   if (!aramaKaydet()) { document.addEventListener("DOMContentLoaded", aramaKaydet); setTimeout(aramaKaydet, 500); }
 
+  document.addEventListener("ru-dil-degisti", function () {          // E3: açık pist profili yerel modelden yeniden yazılır (istek yok)
+    if (ACIK && ACIK.node.isConnected) { var g = modelAl(ACIK.id); if (g) { ACIK.node.innerHTML = icerik(g); } }
+    if (A) { accKapat(); }
+  });
   window.ProfilPist = { ac: ac, model: modelAl };
 })();

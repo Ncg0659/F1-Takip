@@ -12,6 +12,7 @@
   if (!SA || !H || !HA) { return; }       // A3 yoksa profil kendini kapatır; mevcut sistem aynen çalışır
   var C = { model: null, an: null, p: null, bekleyen: null };
 
+  function dilEn() { try { return !!(window.RUDil && RUDil.dil() === "en"); } catch (e) { return false; } }   // E3: EN'de Jolpica'nın özgün İngilizce uyruk adı
   var ULKE_TR = { "British": "İngiliz", "Italian": "İtalyan", "Dutch": "Hollandalı", "Monegasque": "Monakolu", "Australian": "Avustralyalı", "Spanish": "İspanyol", "French": "Fransız",
     "German": "Alman", "Finnish": "Fin", "Thai": "Tayland", "Canadian": "Kanadalı", "Mexican": "Meksikalı", "Japanese": "Japon", "Brazilian": "Brezilyalı", "Argentine": "Arjantinli",
     "New Zealander": "Yeni Zelandalı", "Danish": "Danimarkalı", "Chinese": "Çinli", "American": "Amerikalı", "Swedish": "İsveçli", "Austrian": "Avusturyalı", "Polish": "Polonyalı", "Belgian": "Belçikalı", "Swiss": "İsviçreli" };
@@ -131,7 +132,7 @@
     var kimlik = {
       ad: st ? (st.Driver.givenName + " " + st.Driver.familyName).trim() : mp.a, kod: st ? (st.Driver.code || null) : mp.k,
       numara: st ? (st.Driver.permanentNumber || null) : null, takim: st ? takimAdi(st) : (m ? takimAdiModel(m, id) : null),
-      uyruk: st && st.Driver.nationality ? (ULKE_TR[st.Driver.nationality] || st.Driver.nationality) : null, yas: st && st.Driver.dateOfBirth ? yas(st.Driver.dateOfBirth) : null
+      uyruk: st && st.Driver.nationality ? (dilEn() ? st.Driver.nationality : (ULKE_TR[st.Driver.nationality] || st.Driver.nationality)) : null, yas: st && st.Driver.dateOfBirth ? yas(st.Driver.dateOfBirth) : null
     };
     var sezon = { sira: st ? st.position : null, puan: st ? st.points : null, galibiyet: st ? st.wins : null, podyum: null, pole: null };
     var out = { id: id, kimlik: kimlik, sezon: sezon, perf: null, sprint: null, pist: null, bio: bio, sampiyonluk: sampiyonluk(st, bio), analizHazir: !!a, poleHazir: false };
@@ -227,7 +228,7 @@
     if (!ad) { return null; }
     var bio = takimBio(id), hesap = a && a.gt.seri[id] ? a.gt.seri[id] : null;
     var mevcut = mevcutPilotlar(id);
-    var kimlik = { id: id, ad: ad, uyruk: ct && ct.uyrukEn ? (ULKE_TR[ct.uyrukEn] || ct.uyrukEn) : null, uyrukUlke: bio ? (bio.uyruk || null) : null,
+    var kimlik = { id: id, ad: ad, uyruk: ct && ct.uyrukEn ? (dilEn() ? ct.uyrukEn : (ULKE_TR[ct.uyrukEn] || ct.uyrukEn)) : null, uyrukUlke: bio ? (bio.uyruk || null) : null,
       merkez: bio ? (bio.merkez || null) : null, merkezNot: bio ? (bio.merkezNot || null) : null, liderlik: bio && bio.liderlik ? bio.liderlik : [], powerUnit: bio ? (bio.powerUnit || null) : null, pilotlar: mevcut };
     var sezon = { sira: ct ? ct.sira : null, puan: ct ? ct.puan : null, galibiyet: ct ? ct.galibiyet : null, podyum: null, pole: null };
     var out = { id: id, kimlik: kimlik, sezon: sezon, katki: null, gelisim: null, pist: null, bio: bio, dogrulama: null, analizHazir: !!a, poleHazir: false, resmi: !!ct };

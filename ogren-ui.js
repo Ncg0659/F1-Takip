@@ -45,7 +45,7 @@
   function isle(metin) {
     return esc(metin).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[\[([a-z0-9-]+)\]\]/g, function (_, k) {
       var t = terim(k);
-      return t ? "<button type='button' class='a2-baglanti' data-terim='" + k + "'>" + esc(t.ad) + "</button>" : esc(k);
+      return t ? "<button type='button' class='a2-baglanti' data-terim='" + k + "'>" + esc(adGoster(k, t)) + "</button>" : esc(k);
     });
   }
 
@@ -59,7 +59,15 @@
     "stint": "a stint", "undercut": "the undercut", "overcut": "the overcut", "durus-sayisi": "one-stop / two-stop", "lastik-asinmasi": "tyre wear",
     "yakit-yuku": "fuel load", "lastik-bilesikleri": "Soft / Medium / Hard", "ara-lastik": "the intermediate tyre", "yagmur-lastigi": "the wet tyre",
     "isinma": "tyre warm-up", "puan-sistemi": "the points system", "sprint-puani": "Sprint points", "takimlar-sampiyonasi": "the Constructors' Championship",
-    "sampiyonluk-matematigi": "title maths", "cekim": "the slipstream", "pist-turu": "a circuit type" };
+    "sampiyonluk-matematigi": "title maths", "cekim": "the slipstream", "pist-turu": "a circuit type",
+    "puan-dogrulama": "calculated vs official points", "ortalama-start": "average start", "ortalama-bitis": "average finish", "form": "form",
+    "net-pozisyon": "net positions", "pole-donusumu": "pole conversion", "sprint-katkisi": "sprint contribution" };
+  // metin içi terim bağlantısında görünen ad (EN): "the podium" → "Podium"
+  function adGoster(k, t) {
+    var R = window.RUDil, e = AD_EN[k];
+    if (!(R && R.dil() === "en" && e)) { return t.ad; }
+    e = e.replace(/^(the|a|an) /, ""); return e.charAt(0).toUpperCase() + e.slice(1);
+  }
   function etiket(k) {
     var t = terim(k); if (!t) { return ""; }
     var R = window.RUDil;

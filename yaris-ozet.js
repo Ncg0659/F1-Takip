@@ -93,7 +93,7 @@
     var o = H.ozet(girdi);
     if (o.durum !== "ok") { gizle(k); return; }
     D.poleVar = !!girdi.pole;
-    k.innerHTML = "<h2 id='yo-baslik' class='yo-baslik'>" + F.ikon("flag", 16) + "YARIŞI KAÇIRDIYSAN</h2>" +
+    k.innerHTML = "<h2 id='yo-baslik' class='yo-baslik'>" + F.ikon("flag", 16) + (window.RUDil ? RUDil.L("YARIŞI KAÇIRDIYSAN", "IF YOU MISSED THE RACE") : "YARIŞI KAÇIRDIYSAN") + "</h2>" +
       "<ul class='yo-liste'>" + o.satirlar.map(satirHtml).join("") + "</ul>" +
       (o.aksiyonlar.length ? "<div class='yo-aks'>" + o.aksiyonlar.map(function (a) { return "<button type='button' class='yo-btn' data-yo='" + esc(a.id) + "'>" + esc(a.ad) + "</button>"; }).join("") + "</div>" : "");
     k.setAttribute("data-tur", String(D.tur));
@@ -152,5 +152,6 @@
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", secimiDinle); } else { secimiDinle(); }
   document.addEventListener("f1-yaris-sonuc", secimiDinle);
 
+  document.addEventListener("ru-dil-degisti", function () { if (D.liste) { render(); } });   // E3: aynı veriden yeniden çizim (istek yok)
   window.YarisOzet = { render: render, _durum: D };
 })();

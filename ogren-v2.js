@@ -21,7 +21,9 @@
   function dugme(k) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "a2-i a2-b2"; b.setAttribute("data-terim", k); b.setAttribute("data-b2", k);
-    b.setAttribute("aria-label", ad(k) + " nedir?"); b.title = ad(k) + " nedir?";
+    var e = window.Ogren && Ogren.etiket ? Ogren.etiket(k) : "";
+    if (!e) { e = ad(k) + " nedir?"; }
+    b.setAttribute("aria-label", e); b.title = e;
     return b;
   }
   // el'den hemen sonra (kardeş olarak) tek işaret; terim değiştiyse güncelle, terim yoksa kaldır — zaten doğruysa DOM'a dokunma

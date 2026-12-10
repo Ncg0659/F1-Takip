@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: E1 ortak v4 arayüzü TR/EN; E2 dalında YARIŞ HAFTASI (Program · Sprint · Canlı) TR/EN. Analiz ve Keşfet sonraki aşamalarda. Kararlar §4'te.
+Durum: E1 ortak v4 arayüzü ve E2 YARIŞ HAFTASI TR/EN (main). E3 dalında ANA SAYFA + ANALİZ TR/EN. Keşfet ve statik içerik E4'te. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
@@ -69,6 +69,11 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
 
 ### Kalan aşamalar (5 Aralık 2026 güncel sıra; bağlantılı çeviriler aynı fazda, küçük revizyon döngüsü yok)
 3. **E3 ANA SAYFA + ANALİZ + bunların cümle motorları (tek faz):** ana sayfa kartları (hero, puan durumu, sıradaki yarış, senaryo), ANALİZ (yarış, pilot/takım/pist profilleri, grafikler, tahmin paneli ve şampiyonluk bloğu, sezon özeti, şampiyonlar arşivi), Analiz'deki kaynak kartı ve şablon cümle motorları (Ne oldu?, Yarışı Kaçırdıysan, Hikâye, strateji ve yorum metinleri). Gerekçe: aynı bileşenleri ve cümle motorlarını paylaşıyorlar; ayrı fazlarda yarım kalan ekranlar oluşur.
+   - Yapılan (dal `gelistirme/tr-en-e3`): akıllı durum kartı (`bugun-v3.js`), ana sayfa (`ana-v4.js`), takvim (`sezon-takvim.js`), puan durumu / karşılaştırma / şampiyonluk senaryosu (index.html satır içi betik, `ui-final.js`, `sampiyonluk-durum.js`), YARIŞ (`yaris-v3.js`, `yorum-motoru.js`, `yaris-ozet*`, `yaris-hikaye*`, `analiz-lastik.js`, `lastik-hesap.js`, `ghost-lap.js`), PİLOTLAR & TAKIMLAR / PİSTLER / ŞAMPİYONLAR (`analiz-v4.js`, `profil-*.js`, `pist-hesap.js`, `pist-siniflandirma.js`, `pilot-karsilastirma.js`), GRAFİKLER (`analiz-merkezi.js`, `analiz-form/sprint/pist.js`, `svg-grafik.js`), TAHMİN + başarı karnesi (`prediction-ui.js`), SEZON ÖZETİ (`sezon-ozeti*.js`), metin içi sözlük bağlantısı ve ⓘ etiketleri (`ogren-ui.js` `AD_EN`, `ogren-v2.js`).
+   - index.html'deki sabit metinler: `data-en` / `data-en-html` / `data-en-aria-label` / `data-en-title` / `data-en-placeholder` öznitelikleri; `RUDil.statik()` dil değişiminde Türkçe aslını `data-tr*` olarak saklayıp değiştirir.
+   - EN'de olduğu gibi kalanlar: Jolpica'dan gelen yarış durumu (Finished, +1 Lap, Accident…), uyruk, pist/şehir adları.
+   - Kalan (E4): biyografi, takım tarihçesi, pist anlatıları ve merkez/fiziksel tur metinleri EN'de özgün Türkçe (`lang="tr"`, `data-ozgun`); sözlük açılır kartı içeriği ve sözlük ekranındaki terim adları.
+   - Test: `ru_dil_e3_test` (ana sayfa + tüm Analiz görünümleri + pilot/takım/pist profili; 390/1100 × koyu/açık; şampiyonlar arşivi ve dolu başarı karnesi; veri yok; dil değişiminde yeni istek yok, açık görünüm ve açık profil korunur; TR varsayılan; v3 Türkçe).
 4. **E4 KEŞFET + statik içerik (tek faz):** sözlük (terimler, açılır kart, "İzlerken öğren" açıklaması), öğren/rehberler, lastik rehberi, biyografiler, seriler ekranı; `icerik-*.en.js` eşleri (yalnız seçili dilde yüklenir). Elle yazılmış yedek yarış notları da bu fazda iki dilli olur (plan aşağıda).
 5. **E5 Son kontrol + tek sürüm (tek faz):** tüm ekranlarda EN Türkçe kalıntı taraması, PWA adı/açıklaması, iPhone'da iki dilde tam tur, v4 geçiş testi, sürüm/önbellek eşitleme (`surum_esitle.py`). Sürüm numarası bütün TR/EN çalışması bitince bir kez yükseltilir.
    Eski plandaki ayrı "şablon cümle motorları" fazı kaldırıldı: motorlar kullanıldıkları ekranla birlikte çevrilir (E2'de Yarış Haftası, E3'te Analiz/Ana Sayfa).

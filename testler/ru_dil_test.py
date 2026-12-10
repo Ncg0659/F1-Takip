@@ -75,7 +75,8 @@ with sync_playwright() as playwright:
     expect(page.locator("html")).to_have_attribute("lang", "tr")
     page.goto(url + "?nav=v4")
     expect(selector).to_have_value("en")
-    expect(page.locator("#sekme-yaris")).to_have_attribute("lang", "tr")
+    expect(page.locator("#sekme-yaris")).to_have_attribute("lang", "en")   # E3'te çevrildi
+    expect(page.locator("#sekme-diger")).to_have_attribute("lang", "tr")   # Keşfet E4'te çevrilecek
     selector.select_option("tr")
     expect(page.locator("#nv4-kesfet")).to_have_attribute("aria-label", "KEŞFET")
     assert page.evaluate("RUDil.saat(new Date('2026-01-01T22:05:06Z'))") == "01:05:06"

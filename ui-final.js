@@ -11,13 +11,17 @@
   function bul(f, d) { try { return f(); } catch (e) { return d; } }
   function esc(x) { return F && F.esc ? F.esc(x) : String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function ik(ad, b) { return F && F.ikon ? F.ikon(ad, b) : ""; }
+  // E3 (TR/EN): metin [tr, en] çiftleri; v3'te RUDil.dil() hep "tr".
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function M(x) { return Array.isArray(x) ? L(x[0], x[1]) : x; }
+  var YENILE = [];
 
   // ---------- 1) Daralt ----------
   var LISTELER = [
-    { govde: "pilot-govde", ilk: 3, cok: "Tüm pilotları göster", az: "Listeyi daralt" },
-    { govde: "takim-govde", ilk: 3, cok: "Tüm takımları göster", az: "Listeyi daralt" },
-    { govde: "gun-sonuc-govde", ilk: 3, cok: "Tüm sonuçları göster", az: "Listeyi daralt" },
-    { govde: "sonuc-govde", ilk: 3, cok: "Tüm sonuçları göster", az: "Listeyi daralt" }
+    { govde: "pilot-govde", ilk: 3, cok: ["Tüm pilotları göster", "Show all drivers"], az: ["Listeyi daralt", "Show fewer"] },
+    { govde: "takim-govde", ilk: 3, cok: ["Tüm takımları göster", "Show all teams"], az: ["Listeyi daralt", "Show fewer"] },
+    { govde: "gun-sonuc-govde", ilk: 3, cok: ["Tüm sonuçları göster", "Show all results"], az: ["Listeyi daralt", "Show fewer"] },
+    { govde: "sonuc-govde", ilk: 3, cok: ["Tüm sonuçları göster", "Show all results"], az: ["Listeyi daralt", "Show fewer"] }
   ];
 
   function satirSayisi(tb) { return Array.prototype.filter.call(tb.querySelectorAll("tr"), function (r) { return r.children.length > 1 && !r.querySelector("td[colspan]"); }).length; }
@@ -38,9 +42,10 @@
       kap.classList.toggle("ui-kisa", !acik);
       btn.hidden = false;
       btn.setAttribute("aria-expanded", acik ? "true" : "false");
-      btn.innerHTML = ik(acik ? "arrowup" : "arrowdown", 14) + "<span>" + esc(acik ? o.az : o.cok + " (" + n + ")") + "</span>";
+      btn.innerHTML = ik(acik ? "arrowup" : "arrowdown", 14) + "<span>" + esc(acik ? M(o.az) : M(o.cok) + " (" + n + ")") + "</span>";
     }
     btn.addEventListener("click", function () { acik = !acik; yenile(); });
+    YENILE.push(yenile);
     if (window.MutationObserver) { new MutationObserver(yenile).observe(tb, { childList: true }); }
     yenile();
   }
@@ -62,7 +67,7 @@
         var h = tr.children[1];
         if (h) {
           var ad = h.textContent.replace(/\s*\(lider\)\s*$/i, "").trim();
-          h.innerHTML = "<span class='ui-ad'>" + esc(ad) + "</span> <small class='ui-soluk'>lider</small><br><span class='ui-rozet ui-rozet-canli'><i class='ui-nokta' aria-hidden='true'></i>SEZON DEVAM EDİYOR</span>";
+          h.innerHTML = "<span class='ui-ad'>" + esc(ad) + "</span> <small class='ui-soluk'>" + L("lider", "leader") + "</small><br><span class='ui-rozet ui-rozet-canli'><i class='ui-nokta' aria-hidden='true'></i>" + L("SEZON DEVAM EDİYOR", "SEASON IN PROGRESS") + "</span>";
         }
       }
     });
@@ -79,7 +84,7 @@
     var goster = eski > 0 && !araVar;
     btn.hidden = !goster;
     btn.setAttribute("aria-expanded", S.tum ? "true" : "false");
-    btn.innerHTML = ik(S.tum ? "arrowup" : "arrowdown", 14) + "<span>" + (S.tum ? "Listeyi daralt" : "Tüm şampiyonları göster") + "</span>";
+    btn.innerHTML = ik(S.tum ? "arrowup" : "arrowdown", 14) + "<span>" + (S.tum ? L("Listeyi daralt", "Show fewer") : L("Tüm şampiyonları göster", "Show all champions")) + "</span>";
   }
 
   function sampiyonKur() {
@@ -110,18 +115,19 @@
   }
 
   // ---------- 4) Pilot karşılaştırma: A/B tarafları, satır ikonları, üstün taraf vurgusu (hesap/veri değişmez; yalnızca sayıları görsel olarak işaretler) ----------
-  var KIYAS_IK = { "Sıra": "list", "Puan": "chart", "Galibiyet": "trophy", "Takım": "car", "Numara": "helmet", "Uyruk": "flag", "Yaş": "calendar" };
+  var KIYAS_IK = { "Sıra": "list", "Puan": "chart", "Galibiyet": "trophy", "Takım": "car", "Numara": "helmet", "Uyruk": "flag", "Yaş": "calendar",
+                   "Position": "list", "Points": "chart", "Wins": "trophy", "Team": "car", "Number": "helmet", "Nationality": "flag", "Age": "calendar" };   // E3: EN etiketleri
   function kiyasDuzenle() {
     var tb = document.getElementById("kiyas-govde"); if (!tb) { return; }
     Array.prototype.forEach.call(tb.querySelectorAll("tr"), function (tr) {
       var c = tr.children; if (c.length !== 3 || tr.getAttribute("data-ui-k") === c[0].textContent + c[1].textContent + c[2].textContent) { return; }
-      var et = c[0].getAttribute("data-et") || c[0].textContent.trim();
+      var et = c[0].textContent.trim();
       c[0].setAttribute("data-et", et);
       c[0].innerHTML = ik(KIYAS_IK[et] || "flag", 14) + "<span>" + esc(et) + "</span>";
       var a = parseFloat(c[1].textContent), b = parseFloat(c[2].textContent);
       c[1].className = c[2].className = "ui-kd";
-      if (isFinite(a) && isFinite(b) && a !== b && (et === "Sıra" || et === "Puan" || et === "Galibiyet")) {
-        var aUstun = et === "Sıra" ? a < b : a > b;
+      if (isFinite(a) && isFinite(b) && a !== b && /^(Sıra|Puan|Galibiyet|Position|Points|Wins)$/.test(et)) {
+        var aUstun = et === "Sıra" || et === "Position" ? a < b : a > b;
         (aUstun ? c[1] : c[2]).classList.add("ui-ustun");
       }
       tr.setAttribute("data-ui-k", c[0].textContent + c[1].textContent + c[2].textContent);
@@ -149,5 +155,6 @@
     sampiyonKur();
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", baslat); } else { baslat(); }
+  document.addEventListener("ru-dil-degisti", function () { YENILE.forEach(function (f) { f(); }); sampiyonDuzenle(); });   // E3: düğme metinleri (istek yok)
   window.UIFinal = { daraltKur: daraltKur, _durum: S };
 })();

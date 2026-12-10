@@ -6,10 +6,10 @@
 (function (kok) {
   "use strict";
   var KATEGORILER = {
-    sokak:  { ad: "Sokak",      tanim: "Şehir/sokak karakteri baskın pistler: dar alan, bariyer yakınlığı, sokak yerleşimi." },
-    yuksek: { ad: "Yüksek hız", tanim: "Uzun düzlükler, yüksek ortalama hız ve düşük downforce karakteri baskın pistler." },
-    teknik: { ad: "Teknik",     tanim: "Viraj kombinasyonları, yön değişimleri ve mekanik tutuşun daha belirleyici olduğu pistler." },
-    karma:  { ad: "Karma",      tanim: "Belirgin şekilde tek kategoriye oturmayan, farklı karakterleri dengeli taşıyan pistler." }
+    sokak:  { ad: "Sokak",      adEn: "Street",     tanim: "Şehir/sokak karakteri baskın pistler: dar alan, bariyer yakınlığı, sokak yerleşimi.", tanimEn: "Circuits with a dominant city/street character: tight space, nearby barriers, street layout." },
+    yuksek: { ad: "Yüksek hız", adEn: "High speed", tanim: "Uzun düzlükler, yüksek ortalama hız ve düşük downforce karakteri baskın pistler.", tanimEn: "Circuits dominated by long straights, high average speed and a low-downforce character." },
+    teknik: { ad: "Teknik",     adEn: "Technical",  tanim: "Viraj kombinasyonları, yön değişimleri ve mekanik tutuşun daha belirleyici olduğu pistler.", tanimEn: "Circuits where corner combinations, changes of direction and mechanical grip matter most." },
+    karma:  { ad: "Karma",      adEn: "Mixed",      tanim: "Belirgin şekilde tek kategoriye oturmayan, farklı karakterleri dengeli taşıyan pistler.", tanimEn: "Circuits that don't clearly fit one category and balance several characters." }
   };
   var SIRA = ["sokak", "yuksek", "teknik", "karma"];
   var PISTLER = [
@@ -45,9 +45,39 @@
     { circuitId: "madring",      ad: "Madring (Madrid)",                    kategori: "karma",  gerekce: "TARTIŞMALI: yeni, kısmen şehir içi / kısmen kalıcı hibrit yerleşim; elde uzun vadeli sonuç olmadığından Karma seçildi, ileride gözden geçirilebilir.", tartisma: true }
   ];
 
+  // E3 (TR/EN): İngilizce gerekçeler (ad/kategori anahtarları değişmez). Arayüz EN'de gerekceEn / adEn / tanimEn okur.
+  var GEREKCE_EN = {
+    "monaco": "Street circuit through the city; tight space and nearby barriers dominate.",
+    "marina_bay": "Street circuit through the city; many sharp corners and walls.",
+    "baku": "CONTESTED: it has a very long straight, but the whole lap runs on city streets and the narrow old-town section threads between barriers; street character judged dominant.",
+    "vegas": "CONTESTED: includes very fast long straights, but as a temporary city/street layout it was classed as Street rather than High speed.",
+    "jeddah": "CONTESTED: very high average speed, but the wall-lined street layout dominates, so Street was chosen.",
+    "monza": "Long straights and a low-downforce setup; one of the highest average speeds.",
+    "spa": "Long straights and high-speed corner combinations.",
+    "silverstone": "Fast, flowing corner combinations; high average speed.",
+    "red_bull_ring": "CONTESTED: a short lap, but most of it is close to full throttle with few corners; High speed chosen for its high average speed.",
+    "losail": "CONTESTED: few slow corners, a continuous chain of medium-to-high-speed corners and a high average speed; High speed chosen over Technical/Mixed.",
+    "suzuka": "Consecutive changes of direction (the esses); corner combinations are decisive.",
+    "hungaroring": "Narrow, twisty and low average speed; mechanical grip is decisive.",
+    "zandvoort": "Narrow layout with banked corners and frequent changes of direction.",
+    "bahrain": "CONTESTED: heavy braking and traction out of corners (mechanical grip) are decisive; it also has long straights. Technical chosen.",
+    "miami": "CONTESTED: a temporary circuit, but not a street layout (around a stadium); Technical chosen for its slow corners and chicanes.",
+    "imola": "CONTESTED: narrow, old-school flowing circuit; chicanes and direction changes are decisive; Technical because overtaking is hard. (Not on the 2026 calendar; defined for past-season data.)",
+    "yas_marina": "CONTESTED: slow corners and heavy braking zones; traction and mechanical grip judged decisive.",
+    "catalunya": "Classic mixed circuit with a balanced spread of fast, slow and medium-speed corners.",
+    "interlagos": "Long straight + slow corners + flowing section, evenly balanced.",
+    "americas": "Long straight, slow tight corners and a fast esses section combined.",
+    "rodriguez": "CONTESTED: a long straight and a slow stadium section combined; the high altitude is a separate factor, but it doesn't fit one category, so Mixed.",
+    "shanghai": "Long back straight, long corner sequences and sharp turns, evenly balanced.",
+    "albert_park": "CONTESTED: park roads (semi-street) but with flowing, fast sections too; it doesn't fit one category, so Mixed.",
+    "villeneuve": "CONTESTED: stop-start character and long straights on a semi-permanent layout close to the walls; it doesn't fit a single character, so Mixed.",
+    "sepang": "CONTESTED: on the 2026 calendar as the 'Bahrain Grand Prix in Malaysia'. Long straights, wide sweeping corners and slow turns, evenly balanced; it doesn't fit one category, so Mixed.",
+    "madring": "CONTESTED: a new hybrid layout, partly city streets and partly permanent; with no long-term results yet, Mixed was chosen and may be reviewed."
+    };
+  PISTLER.forEach(function (p) { if (GEREKCE_EN[p.circuitId]) { p.gerekceEn = GEREKCE_EN[p.circuitId]; } });
   function harita() { var h = {}; PISTLER.forEach(function (p) { h[p.circuitId] = p; }); return h; }
   function kategoriOf(id) { var p = harita()[id]; return p ? p.kategori : null; }
-  var API = { baslik: "Uygulama içi pist sınıflandırması", KATEGORILER: KATEGORILER, SIRA: SIRA, PISTLER: PISTLER, harita: harita, kategoriOf: kategoriOf };
+  var API = { baslik: "Uygulama içi pist sınıflandırması", baslikEn: "In-app circuit classification", KATEGORILER: KATEGORILER, SIRA: SIRA, PISTLER: PISTLER, harita: harita, kategoriOf: kategoriOf };
   if (typeof module !== "undefined" && module.exports) { module.exports = API; }
   if (kok) { kok.PIST_SINIFLANDIRMA = API; }
 })(typeof window !== "undefined" ? window : null);

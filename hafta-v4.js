@@ -71,7 +71,7 @@
   // ---------------- etiket çevirisi ----------------
   function cevir(kok) {
     if (!kok) { return; }
-    if (RD.dil() === "en" && kok.id !== "bg-kok") { return; }   // EN: Yarış Haftası/Canlı/ticker etiketleri İngilizce kalır (ANA SAYFA henüz Türkçe → çeviri sürer)
+    if (RD.dil() === "en") { return; }   // EN: etiketler İngilizce kalır (E3: ANA SAYFA da çevrildi)
     Array.prototype.forEach.call(kok.querySelectorAll(".bg-kod, .g3-kod, .dr, #a45-et"), function (e) {
       if (e.children.length) { return; }
       var t = (e.textContent || "").trim(), c = CEVIR[t.toUpperCase()];

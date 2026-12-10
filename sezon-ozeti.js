@@ -9,9 +9,14 @@
   function adi(v, id) { var p = v.pilotlar[id]; return p ? (p.a || id) : id; }
   function soyadi(v, id) { var p = v.pilotlar[id]; return p ? (p.s || p.a || id) : id; }
   function takimAdi(v, id) { var t = v.takimlar[id]; return t ? (t.a || id) : id; }
-  function yarisAdi(v, tur) { for (var i = 0; i < v.yarislar.length; i++) { if (v.yarislar[i].t === tur) { return v.yarislar[i].ad; } } return "Tur " + tur; }
+  function yarisAdi(v, tur) { for (var i = 0; i < v.yarislar.length; i++) { if (v.yarislar[i].t === tur) { return v.yarislar[i].ad; } } return L("Tur ", "Round ") + tur; }
   function sirala(o) { return Object.keys(o).map(function (k) { return [k, o[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); }
-  function sayiYaz(n) { return (Math.round(n * 10) / 10).toLocaleString("tr-TR"); }
+  // E3 (TR/EN): kart metinleri seçili dilde (RUDil yoksa — Node testleri, v3 — Türkçe). Hesap ve kart anahtarları (tip/kat) dilden bağımsız.
+  function EN() { try { return !!(kok && kok.RUDil && kok.RUDil.dil() === "en"); } catch (e) { return false; } }
+  function L(tr, en) { return EN() ? en : tr; }
+  function n1(n, a, b) { return Number(n) === 1 ? a : b; }
+  function pt(n) { return L(sayiYaz(n) + " puan", sayiYaz(n) + n1(n, " point", " points")); }
+  function sayiYaz(n) { return (Math.round(n * 10) / 10).toLocaleString(EN() ? "en-GB" : "tr-TR"); }
 
   // --- temel sayımlar ---
   function sayimlar(v) {
@@ -112,48 +117,50 @@
     var K = [];
     var p = o.pilot1;
     var kesin = o.kesinlesme && o.kesinlesme.kesinlesti && o.kesinlesme.kesinlesti.id === p.id;
-    K.push({ tip: "sampiyon", kat: "puan", oncelik: 1, ust: bitti ? "PİLOTLAR ŞAMPİYONU" : (kesin ? "ŞAMPİYON (KESİNLEŞTİ)" : "ŞAMPİYONA LİDERİ"),
-      baslik: adi(v, p.id), deger: sayiYaz(p.puan) + " puan", pilot: p.id,
-      alt: p.galibiyet + " galibiyet · " + p.podyum + " podyum" + (p.ikinci != null && p.fark != null ? " · " + soyadi(v, p.ikinci) + "'den " + sayiYaz(p.fark) + " puan önde" : "") });
+    K.push({ tip: "sampiyon", kat: "puan", oncelik: 1, ust: bitti ? L("PİLOTLAR ŞAMPİYONU", "DRIVERS' CHAMPION") : (kesin ? L("ŞAMPİYON (KESİNLEŞTİ)", "CHAMPION (DECIDED)") : L("ŞAMPİYONA LİDERİ", "CHAMPIONSHIP LEADER")),
+      baslik: adi(v, p.id), deger: pt(p.puan), pilot: p.id,
+      alt: L(p.galibiyet + " galibiyet · " + p.podyum + " podyum", p.galibiyet + n1(p.galibiyet, " win · ", " wins · ") + p.podyum + n1(p.podyum, " podium", " podiums")) + (p.ikinci != null && p.fark != null ? " · " + L(soyadi(v, p.ikinci) + "'den " + sayiYaz(p.fark) + " puan önde", pt(p.fark) + " ahead of " + soyadi(v, p.ikinci)) : "") });
     if (o.kesinlesme && o.kesinlesme.kesinlesti) {
       var k = o.kesinlesme.kesinlesti;
-      K.push({ tip: "kesinlesme", kat: "senaryo", oncelik: 2, ust: "ŞAMPİYONLUK KESİNLEŞTİ", baslik: k.yaris, deger: k.kalanYaris ? k.kalanYaris + " yarış kala" : "son yarışta",
-        pilot: k.id, alt: soyadi(v, k.id) + ", " + k.tur + ". turdan sonra hiçbir rakibin matematiksel şansı kalmadı" + (k.kalanSprint ? " (" + k.kalanSprint + " sprint dahil)" : "") + "." });
+      K.push({ tip: "kesinlesme", kat: "senaryo", oncelik: 2, ust: L("ŞAMPİYONLUK KESİNLEŞTİ", "TITLE DECIDED"), baslik: k.yaris, deger: k.kalanYaris ? L(k.kalanYaris + " yarış kala", "with " + k.kalanYaris + n1(k.kalanYaris, " race", " races") + " to go") : L("son yarışta", "at the final race"),
+        pilot: k.id, alt: L(soyadi(v, k.id) + ", " + k.tur + ". turdan sonra hiçbir rakibin matematiksel şansı kalmadı" + (k.kalanSprint ? " (" + k.kalanSprint + " sprint dahil)" : "") + ".",
+                         "After round " + k.tur + ", no rival could mathematically catch " + soyadi(v, k.id) + (k.kalanSprint ? " (including " + k.kalanSprint + n1(k.kalanSprint, " sprint", " sprints") + ")" : "") + ".") });
     } else if (o.kesinlesme && !bitti) {
       var s = o.kesinlesme;
-      K.push({ tip: "kesinlesme", kat: "senaryo", oncelik: 2, ust: "ŞAMPİYONLUK HESABI", baslik: "Henüz kesinleşmedi", deger: "en çok " + s.kalan.puan + " puan kaldı",
-        alt: soyadi(v, s.lider) + " " + (s.fark != null ? sayiYaz(s.fark) + " puan önde. " : "") + s.halaSansli.length + " pilotun matematiksel şansı var (eşitlik ihtimali dahil)." });
+      K.push({ tip: "kesinlesme", kat: "senaryo", oncelik: 2, ust: L("ŞAMPİYONLUK HESABI", "TITLE MATHS"), baslik: L("Henüz kesinleşmedi", "Not decided yet"), deger: L("en çok " + s.kalan.puan + " puan kaldı", "up to " + s.kalan.puan + " points left"),
+        alt: L(soyadi(v, s.lider) + " " + (s.fark != null ? sayiYaz(s.fark) + " puan önde. " : "") + s.halaSansli.length + " pilotun matematiksel şansı var (eşitlik ihtimali dahil).",
+               soyadi(v, s.lider) + (s.fark != null ? " leads by " + pt(s.fark) + ". " : ". ") + s.halaSansli.length + n1(s.halaSansli.length, " driver still has", " drivers still have") + " a mathematical chance (including a tie).") });
     }
     if (o.takim1) {
-      K.push({ tip: "takim", kat: "puan", oncelik: 3, ust: bitti ? "TAKIMLAR ŞAMPİYONU" : "TAKIMLAR LİDERİ", baslik: takimAdi(v, o.takim1.id), deger: sayiYaz(o.takim1.puan) + " puan", takim: o.takim1.id,
-        alt: o.takim1.ikinci ? takimAdi(v, o.takim1.ikinci) + "'den " + sayiYaz(o.takim1.fark) + " puan önde" : "" });
+      K.push({ tip: "takim", kat: "puan", oncelik: 3, ust: bitti ? L("TAKIMLAR ŞAMPİYONU", "CONSTRUCTORS' CHAMPION") : L("TAKIMLAR LİDERİ", "CONSTRUCTORS' LEADER"), baslik: takimAdi(v, o.takim1.id), deger: pt(o.takim1.puan), takim: o.takim1.id,
+        alt: o.takim1.ikinci ? L(takimAdi(v, o.takim1.ikinci) + "'den " + sayiYaz(o.takim1.fark) + " puan önde", pt(o.takim1.fark) + " ahead of " + takimAdi(v, o.takim1.ikinci)) : "" });
     }
     var ld = o.liderlik;
     if (ld && ld.enUzun) {
-      K.push({ tip: "liderlik", kat: "hikaye", oncelik: 4, ust: "LİDERLİK", baslik: ld.degisim ? ld.degisim + " kez el değiştirdi" : "Lider hiç değişmedi", deger: ld.farkliLider + " farklı lider",
-        pilot: ld.enUzun.id, alt: "En uzun liderlik serisi: " + soyadi(v, ld.enUzun.id) + ", " + ld.enUzun.tur + " yarış (" + ld.enUzun.basTur + "–" + ld.enUzun.sonTur + ". tur)." });
+      K.push({ tip: "liderlik", kat: "hikaye", oncelik: 4, ust: L("LİDERLİK", "THE LEAD"), baslik: ld.degisim ? L(ld.degisim + " kez el değiştirdi", "Changed hands " + ld.degisim + n1(ld.degisim, " time", " times")) : L("Lider hiç değişmedi", "The leader never changed"), deger: L(ld.farkliLider + " farklı lider", ld.farkliLider + n1(ld.farkliLider, " leader", " different leaders")),
+        pilot: ld.enUzun.id, alt: L("En uzun liderlik serisi: " + soyadi(v, ld.enUzun.id) + ", " + ld.enUzun.tur + " yarış (" + ld.enUzun.basTur + "–" + ld.enUzun.sonTur + ". tur).", "Longest spell in the lead: " + soyadi(v, ld.enUzun.id) + ", " + ld.enUzun.tur + n1(ld.enUzun.tur, " race", " races") + " (rounds " + ld.enUzun.basTur + "–" + ld.enUzun.sonTur + ").") });
     }
     if (o.enCokGalibiyet) {
-      K.push({ tip: "kazananlar", kat: "hikaye", oncelik: 5, ust: "KAZANANLAR", baslik: o.kazananSay + " farklı kazanan", deger: o.bitenYaris + " yarışta",
-        pilot: o.enCokGalibiyet.id, alt: "En çok galibiyet: " + soyadi(v, o.enCokGalibiyet.id) + " (" + o.enCokGalibiyet.sayi + ")." });
+      K.push({ tip: "kazananlar", kat: "hikaye", oncelik: 5, ust: L("KAZANANLAR", "WINNERS"), baslik: L(o.kazananSay + " farklı kazanan", o.kazananSay + n1(o.kazananSay, " winner", " different winners")), deger: L(o.bitenYaris + " yarışta", "in " + o.bitenYaris + n1(o.bitenYaris, " race", " races")),
+        pilot: o.enCokGalibiyet.id, alt: L("En çok galibiyet: ", "Most wins: ") + soyadi(v, o.enCokGalibiyet.id) + " (" + o.enCokGalibiyet.sayi + ")." });
     }
     if (o.geriDonus) {
       var g = o.geriDonus;
-      K.push({ tip: "geridonus", kat: "hikaye", oncelik: 6, ust: "EN BÜYÜK GERİ DÖNÜŞ", baslik: soyadi(v, g.id) + " · " + g.yaris, deger: "+" + g.kazanc + " sıra",
-        pilot: g.id, alt: g.grid + ". sıradan başladı, " + g.bitis + ". bitirdi." });
+      K.push({ tip: "geridonus", kat: "hikaye", oncelik: 6, ust: L("EN BÜYÜK GERİ DÖNÜŞ", "BIGGEST COMEBACK"), baslik: soyadi(v, g.id) + " · " + g.yaris, deger: L("+" + g.kazanc + " sıra", "+" + g.kazanc + n1(g.kazanc, " place", " places")),
+        pilot: g.id, alt: L(g.grid + ". sıradan başladı, " + g.bitis + ". bitirdi.", "Started P" + g.grid + ", finished P" + g.bitis + ".") });
     }
     if (o.pole) {
       var oran = Math.round(100 * o.pole.kazandi / o.pole.toplam);
-      K.push({ tip: "pole", kat: "analiz", oncelik: 7, ust: "POLE'DEN GALİBİYET", baslik: "%" + oran, deger: o.pole.kazandi + " / " + o.pole.toplam + " yarış",
-        alt: "Pole pozisyonundan başlayan pilotun yarışı kazandığı yarışlar." });
+      K.push({ tip: "pole", kat: "analiz", oncelik: 7, ust: L("POLE'DEN GALİBİYET", "WINS FROM POLE"), baslik: L("%" + oran, oran + "%"), deger: o.pole.kazandi + " / " + o.pole.toplam + L(" yarış", " races"),
+        alt: L("Pole pozisyonundan başlayan pilotun yarışı kazandığı yarışlar.", "Races won by the driver starting from pole position.") });
     }
     if (o.sprint) {
-      K.push({ tip: "sprint", kat: "analiz", oncelik: 8, ust: "SPRINT", baslik: o.sprint.sayi + " sprint", deger: sayiYaz(o.sprint.puan) + " puan",
-        pilot: o.sprint.id, alt: "Sprintlerde en çok puan: " + soyadi(v, o.sprint.id) + "." });
+      K.push({ tip: "sprint", kat: "analiz", oncelik: 8, ust: "SPRINT", baslik: o.sprint.sayi + L(" sprint", n1(o.sprint.sayi, " sprint", " sprints")), deger: pt(o.sprint.puan),
+        pilot: o.sprint.id, alt: L("Sprintlerde en çok puan: ", "Most sprint points: ") + soyadi(v, o.sprint.id) + "." });
     }
     if (o.hizliTur) {
-      K.push({ tip: "hizli", kat: "telemetri", oncelik: 9, ust: "EN HIZLI TURLAR", baslik: soyadi(v, o.hizliTur.id), deger: o.hizliTur.sayi + " kez",
-        pilot: o.hizliTur.id, alt: "Yarışın en hızlı turunu en çok atan pilot." });
+      K.push({ tip: "hizli", kat: "telemetri", oncelik: 9, ust: L("EN HIZLI TURLAR", "FASTEST LAPS"), baslik: soyadi(v, o.hizliTur.id), deger: L(o.hizliTur.sayi + " kez", o.hizliTur.sayi + n1(o.hizliTur.sayi, " time", " times")),
+        pilot: o.hizliTur.id, alt: L("Yarışın en hızlı turunu en çok atan pilot.", "The driver who set the race's fastest lap most often.") });
     }
     return K.sort(function (a, b) { return a.oncelik - b.oncelik; });
   }

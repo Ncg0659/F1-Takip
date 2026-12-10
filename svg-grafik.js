@@ -6,6 +6,7 @@
    Erişilebilirlik: svg odaklanabilir (ok tuşları / Home / End / Esc), canlı bölge metni, dokunmatikte dikey kaydırma korunur. */
 (function () {
   "use strict";
+  function T(tr, en) { try { return window.RUDil ? RUDil.L(tr, en) : tr; } catch (e) { return tr; } }   // E3 (TR/EN)
   function esc(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
   function f(n) { return (Math.round(n * 10) / 10).toString(); }
 
@@ -33,7 +34,7 @@
       function X(i) { return n > 1 ? m.l + (iw * i) / (n - 1) : m.l + iw / 2; }
       function Y(v) { return m.t + ih - ((v - e.lo) / (e.hi - e.lo)) * ih; }
       durum.X = X; durum.Y = Y; durum.m = m; durum.H = H;
-      var h = "<svg class='sg-svg' viewBox='0 0 " + W + " " + H + "' width='" + W + "' height='" + H + "' tabindex='0' role='group' aria-roledescription='grafik' aria-label='" + esc(oo.etiket || "Grafik") + ". Tur seçmek için sol ve sağ ok tuşlarını kullanın.'>";
+      var h = "<svg class='sg-svg' viewBox='0 0 " + W + " " + H + "' width='" + W + "' height='" + H + "' tabindex='0' role='group' aria-roledescription='" + T("grafik", "chart") + "' aria-label='" + esc(oo.etiket || T("Grafik", "Chart")) + T(". Tur seçmek için sol ve sağ ok tuşlarını kullanın.", ". Use the left and right arrow keys to choose a round.") + "'>";
       // yatay ızgara + y etiketleri
       e.ticks.forEach(function (t) {
         h += "<line class='sg-izgara" + (t === 0 && oo.sifirCizgisi ? " sg-sifir" : "") + "' x1='" + m.l + "' x2='" + (W - m.r) + "' y1='" + f(Y(t)) + "' y2='" + f(Y(t)) + "'/>";
@@ -133,7 +134,7 @@
       var L = W < 420 ? 56 : 168, x0 = L + 6, bw = Math.max(40, W - x0 - 40), maks = 1;
       sat.forEach(function (s) { if (s.deger > maks) { maks = s.deger; } });
       var H = T * 2 + sat.length * RH;
-      var aria = (o.etiket || "Çubuk grafik") + ": " + sat.map(function (s) { return s.ad + " " + s.deger; }).join(", ");
+      var aria = (o.etiket || T("Çubuk grafik", "Bar chart")) + ": " + sat.map(function (s) { return s.ad + " " + s.deger; }).join(", ");
       var h = "<svg class='sg-svg sg-cubuk' viewBox='0 0 " + W + " " + H + "' width='" + W + "' height='" + H + "' role='img' aria-label='" + esc(aria) + "'>";
       sat.forEach(function (s, i) {
         var y = T + i * RH, w = Math.round((s.deger / maks) * bw * 10) / 10;

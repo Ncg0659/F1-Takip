@@ -15,11 +15,14 @@
   var kap = null, planli = false;
 
   function esc(x) { return F.esc ? F.esc(x) : String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
+  // E3 (TR/EN): ekran metinleri seçili dilde (v3 hep Türkçe)
+  function T(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function n1(n, a, b) { return Number(n) === 1 ? a : b; }
   function sezonYili() { try { return typeof SEZON !== "undefined" ? SEZON : new Date().getFullYear(); } catch (e) { return new Date().getFullYear(); } }
   function standings() { try { return typeof sezonPilotlar !== "undefined" ? sezonPilotlar : []; } catch (e) { return []; } }
   function favori() { try { return localStorage.getItem("f1-favori") || ""; } catch (e) { return ""; } }
   function soz(k) { try { return window.ICERIK && ICERIK.sozluk && ICERIK.sozluk.terimler[k] || null; } catch (e) { return null; } }
-  function bilgi(k) { var t = soz(k); return t ? "<button type='button' class='a2-i' data-terim='" + k + "' aria-haspopup='dialog' aria-label='" + esc(t.ad) + " nedir?' title='" + esc(t.ad) + " nedir?'></button>" : ""; }
+  function bilgi(k) { var t = soz(k); if (!t) { return ""; } var e = ""; try { e = window.Ogren && Ogren.etiket ? Ogren.etiket(k) : ""; } catch (x) { e = ""; } e = e || t.ad + " nedir?"; return "<button type='button' class='a2-i' data-terim='" + k + "' aria-haspopup='dialog' aria-label='" + esc(e) + "' title='" + esc(e) + "'></button>"; }
 
   // ---- iki pilotun okunması (mevcut açılır listeler: değer = standings dizisindeki sıra) ----
   function secili() {
@@ -65,7 +68,7 @@
       var bar = "";
       if (o.bar && v != null && maks > 0) { bar = "<span class='pk-bar' aria-hidden='true'><i class='" + (v < 0 ? "pk-eksi" : "pk-arti") + "' style='width:" + Math.round(Math.abs(v) / maks * 100) + "%'></i></span>"; }
       return "<div class='pk-h pk-h" + (i ? "b" : "a") + (iyi === i ? " pk-iyi" : "") + "' role='cell'>" +
-        "<span class='pk-ik'>" + esc(o.kodlar[i]) + "</span><span class='pk-v'>" + (v == null ? "—" : esc(fmt(v))) + (iyi === i ? "<span class='pk-gizli'> (daha iyi)</span>" : "") + "</span>" +
+        "<span class='pk-ik'>" + esc(o.kodlar[i]) + "</span><span class='pk-v'>" + (v == null ? "—" : esc(fmt(v))) + (iyi === i ? "<span class='pk-gizli'>" + T(" (daha iyi)", " (better)") + "</span>" : "") + "</span>" +
         (alt && alt[i] ? "<span class='pk-ornek'" + (o.baslik && o.baslik[i] ? " title='" + esc(o.baslik[i]) + "'" : "") + ">" + esc(alt[i]) + "</span>" : "") +
         (e ? "<span class='pk-ornek'>" + esc(e) + "</span>" : "") + bar + "</div>";
     }
@@ -77,26 +80,26 @@
     var ia = id(A), ib = id(B), a = bilgiP(ia), b = bilgiP(ib), wa = w(ia), wb = w(ib), kd = [kod(A), kod(B)];
     var poleHazir = D.pole === true;
     var puanA = D.g.seri[ia] ? H.sonPuan(D.g, ia) : 0, puanB = D.g.seri[ib] ? H.sonPuan(D.g, ib) : 0;
-    var ort = [a.ornek.n + " / " + a.yarisSayisi + " yarış üzerinden", b.ornek.n + " / " + b.yarisSayisi + " yarış üzerinden"];
-    var netAlt = [a.ornek.n + " sınıflandırılmış yarış", b.ornek.n + " sınıflandırılmış yarış"];
+    var ort = [T(a.ornek.n + " / " + a.yarisSayisi + " yarış üzerinden", "from " + a.ornek.n + " / " + a.yarisSayisi + " races"), T(b.ornek.n + " / " + b.yarisSayisi + " yarış üzerinden", "from " + b.ornek.n + " / " + b.yarisSayisi + " races")];
+    var netAlt = [T(a.ornek.n + " sınıflandırılmış yarış", a.ornek.n + n1(a.ornek.n, " classified race", " classified races")), T(b.ornek.n + " sınıflandırılmış yarış", b.ornek.n + n1(b.ornek.n, " classified race", " classified races"))];
     function hariç(x) {
       var p = [];
-      if (x.dnf) { p.push(x.dnf + " DNF"); } if (x.dns) { p.push(x.dns + " DNS"); } if (x.dsq) { p.push(x.dsq + " DSQ"); } if (x.diger) { p.push(x.diger + " diğer sonuç"); }
-      if (x.haric.grid0) { p.push(x.haric.grid0 + " pit çıkışı (grid 0)"); } if (x.haric.yok) { p.push(x.haric.yok + " yarışmadı"); }
-      return p.length ? "Örneklem dışı: " + p.join(", ") : "Tüm yarışlar örneklemde";
+      if (x.dnf) { p.push(x.dnf + " DNF"); } if (x.dns) { p.push(x.dns + " DNS"); } if (x.dsq) { p.push(x.dsq + " DSQ"); } if (x.diger) { p.push(x.diger + T(" diğer sonuç", n1(x.diger, " other result", " other results"))); }
+      if (x.haric.grid0) { p.push(x.haric.grid0 + T(" pit çıkışı (grid 0)", " pit-lane start (grid 0)")); } if (x.haric.yok) { p.push(x.haric.yok + T(" yarışmadı", " did not race")); }
+      return p.length ? T("Örneklem dışı: ", "Excluded: ") + p.join(", ") : T("Tüm yarışlar örneklemde", "All races included");
     }
     var bs = [hariç(a), hariç(b)];
     var o = { kodlar: kd };
-    var h = "<div class='pk-tablo' role='table' aria-label='Sezon performansı karşılaştırması'>" +
+    var h = "<div class='pk-tablo' role='table' aria-label='" + T("Sezon performansı karşılaştırması", "Season performance comparison") + "'>" +
       "<div class='pk-r pk-bas' role='row'><div class='pk-h pk-ha' role='columnheader'>" + baslikHucre(A) + "</div><div class='pk-m' role='columnheader'></div><div class='pk-h pk-hb' role='columnheader'>" + baslikHucre(B) + "</div></div>";
-    h += satir("Puan", "", puanA, puanB, { kodlar: kd, yon: "yuksek", bar: true });
-    h += satir("Galibiyet", "", wa.galibiyet, wb.galibiyet, { kodlar: kd, yon: "yuksek", bar: true });
-    h += satir("Podyum", "podyum", wa.podyum, wb.podyum, { kodlar: kd, yon: "yuksek", bar: true });
-    h += poleHazir ? satir("Pole", "pole", wa.pole, wb.pole, { kodlar: kd, yon: "yuksek", bar: true })
-                   : satir("Pole", "pole", null, null, { kodlar: kd, alt: ["Pole verisi henüz önbellekte yok", "Pole verisi henüz önbellekte yok"] });
-    h += satir("Ort. Start", "ortalama-start", a.ornek.ortStart, b.ornek.ortStart, { kodlar: kd, yon: "dusuk", fmt: o1, alt: ort, baslik: bs });
-    h += satir("Ort. Bitiş", "ortalama-bitis", a.ornek.ortBitis, b.ornek.ortBitis, { kodlar: kd, yon: "dusuk", fmt: o1, alt: ort, baslik: bs });
-    h += satir("Net Pozisyon", "net-pozisyon", a.ornek.n ? a.ornek.net : null, b.ornek.n ? b.ornek.net : null, { kodlar: kd, yon: "yuksek", fmt: net, alt: netAlt, baslik: bs, bar: true });
+    h += satir(T("Puan", "Points"), "", puanA, puanB, { kodlar: kd, yon: "yuksek", bar: true });
+    h += satir(T("Galibiyet", "Wins"), "", wa.galibiyet, wb.galibiyet, { kodlar: kd, yon: "yuksek", bar: true });
+    h += satir(T("Podyum", "Podiums"), "podyum", wa.podyum, wb.podyum, { kodlar: kd, yon: "yuksek", bar: true });
+    h += poleHazir ? satir(T("Pole", "Poles"), "pole", wa.pole, wb.pole, { kodlar: kd, yon: "yuksek", bar: true })
+                   : satir(T("Pole", "Poles"), "pole", null, null, { kodlar: kd, alt: [T("Pole verisi henüz önbellekte yok", "Pole data not cached yet"), T("Pole verisi henüz önbellekte yok", "Pole data not cached yet")] });
+    h += satir(T("Ort. Start", "Avg. grid"), "ortalama-start", a.ornek.ortStart, b.ornek.ortStart, { kodlar: kd, yon: "dusuk", fmt: o1, alt: ort, baslik: bs });
+    h += satir(T("Ort. Bitiş", "Avg. finish"), "ortalama-bitis", a.ornek.ortBitis, b.ornek.ortBitis, { kodlar: kd, yon: "dusuk", fmt: o1, alt: ort, baslik: bs });
+    h += satir(T("Net Pozisyon", "Net positions"), "net-pozisyon", a.ornek.n ? a.ornek.net : null, b.ornek.n ? b.ornek.net : null, { kodlar: kd, yon: "yuksek", fmt: net, alt: netAlt, baslik: bs, bar: true });
     h += satir("DNF", "dnf", a.dnf, b.dnf, { kodlar: kd, yon: "dusuk" });
     h += satir("DNS", "dns-dsq", a.dns, b.dns, { kodlar: kd, yon: "dusuk" });
     h += satir("DSQ", "dns-dsq", a.dsq, b.dsq, { kodlar: kd, yon: "dusuk" });
@@ -104,35 +107,35 @@
   }
   function baslikHucre(k) {
     var fav = favori() && favori() === id(k);
-    return "<span class='pk-bk'>" + esc(kod(k)) + "</span><span class='pk-bad'>" + (fav ? "<span class='pk-fav' title='Favori pilot' aria-label='Favori pilot'>★</span> " : "") + esc(k.Driver.familyName) + "</span>" + F.takimRozeti(takimAdi(k));
+    return "<span class='pk-bk'>" + esc(kod(k)) + "</span><span class='pk-bad'>" + (fav ? "<span class='pk-fav' title='" + T("Favori pilot", "Favourite driver") + "' aria-label='" + T("Favori pilot", "Favourite driver") + "'>★</span> " : "") + esc(k.Driver.familyName) + "</span>" + F.takimRozeti(takimAdi(k));
   }
   function uyuşmazlik(A, B) {
     var f = [];
-    [A, B].forEach(function (k) { var hesap = D.g.seri[id(k)] ? H.sonPuan(D.g, id(k)) : 0; if (Math.abs(hesap - Number(k.points)) > 1e-9) { f.push(k.Driver.familyName + ": hesaplanan " + hesap + ", resmî " + k.points); } });
-    return f.length ? "<p class='pk-uyari' role='status'>" + (window.Ogren && Ogren.isle ? Ogren.isle("Hesaplanan toplam ile resmi sıralama arasında fark var [[puan-dogrulama]]") : "Hesaplanan toplam ile resmi sıralama arasında fark var") + " <span class='pk-soluk'>(" + esc(f.join("; ")) + ")</span></p>" : "";
+    [A, B].forEach(function (k) { var hesap = D.g.seri[id(k)] ? H.sonPuan(D.g, id(k)) : 0; if (Math.abs(hesap - Number(k.points)) > 1e-9) { f.push(k.Driver.familyName + T(": hesaplanan ", ": calculated ") + hesap + T(", resmî ", ", official ") + k.points); } });
+    return f.length ? "<p class='pk-uyari' role='status'>" + (window.Ogren && Ogren.isle ? Ogren.isle(T("Hesaplanan toplam ile resmi sıralama arasında fark var [[puan-dogrulama]]", "The calculated totals differ from the official standings [[puan-dogrulama]]")) : T("Hesaplanan toplam ile resmi sıralama arasında fark var", "The calculated totals differ from the official standings")) + " <span class='pk-soluk'>(" + esc(f.join("; ")) + ")</span></p>" : "";
   }
 
   // ---- 2) SON 5 FORM (kompakt) ----
   function formKutu(f, model) {
-    var ad = model.turlar[f.tur] ? model.turlar[f.tur].ad : "", bas = "Tur " + f.tur + (ad ? " · " + ad : "") + ": ", s, y, u;
-    if (f.durum === "SIN") { s = f.poz <= 3 ? "pod" : (f.poz <= 10 ? "nor" : "dus"); y = "P" + f.poz; u = "P" + f.poz + " · " + f.puan + " puan"; }
-    else if (f.durum === "DNF") { s = "dnf"; y = "DNF"; u = "DNF (yarışı bitiremedi)"; }
-    else if (f.durum === "DNS") { s = "dns"; y = "DNS"; u = "DNS (yarışa başlamadı)"; }
-    else if (f.durum === "DSQ") { s = "dsq"; y = "DSQ"; u = "DSQ (diskalifiye)"; }
-    else if (f.durum === "YOK") { s = "yok"; y = "—"; u = "yarışta yer almadı"; }
-    else { s = "yok"; y = "?"; u = "sonuç sınıflandırılamadı"; }
-    return { html: "<span class='pk-fi pk-f-" + s + "' title='" + esc(bas + u) + "'>" + esc(y) + "</span>", metin: "Tur " + f.tur + " " + u };
+    var ad = model.turlar[f.tur] ? model.turlar[f.tur].ad : "", bas = T("Tur ", "Round ") + f.tur + (ad ? " · " + ad : "") + ": ", s, y, u;
+    if (f.durum === "SIN") { s = f.poz <= 3 ? "pod" : (f.poz <= 10 ? "nor" : "dus"); y = "P" + f.poz; u = "P" + f.poz + " · " + f.puan + T(" puan", n1(f.puan, " point", " points")); }
+    else if (f.durum === "DNF") { s = "dnf"; y = "DNF"; u = T("DNF (yarışı bitiremedi)", "DNF (did not finish)"); }
+    else if (f.durum === "DNS") { s = "dns"; y = "DNS"; u = T("DNS (yarışa başlamadı)", "DNS (did not start)"); }
+    else if (f.durum === "DSQ") { s = "dsq"; y = "DSQ"; u = T("DSQ (diskalifiye)", "DSQ (disqualified)"); }
+    else if (f.durum === "YOK") { s = "yok"; y = "—"; u = T("yarışta yer almadı", "did not take part"); }
+    else { s = "yok"; y = "?"; u = T("sonuç sınıflandırılamadı", "result could not be classified"); }
+    return { html: "<span class='pk-fi pk-f-" + s + "' title='" + esc(bas + u) + "'>" + esc(y) + "</span>", metin: T("Tur ", "Round ") + f.tur + " " + u };
   }
   function formSatiri(k) {
     var a = bilgiP(id(k)), ks = a.form.map(function (f) { return formKutu(f, D.model); });
     return "<div class='pk-fs' role='listitem'><span class='pk-fk'>" + esc(kod(k)) + "</span>" +
-      (ks.length ? "<span class='pk-fl' aria-label='" + esc(k.Driver.familyName + ", son " + ks.length + " ana yarış, eskiden yeniye: " + ks.map(function (x) { return x.metin; }).join("; ")) + "'>" +
-        ks.map(function (x) { return x.html; }).join("<span class='pk-ay' aria-hidden='true'> · </span>") + "</span>" : "<span class='pk-soluk'>Henüz ana yarış yok</span>") + "</div>";
+      (ks.length ? "<span class='pk-fl' aria-label='" + esc(k.Driver.familyName + T(", son " + ks.length + " ana yarış, eskiden yeniye: ", ", last " + ks.length + " main races, oldest to newest: ") + ks.map(function (x) { return x.metin; }).join("; ")) + "'>" +
+        ks.map(function (x) { return x.html; }).join("<span class='pk-ay' aria-hidden='true'> · </span>") + "</span>" : "<span class='pk-soluk'>" + T("Henüz ana yarış yok", "No main races yet") + "</span>") + "</div>";
   }
   function formBlok(A, B) {
     var t = D.h.formTurlari;
-    return "<h2>Son 5 form " + bilgi("form") + "</h2>" +
-      "<p class='not'>Son 5 ana yarıştaki bitiş sırası" + (t.length ? " (T" + t[0] + " → T" + t[t.length - 1] + ", eskiden yeniye)" : "") + ". Sonuçlar olduğu gibi gösterilir; sebep yorumu yapılmaz.</p>" +
+    return "<h2>" + T("Son 5 form ", "Last 5 form ") + bilgi("form") + "</h2>" +
+      "<p class='not'>" + T("Son 5 ana yarıştaki bitiş sırası", "Finishing positions in the last 5 main races") + (t.length ? " (T" + t[0] + " → T" + t[t.length - 1] + T(", eskiden yeniye)", ", oldest to newest)") : "") + T(". Sonuçlar olduğu gibi gösterilir; sebep yorumu yapılmaz.", ". Results are shown as they are, with no explanation of causes.") + "</p>" +
       "<div class='pk-form' role='list'>" + formSatiri(A) + formSatiri(B) + "</div>";
   }
 
@@ -146,14 +149,14 @@
     if (!s) { kap.innerHTML = ""; return; }
     var h = "";
     if (D.durum === "hazir" && D.h) {
-      h = "<h2>Sezon performansı</h2>" +
-        "<p class='not'>Puan, ana yarış ve sprint puanlarının toplamıdır; galibiyet ve podyum yalnızca ana yarıştan sayılır. Ortalama Start, Ortalama Bitiş ve Net Pozisyon yalnızca sınıflandırılmış, grid sırası olan ana yarışlardan hesaplanır; örneklem her değerin altında yazar. Daha iyi değer hafifçe vurgulanır.</p>" +
+      h = "<h2>" + T("Sezon performansı", "Season performance") + "</h2>" +
+        "<p class='not'>" + T("Puan, ana yarış ve sprint puanlarının toplamıdır; galibiyet ve podyum yalnızca ana yarıştan sayılır. Ortalama Start, Ortalama Bitiş ve Net Pozisyon yalnızca sınıflandırılmış, grid sırası olan ana yarışlardan hesaplanır; örneklem her değerin altında yazar. Daha iyi değer hafifçe vurgulanır.", "Points are main race plus sprint points; wins and podiums count main races only. Average grid, average finish and net positions use only classified main races with a grid position; the sample is shown under each value. The better value is subtly highlighted.") + "</p>" +
         uyuşmazlik(s[0], s[1]) + performans(s[0], s[1]) + formBlok(s[0], s[1]);
     }
     else if (D.durum === "hata") {
-      h = "<h2>Sezon performansı</h2><p class='pk-uyari' role='alert'>Sezon performansı yüklenemedi. Yukarıdaki temel bilgiler etkilenmez. <button type='button' class='pk-link' data-pk-tekrar>Tekrar dene</button></p>";
+      h = "<h2>" + T("Sezon performansı", "Season performance") + "</h2><p class='pk-uyari' role='alert'>" + T("Sezon performansı yüklenemedi. Yukarıdaki temel bilgiler etkilenmez.", "Season performance could not be loaded. The basic stats above are not affected.") + " <button type='button' class='pk-link' data-pk-tekrar>" + T("Tekrar dene", "Try again") + "</button></p>";
     }
-    else { h = "<h2>Sezon performansı</h2><p class='not' aria-busy='true'>Sezon sonuçları yükleniyor…</p>"; }
+    else { h = "<h2>" + T("Sezon performansı", "Season performance") + "</h2><p class='not' aria-busy='true'>" + T("Sezon sonuçları yükleniyor…", "Loading season results…") + "</p>"; }
     kap.innerHTML = h;
   }
   function planla() { if (planli) { return; } planli = true; Promise.resolve().then(ciz); }
@@ -200,8 +203,8 @@
     if (!sec || !tb || !pa || !pb) { return; }
     var kapTablo = tb.closest ? tb.closest(".kap") : tb.parentNode;
     if (!kapTablo || !kapTablo.parentNode) { return; }
-    var baslik = document.createElement("h2"); baslik.className = "pk-temel"; baslik.textContent = "Temel bilgi";
-    kapTablo.parentNode.insertBefore(baslik, kapTablo);
+    var baslik = document.createElement("h2"); baslik.className = "pk-temel"; baslik.textContent = "Temel bilgi"; baslik.setAttribute("data-en", "Key stats");
+    kapTablo.parentNode.insertBefore(baslik, kapTablo); if (window.RUDil) { RUDil.statik(kapTablo.parentNode); }
     kap = document.createElement("div"); kap.id = "pk-ek"; kap.className = "pk";
     kapTablo.parentNode.insertBefore(kap, kapTablo.nextSibling);
     // mevcut karşılaştırma tablosu her yeniden yazıldığında (kiyasla) yeni bloklar da güncellenir
@@ -214,6 +217,7 @@
       if (b.hasAttribute("data-pk-tekrar")) { D.durum = "bos"; dene(); }
     });
     try { if (window.AnalizMerkezi && AnalizMerkezi.dinle) { AnalizMerkezi.dinle(function (neden) { if (neden === "pole" && D.durum === "hazir") { poleGuncelle(); planla(); } }); } } catch (e) { /* önemsiz */ }
+    document.addEventListener("ru-dil-degisti", function () { planla(); });   // E3: mevcut veriden (istek yok)
     dene(); planla();
   }
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", baslat); } else { baslat(); }
