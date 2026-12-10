@@ -14,6 +14,7 @@ exec("ISTISNA = " + _e2.split("ISTISNA = ", 1)[1].split("\n")[0])
 exec("TRK = " + _e2.split("TRK = ", 1)[1].split("KALINTI_JS")[0])
 exec("KALINTI_JS = " + _e2.split("KALINTI_JS = ", 1)[1].split("def kalinti")[0])
 OUT = "/tmp/f1-ekran/e3/"; os.makedirs(OUT, exist_ok=True)
+ISTISNA = set(ISTISNA) | {"Österreichring"}       # pistin gerçek eski adı (Türkçe metin değil)
 TRK3 = TRK + ["sezon", "puan", "galibiyet", "takvim", "podyum", "harita", "profil", "yaş", "uyruk", "kazanan", "sonraki", "tablo", "tüm", "seç"]
 YAZ = os.environ.get("E3_YAZ") == "1"
 KALINTI_JS3 = KALINTI_JS.replace('if (v && (el.checkVisibility() || a !== "title"))', 'if (v && el.checkVisibility())')   # gizli (display:none) öğe ekran okuyucuya da kapalıdır
@@ -62,14 +63,40 @@ with sync_playwright() as p:
         # profil panelleri (pilot, takım, pist)
         gorunum(pg, "pilotlar", "#an4-pilot-izgara")
         pg.click("#an4-pilot-izgara .an4-pilot"); ilerle(pg, 8); ac_tum(pg)
-        kk("Y1 %s EN pilot profili" % e, kalinti(pg)); T.append(tasma(pg))
+        kk("Y1 %s EN pilot profili" % e, kalinti(pg)); kontrol("Y14 %s EN pilot profili: statik içerik İngilizce (özgün TR metin / TR etiketi yok)" % e, say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr") == 0, say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr")); T.append(tasma(pg))
         gorunum(pg, "pilotlar", "#an4-takim-izgara")
         pg.click("#an4-takim-izgara .an4-takim"); ilerle(pg, 8); ac_tum(pg)
-        kk("Y2 %s EN takım profili" % e, kalinti(pg)); T.append(tasma(pg))
+        kk("Y2 %s EN takım profili" % e, kalinti(pg)); kontrol("Y24 %s EN takım profili: statik içerik İngilizce (özgün TR metin / TR etiketi yok)" % e, say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr") == 0, say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr")); T.append(tasma(pg))
         gorunum(pg, "pistler", "#an4-pist-izgara")
         pg.locator("#an4-pist-izgara .an4-pist button[data-pist]").first.click(); ilerle(pg, 8); ac_tum(pg)
-        kk("Y3 %s EN pist profili" % e, kalinti(pg)); foto(pg, "Y-pist-profil-%s-en" % e); T.append(tasma(pg))
+        kk("Y3 %s EN pist profili" % e, kalinti(pg)); kontrol("Y34 %s EN pist profili: statik içerik İngilizce (özgün TR metin / TR etiketi yok)" % e, say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr") == 0, say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr")); foto(pg, "Y-pist-profil-%s-en" % e); T.append(tasma(pg))
         kontrol("E1 %s taşma 0, JS hatası yok" % e, max(T) <= 0 and not errs, (T, errs[:3])); b.close()
+
+    # ===== E4) TÜM pilot / takım / pist profilleri EN: statik içerik (biyografi, tarihçe, merkez, fiziksel tip) İngilizce =====
+    pg, errs, c, b = ac3(p)
+    kotu = {}
+    for izg, sec, kart in (("pilotlar", "#an4-pilot-izgara", "#an4-pilot-izgara .an4-pilot"), ("pilotlar", "#an4-takim-izgara", "#an4-takim-izgara .an4-takim"), ("pistler", "#an4-pist-izgara", "#an4-pist-izgara .an4-pist button[data-pist]")):
+        gorunum(pg, izg, sec); n = pg.locator(kart).count()
+        for i in range(n):
+            kapat(pg); gorunum(pg, izg, sec)
+            pg.locator(kart).nth(i).click(); ilerle(pg, 6)
+            pg.evaluate("document.querySelectorAll('#dp-panel details').forEach(d=>d.open=true)"); ilerle(pg, 2)
+            l = kalinti(pg, ("#dp-panel",)); oz = say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr")
+            if l or oz: kotu["%s %d %s" % (izg, i, metin(pg, "#dp-baslik"))] = (l[:2], oz)
+        kontrol("P1 EN tüm %s profilleri (%d): Türkçe kalıntı ve özgün TR metin yok" % (sec, n), not kotu and n > 0, list(kotu.items())[:4]); kotu = {}
+    # fikstürde olmayanlar dahil statik içeriği olan HER pilot ve takım (profil API'siyle açılır; veri yoksa yalnız statik bloklar)
+    for api, liste in (("ProfilPilot", "Object.keys(ICERIK_PILOTLAR.pilotlar)"), ("ProfilTakim", "Object.keys(ICERIK_TAKIMLAR.takimlar)")):
+        ids = pg.evaluate(liste); acilan = 0
+        for i in ids:
+            kapat(pg); pg.evaluate("([a,i])=>window[a].ac(i)", [api, i]); ilerle(pg, 4)
+            pg.evaluate("document.querySelectorAll('#dp-panel details').forEach(d=>d.open=true)"); ilerle(pg, 1)
+            l = kalinti(pg, ("#dp-panel",)); oz = say(pg, "#dp-panel [data-ozgun], #dp-panel .ru-dil-tr")
+            if not vis(pg, "#dp-panel"): continue          # fikstürde sezon kaydı olmayan profil açılmaz (içerik eşi ru_dil_e4_test İ1'de denetlenir)
+            acilan += 1
+            if l or oz: kotu["%s %s" % (api, i)] = (l[:2], oz)
+        kontrol("P1 EN %s: açılan %d profil (statik içerikli %d kayıttan) İngilizce" % (api, acilan, len(ids)), not kotu and acilan > 0, list(kotu.items())[:4]); kotu = {}
+    kapat(pg)
+    kontrol("P2 hata yok", not errs, errs[:3]); b.close()
 
     # ===== ŞAMPİYONLAR arşivi + başarı karnesi (kayıt + sonuç) =====
     w15 = siralama(2026, 15, "r")[0][0]; w16 = siralama(2026, 16, "r")[0][0]

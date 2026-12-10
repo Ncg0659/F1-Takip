@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: E1 ortak v4 arayüzü ve E2 YARIŞ HAFTASI TR/EN (main). E3 dalında ANA SAYFA + ANALİZ TR/EN. Keşfet ve statik içerik E4'te. Kararlar §4'te.
+Durum: E1 ortak arayüz, E2 YARIŞ HAFTASI, E3 ANA SAYFA + ANALİZ TR/EN (main). E4 dalında KEŞFET + statik içerik TR/EN. Kalan: E5 son kontrol + tek sürüm. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
@@ -74,7 +74,15 @@ Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt 
    - EN'de olduğu gibi kalanlar: Jolpica'dan gelen yarış durumu (Finished, +1 Lap, Accident…), uyruk, pist/şehir adları.
    - Kalan (E4): biyografi, takım tarihçesi, pist anlatıları ve merkez/fiziksel tur metinleri EN'de özgün Türkçe (`lang="tr"`, `data-ozgun`); sözlük açılır kartı içeriği ve sözlük ekranındaki terim adları.
    - Test: `ru_dil_e3_test` (ana sayfa + tüm Analiz görünümleri + pilot/takım/pist profili; 390/1100 × koyu/açık; şampiyonlar arşivi ve dolu başarı karnesi; veri yok; dil değişiminde yeni istek yok, açık görünüm ve açık profil korunur; TR varsayılan; v3 Türkçe).
-4. **E4 KEŞFET + statik içerik (tek faz):** sözlük (terimler, açılır kart, "İzlerken öğren" açıklaması), öğren/rehberler, lastik rehberi, biyografiler, seriler ekranı; `icerik-*.en.js` eşleri (yalnız seçili dilde yüklenir). Elle yazılmış yedek yarış notları da bu fazda iki dilli olur (plan aşağıda).
+4. **E4 KEŞFET + statik içerik (tek faz):** sözlük (terimler, açılır kart, "İzlerken öğren" açıklaması), öğren/rehberler, lastik rehberi, biyografiler, seriler ekranı; `icerik-*.en.js` eşleri. Elle yazılmış yedek yarış notları da bu fazda iki dilli olur (plan aşağıda).
+   - Yapılan (dal `gelistirme/tr-en-e4`): İngilizce içerik eşleri `icerik-sozluk.en.js` (67 terim + 7 kategori; dört sözlük dosyasının birleşimi), `icerik-lastik.en.js`, `icerik-pilotlar.en.js` (23), `icerik-takimlar.en.js` (11), `icerik-pistler.en.js` (26) → `window.ICERIK_EN[bolum][id]`, Türkçe kaydın aynası; yalnız dil içeren alanlar. Türkçe `icerik-*.js` dosyalarına dokunulmadı.
+   - Plan değişikliği: eşler **her zaman yüklenir** (index.html + `sw.js` PRECACHE). "Yalnız seçili dilde yükleme" dil değişiminde yeni dosya isteği doğuracaktı; toplam ~95 KB.
+   - Okuma: `RUDil.icerik(bolum, id)`, `RUDil.metin(tr, en)` → `{m, ozgun}`, `RUDil.ozgunHtml(html)` (eşte olmayan alan: Türkçe asıl `lang="tr"` + görünür nötr "TR" etiketi `.ru-dil-tr`; otomatik çeviri/uydurma yok).
+   - Ekranlar: KEŞFET › ÖĞREN ve SERİLER (`kesfet-v4.js`; dil değişince aynı durumla yeniden kurulur, açılmamış ekran veri istemez), sözlük açılır kartı + sözlük görünümü + lastik rehberi (`ogren-ui.js`; açık kart dil değişiminde aynı görünümle yeniden çizilir), pilot/takım/pist profillerinin statik blokları (`profil-pilot.js`, `profil-takim.js`, `profil-pist.js`).
+   - Seriler: tanıtım metni `seri-veri-v4.js` `adEn`/`sinifEn`/`bilgiEn`; elle kayıt `diger-seriler.js` → isteğe bağlı `en: {durum, guncelleme, kaynak, not}` (F2, F3). Wikipedia'dan gelen takvim tarihleri EN'de İngilizce ay adıyla; pilot/takım/pist adları kaynaktaki gibi.
+   - Ülke / uyruk / konum: EN'de Jolpica'nın İngilizce değeri, TR'de mevcut Türkçe eşleme; statik kayıttaki ülke/şehir EN eşten. Yarış durumu (Finished, +1 Lap, Accident…) EN'de kaynaktaki hâli, TR'de mevcut çeviri.
+   - Yedek yarış notları (`yaris-notlari.js`): dosya yükleniyor ama **hiçbir ekranda gösterilmiyor** (okuyan kod yok). Gösterim eklemek yeni özellik olacağı için E4'te yapılmadı; aşağıdaki iki dil planı, kutu yeniden kullanılırsa geçerli.
+   - Test: `ru_dil_e4_test` (içerik eşlerinin eksiksizliği; ÖĞREN + SERİLER + 4 seri ayrıntısı 390/1100 × koyu/açık; 67 terimin hepsinin açılır kartı; lastik rehberi; veri yok; dil değişiminde yeni istek yok, kategori/arama/açık kart/açık seri/tablo korunur; TR varsayılan; v3 Türkçe). `ru_dil_e3_test` profil bölümleri artık statik içeriği de denetler (özgün TR metin 0).
 5. **E5 Son kontrol + tek sürüm (tek faz):** tüm ekranlarda EN Türkçe kalıntı taraması, PWA adı/açıklaması, iPhone'da iki dilde tam tur, v4 geçiş testi, sürüm/önbellek eşitleme (`surum_esitle.py`). Sürüm numarası bütün TR/EN çalışması bitince bir kez yükseltilir.
    Eski plandaki ayrı "şablon cümle motorları" fazı kaldırıldı: motorlar kullanıldıkları ekranla birlikte çevrilir (E2'de Yarış Haftası, E3'te Analiz/Ana Sayfa).
 

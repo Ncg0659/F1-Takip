@@ -10,6 +10,11 @@
   function T(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
   function EN() { return !!(window.RUDil && RUDil.dil() === "en"); }
   function n1(n, a, b) { return Number(n) === 1 ? a : b; }
+  var AY_EN = { "Ocak": "January", "Şubat": "February", "Mart": "March", "Nisan": "April", "Mayıs": "May", "Haziran": "June", "Temmuz": "July", "Ağustos": "August", "Eylül": "September", "Ekim": "October", "Kasım": "November", "Aralık": "December" };
+  function ayEn(s) { return EN() ? String(s).replace(/Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık/g, function (a) { return AY_EN[a]; }) : s; }
+  // E4: statik içerik EN'de icerik-*.en.js eşinden; eşte yoksa Türkçe aslı + "TR" etiketi
+  function sec(tr, en) { var x = window.RUDil && RUDil.metin ? RUDil.metin(tr, en) : { m: tr, ozgun: false }; return x.ozgun ? RUDil.ozgunHtml(esc(x.m)) : esc(x.m); }
+  function ic(bolum, id) { return (window.RUDil && RUDil.icerik ? RUDil.icerik(bolum, id) : null) || {}; }
   function oz(h) { return EN() ? "<span lang='tr' data-ozgun='1'>" + h + "</span>" : h; }
   function KA(K) { return K ? T(K.ad, K.adEn || K.ad) : ""; }
   function esc(x) { return F.esc(x); }
@@ -29,16 +34,16 @@
   function liderlikHtml(l) {
     if (!l || !l.length) { return ""; }
     if (l.length === 1 && /^team principal$/i.test(l[0].rol)) { return satir(T("Takım Patronu", "Team Principal"), esc(l[0].ad), "team-principal"); }
-    return satir(T("Takım Liderliği", "Team leadership"), "<ul class='pf-lider'>" + l.map(function (x) { return "<li>" + esc(x.ad) + " — " + oz(esc(x.rol)) + "</li>"; }).join("") + "</ul>", "team-principal");
+    return satir(T("Takım Liderliği", "Team leadership"), "<ul class='pf-lider'>" + l.map(function (x) { return "<li>" + esc(x.ad) + " — " + (/[çğıöşüİÇĞÖŞÜ]/.test(x.rol) ? oz(esc(x.rol)) : esc(x.rol)) + "</li>"; }).join("") + "</ul>", "team-principal");
   }
   function kimlikHtml(v) {
     var k = v.kimlik, b = v.bio;
     var pil = k.pilotlar.length ? "<span class='pf-pil'>" + k.pilotlar.map(function (p) {
       return "<button type='button' class='pf-pbtn' data-pf-pilot='" + esc(p.id) + "'>" + (p.kod ? "<span class='kod'>" + esc(p.kod) + "</span> " : "") + esc(p.ad) + "</button>";
     }).join("") + "</span>" : null;
-    var uy = k.uyruk || k.uyrukUlke;
+    var uy = k.uyruk || k.uyrukUlke, e = ic("takimlar", v.id);
     return bolum(T("Temel bilgi", "Key facts"), "<dl class='pf-kimlik pf-tk'>" +
-      satir(T("Takım", "Team"), F.takimRozeti(k.ad)) + satir(T("Takım uyruğu", "Team nationality"), uy ? (k.uyruk ? esc(uy) : oz(esc(uy))) : null) + satir(T("Merkez", "Base"), k.merkez ? oz(esc(k.merkez) + (k.merkezNot ? "<br><span class='pf-soluk'>" + esc(k.merkezNot) + "</span>" : "")) : null) + liderlikHtml(k.liderlik) + satir(T("Güç Ünitesi", "Power unit"), k.powerUnit ? esc(k.powerUnit) : null, "power-unit") +
+      satir(T("Takım", "Team"), F.takimRozeti(k.ad)) + satir(T("Takım uyruğu", "Team nationality"), uy ? (k.uyruk ? esc(uy) : sec(uy, e.uyruk)) : null) + satir(T("Merkez", "Base"), k.merkez ? sec(k.merkez, e.merkez) + (k.merkezNot ? "<br><span class='pf-soluk'>" + sec(k.merkezNot, e.merkezNot) + "</span>" : "") : null) + liderlikHtml(k.liderlik) + satir(T("Güç Ünitesi", "Power unit"), k.powerUnit ? esc(k.powerUnit) : null, "power-unit") +
       satir(T("Mevcut pilotlar", "Current drivers"), pil) + "</dl>");
   }
   function sezonHtml(v, durum) {
@@ -97,13 +102,13 @@
   }
   function tarihHtml(v) {
     var b = v.bio; if (!b) { return ""; }
-    var I = window.ICERIK_TAKIMLAR || {}, s = b.sampiyonluk, h = "<dl class='pf-bio'>";
-    if (b.kurulus) { h += "<div><dt>" + T("Kuruluş / F1'e giriş", "Founded / F1 debut") + "</dt><dd>" + oz(esc(b.kurulus)) + "</dd></div>"; }
+    var I = window.ICERIK_TAKIMLAR || {}, s = b.sampiyonluk, h = "<dl class='pf-bio'>", e = ic("takimlar", v.id);
+    if (b.kurulus) { h += "<div><dt>" + T("Kuruluş / F1'e giriş", "Founded / F1 debut") + "</dt><dd>" + sec(b.kurulus, e.kurulus) + "</dd></div>"; }
     if (b.oncekiIsim && b.oncekiIsim.length) { h += "<div><dt>" + T("Önceki adlar", "Previous names") + "</dt><dd>" + b.oncekiIsim.map(esc).join(" → ") + "</dd></div>"; }
     if (s) { h += "<div><dt>" + T("Constructors' şampiyonluğu ", "Constructors' titles ") + "<span class='pf-soluk'>(" + esc(T(I.sampiyonlukKapsami || "2025 sonu itibarıyla", "as of the end of 2025")) + ")</span></dt><dd>" + esc(s.constructors) + (s.constructors > 0 && s.yillar && s.yillar.length ? " (" + s.yillar.map(esc).join(", ") + ")" : "") + "</dd></div>"; }
     h += "</dl>";
-    if (b.tarihce && b.tarihce.length) { h += "<ul class='pf-maddeler'>" + b.tarihce.slice(0, 5).map(function (m) { return "<li>" + oz(esc(m)) + "</li>"; }).join("") + "</ul>"; }
-    h += "<p class='pf-kaynak'>" + T("Kaynak: ", "Source: ") + esc(kaynakEn(I.kaynak || "Formula 1")) + ".<br>" + T("Doğrulama: ", "Verified: ") + oz(esc(I.dogrulama || "")) + "</p>";
+    if (b.tarihce && b.tarihce.length) { h += "<ul class='pf-maddeler'>" + b.tarihce.slice(0, 5).map(function (m, i) { return "<li>" + sec(m, e.tarihce && e.tarihce[i]) + "</li>"; }).join("") + "</ul>"; }
+    h += "<p class='pf-kaynak'>" + T("Kaynak: ", "Source: ") + esc(kaynakEn(I.kaynak || "Formula 1")) + ".<br>" + T("Doğrulama: ", "Verified: ") + esc(ayEn(I.dogrulama || "")) + "</p>";
     return bolum(T("Kısa tarihçe", "Short history"), h);
   }
   function bagl(v) { try { return window.BaglamUI ? BaglamUI.profil("takim", v.kimlik.ad) : ""; } catch (e) { return ""; } }   // aktif hafta sonu: resmi ceza / teknik güncelleme / kesin karar

@@ -17,17 +17,22 @@
   var LS_ON = "f1-seri-v4:";
 
   // Kısa bilgiler kendi Türkçe metnimizdir (genel, değişmeyen olgular). Sezon verisi her zaman kaynaktan okunur.
+  // E4 (TR/EN): adEn / sinifEn / bilgiEn aynı metnin İngilizcesi (yalnız gösterim; KesfetV4 seçili dile göre okur).
   var SERILER = [
-    { kod: "f2", ad: "Formula 2", kisa: "F2", sinif: "FIA · 2. basamak",
+    { kod: "f2", ad: "Formula 2", kisa: "F2", sinif: "FIA · 2. basamak", sinifEn: "FIA · second tier",
+      bilgiEn: "The rung directly below F1. Every team uses the same car (Dallara F2 2024) and races take place on F1 weekends. Each weekend has a Sprint and a Feature race.",
       bilgi: "F1'in hemen altındaki basamak. Bütün takımlar aynı aracı kullanır (Dallara F2 2024) ve yarışlar F1 hafta sonlarında koşulur. Her hafta sonu bir sprint ve bir ana yarış vardır.",
       baslik: function (y) { return y + "_Formula_2_Championship"; } },
-    { kod: "f3", ad: "Formula 3", kisa: "F3", sinif: "FIA · 3. basamak",
+    { kod: "f3", ad: "Formula 3", kisa: "F3", sinif: "FIA · 3. basamak", sinifEn: "FIA · third tier",
+      bilgiEn: "One rung below F2. A spec car (Dallara F3 2025) is used; races take place on selected F1 weekends as a Sprint and a Feature race.",
       bilgi: "F2'nin bir altındaki basamak. Tek tip araç (Dallara F3 2025) kullanılır; yarışlar seçili F1 hafta sonlarında, sprint ve ana yarış olarak koşulur.",
       baslik: function (y) { return y + "_FIA_Formula_3_Championship"; } },
-    { kod: "f4it", ad: "Formula 4 İtalya", kisa: "F4", sinif: "FIA sertifikalı F4 · İtalya",
+    { kod: "f4it", ad: "Formula 4 İtalya", adEn: "Italian F4", kisa: "F4", sinif: "FIA sertifikalı F4 · İtalya", sinifEn: "FIA-certified F4 · Italy",
+      bilgiEn: "The longest-established of the FIA-certified F4 championships. It is run by ACI Sport and WSK Promotion; the car is a Tatuus chassis with an Abarth engine. Races are held at Italian circuits, with several races per round.",
       bilgi: "FIA sertifikalı F4 şampiyonalarının en köklüsü. ACI Sport ve WSK Promotion düzenler; araç Tatuus şasi ve Abarth motordur. Yarışlar İtalya pistlerinde, her ayakta birden fazla yarış olarak koşulur.",
       baslik: function (y) { return y + "_Italian_F4_Championship"; } },
-    { kod: "f1a", ad: "F1 Academy", kisa: "F1A", sinif: "Kadın pilotlar · F4 seviyesi",
+    { kod: "f1a", ad: "F1 Academy", kisa: "F1A", sinif: "Kadın pilotlar · F4 seviyesi", sinifEn: "Female drivers · F4 level",
+      bilgiEn: "An F4-level championship for female drivers, set up by Formula 1. A spec car (Tatuus F4-T421) is used and races take place on selected F1 weekends.",
       bilgi: "Formula 1'in kurduğu, kadın pilotlara yönelik F4 seviyesinde şampiyona. Tek tip araç (Tatuus F4-T421) kullanılır ve yarışlar seçili F1 hafta sonlarında koşulur.",
       baslik: function (y) { return y + "_F1_Academy_season"; } }
   ];
@@ -184,7 +189,7 @@
       bitti: /^\s*Sezon bitti/i.test(x.durum || "") ? true : (/^\s*Sezon sürüyor/i.test(x.durum || "") ? false : null),
       pilotlar: x.pilotlar.map(function (p) { return { sira: p[0], ad: p[1], takim: p[2] || null, puan: p[3] }; }),
       takimlar: (x.takimlar || []).length ? x.takimlar.map(function (p) { return { sira: p[0], ad: p[1], puan: p[2] }; }) : null,
-      elleGuncelleme: x.guncelleme || null, elleKaynak: x.kaynak || null
+      elleGuncelleme: x.guncelleme || null, elleKaynak: x.kaynak || null, elleEn: x.en || null
     };
   }
 
