@@ -1,6 +1,6 @@
 # Race Unfolded — TR/EN geçişi: ekran ve metin envanteri
 
-Durum: **TAMAMLANDI (E1–E5, sürüm 4.1.0).** E1–E4 main'de; E5 (son denetim + 4.1.0) dalı `gelistirme/tr-en-e5`. Final rapor §8'de. Kararlar §4'te.
+Durum: **TAMAMLANDI (E1–E5, sürüm 4.1.0).** E1–E5 main'de (E5: PR #25). Gerçek iPhone kontrolü henüz yapılmadı. Final rapor §8'de. Kararlar §4'te.
 Yapılan ilk adım (marka PR'ı): `dil.js` sözlüğü kuruldu; marka adı, alt başlık, ana sayfa erişilebilir adı ve bağımsız proje notu TR/EN hazır.
 Önizleme: `?dil=en` ortak arayüzü o açılış için İngilizce gösterir. Başlığın alt satırındaki TR/EN seçici tercih yazar ve önizleme parametresini kaldırır.
 
