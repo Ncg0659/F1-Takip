@@ -49,6 +49,9 @@ def calistir(pw, reduced=False, onceki=None):
     pg.on("console", lambda m: hatalar.append("CONSOLE " + m.text) if m.type == "error" and "net::ERR_FAILED" not in m.text and "Failed to load resource" not in m.text else None)
     if onceki:
         pg.add_init_script("try{ if(!sessionStorage.getItem('x')){ localStorage.setItem('f1-mo2-sira', %s); sessionStorage.setItem('x','1'); } }catch(e){}" % json.dumps(json.dumps(onceki)))
+    # Deterministik saat: fikstür takvimi (Ekim–Aralık 2026) içinde, Japonya GP haftası. Gerçek saat kullanılırsa sezon bittiğinde
+    # BUGÜN ekranında pist çizimi olmaz ve test tarihe bağlı kırılır. Yalnız Date ilerletilir; zamanlayıcılar ve animasyonlar gerçek hızda.
+    pg.clock.set_system_time("2026-11-20T10:00:00Z")
     pg.goto(f"http://127.0.0.1:{PORT}/index.html")
     return br, pg, hatalar
 

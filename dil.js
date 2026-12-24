@@ -108,7 +108,7 @@
       ogrenYardim: "Learn: explanations and glossary",
       favori: "Favourite driver",
       favoriSec: "Choose a favourite driver",
-      favoriKisa: "Choose favourite",
+      favoriKisa: "Favourite",
       secilmedi: "None selected",
       arama: "Search",
       hizliAra: "Quick search",
@@ -209,6 +209,14 @@
     if (!b) { return null; }
     return id == null ? b : (Object.prototype.hasOwnProperty.call(b, id) ? b[id] : null);
   }
+  // E5: kaynaktan (Jolpica) gelen İngilizce ülke adı TR görünümde Türkçe; EN'de ve eşlemede yoksa aynen (uydurma yok)
+  var ULKE_TR = { "Australia": "Avustralya", "Austria": "Avusturya", "Azerbaijan": "Azerbaycan", "Bahrain": "Bahreyn", "Belgium": "Belçika", "Brazil": "Brezilya",
+    "Canada": "Kanada", "China": "Çin", "France": "Fransa", "Germany": "Almanya", "Hungary": "Macaristan", "Italy": "İtalya", "Japan": "Japonya",
+    "Malaysia": "Malezya", "Mexico": "Meksika", "Monaco": "Monako", "Netherlands": "Hollanda", "Portugal": "Portekiz", "Qatar": "Katar", "Russia": "Rusya",
+    "Saudi Arabia": "Suudi Arabistan", "Singapore": "Singapur", "Spain": "İspanya", "Sweden": "İsveç", "Switzerland": "İsviçre", "Turkey": "Türkiye",
+    "UAE": "BAE", "United Arab Emirates": "BAE", "UK": "Birleşik Krallık", "United Kingdom": "Birleşik Krallık", "Great Britain": "Birleşik Krallık",
+    "USA": "ABD", "United States": "ABD", "Argentina": "Arjantin", "South Africa": "Güney Afrika", "Korea": "Güney Kore", "India": "Hindistan", "Vietnam": "Vietnam" };
+  function ulke(en) { if (!en) { return en; } return dil() === "en" ? en : (ULKE_TR[en] || en); }
   function metin(tr, en) {
     if (dil() !== "en" || tr == null || tr === "") { return { m: tr, ozgun: false }; }
     if (en != null && en !== "") { return { m: en, ozgun: false }; }
@@ -233,7 +241,7 @@
   document.addEventListener("ru-dil-degisti", function () { statik(); });
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", function () { statik(); }); } else { statik(); }
   window.RUDil = {
-    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat, L: L, locale: locale, v4: v4, saatHM: saatHM, langYaz: langYaz, cogul: cogul, statik: statik, icerik: icerik, metin: metin, ozgunHtml: ozgunHtml,
+    dil: dil, t: t, sec: sec, tarih: tarih, saat: saat, L: L, locale: locale, v4: v4, saatHM: saatHM, langYaz: langYaz, cogul: cogul, statik: statik, ulke: ulke, icerik: icerik, metin: metin, ozgunHtml: ozgunHtml,
     sayi: function (deger, secenekler) { return new Intl.NumberFormat(locale(), secenekler).format(deger); },
     buyuk: function (metin) { return metin.toLocaleUpperCase(locale()); },
     diller: Object.keys(METIN), _metin: METIN

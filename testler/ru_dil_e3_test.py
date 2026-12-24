@@ -14,7 +14,7 @@ exec("ISTISNA = " + _e2.split("ISTISNA = ", 1)[1].split("\n")[0])
 exec("TRK = " + _e2.split("TRK = ", 1)[1].split("KALINTI_JS")[0])
 exec("KALINTI_JS = " + _e2.split("KALINTI_JS = ", 1)[1].split("def kalinti")[0])
 OUT = "/tmp/f1-ekran/e3/"; os.makedirs(OUT, exist_ok=True)
-ISTISNA = set(ISTISNA) | {"Österreichring"}       # pistin gerçek eski adı (Türkçe metin değil)
+ISTISNA = set(ISTISNA) | {"Österreichring", "Dürksen", "Câmara", "Minì", "León"}       # özel adlar (pistin eski adı, pilot adları; Türkçe metin değil)
 TRK3 = TRK + ["sezon", "puan", "galibiyet", "takvim", "podyum", "harita", "profil", "yaş", "uyruk", "kazanan", "sonraki", "tablo", "tüm", "seç"]
 YAZ = os.environ.get("E3_YAZ") == "1"
 KALINTI_JS3 = KALINTI_JS.replace('if (v && (el.checkVisibility() || a !== "title"))', 'if (v && el.checkVisibility())')   # gizli (display:none) öğe ekran okuyucuya da kapalıdır
