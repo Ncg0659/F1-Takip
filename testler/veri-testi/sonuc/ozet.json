@@ -1,0 +1,932 @@
+{
+ "cekildi": "2026-12-25T16:44:56.315645+00:00",
+ "seri": {
+  "f2": {
+   "revid": 1391479862,
+   "yaris_sayisi": 29,
+   "tur_gruplari": [
+    "ALB",
+    "MIA",
+    "MTL",
+    "MON",
+    "CAT",
+    "RBR",
+    "SIL",
+    "SPA",
+    "HUN",
+    "MNZ",
+    "MAD",
+    "BAK",
+    "LUS",
+    "YAS"
+   ],
+   "pilot_puan_istisnasiz": 20,
+   "pilot_puan": {
+    "adet": 28,
+    "tutan": 28,
+    "fark": []
+   },
+   "takim_puan": {
+    "adet": 11,
+    "tutan": 11,
+    "fark": []
+   },
+   "sinif": {
+    "sonucsuz_yaris": [],
+    "eksik_sira": 0,
+    "cift_sira": 0,
+    "bos_hucre_orani": 0.214
+   },
+   "kazanan": {
+    "adet": 29,
+    "tutan": 29,
+    "fark": []
+   },
+   "gecmis": {
+    "4": {
+     "kod": "MON",
+     "g1": {
+      "zaman": "2026-06-07T19:27:53Z",
+      "kod": "MON",
+      "beklenen": 44,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-06-14T15:43:32Z",
+      "kod": "MON",
+      "beklenen": 44,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "7": {
+     "kod": "SIL",
+     "g1": {
+      "zaman": "2026-07-05T12:05:37Z",
+      "kod": "SIL",
+      "beklenen": 44,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-07-19T15:42:03Z",
+      "kod": "SIL",
+      "beklenen": 44,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "10": {
+     "kod": "MNZ",
+     "g1": {
+      "zaman": "2026-09-06T16:28:22Z",
+      "kod": "MNZ",
+      "beklenen": 44,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-09-18T09:49:47Z",
+      "kod": "MNZ",
+      "beklenen": 44,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    }
+   },
+   "mevcut_okuyucu": {
+    "pilot": 28,
+    "ayni": 28,
+    "matriste": 28
+   },
+   "tur_sayfalari": [
+    {
+     "baslik": "2026 Monte Carlo Formula 2 round",
+     "siralama_tablosu": [],
+     "tablo": 7,
+     "yok": null
+    },
+    {
+     "baslik": "2026 Silverstone Formula 2 round",
+     "siralama_tablosu": [
+      24
+     ],
+     "tablo": 6,
+     "yok": null
+    },
+    {
+     "baslik": "2026 Monza Formula 2 round",
+     "siralama_tablosu": [
+      24
+     ],
+     "tablo": 6,
+     "yok": null
+    }
+   ],
+   "haftasonlari": [
+    {
+     "sayfa": "2026 Monte Carlo Formula 2 round",
+     "siralama_tablosu": 2,
+     "siralama_satir": 20,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "41/41",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Gabriele Minì": 63,
+      "Nikola Tsolov": 62,
+      "Martinius Stenshorne": 48,
+      "Alex Dunne": 48,
+      "Noel León": 45
+     }
+    },
+    {
+     "sayfa": "2026 Silverstone Formula 2 round",
+     "siralama_tablosu": 1,
+     "siralama_satir": 22,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "40/40",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Nikola Tsolov": 141,
+      "Gabriele Minì": 124,
+      "Rafael Câmara": 94,
+      "Alex Dunne": 92,
+      "Noel León": 69
+     }
+    },
+    {
+     "sayfa": "2026 Monza Formula 2 round",
+     "siralama_tablosu": 1,
+     "siralama_satir": 22,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "41/41",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Nikola Tsolov": 177,
+      "Rafael Câmara": 166,
+      "Gabriele Minì": 147,
+      "Alex Dunne": 118,
+      "Noel León": 114
+     }
+    }
+   ]
+  },
+  "f3": {
+   "revid": 1392725810,
+   "yaris_sayisi": 19,
+   "tur_gruplari": [
+    "ALB",
+    "MON",
+    "CAT",
+    "RBR",
+    "SIL",
+    "SPA",
+    "HUN",
+    "MNZ",
+    "MAD"
+   ],
+   "pilot_puan_istisnasiz": 25,
+   "pilot_puan": {
+    "adet": 35,
+    "tutan": 35,
+    "fark": []
+   },
+   "takim_puan": {
+    "adet": 10,
+    "tutan": 10,
+    "fark": []
+   },
+   "sinif": {
+    "sonucsuz_yaris": [],
+    "eksik_sira": 0,
+    "cift_sira": 0,
+    "bos_hucre_orani": 0.152
+   },
+   "kazanan": {
+    "adet": 19,
+    "tutan": 19,
+    "fark": []
+   },
+   "gecmis": {
+    "2": {
+     "kod": "MON",
+     "g1": {
+      "zaman": "2026-06-07T08:52:17Z",
+      "kod": "MON",
+      "beklenen": 60,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-06-14T07:40:11Z",
+      "kod": "MON",
+      "beklenen": 60,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "5": {
+     "kod": "SIL",
+     "g1": {
+      "zaman": "2026-07-05T20:45:50Z",
+      "kod": "SIL",
+      "beklenen": 60,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-07-19T12:31:57Z",
+      "kod": "SIL",
+      "beklenen": 60,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "8": {
+     "kod": "MNZ",
+     "g1": {
+      "zaman": "2026-09-06T16:30:34Z",
+      "kod": "MNZ",
+      "beklenen": 60,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-09-15T11:59:36Z",
+      "kod": "MNZ",
+      "beklenen": 60,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    }
+   },
+   "mevcut_okuyucu": {
+    "pilot": 35,
+    "ayni": 35,
+    "matriste": 35
+   },
+   "tur_sayfalari": [
+    {
+     "baslik": "2026 Monte Carlo Formula 3 round",
+     "siralama_tablosu": [],
+     "tablo": 7,
+     "yok": null
+    },
+    {
+     "baslik": "2026 Silverstone Formula 3 round",
+     "siralama_tablosu": [],
+     "tablo": 9,
+     "yok": null
+    },
+    {
+     "baslik": "2026 Monza Formula 3 round",
+     "siralama_tablosu": [],
+     "tablo": 9,
+     "yok": null
+    }
+   ],
+   "haftasonlari": [
+    {
+     "sayfa": "2026 Monte Carlo Formula 3 round",
+     "siralama_tablosu": 2,
+     "siralama_satir": 30,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "51/51",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Ugo Ugochukwu": 43,
+      "Bruno del Pino": 35,
+      "Freddie Slater": 34,
+      "Brando Badoer": 28,
+      "Théophile Naël": 12
+     }
+    },
+    {
+     "sayfa": "2026 Silverstone Formula 3 round",
+     "tur_sayfasi_yok": true
+    },
+    {
+     "sayfa": "2026 Monza Formula 3 round",
+     "tur_sayfasi_yok": true
+    }
+   ]
+  },
+  "f1a": {
+   "revid": 1392622614,
+   "yaris_sayisi": 14,
+   "tur_gruplari": [
+    "SHA",
+    "MTL",
+    "SIL",
+    "ZAN",
+    "COA",
+    "LVG"
+   ],
+   "pilot_puan_istisnasiz": 22,
+   "pilot_puan": {
+    "adet": 23,
+    "tutan": 23,
+    "fark": []
+   },
+   "takim_puan": {
+    "adet": 6,
+    "tutan": 6,
+    "fark": []
+   },
+   "sinif": {
+    "sonucsuz_yaris": [],
+    "eksik_sira": 0,
+    "cift_sira": 0,
+    "bos_hucre_orani": 0.217
+   },
+   "kazanan": {
+    "adet": 14,
+    "tutan": 14,
+    "fark": []
+   },
+   "gecmis": {
+    "2": {
+     "kod": "MTL",
+     "g1": {
+      "zaman": "2026-05-25T08:06:53Z",
+      "kod": "MTL",
+      "beklenen": 54,
+      "bos": 3,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-05-28T04:01:23Z",
+      "kod": "MTL",
+      "beklenen": 54,
+      "bos": 3,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "3": {
+     "kod": "SIL",
+     "g1": {
+      "zaman": "2026-07-06T18:41:36Z",
+      "kod": "SIL",
+      "beklenen": 36,
+      "bos": 2,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-07-16T14:46:08Z",
+      "kod": "SIL",
+      "beklenen": 36,
+      "bos": 2,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "4": {
+     "kod": "ZAN",
+     "g1": {
+      "zaman": "2026-08-24T16:39:52Z",
+      "kod": "ZAN",
+      "beklenen": 36,
+      "bos": 2,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-09-04T23:15:07Z",
+      "kod": "ZAN",
+      "beklenen": 36,
+      "bos": 2,
+      "degisen": 0,
+      "ornek": []
+     }
+    }
+   },
+   "mevcut_okuyucu": {
+    "pilot": 23,
+    "ayni": 23,
+    "matriste": 23
+   },
+   "tur_sayfalari": [
+    {
+     "baslik": "2026 Montreal F1 Academy round",
+     "siralama_tablosu": [],
+     "tablo": 0,
+     "yok": "missingtitle"
+    },
+    {
+     "baslik": "2026 Silverstone F1 Academy round",
+     "siralama_tablosu": [],
+     "tablo": 0,
+     "yok": "missingtitle"
+    },
+    {
+     "baslik": "2026 Zandvoort F1 Academy round",
+     "siralama_tablosu": [],
+     "tablo": 0,
+     "yok": "missingtitle"
+    }
+   ],
+   "haftasonlari": []
+  },
+  "f4it": {
+   "revid": 1393007640,
+   "yaris_sayisi": 28,
+   "tur_gruplari": [
+    "MIS1",
+    "VLL",
+    "MNZ",
+    "MUG1",
+    "IMO",
+    "MIS2",
+    "MUG2"
+   ],
+   "pilot_puan_istisnasiz": 73,
+   "pilot_puan": {
+    "adet": 73,
+    "tutan": 73,
+    "fark": []
+   },
+   "takim_puan": {
+    "adet": 17,
+    "tutan": 17,
+    "fark": []
+   },
+   "sinif": {
+    "sonucsuz_yaris": [],
+    "eksik_sira": 0,
+    "cift_sira": 0,
+    "bos_hucre_orani": 0.507
+   },
+   "kazanan": {
+    "adet": 28,
+    "tutan": 28,
+    "fark": []
+   },
+   "gecmis": {
+    "2": {
+     "kod": "VLL",
+     "g1": {
+      "zaman": "2026-05-25T08:50:44Z",
+      "kod": "VLL",
+      "beklenen": 133,
+      "bos": 4,
+      "degisen": 4,
+      "ornek": [
+       [
+        "Augustus Toniolo",
+        "25",
+        "25†"
+       ],
+       [
+        "Kingsley Zheng",
+        "27†",
+        "27"
+       ],
+       [
+        "Roland Kuklane",
+        "24",
+        "24†"
+       ],
+       [
+        "Vittorio Orsini",
+        "23†",
+        "23"
+       ]
+      ]
+     },
+     "g14": {
+      "zaman": "2026-05-26T09:05:39Z",
+      "kod": "VLL",
+      "beklenen": 133,
+      "bos": 0,
+      "degisen": 4,
+      "ornek": [
+       [
+        "Augustus Toniolo",
+        "25",
+        "25†"
+       ],
+       [
+        "Kingsley Zheng",
+        "27†",
+        "27"
+       ],
+       [
+        "Roland Kuklane",
+        "24",
+        "24†"
+       ],
+       [
+        "Vittorio Orsini",
+        "23†",
+        "23"
+       ]
+      ]
+     }
+    },
+    "3": {
+     "kod": "MNZ",
+     "g1": {
+      "zaman": "2026-06-22T17:12:22Z",
+      "kod": "MNZ",
+      "beklenen": 147,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-07-03T19:45:48Z",
+      "kod": "MNZ",
+      "beklenen": 147,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "4": {
+     "kod": "MUG1",
+     "g1": {
+      "zaman": "2026-07-27T22:36:31Z",
+      "kod": "MUG1",
+      "beklenen": 151,
+      "bos": 5,
+      "degisen": 4,
+      "ornek": [
+       [
+        "Ludovico Busso",
+        "30",
+        "30†"
+       ],
+       [
+        "David Walther",
+        "30",
+        "30†"
+       ],
+       [
+        "Arjen Kräling",
+        "31",
+        "31†"
+       ],
+       [
+        "Zoe Florescu",
+        "29",
+        "29†"
+       ]
+      ]
+     },
+     "g14": {
+      "zaman": "2026-08-03T11:04:10Z",
+      "kod": "MUG1",
+      "beklenen": 151,
+      "bos": 1,
+      "degisen": 4,
+      "ornek": [
+       [
+        "Ludovico Busso",
+        "30",
+        "30†"
+       ],
+       [
+        "David Walther",
+        "30",
+        "30†"
+       ],
+       [
+        "Arjen Kräling",
+        "31",
+        "31†"
+       ],
+       [
+        "Zoe Florescu",
+        "29",
+        "29†"
+       ]
+      ]
+     }
+    }
+   },
+   "mevcut_okuyucu": {
+    "pilot": 72,
+    "ayni": 72,
+    "matriste": 73
+   },
+   "tur_sayfalari": [],
+   "haftasonlari": []
+  },
+  "fe": {
+   "revid": 1393194061,
+   "yaris_sayisi": 17,
+   "tur_gruplari": [
+    "SAO",
+    "MEX",
+    "MIA",
+    "JED",
+    "MAD",
+    "BER",
+    "MCO",
+    "SYX",
+    "SHA",
+    "TKO",
+    "LDN"
+   ],
+   "pilot_puan_istisnasiz": 13,
+   "pilot_puan": {
+    "adet": 20,
+    "tutan": 13,
+    "fark": [
+     {
+      "ad": "Pascal Wehrlein",
+      "hesap": 168,
+      "yazili": 169
+     },
+     {
+      "ad": "Jake Dennis",
+      "hesap": 163,
+      "yazili": 164
+     },
+     {
+      "ad": "Mitch Evans",
+      "hesap": 159,
+      "yazili": 160
+     },
+     {
+      "ad": "Oliver Rowland",
+      "hesap": 134,
+      "yazili": 137
+     },
+     {
+      "ad": "António Félix da Costa",
+      "hesap": 127,
+      "yazili": 128
+     },
+     {
+      "ad": "Nico Müller",
+      "hesap": 101,
+      "yazili": 102
+     },
+     {
+      "ad": "Pepe Martí",
+      "hesap": 65,
+      "yazili": 66
+     }
+    ]
+   },
+   "takim_puan": {
+    "adet": 10,
+    "tutan": 1,
+    "fark": [
+     {
+      "ad": "Jaguar TCS Racing",
+      "hesap": 286,
+      "yazili": 288
+     },
+     {
+      "ad": "Porsche Formula E Team",
+      "hesap": 254,
+      "yazili": 271
+     },
+     {
+      "ad": "Mahindra Racing",
+      "hesap": 236,
+      "yazili": 252
+     },
+     {
+      "ad": "Andretti Formula E",
+      "hesap": 217,
+      "yazili": 229
+     },
+     {
+      "ad": "Citroën Racing",
+      "hesap": 179,
+      "yazili": 182
+     },
+     {
+      "ad": "Nissan Formula E Team",
+      "hesap": 151,
+      "yazili": 157
+     },
+     {
+      "ad": "Envision Racing",
+      "hesap": 149,
+      "yazili": 152
+     },
+     {
+      "ad": "Cupra Kiro",
+      "hesap": 120,
+      "yazili": 128
+     },
+     {
+      "ad": "DS Penske",
+      "hesap": 90,
+      "yazili": 91
+     }
+    ]
+   },
+   "sinif": {
+    "sonucsuz_yaris": [],
+    "eksik_sira": 0,
+    "cift_sira": 0,
+    "bos_hucre_orani": 0.0
+   },
+   "kazanan": {
+    "adet": 17,
+    "tutan": 17,
+    "fark": []
+   },
+   "gecmis": {
+    "monaco": {
+     "kod": "MCO",
+     "g1": {
+      "zaman": "2026-05-18T09:18:18Z",
+      "kod": "MCO",
+      "beklenen": 40,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-05-27T13:17:16Z",
+      "kod": "MCO",
+      "beklenen": 40,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    },
+    "shanghai": {
+     "kod": "SHA",
+     "g1": {
+      "zaman": "2026-07-05T18:42:16Z",
+      "kod": "SHA",
+      "beklenen": 40,
+      "bos": 0,
+      "degisen": 4,
+      "ornek": [
+       [
+        "Oliver Rowland",
+        "12",
+        "13"
+       ],
+       [
+        "Sébastien Buemi",
+        "18",
+        "17"
+       ],
+       [
+        "Dan Ticktum",
+        "13",
+        "12"
+       ],
+       [
+        "Lucas di Grassi",
+        "17",
+        "18"
+       ]
+      ]
+     },
+     "g14": {
+      "zaman": "2026-07-05T18:42:16Z",
+      "kod": "SHA",
+      "beklenen": 40,
+      "bos": 0,
+      "degisen": 4,
+      "ornek": [
+       [
+        "Oliver Rowland",
+        "12",
+        "13"
+       ],
+       [
+        "Sébastien Buemi",
+        "18",
+        "17"
+       ],
+       [
+        "Dan Ticktum",
+        "13",
+        "12"
+       ],
+       [
+        "Lucas di Grassi",
+        "17",
+        "18"
+       ]
+      ]
+     }
+    },
+    "london": {
+     "kod": "LDN",
+     "g1": {
+      "zaman": "2026-08-17T11:22:20Z",
+      "kod": "LDN",
+      "beklenen": 40,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     },
+     "g14": {
+      "zaman": "2026-08-21T14:01:28Z",
+      "kod": "LDN",
+      "beklenen": 40,
+      "bos": 0,
+      "degisen": 0,
+      "ornek": []
+     }
+    }
+   },
+   "mevcut_okuyucu": {
+    "pilot": 0,
+    "ayni": 0,
+    "matriste": 20
+   },
+   "tur_sayfalari": [
+    {
+     "baslik": "2026 Monaco ePrix",
+     "siralama_tablosu": [],
+     "tablo": 13,
+     "yok": null
+    },
+    {
+     "baslik": "2026 Shanghai ePrix",
+     "siralama_tablosu": [
+      22,
+      22
+     ],
+     "tablo": 13,
+     "yok": null
+    },
+    {
+     "baslik": "2026 London ePrix",
+     "siralama_tablosu": [
+      22,
+      22
+     ],
+     "tablo": 13,
+     "yok": null
+    }
+   ],
+   "haftasonlari": [
+    {
+     "sayfa": "2026 Monaco ePrix",
+     "siralama_tablosu": 2,
+     "siralama_satir": 40,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "36/36",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Mitch Evans": 128,
+      "Oliver Rowland": 109,
+      "Edoardo Mortara": 103,
+      "Pascal Wehrlein": 101,
+      "Nico Müller": 83
+     }
+    },
+    {
+     "sayfa": "2026 Shanghai ePrix",
+     "siralama_tablosu": 2,
+     "siralama_satir": 39,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "38/38",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Pascal Wehrlein": 141,
+      "Mitch Evans": 132,
+      "Oliver Rowland": 114,
+      "António Félix da Costa": 111,
+      "Jake Dennis": 109
+     }
+    },
+    {
+     "sayfa": "2026 London ePrix",
+     "siralama_tablosu": 2,
+     "siralama_satir": 40,
+     "yaris_tablosu": 2,
+     "yaris_siniflamasi": "33/33",
+     "uyusmayan": [],
+     "tur_sonu_puan_durumu_ilk5": {
+      "Pascal Wehrlein": 169,
+      "Jake Dennis": 164,
+      "Mitch Evans": 160,
+      "Oliver Rowland": 137,
+      "Edoardo Mortara": 137
+     }
+    }
+   ]
+  }
+ }
+}
