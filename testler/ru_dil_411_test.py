@@ -57,5 +57,13 @@ with sync_playwright() as p:
             kontrol("K4 %s %d px favori, tahmin arşivi ve tema dil değişiminde aynen" % (ad, w), once == sonra, (once, sonra))
             kontrol("E %s %d px JS hatası yok" % (ad, w), not errs, errs[:3]); b.close()
 
+    for dil, bekle in (("tr", "YARIŞI YAŞA"), ("en", "LIVE THE RACE")):   # açılış animasyonu metni
+        br = p.chromium.launch(); pg = br.new_page()
+        pg.route(re.compile(r"^https?://.*"), lambda q: q.abort())
+        pg.add_init_script("localStorage.setItem('ru-dil','%s'); new MutationObserver(()=>{const e=document.querySelector('.mo2-kelime'); if(e) window.__acilis=e.textContent}).observe(document,{childList:true,subtree:true})" % dil)
+        pg.goto("file:///home/claude/f1-takip/index.html?nav=v4"); pg.wait_for_timeout(2500)
+        m = pg.evaluate("window.__acilis||''")
+        kontrol("A %s açılış animasyonu metni seçili dilde" % dil, bekle in m, m); br.close()
+
 print("TOPLAM %d/%d" % (sum(SONUC), len(SONUC)))
 sys.exit(0 if all(SONUC) else 1)

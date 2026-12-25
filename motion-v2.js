@@ -198,7 +198,7 @@
     o.innerHTML = "<div class='mo2-cizgiler'><i></i><i></i><i></i><i></i></div>" +
       "<div class='mo2-isik-sira'><i></i><i></i><i></i><i></i><i></i></div>" +
       "<div class='mo2-yazi'><div class='mo2-marka'><b class='mo2-ru' role='img' aria-label='Race Unfolded'><img src='marka/race-unfolded/web/ru-logo-koyu-zemin.svg' alt='' width='1744' height='124'></b></div>" +
-      "<div class='mo2-kelime'><span>TAKİP ET</span><span>ANALİZ ET</span><span>YARIŞI YAŞA</span></div></div>";
+      "<div class='mo2-kelime' lang='" + (window.RUDil ? RUDil.dil() : "tr") + "'>" + (window.RUDil && RUDil.dil() === "en" ? "<span>FOLLOW</span><span>ANALYSE</span><span>LIVE THE RACE</span>" : "<span>TAKİP ET</span><span>ANALİZ ET</span><span>YARIŞI YAŞA</span>") + "</div></div>";
     function kaldir() { if (o.parentNode) { o.parentNode.removeChild(o); } }
     function kapat() {                                                // dokunuş: hemen kapan
       if (kapandi) { return; } kapandi = true;
