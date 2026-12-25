@@ -1,0 +1,46 @@
+/* TAKVİM VE SEANSLAR (A2 gizli önizleme). Yalnız KEŞFET › SERİLER; bayrak kapalıyken bu seçicilerin hiçbiri eşleşmez.
+   Kırmızı yok (canlı veri yok). Amber = programa göre / kesin değil. */
+html[data-v4="1"] .kf4-seri[data-kf4-seri="fe"] { --s-a:#0e7490; --s-b:#22d3ee; --s-n:#0e7490; }
+html[data-v4="1"][data-tema="koyu"] .kf4-seri[data-kf4-seri="fe"] { --s-a:#22d3ee; --s-n:#22d3ee; }
+@media (min-width: 1001px) { html[data-v4="1"] #kf4[data-kf4-takvim] .kf4-seri-izgara { grid-template-columns:repeat(5, minmax(0, 1fr)); } }
+html[data-v4="1"] .stk-sezonlar { flex-wrap:wrap; }
+html[data-v4="1"] .stk h4 { font-family:var(--f-baslik); font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--soluk); margin:16px 0 8px; }
+html[data-v4="1"] #kf4 .stk-liste { display:flex; flex-direction:column; gap:8px; }
+html[data-v4="1"] .stk-kart { border:1px solid var(--cizgi); border-radius:12px; overflow:hidden; min-width:0; }
+html[data-v4="1"] .stk-kart[data-d="iptal"] .stk-ad b { text-decoration:line-through; }
+html[data-v4="1"] .stk-ust { display:grid; grid-template-columns:2.2em minmax(0, 1fr) auto 14px; align-items:center; gap:4px 10px; width:100%; min-height:56px;
+  padding:10px 12px; border:0; background:transparent; text-align:left; cursor:pointer; }
+html[data-v4="1"] .stk-no { font-family:var(--f-sayi); font-size:1.05rem; color:var(--soluk); }
+html[data-v4="1"] .stk-ad { min-width:0; }
+html[data-v4="1"] .stk-ad b { display:block; font-size:.95rem; overflow-wrap:anywhere; }
+html[data-v4="1"] .stk-ad small { display:block; font-size:.76rem; color:var(--soluk); margin-top:2px; }
+html[data-v4="1"] .stk-rozetler { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+html[data-v4="1"] .stk-rozet { font-family:var(--f-baslik); font-size:max(.62rem, 10px); letter-spacing:.1em; border:1px solid var(--cizgi); border-radius:6px; padding:3px 7px; color:var(--soluk); white-space:nowrap; }
+html[data-v4="1"] .stk-rozet[data-r="siradaki"] { color:var(--yazi); border-color:var(--soluk); }
+html[data-v4="1"] .stk-rozet[data-r="programda"], html[data-v4="1"] .stk-rozet[data-r="kesinDegil"] { color:#b45309; border-color:#d97706; }
+html[data-v4="1"][data-tema="koyu"] .stk-rozet[data-r="programda"], html[data-v4="1"][data-tema="koyu"] .stk-rozet[data-r="kesinDegil"] { color:#f59e0b; }
+html[data-v4="1"] .stk-ok { width:7px; height:7px; border-right:2px solid var(--soluk); border-bottom:2px solid var(--soluk); transform:rotate(45deg); }
+html[data-v4="1"] .stk-ust[aria-expanded="true"] .stk-ok { transform:rotate(-135deg); }
+html[data-v4="1"] .stk-panel { border-top:1px solid var(--cizgi); padding:2px 12px 4px; }
+html[data-v4="1"] .stk-seanslar li { display:grid; grid-template-columns:minmax(0, 1fr) 6em 13em; align-items:center; gap:4px 12px; padding:9px 0; }
+html[data-v4="1"] .stk-seanslar li + li { border-top:1px solid var(--cizgi); }
+html[data-v4="1"] .stk-s-ad b { display:block; font-size:.86rem; }
+html[data-v4="1"] .stk-s-ad small { display:block; font-size:.74rem; color:var(--soluk); }
+html[data-v4="1"] .stk-s-saat { font-family:var(--f-sayi); font-size:.95rem; white-space:nowrap; }
+html[data-v4="1"] .stk-s-saat small { font-size:.68rem; color:var(--soluk); }
+html[data-v4="1"] .stk-s-durum { justify-self:end; text-align:right; }
+html[data-v4="1"] .stk-seanslar li[data-d="gecmis"] .stk-s-saat { color:var(--soluk); }
+html[data-v4="1"] .stk-bos { font-size:.84rem; color:var(--soluk); margin:0; }
+html[data-v4="1"] .stk-uyari { font-size:.8rem; line-height:1.45; color:var(--soluk); border-left:2px solid #d97706; padding:2px 0 2px 8px; margin:0 0 8px; }
+html[data-v4="1"] .stk-kaynak { font-size:.74rem; line-height:1.5; color:var(--soluk); margin:12px 0 0; }
+html[data-v4="1"] .stk-kaynak a { color:inherit; }
+@media (max-width: 520px) {
+  html[data-v4="1"] .stk-ust { grid-template-columns:1.8em minmax(0, 1fr) 14px; }
+  html[data-v4="1"] .stk-ad { grid-column:2; }
+  html[data-v4="1"] .stk-ok { grid-column:3; grid-row:1; }
+  html[data-v4="1"] .stk-rozetler { grid-column:2 / -1; flex-direction:row; flex-wrap:wrap; justify-content:flex-start; }
+  html[data-v4="1"] .stk-rozetler:empty { display:none; }
+  html[data-v4="1"] .stk-seanslar li { grid-template-columns:minmax(0, 1fr) auto; }
+  html[data-v4="1"] .stk-s-durum { grid-column:1 / -1; justify-self:start; }
+  html[data-v4="1"] .stk-s-durum:empty { display:none; }
+}

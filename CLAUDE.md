@@ -57,10 +57,11 @@ Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LI
 - Aşama 6 (yayın hazırlığı): son katman v4 görünüm kuralları `polish-v4.css` (kart-v4.css'ten sonra; testi `nav_v4_final_test`). Varsayılan geçiş tek anahtarla: `index.html` → `__V4_VARSAYILAN`. **4.0.0'dan beri true** (kullanıcı onayı, 4 Aralık 2026): bayraksız açılış v4; eski v3 görünümü geçici geri dönüş seçeneği (`?nav=v3` / "Eski görünümü kullan", kalıcı `f1-nav4`="0"). Geri dönüş: false + sürüm yükselt (bkz. `docs/YAYIN-v4.md`). Sürüm/önbellek eşitleme: `python3 testler/araclar/surum_esitle.py X.Y.Z` (denetim: `--kontrol`). PWA geçiş + kullanıcı verisi testi: `testler/v4_gecis_test.py` (4.0.0 provası `--yayin400`). Yayın ve geri dönüş planı: `docs/YAYIN-v4.md`. F4 İtalya / F1 Academy puanları ekranda "DOĞRULANMADI" olarak işaretlenir.
 
 ## Çoklu seri takvim veri katmanı (A1)
-- `seri-takvim.js` (saf veri katmanı, arayüz yok, `index.html` henüz yüklemez): F2, F3, F1 Academy, Formula E; İtalya F4 kayıtlı ama beklemede. Testi `seri_takvim_test` (çekirdekte; canlı kaynakla: `F1_CANLI_TAKVIM=1`).
+- `seri-takvim.js` (saf veri katmanı): F2, F3, F1 Academy, Formula E; İtalya F4 kayıtlı ama beklemede. Testi `seri_takvim_test` (çekirdekte; canlı kaynakla: `F1_CANLI_TAKVIM=1`).
 - Sıra: 6 saatlik önbellek → sportstimes/f1 → son geçerli önbellek → `veri/takvim/` yedeği. Bozuk ya da küçülen kaynak verisi geçerli verinin üzerine yazılmaz. Bildirim `NOTICE-takvim-veri.txt`.
 - Yedek elle düzenlenmez: `python3 -I testler/araclar/seri_takvim_yedek.py <sportstimes-klonu> <yıl>...`.
-- A2'de arayüze bağlanırken: `seri-takvim.js` ve `veri/takvim/*.json` `sw.js` PRECACHE'e eklenir, sürüm yükseltilir.
+- A2 arayüzü (4.2.0, gizli önizleme: yalnız adreste `?takvim=1` varken, cihazda saklanmaz; genel yayın kullanıcı onayı ister): `seri-takvim-ui.js` / `seri-takvim-ui.css`, KEŞFET › SERİLER içinde. Testler `nav_v4_takvim_test` (çekirdekte) ve `webkit_takvim_test` (WebKitGTK; çekirdekte değil). `veri/takvim/*.json` `sw.js` PRECACHE'tedir: yedek yenilenince sürüm de yükseltilir.
+- Teknik borç: (1) kaynaktan gerçekten silinen (iptal) yarış eksik veri sayılıp eski liste korunur; (2) `veri/takvim/` yedeği elle güncellenir, eskiyebilir.
 
 ## Skill, agent ve açık kaynak politikası (kalıcı)
 - **Skill:** Mevcut skill havuzu görevle ilgiliyse kullanılır. GitHub'daki ücretsiz, güvenilir açık kaynak skill'ler araştırılıp dahil edilebilir; gerekirse yeni skill sıfırdan yazılır veya mevcut skill F1 TAKİP'e özel geliştirilir. Tekrar eden işler yeniden kullanılabilir skill'e dönüştürülür.
