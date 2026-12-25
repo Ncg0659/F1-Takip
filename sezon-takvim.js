@@ -204,7 +204,8 @@
     var say = tumu.filter(function (x) { return x.Circuit && x.Circuit.Location && x.Circuit.Location.country === ulke; }).length;
     var sade = String(y.raceName || "").replace(/\s*Grand Prix.*$/i, "");
     if (say > 1) { return (yer.locality && /^[A-ZÇĞİÖŞÜ]/.test(yer.locality)) ? yer.locality : sade; }
-    return KISA_AD[ulke] || ulke || sade;
+    var u = KISA_AD[ulke] || ulke;
+    return (u && window.RUDil && RUDil.ulke ? RUDil.ulke(u) : u) || sade;   // 4.1.1: TR'de Türkçe ülke adı, EN'de kaynak hâli
   }
   function pistTipi(y) {
     var id = y.Circuit && y.Circuit.circuitId, k = window.PIST_SINIFLANDIRMA && window.PIST_SINIFLANDIRMA.kategoriOf ? window.PIST_SINIFLANDIRMA.kategoriOf(id) : null;

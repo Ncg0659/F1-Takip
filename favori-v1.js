@@ -9,6 +9,9 @@
   function $(id) { return document.getElementById(id); }
   function bul(f, d) { try { var v = f(); return v === undefined ? d : v; } catch (e) { return d; } }
   function esc(x) { return window.F1UI && F1UI.esc ? F1UI.esc(x) : String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
+  // 4.1.1 (TR/EN): ekran metinleri L(tr, en); v3'te RUDil.dil() hep "tr".
+  function L(tr, en) { return window.RUDil ? RUDil.L(tr, en) : tr; }
+  function dilIsaretle(el) { var d = window.RUDil ? RUDil.dil() : "tr"; if (el.getAttribute("lang") !== d) { el.setAttribute("lang", d); el.setAttribute("aria-label", L("Favori pilot özeti", "Favourite driver summary")); } }
   function txt(el) { return el ? String(el.textContent || "").trim() : ""; }
 
   // ---------- favori kaydı (yalnız okur) ----------
@@ -57,12 +60,13 @@
       var l = bul(function () { return window.BugunKaynak().pilotlar || []; }, []), lider = l[0], pts = Number(k.points), lp = lider ? Number(lider.points) : NaN;
       var poz = parseInt(k.position, 10);
       if (isFinite(poz) && isFinite(pts)) {
-        html = "<span class='fv-y' aria-hidden='true'>★</span><b class='fv-kod'>" + esc(kodu(k)) + "</b><span>Sıra <b>P" + poz + "</b></span><span><b>" + esc(k.points) + "</b> puan</span>" +
-          (poz > 1 && isFinite(lp) && lp >= pts ? "<span>Lidere <b>" + (lp - pts) + "</b> puan</span>" : (poz === 1 ? "<span>Şampiyona lideri</span>" : ""));
+        html = "<span class='fv-y' aria-hidden='true'>★</span><b class='fv-kod'>" + esc(kodu(k)) + "</b><span>" + L("Sıra", "Position") + " <b>P" + poz + "</b></span><span><b>" + esc(k.points) + "</b> " + L("puan", "points") + "</span>" +
+          (poz > 1 && isFinite(lp) && lp >= pts ? "<span>" + L("Lidere <b>" + (lp - pts) + "</b> puan", "<b>" + (lp - pts) + "</b> " + (lp - pts === 1 ? "point" : "points") + " to the leader") + "</span>" : (poz === 1 ? "<span>" + L("Şampiyona lideri", "Championship leader") + "</span>" : ""));
       }
     }
     if (!html) { if (el) { el.remove(); } return; }
-    if (!el) { el = document.createElement("p"); el.id = "fv-sezon"; el.className = "fv-satir"; el.setAttribute("aria-label", "Favori pilot özeti"); kap.parentNode.insertBefore(el, kap); }
+    if (!el) { el = document.createElement("p"); el.id = "fv-sezon"; el.className = "fv-satir"; kap.parentNode.insertBefore(el, kap); }
+    dilIsaretle(el);
     if (el._h !== html) { el._h = html; el.innerHTML = html; }
   }
 
@@ -70,7 +74,8 @@
   function saatYaz(d) { return bul(function () { return HaftaVeri.saatYaz(d, HaftaVeri.ANA_TZ || "Europe/Istanbul"); }, "") || ""; }
   function farkYaz(grid, n) {
     grid = Number(grid); if (!(grid > 0) || !(n > 0)) { return ""; }
-    var d = grid - n; return d > 0 ? " · +" + d + " pozisyon" : (d < 0 ? " · −" + (-d) + " pozisyon" : "");
+    var d = grid - n; if (!d) { return ""; }
+    var m = Math.abs(d); return " · " + (d > 0 ? "+" : "−") + m + " " + L("pozisyon", m === 1 ? "place" : "places");
   }
   function sonucSatiri(m, k) {
     if (!m.y) { return ""; }
@@ -78,13 +83,13 @@
     var liste = bul(function () { return BugunV3._durum.liste[tur]; }, null);
     if (liste && liste.length) {
       var r = null; for (var i = 0; i < liste.length; i++) { if (liste[i].Driver && liste[i].Driver.driverId === id) { r = liste[i]; break; } }
-      if (r) { var n = parseInt(r.positionText, 10); return String(n) === String(r.positionText).trim() ? "Yarış sonucu: P" + n + farkYaz(r.grid, n) : "Yarış sonucu: " + (r.status ? r.status : "sıralanmadı"); }
+      if (r) { var n = parseInt(r.positionText, 10); return String(n) === String(r.positionText).trim() ? L("Yarış sonucu: P", "Race result: P") + n + farkYaz(r.grid, n) : L("Yarış sonucu: ", "Race result: ") + (r.status ? r.status : L("sıralanmadı", "not classified")); }
       return "";
     }
     var t = bul(function () { return SezonTakvim._durum.model.turlar[tur]; }, null);
     if (t && kod) {                                                        // tam liste yoksa mevcut GERÇEK podyum kaydı
       var p = [t.kazanan, t.p2, t.p3];
-      for (var j = 0; j < 3; j++) { if (p[j] && p[j].k === kod) { return "Yarış sonucu: P" + (j + 1) + farkYaz(p[j].g, j + 1); } }
+      for (var j = 0; j < 3; j++) { if (p[j] && p[j].k === kod) { return L("Yarış sonucu: P", "Race result: P") + (j + 1) + farkYaz(p[j].g, j + 1); } }
     }
     return "";
   }
@@ -93,8 +98,8 @@
     if (!k || !m || (m.mod !== "A" && m.mod !== "B" && m.mod !== "C")) { return ""; }
     var poz = parseInt(k.position, 10); if (!isFinite(poz) || k.points == null) { return ""; }
     var d = k.Driver, ad = [d.givenName, d.familyName].filter(Boolean).join(" ");
-    var s = ["Şampiyonada P" + poz + " · " + k.points + " puan"];
-    if (m.mod === "A" && m.sonraki && m.sonraki.baslangic) { s.push("Sıradaki seans: " + String(m.sonraki.ad || "") + " · " + saatYaz(m.sonraki.baslangic)); }
+    var s = [L("Şampiyonada P", "Championship P") + poz + " · " + k.points + " " + L("puan", "points")];
+    if (m.mod === "A" && m.sonraki && m.sonraki.baslangic) { s.push(L("Sıradaki seans: ", "Next session: ") + String(L(m.sonraki.ad, m.sonraki.adDil) || "") + " · " + saatYaz(m.sonraki.baslangic)); }
     if (m.mod === "C") { var r = sonucSatiri(m, k); if (r) { s.push(r); } }
     return "<p class='fv-ust'><span class='fv-y' aria-hidden='true'>★</span><b class='fv-kod'>" + esc(kodu(k)) + "</b><span class='fv-ad'>" + esc(ad) + "</span></p>" +
       s.map(function (x) { return "<p class='fv-s'>" + esc(x) + "</p>"; }).join("");
@@ -103,7 +108,8 @@
     var kok = $("bg-kok"), el = $("fv-bugun");
     var html = kok ? bugunHtml(k) : "";
     if (!html) { if (el) { el.remove(); } return; }
-    if (!el) { el = document.createElement("section"); el.id = "fv-bugun"; el.className = "fv-blok"; el.setAttribute("aria-label", "Favori pilot özeti"); kok.parentNode.insertBefore(el, kok.nextSibling); }
+    if (!el) { el = document.createElement("section"); el.id = "fv-bugun"; el.className = "fv-blok"; kok.parentNode.insertBefore(el, kok.nextSibling); }
+    dilIsaretle(el);
     if (el._h !== html) { el._h = html; el.innerHTML = html; }
   }
 
@@ -118,4 +124,5 @@
   window.FavoriV1 = { isaretle: isaretle, _kayit: favKayit };
   document.addEventListener("f1-sekme", function () { isaretle(); });
   document.addEventListener("f1-yaris-sonuc", function () { isaretle(); });
+  document.addEventListener("ru-dil-degisti", function () { isaretle(); });   // mevcut veriden (istek yok)
 })();

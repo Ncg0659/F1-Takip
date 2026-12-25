@@ -128,17 +128,19 @@ Kurallar:
 - **Takım renkleri** yardımcı renktir: pilot/takım içerikleri `analiz-v4.js → KIMLIK` tablosundaki arayüz renkleriyle (ana, yardımcı, bant, açık/koyu vurgu) yapılır. Takım rengi logoya uygulanmaz. Bu renkler arayüz önerisidir, resmî marka kodu değildir.
 - Seri renkleri (KEŞFET): F2 lacivert/elektrik mavi, F3 grafit/turuncu, F4 İtalya yeşil-beyaz-kırmızı şerit, F1 Academy mor/pembe (`kesfet-v4.css`).
 
-## 3. Tipografi
+## 3. Tipografi (kalıcı standart, 4.1.1)
 
 | Rol | Yazı tipi | Not |
 |---|---|---|
-| Logo | Inter ExtraBold / Bold (vektör dosya) | Logo her zaman dosyadan; yazıyla taklit edilmez |
-| Başlık | Inter Bold/ExtraBold, BÜYÜK HARF, harf aralığı +0,03–0,16 em | Sitedeki başlık sistemine karşılık gelir |
-| Etiket / üst başlık | Inter SemiBold, BÜYÜK HARF, +0,1–0,16 em, küçük punto, ikincil yazı rengi | "PİLOTLAR", "SON YARIŞ" gibi |
-| Gövde | Inter Regular/Medium | Türkçe karakterler tam |
-| Sayı / zaman | Monospace (JetBrains Mono, Roboto Mono veya SF Mono) | Puan, tur süresi, fark |
+| Logo | Vektör dosya (Kallisto Heavy Italic) | Her zaman dosyadan; yazıyla taklit edilmez |
+| Başlık | Inter Bold/ExtraBold, BÜYÜK HARF, harf aralığı +0,03–0,16 em | `--f-baslik` |
+| Gövde, düğme, menü, alan, grafik yazısı | Inter Regular–SemiBold | `--f-govde` |
+| Sayı / zaman / teknik etiket | JetBrains Mono | `--f-sayi`; puan, tur süresi, sayaç, fark |
 
-Inter ve JetBrains Mono / Roboto Mono ücretsizdir (SIL OFL / Apache). Sitenin kendisi şu an cihaz yazı tiplerini kullanır (iPhone'da DIN Alternate, Windows'ta Bahnschrift); marka üretimlerinde tutarlılık için Inter esastır.
+- **Site ve tüm marka üretimleri** (grafik, video, sosyal medya) aynı iki aileyi kullanır. Lisans: SIL OFL 1.1 (ücretsiz, web'de barındırılabilir); metinler `fonts/OFL-*.txt`.
+- Dosyalar yerel WOFF2: `fonts/ru-inter.woff2`, `ru-inter-italic.woff2` (Inter 4.1), `ru-jetbrains-mono.woff2` (2.304); Latin alt kümesi, Türkçe tam. Dış font servisi (Google Fonts, Adobe vb.) kullanılmaz.
+- Font yalnız `tipografi.css` içinde tanımlanır; başka CSS/JS dosyasında aile adı yazılmaz, `var(--f-…)` kullanılır. Ağırlık: Inter 100–900, Mono 100–800.
+- Emoji ve birkaç teknik işaret (ör. ▸ dışındaki oynatma/uyarı simgeleri) fontta yoksa cihazın simge fontundan gelir.
 
 ## 4. Tasarım dili
 - **Premium %70 / Race Control %30**: koyu, teknik, temiz; bol boşluk; ince çizgi ve ızgara; veri önce.

@@ -8,9 +8,6 @@
   --zemin:#eef1f5; --zemin2:#e3e8ef; --yazi:#14202e; --vurgu:#d4161c; --cizgi:#ccd4df;
   --kart:#ffffff; --kart2:#f4f6f9; --soluk:#566578; --gol:rgba(212,22,28,.22);
   --art:#15803d; --azl:#dc2626; --altin:#a8780a; --gumus:#64748b; --bronz:#a15c2a;
-  --f-baslik:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
-  --f-govde:"Segoe UI Variable","Segoe UI",Inter,Roboto,system-ui,-apple-system,sans-serif;
-  --f-sayi:ui-monospace,"Cascadia Mono","SF Mono","Roboto Mono",Consolas,monospace;
 }
 :root[data-tema="koyu"] {
   --zemin:#080c12; --zemin2:#0c121b; --yazi:#e9eef5; --vurgu:#e10600; --cizgi:#1f2c3d;
