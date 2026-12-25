@@ -1,0 +1,1757 @@
+{
+ "f2": {
+  "kod": "f2",
+  "pilotlar": [
+   {
+    "sira": 1,
+    "ad": "Alex Dunne",
+    "puan": 242
+   },
+   {
+    "sira": 2,
+    "ad": "Nikola Tsolov",
+    "puan": 220
+   },
+   {
+    "sira": 3,
+    "ad": "Rafael Câmara",
+    "puan": 207
+   },
+   {
+    "sira": 4,
+    "ad": "Gabriele Minì",
+    "puan": 183
+   },
+   {
+    "sira": 5,
+    "ad": "Noel León",
+    "puan": 168
+   },
+   {
+    "sira": 6,
+    "ad": "Dino Beganovic",
+    "puan": 161
+   },
+   {
+    "sira": 7,
+    "ad": "Martinius Stenshorne",
+    "puan": 118
+   },
+   {
+    "sira": 8,
+    "ad": "Laurens van Hoepen",
+    "puan": 106
+   },
+   {
+    "sira": 9,
+    "ad": "Joshua Dürksen",
+    "puan": 105
+   },
+   {
+    "sira": 10,
+    "ad": "Kush Maini",
+    "puan": 94
+   },
+   {
+    "sira": 11,
+    "ad": "Ritomo Miyata",
+    "puan": 86
+   },
+   {
+    "sira": 12,
+    "ad": "Tasanapol Inthraphuvasak",
+    "puan": 77
+   },
+   {
+    "sira": 13,
+    "ad": "Oliver Goethe",
+    "puan": 56
+   },
+   {
+    "sira": 14,
+    "ad": "John Bennett",
+    "puan": 50
+   },
+   {
+    "sira": 15,
+    "ad": "Rafael Villagómez",
+    "puan": 44
+   },
+   {
+    "sira": 16,
+    "ad": "Roman Bilinski",
+    "puan": 36
+   },
+   {
+    "sira": 17,
+    "ad": "Sebastián Montoya",
+    "puan": 34
+   },
+   {
+    "sira": 18,
+    "ad": "Emerson Fittipaldi Jr.",
+    "puan": 28
+   },
+   {
+    "sira": 19,
+    "ad": "Colton Herta",
+    "puan": 26
+   },
+   {
+    "sira": 20,
+    "ad": "Mari Boya",
+    "puan": 21
+   },
+   {
+    "sira": 21,
+    "ad": "Nico Varrone",
+    "puan": 15
+   },
+   {
+    "sira": 22,
+    "ad": "Cian Shields",
+    "puan": 10
+   },
+   {
+    "sira": 23,
+    "ad": "Freddie Slater",
+    "puan": 7
+   },
+   {
+    "sira": 24,
+    "ad": "Hiyu Yamakoshi",
+    "puan": 2
+   },
+   {
+    "sira": 25,
+    "ad": "Ugo Ugochukwu",
+    "puan": 2
+   },
+   {
+    "sira": 26,
+    "ad": "Nicola Lacorte",
+    "puan": 0
+   },
+   {
+    "sira": 27,
+    "ad": "Tuukka Taponen",
+    "puan": 0
+   },
+   {
+    "sira": 28,
+    "ad": "Nico Pino",
+    "puan": 0
+   }
+  ],
+  "takimlar": [
+   {
+    "sira": 1,
+    "ad": "Campos Racing",
+    "puan": 388
+   },
+   {
+    "sira": 2,
+    "ad": "Rodin Motorsport",
+    "puan": 360
+   },
+   {
+    "sira": 3,
+    "ad": "Invicta Racing",
+    "puan": 319
+   },
+   {
+    "sira": 4,
+    "ad": "MP Motorsport",
+    "puan": 239
+   },
+   {
+    "sira": 5,
+    "ad": "DAMS Lucas Oil",
+    "puan": 201
+   },
+   {
+    "sira": 6,
+    "ad": "ART Grand Prix",
+    "puan": 171
+   },
+   {
+    "sira": 7,
+    "ad": "Trident",
+    "puan": 156
+   },
+   {
+    "sira": 8,
+    "ad": "Hitech",
+    "puan": 112
+   },
+   {
+    "sira": 9,
+    "ad": "Van Amersfoort Racing",
+    "puan": 63
+   },
+   {
+    "sira": 10,
+    "ad": "Prema Racing",
+    "puan": 51
+   },
+   {
+    "sira": 11,
+    "ad": "AIX Racing",
+    "puan": 38
+   }
+  ],
+  "takvim": [
+   {
+    "tur": 1,
+    "pist": "Albert Park Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Joshua Dürksen",
+      "takim": "Invicta Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Nikola Tsolov",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 2,
+    "pist": "Miami International Autodrome",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Nikola Tsolov",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Gabriele Minì",
+      "takim": "MP Motorsport"
+     }
+    ]
+   },
+   {
+    "tur": 3,
+    "pist": "Circuit Gilles Villeneuve",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Noel León",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Martinius Stenshorne",
+      "takim": "Rodin Motorsport"
+     }
+    ]
+   },
+   {
+    "tur": 4,
+    "pist": "Circuit de Monaco",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Noel León",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Nikola Tsolov",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 5,
+    "pist": "Circuit de Barcelona-Catalunya",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Kush Maini",
+      "takim": "ART Grand Prix"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Rafael Câmara",
+      "takim": "Invicta Racing"
+     }
+    ]
+   },
+   {
+    "tur": 6,
+    "pist": "Red Bull Ring",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "John Bennett",
+      "takim": "Trident"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Nikola Tsolov",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 7,
+    "pist": "Silverstone Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Nikola Tsolov",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Nikola Tsolov",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 8,
+    "pist": "Circuit de Spa-Francorchamps",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Joshua Dürksen",
+      "takim": "Invicta Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Rafael Câmara",
+      "takim": "Invicta Racing"
+     }
+    ]
+   },
+   {
+    "tur": 9,
+    "pist": "Hungaroring",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Gabriele Minì",
+      "takim": "MP Motorsport"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Noel León",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 10,
+    "pist": "Monza Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Joshua Dürksen",
+      "takim": "Invicta Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Joshua Dürksen",
+      "takim": "Invicta Racing"
+     }
+    ]
+   },
+   {
+    "tur": 11,
+    "pist": "Madring",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Ritomo Miyata",
+      "takim": "Hitech"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Dino Beganovic",
+      "takim": "DAMS Lucas Oil"
+     }
+    ]
+   },
+   {
+    "tur": 12,
+    "pist": "Baku City Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Dino Beganovic",
+      "takim": "DAMS Lucas Oil"
+     },
+     {
+      "yaris": "FR1",
+      "pilot": "Alex Dunne",
+      "takim": "Rodin Motorsport"
+     },
+     {
+      "yaris": "FR2",
+      "pilot": "Rafael Câmara",
+      "takim": "Invicta Racing"
+     }
+    ]
+   },
+   {
+    "tur": 13,
+    "pist": "Lusail International Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Martinius Stenshorne",
+      "takim": "Rodin Motorsport"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Alex Dunne",
+      "takim": "Rodin Motorsport"
+     }
+    ]
+   },
+   {
+    "tur": 14,
+    "pist": "Yas Marina Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Dino Beganovic",
+      "takim": "DAMS Lucas Oil"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Alex Dunne",
+      "takim": "Rodin Motorsport"
+     }
+    ]
+   }
+  ],
+  "turYapilan": 14,
+  "turToplam": 14,
+  "bitti": true
+ },
+ "f3": {
+  "kod": "f3",
+  "pilotlar": [
+   {
+    "sira": 1,
+    "ad": "Ugo Ugochukwu",
+    "puan": 159
+   },
+   {
+    "sira": 2,
+    "ad": "Freddie Slater",
+    "puan": 145
+   },
+   {
+    "sira": 3,
+    "ad": "Tuukka Taponen",
+    "puan": 109
+   },
+   {
+    "sira": 4,
+    "ad": "Taito Kato",
+    "puan": 105
+   },
+   {
+    "sira": 5,
+    "ad": "Théophile Naël",
+    "puan": 88
+   },
+   {
+    "sira": 6,
+    "ad": "Pedro Clerot",
+    "puan": 88
+   },
+   {
+    "sira": 7,
+    "ad": "Ernesto Rivera",
+    "puan": 87
+   },
+   {
+    "sira": 8,
+    "ad": "Brando Badoer",
+    "puan": 71
+   },
+   {
+    "sira": 9,
+    "ad": "Hiyu Yamakoshi",
+    "puan": 71
+   },
+   {
+    "sira": 10,
+    "ad": "Noah Strømsted",
+    "puan": 65
+   },
+   {
+    "sira": 11,
+    "ad": "Bruno del Pino",
+    "puan": 57
+   },
+   {
+    "sira": 12,
+    "ad": "Maciej Gładysz",
+    "puan": 54
+   },
+   {
+    "sira": 13,
+    "ad": "Mattia Colnaghi",
+    "puan": 54
+   },
+   {
+    "sira": 14,
+    "ad": "Jin Nakamura",
+    "puan": 53
+   },
+   {
+    "sira": 15,
+    "ad": "Alessandro Giusti",
+    "puan": 45
+   },
+   {
+    "sira": 16,
+    "ad": "Enzo Deligny",
+    "puan": 40
+   },
+   {
+    "sira": 17,
+    "ad": "James Wharton",
+    "puan": 39
+   },
+   {
+    "sira": 18,
+    "ad": "Yevan David",
+    "puan": 35
+   },
+   {
+    "sira": 19,
+    "ad": "Nicola Lacorte",
+    "puan": 33
+   },
+   {
+    "sira": 20,
+    "ad": "Kanato Le",
+    "puan": 30
+   },
+   {
+    "sira": 21,
+    "ad": "Louis Sharp",
+    "puan": 21
+   },
+   {
+    "sira": 22,
+    "ad": "Gerrard Xie",
+    "puan": 20
+   },
+   {
+    "sira": 23,
+    "ad": "Alex Powell",
+    "puan": 14
+   },
+   {
+    "sira": 24,
+    "ad": "Matteo De Palo",
+    "puan": 7
+   },
+   {
+    "sira": 25,
+    "ad": "Brad Benavides",
+    "puan": 6
+   },
+   {
+    "sira": 26,
+    "ad": "Christian Ho",
+    "puan": 2
+   },
+   {
+    "sira": 27,
+    "ad": "Fionn McLaughlin",
+    "puan": 2
+   },
+   {
+    "sira": 28,
+    "ad": "Fernando Barrichello",
+    "puan": 2
+   },
+   {
+    "sira": 29,
+    "ad": "José Garfias",
+    "puan": 1
+   },
+   {
+    "sira": 30,
+    "ad": "Nandhavud Bhirombhakdi",
+    "puan": 0
+   },
+   {
+    "sira": 31,
+    "ad": "Ricardo Escotto",
+    "puan": 0
+   },
+   {
+    "sira": 32,
+    "ad": "Patrick Heuzenroeder",
+    "puan": 0
+   },
+   {
+    "sira": 33,
+    "ad": "Michael Shin",
+    "puan": 0
+   },
+   {
+    "sira": 34,
+    "ad": "Niccolò Maccagnani",
+    "puan": 0
+   },
+   {
+    "sira": 35,
+    "ad": "Salim Hanna",
+    "puan": 0
+   }
+  ],
+  "takimlar": [
+   {
+    "sira": 1,
+    "ad": "Campos Racing",
+    "puan": 334
+   },
+   {
+    "sira": 2,
+    "ad": "Trident",
+    "puan": 217
+   },
+   {
+    "sira": 3,
+    "ad": "MP Motorsport",
+    "puan": 208
+   },
+   {
+    "sira": 4,
+    "ad": "ART Grand Prix",
+    "puan": 189
+   },
+   {
+    "sira": 5,
+    "ad": "Van Amersfoort Racing",
+    "puan": 168
+   },
+   {
+    "sira": 6,
+    "ad": "Rodin Motorsport",
+    "puan": 161
+   },
+   {
+    "sira": 7,
+    "ad": "Prema Racing",
+    "puan": 75
+   },
+   {
+    "sira": 8,
+    "ad": "Hitech",
+    "puan": 55
+   },
+   {
+    "sira": 9,
+    "ad": "DAMS Lucas Oil",
+    "puan": 53
+   },
+   {
+    "sira": 10,
+    "ad": "AIX Racing",
+    "puan": 43
+   }
+  ],
+  "takvim": [
+   {
+    "tur": 1,
+    "pist": "Albert Park Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Bruno del Pino",
+      "takim": "Van Amersfoort Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Ugo Ugochukwu",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 2,
+    "pist": "Circuit de Monaco",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Gerrard Xie",
+      "takim": "DAMS Lucas Oil"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Brando Badoer",
+      "takim": "Rodin Motorsport"
+     }
+    ]
+   },
+   {
+    "tur": 3,
+    "pist": "Circuit de Barcelona-Catalunya",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "James Wharton",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Théophile Naël",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 4,
+    "pist": "Red Bull Ring",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Ernesto Rivera",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Noah Strømsted",
+      "takim": "Trident"
+     }
+    ]
+   },
+   {
+    "tur": 5,
+    "pist": "Silverstone Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Ugo Ugochukwu",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Maciej Gładysz",
+      "takim": "ART Grand Prix"
+     }
+    ]
+   },
+   {
+    "tur": 6,
+    "pist": "Circuit de Spa-Francorchamps",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Jin Nakamura",
+      "takim": "Hitech"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Ernesto Rivera",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 7,
+    "pist": "Hungaroring",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Théophile Naël",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Freddie Slater",
+      "takim": "Trident"
+     }
+    ]
+   },
+   {
+    "tur": 8,
+    "pist": "Monza Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Taito Kato",
+      "takim": "ART Grand Prix"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Nicola Lacorte",
+      "takim": "DAMS Lucas Oil"
+     }
+    ]
+   },
+   {
+    "tur": 9,
+    "pist": "Madring",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "SR",
+      "pilot": "Théophile Naël",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "FR1",
+      "pilot": "Pedro Clerot",
+      "takim": "Rodin Motorsport"
+     },
+     {
+      "yaris": "FR2",
+      "pilot": "Tuukka Taponen",
+      "takim": "MP Motorsport"
+     }
+    ]
+   }
+  ],
+  "turYapilan": 9,
+  "turToplam": 9,
+  "bitti": true
+ },
+ "f4it": {
+  "kod": "f4it",
+  "pilotlar": [
+   {
+    "sira": 1,
+    "ad": "Luka Sammalisto",
+    "puan": 452
+   },
+   {
+    "sira": 2,
+    "ad": "Alp Aksoy",
+    "puan": 330
+   },
+   {
+    "sira": 3,
+    "ad": "Kenzo Craigie",
+    "puan": 326
+   },
+   {
+    "sira": 4,
+    "ad": "David Cosma Cristofor",
+    "puan": 324
+   },
+   {
+    "sira": 5,
+    "ad": "Edu Robinson",
+    "puan": 306
+   },
+   {
+    "sira": 6,
+    "ad": "Ary Bansal",
+    "puan": 292
+   },
+   {
+    "sira": 7,
+    "ad": "Christian Costoya",
+    "puan": 232
+   },
+   {
+    "sira": 8,
+    "ad": "Oleksandr Savinkov",
+    "puan": 227
+   },
+   {
+    "sira": 9,
+    "ad": "Thomas Bearman",
+    "puan": 216
+   },
+   {
+    "sira": 10,
+    "ad": "Ludovico Busso",
+    "puan": 207
+   },
+   {
+    "sira": 11,
+    "ad": "Aleksander Ruta",
+    "puan": 193
+   },
+   {
+    "sira": 12,
+    "ad": "Andy Consani",
+    "puan": 179
+   },
+   {
+    "sira": 13,
+    "ad": "Niccolò Maccagnani",
+    "puan": 178
+   },
+   {
+    "sira": 14,
+    "ad": "Elia Weiss",
+    "puan": 174
+   },
+   {
+    "sira": 15,
+    "ad": "Noah Killion",
+    "puan": 162
+   },
+   {
+    "sira": 16,
+    "ad": "Augustus Toniolo",
+    "puan": 158
+   },
+   {
+    "sira": 17,
+    "ad": "David Walther",
+    "puan": 142
+   },
+   {
+    "sira": 18,
+    "ad": "Oleksandr Bondarev",
+    "puan": 135
+   },
+   {
+    "sira": 19,
+    "ad": "Bader Al Sulaiti",
+    "puan": 117
+   },
+   {
+    "sira": 20,
+    "ad": "Arjen Kräling",
+    "puan": 117
+   },
+   {
+    "sira": 21,
+    "ad": "Florentin Hattemer",
+    "puan": 116
+   },
+   {
+    "sira": 22,
+    "ad": "Oscar Repetto",
+    "puan": 98
+   },
+   {
+    "sira": 23,
+    "ad": "Levi Arn",
+    "puan": 78
+   },
+   {
+    "sira": 24,
+    "ad": "Dominik Šimek",
+    "puan": 73
+   },
+   {
+    "sira": 25,
+    "ad": "Iacopo Martinese",
+    "puan": 63
+   },
+   {
+    "sira": 26,
+    "ad": "Knud Nielsen",
+    "puan": 57
+   },
+   {
+    "sira": 27,
+    "ad": "Kingsley Zheng",
+    "puan": 56
+   },
+   {
+    "sira": 28,
+    "ad": "Roman Kamyab",
+    "puan": 50
+   },
+   {
+    "sira": 29,
+    "ad": "Nicolás Cortés",
+    "puan": 49
+   },
+   {
+    "sira": 30,
+    "ad": "Jensen Burnett",
+    "puan": 47
+   },
+   {
+    "sira": 31,
+    "ad": "Pedro Lima",
+    "puan": 41
+   },
+   {
+    "sira": 32,
+    "ad": "Lyuboslav Ruykov",
+    "puan": 39
+   },
+   {
+    "sira": 33,
+    "ad": "Simon Rechenmacher",
+    "puan": 33
+   },
+   {
+    "sira": 34,
+    "ad": "Alexander Chartier",
+    "puan": 29
+   },
+   {
+    "sira": 35,
+    "ad": "Dean Pedersen",
+    "puan": 28
+   },
+   {
+    "sira": 36,
+    "ad": "Teo Borenstein",
+    "puan": 21
+   },
+   {
+    "sira": 37,
+    "ad": "Artem Severiukhin",
+    "puan": 20
+   },
+   {
+    "sira": 38,
+    "ad": "Bernardo Bernoldi",
+    "puan": 19
+   },
+   {
+    "sira": 39,
+    "ad": "Payton Westcott",
+    "puan": 11
+   },
+   {
+    "sira": 40,
+    "ad": "Andre Rodriguez",
+    "puan": 9
+   },
+   {
+    "sira": 41,
+    "ad": "Roland Kuklane",
+    "puan": 9
+   },
+   {
+    "sira": 42,
+    "ad": "Georgiy Zasov",
+    "puan": 8
+   },
+   {
+    "sira": 43,
+    "ad": "Emma Felbermayr",
+    "puan": 5
+   },
+   {
+    "sira": 44,
+    "ad": "Igor Polak",
+    "puan": 4
+   },
+   {
+    "sira": 45,
+    "ad": "Federico Díaz",
+    "puan": 4
+   },
+   {
+    "sira": 46,
+    "ad": "Vittorio Orsini",
+    "puan": 3
+   },
+   {
+    "sira": 47,
+    "ad": "Tamás Gender",
+    "puan": 2
+   },
+   {
+    "sira": 48,
+    "ad": "Emily Cotty",
+    "puan": 1
+   },
+   {
+    "sira": 49,
+    "ad": "Jesse Phillips",
+    "puan": 1
+   },
+   {
+    "sira": 50,
+    "ad": "Evan Michelini",
+    "puan": 1
+   },
+   {
+    "sira": 51,
+    "ad": "Rocco Coronel",
+    "puan": 0
+   },
+   {
+    "sira": 52,
+    "ad": "Kirill Kutskov",
+    "puan": 0
+   },
+   {
+    "sira": 53,
+    "ad": "Fabricio Fogaça",
+    "puan": 0
+   },
+   {
+    "sira": 54,
+    "ad": "Ginevra Panzeri",
+    "puan": 0
+   },
+   {
+    "sira": 55,
+    "ad": "Rosanne den Drijver",
+    "puan": 0
+   },
+   {
+    "sira": 56,
+    "ad": "Lucas Pasquinetti",
+    "puan": 0
+   },
+   {
+    "sira": 57,
+    "ad": "Benett Gáspár",
+    "puan": 0
+   },
+   {
+    "sira": 58,
+    "ad": "Mathilda Paatz",
+    "puan": 0
+   },
+   {
+    "sira": 59,
+    "ad": "James Anagnostiadis",
+    "puan": 0
+   },
+   {
+    "sira": 60,
+    "ad": "Filippo Sala",
+    "puan": 0
+   },
+   {
+    "sira": 61,
+    "ad": "Antonio Errigo",
+    "puan": 0
+   },
+   {
+    "sira": 62,
+    "ad": "Yibei Sun",
+    "puan": 0
+   },
+   {
+    "sira": 63,
+    "ad": "Rafaela Ferreira",
+    "puan": 0
+   },
+   {
+    "sira": 64,
+    "ad": "Joaquín Rubino",
+    "puan": 0
+   },
+   {
+    "sira": 65,
+    "ad": "Andreas Lo Bue",
+    "puan": 0
+   },
+   {
+    "sira": 66,
+    "ad": "George Proudford-Nalder",
+    "puan": 0
+   },
+   {
+    "sira": 67,
+    "ad": "Joaquin Pagola",
+    "puan": 0
+   },
+   {
+    "sira": 68,
+    "ad": "Thiago Palotini",
+    "puan": 0
+   },
+   {
+    "sira": 69,
+    "ad": "Zoe Florescu",
+    "puan": 0
+   },
+   {
+    "sira": 70,
+    "ad": "Albassam Musaad",
+    "puan": 0
+   },
+   {
+    "sira": 71,
+    "ad": "Ignacio Díaz",
+    "puan": 0
+   },
+   {
+    "sira": 72,
+    "ad": "Nikolaj Dyrved",
+    "puan": 0
+   }
+  ],
+  "takimlar": [
+   {
+    "sira": 1,
+    "ad": "US Racing",
+    "puan": 1284
+   },
+   {
+    "sira": 2,
+    "ad": "Prema Racing",
+    "puan": 1084
+   },
+   {
+    "sira": 3,
+    "ad": "R-ace GP",
+    "puan": 543
+   },
+   {
+    "sira": 4,
+    "ad": "Van Amersfoort Racing",
+    "puan": 443
+   },
+   {
+    "sira": 5,
+    "ad": "Jenzer Motorsport",
+    "puan": 441
+   },
+   {
+    "sira": 6,
+    "ad": "Trident Motorsport",
+    "puan": 354
+   },
+   {
+    "sira": 7,
+    "ad": "PHM Racing",
+    "puan": 179
+   },
+   {
+    "sira": 8,
+    "ad": "Maffi Racing",
+    "puan": 146
+   },
+   {
+    "sira": 9,
+    "ad": "Cram Motorsport",
+    "puan": 70
+   },
+   {
+    "sira": 10,
+    "ad": "Real Racing",
+    "puan": 57
+   },
+   {
+    "sira": 11,
+    "ad": "Alpha 54 Racing",
+    "puan": 4
+   },
+   {
+    "sira": 12,
+    "ad": "AKM Motorsport",
+    "puan": 4
+   },
+   {
+    "sira": 13,
+    "ad": "PA Racing",
+    "puan": 0
+   },
+   {
+    "sira": 14,
+    "ad": "Zengő Motorsport",
+    "puan": 0
+   },
+   {
+    "sira": 15,
+    "ad": "Mathilda Racing",
+    "puan": 0
+   },
+   {
+    "sira": 16,
+    "ad": "Technorace",
+    "puan": 0
+   }
+  ],
+  "takvim": [
+   {
+    "tur": 1,
+    "pist": "Misano World Circuit",
+    "tarih": "9 Mayıs",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Alp Aksoy",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Niccolò Maccagnani",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Alp Aksoy",
+      "takim": "Prema Racing"
+     }
+    ]
+   },
+   {
+    "tur": 2,
+    "pist": "Vallelunga Circuit",
+    "tarih": "23 Mayıs",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Edu Robinson",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     }
+    ]
+   },
+   {
+    "tur": 3,
+    "pist": "Monza Circuit",
+    "tarih": "20 Haziran",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Noah Killion",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     }
+    ]
+   },
+   {
+    "tur": 4,
+    "pist": "Mugello Circuit",
+    "tarih": "25 Temmuz",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Niccolò Maccagnani",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Ary Bansal",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Andy Consani",
+      "takim": "R-ace GP"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Kenzo Craigie",
+      "takim": "R-ace GP"
+     }
+    ]
+   },
+   {
+    "tur": 5,
+    "pist": "Imola Circuit",
+    "tarih": "5 Eylül",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Edu Robinson",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Kenzo Craigie",
+      "takim": "R-ace GP"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     }
+    ]
+   },
+   {
+    "tur": 6,
+    "pist": "Misano World Circuit",
+    "tarih": "19 Eylül",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Ary Bansal",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Christian Costoya",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Christian Costoya",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Christian Costoya",
+      "takim": "Prema Racing"
+     }
+    ]
+   },
+   {
+    "tur": 7,
+    "pist": "Mugello Circuit",
+    "tarih": "31 Ekim",
+    "kazananlar": [
+     {
+      "yaris": "R1",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R2",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     },
+     {
+      "yaris": "R3",
+      "pilot": "Elia Weiss",
+      "takim": "Jenzer Motorsport"
+     },
+     {
+      "yaris": "R4",
+      "pilot": "Luka Sammalisto",
+      "takim": "US Racing"
+     }
+    ]
+   }
+  ],
+  "turYapilan": 7,
+  "turToplam": 7,
+  "bitti": true
+ },
+ "f1a": {
+  "kod": "f1a",
+  "pilotlar": [
+   {
+    "sira": 1,
+    "ad": "Alisha Palmowski",
+    "puan": 209
+   },
+   {
+    "sira": 2,
+    "ad": "Nina Gademan",
+    "puan": 134
+   },
+   {
+    "sira": 3,
+    "ad": "Emma Felbermayr",
+    "puan": 125
+   },
+   {
+    "sira": 4,
+    "ad": "Alba Larsen",
+    "puan": 104
+   },
+   {
+    "sira": 5,
+    "ad": "Payton Westcott",
+    "puan": 82
+   },
+   {
+    "sira": 6,
+    "ad": "Megan Bruce",
+    "puan": 59
+   },
+   {
+    "sira": 7,
+    "ad": "Natalia Granada",
+    "puan": 59
+   },
+   {
+    "sira": 8,
+    "ad": "Ella Lloyd",
+    "puan": 52
+   },
+   {
+    "sira": 9,
+    "ad": "Lisa Billard",
+    "puan": 41
+   },
+   {
+    "sira": 10,
+    "ad": "Mathilda Paatz",
+    "puan": 37
+   },
+   {
+    "sira": 11,
+    "ad": "Rafaela Ferreira",
+    "puan": 30
+   },
+   {
+    "sira": 12,
+    "ad": "Rachel Robertson",
+    "puan": 28
+   },
+   {
+    "sira": 13,
+    "ad": "Jade Jacquet",
+    "puan": 26
+   },
+   {
+    "sira": 14,
+    "ad": "Chiara Bättig",
+    "puan": 22
+   },
+   {
+    "sira": 15,
+    "ad": "Kaylee Countryman",
+    "puan": 14
+   },
+   {
+    "sira": 16,
+    "ad": "Ava Dobson",
+    "puan": 14
+   },
+   {
+    "sira": 17,
+    "ad": "Esmee Kosterman",
+    "puan": 12
+   },
+   {
+    "sira": 18,
+    "ad": "Luna Fluxá",
+    "puan": 10
+   },
+   {
+    "sira": 19,
+    "ad": "Ella Stevens",
+    "puan": 10
+   },
+   {
+    "sira": 20,
+    "ad": "Autumn Fisher",
+    "puan": 0
+   },
+   {
+    "sira": 21,
+    "ad": "Zoe Florescu",
+    "puan": 0
+   },
+   {
+    "sira": 22,
+    "ad": "Alexia Danielsson",
+    "puan": 0
+   },
+   {
+    "sira": 23,
+    "ad": "Shi Wei",
+    "puan": 0
+   }
+  ],
+  "takimlar": [
+   {
+    "sira": 1,
+    "ad": "Campos Racing",
+    "puan": 298
+   },
+   {
+    "sira": 2,
+    "ad": "MP Motorsport",
+    "puan": 250
+   },
+   {
+    "sira": 3,
+    "ad": "Rodin Motorsport",
+    "puan": 187
+   },
+   {
+    "sira": 4,
+    "ad": "Prema Racing",
+    "puan": 178
+   },
+   {
+    "sira": 5,
+    "ad": "ART Grand Prix",
+    "puan": 81
+   },
+   {
+    "sira": 6,
+    "ad": "Hitech",
+    "puan": 74
+   }
+  ],
+  "takvim": [
+   {
+    "tur": 1,
+    "pist": "Shanghai International Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "RG",
+      "pilot": "Nina Gademan",
+      "takim": "MP Motorsport"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Emma Felbermayr",
+      "takim": "Rodin Motorsport"
+     }
+    ]
+   },
+   {
+    "tur": 2,
+    "pist": "Circuit Gilles Villeneuve",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "OR",
+      "pilot": "Alisha Palmowski",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "RG",
+      "pilot": "Mathilda Paatz",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Alisha Palmowski",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 3,
+    "pist": "Silverstone Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "RG",
+      "pilot": "Emma Felbermayr",
+      "takim": "Rodin Motorsport"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Alisha Palmowski",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 4,
+    "pist": "Circuit Zandvoort",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "RG",
+      "pilot": "Payton Westcott",
+      "takim": "Prema Racing"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Alisha Palmowski",
+      "takim": "Campos Racing"
+     }
+    ]
+   },
+   {
+    "tur": 5,
+    "pist": "Circuit of the Americas",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "OR",
+      "pilot": "Alisha Palmowski",
+      "takim": "Campos Racing"
+     },
+     {
+      "yaris": "RG",
+      "pilot": "Alba Larsen",
+      "takim": "MP Motorsport"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Nina Gademan",
+      "takim": "MP Motorsport"
+     }
+    ]
+   },
+   {
+    "tur": 6,
+    "pist": "Las Vegas Strip Circuit",
+    "tarih": null,
+    "kazananlar": [
+     {
+      "yaris": "RG",
+      "pilot": "Alba Larsen",
+      "takim": "MP Motorsport"
+     },
+     {
+      "yaris": "FR",
+      "pilot": "Alisha Palmowski",
+      "takim": "Campos Racing"
+     }
+    ]
+   }
+  ],
+  "turYapilan": 6,
+  "turToplam": 6,
+  "bitti": true
+ }
+}
