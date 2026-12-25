@@ -128,7 +128,7 @@
     k.node.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("[data-pf-tekrar]") : null; if (b) { analizBaslat(k); ciz(k); return; }
       var tb = e.target.closest ? e.target.closest("[data-pf-takim]") : null; if (tb && window.ProfilTakim) { window.ProfilTakim.ac(tb.getAttribute("data-pf-takim"), tb); } });
     var alt = [v0.kimlik.kod, v0.kimlik.numara ? "#" + v0.kimlik.numara : null, v0.kimlik.takim].filter(Boolean).join(" · ");
-    var ok = DP.ac({ id: "pilot-" + id, baslik: v0.kimlik.ad, alt: alt, donus: donus ? function () { return donus; } : null,
+    var ok = DP.ac({ id: "pilot-" + id, baslik: v0.kimlik.ad, lang: "en", alt: alt, donus: donus ? function () { return donus; } : null,
       yukle: async function () { ACIK = ACIK.filter(function (x) { return x.node.isConnected || x.id !== id; }); ACIK.push(k); ciz(k); analizBaslat(k); return k.node; } });
     return ok;
   }

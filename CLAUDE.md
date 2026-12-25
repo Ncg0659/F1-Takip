@@ -28,6 +28,7 @@ Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LI
 - Inter (başlık, gövde, düğme, menü, tablo, SVG, Canvas) + JetBrains Mono (sayı, süre, teknik etiket); ikisi de SIL OFL 1.1, yerel WOFF2 `fonts/`, `sw.js` PRECACHE'te. Dış font servisi ve ücretli font yok.
 - Tek tanım `tipografi.css`; diğer dosyalar yalnız `var(--f-baslik|--f-govde|--f-sayi)` kullanır. Canvas (Chart.js) varsayılanı `index.html` içinde Inter. Ayrıntı: `marka/BRAND-GUIDELINES.md` §3. Font değişikliği kullanıcı onayı ister.
 - Testler: `tipografi_test` (font, taşma, ad kesilmesi, çevrimdışı), `ru_dil_411_test` (favori seçili/değil iken iki dil). Kaynak teşhis sayfaları (`kaynak-test.html`, `openf1-test.html`) standart dışıdır.
+- Pilot ve takım adları arayüz dilinden bağımsız özgün yazımla gösterilir (NORRIS, NORRİS değil): büyük harfe çevrilen ad öğesine `lang="en"` verilir (DetayPanel: `lang: "en"`). Denetim: `ru_dil_411_test` (N).
 
 ## Marka kimliği (kalıcı, zorunlu)
 - Tek marka kaynağı `marka/` klasörü: logo dosyaları (`marka/logo/`), `marka/BRAND-GUIDELINES.md` (logo, renk, tipografi, sosyal medya/video standartları), üretici/karşılaştırma araçları (`marka/araclar/`).

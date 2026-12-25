@@ -91,7 +91,7 @@
     var t = takimTemasi(ad) || TAKIM_NOTR;
     var isim = t.displayName || String(ad).toUpperCase();
     var uz = isim.length > 14 ? " takim-cok-uzun" : (isim.length > 10 ? " takim-uzun" : "");
-    return "<span class='takim v3-team-badge" + uz + "' title='" + esc(ad) + "' style='--tb:" + t.background + ";--tt:" + t.text +
+    return "<span class='takim v3-team-badge" + uz + "' lang='en' title='" + esc(ad) + "' style='--tb:" + t.background + ";--tt:" + t.text +
            ";--tbr:" + t.border + ";--ta:" + t.accent + "'>" + esc(isim) + "</span>";
   }
 
