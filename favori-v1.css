@@ -17,7 +17,10 @@ li.gc-pilot[data-fav] > b::after, li.pt-pilot[data-fav] > b::after, li.ta-sat[da
 .v3-cip[data-fav] { background: var(--fav-tint); border-color: var(--fav-cizgi); }
 
 /* pilot profili başlığı */
-#dp-panel[data-fav] .dp-baslik::after { content: "★ FAVORİ"; margin-left: 10px; padding: 1px 7px; border: 1px solid var(--fav-cizgi); border-radius: 3px; font-family: var(--f-sayi); font-size: .62rem; font-weight: 700; letter-spacing: .12em; vertical-align: middle; color: var(--fav-yildiz); white-space: nowrap; }
+/* genel h2::after alt çizgisinin ölçü/konum/zemin stili rozete uygulanmasın */
+#dp-panel[data-fav] .dp-baslik { flex-wrap: wrap; }
+#dp-panel[data-fav] .dp-baslik::after { content: "★ FAVORİ"; position: static; width: auto; height: auto; background: transparent; box-shadow: none; margin-left: 1px; padding: 1px 7px; border: 1px solid var(--fav-cizgi); border-radius: 3px; font-family: var(--f-sayi); font-size: .62rem; font-weight: 700; letter-spacing: .12em; vertical-align: middle; color: var(--fav-yildiz); white-space: nowrap; }
+html[lang="en"] #dp-panel[data-fav] .dp-baslik::after { content: "★ FAVOURITE"; }
 
 /* BUGÜN — küçük, ikincil kişisel özet (hero'dan zayıf) */
 .fv-blok { margin: 10px 0 0; padding: 8px 0 6px 12px; border-top: 1px solid var(--cizgi); border-left: 2px solid var(--fav-cizgi); }

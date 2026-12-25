@@ -106,6 +106,9 @@ with sync_playwright() as p:
     pg,errs,c,b=ac(p,"2026-10-06T10:00:00Z"); fav(pg,"norris")
     ok=pg.evaluate("(()=>{try{return ProfilPilot.ac('norris')}catch(e){return 'hata:'+e.message}})()"); ilerle(pg,4)
     kontrol("6.5 pilot profili (favori): panel data-fav, başlıkta ★ FAVORİ (yeni buton yok)", pg.evaluate("document.getElementById('dp-panel')&&document.getElementById('dp-panel').getAttribute('data-fav')")=="1" and pg.evaluate("getComputedStyle(document.querySelector('#dp-panel .dp-baslik'),'::after').content")=='"★ FAVORİ"' and pg.locator("#dp-panel button:has-text('Favoriden çıkar')").count()==0, ok)
+    R="(()=>{const s=getComputedStyle(document.querySelector('#dp-panel .dp-baslik'),'::after');return [s.position,parseFloat(s.height),s.content]})()"
+    r=pg.evaluate(R); kontrol("6.5b rozet genel h2 çizgi stilini almıyor (akış içinde, yazı yüksekliğinde)", r[0]=="static" and r[1]>=10, r)
+    r=pg.evaluate("(()=>{const h=document.documentElement,l=h.lang;h.lang='en';const c=getComputedStyle(document.querySelector('#dp-panel .dp-baslik'),'::after').content;h.lang=l;return c})()"); kontrol("6.5c EN görünümde rozet ★ FAVOURITE", r=='"★ FAVOURITE"', r)
     pg.evaluate("ProfilPilot.ac('verstappen')"); ilerle(pg,4)
     kontrol("6.6 başka pilot profili: ★ FAVORİ yok", pg.evaluate("document.getElementById('dp-panel').hasAttribute('data-fav')")==False)
     kontrol("6.7 hata yok", not errs, errs); b.close()
