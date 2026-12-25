@@ -140,7 +140,7 @@
       if (t.closest("[data-pf-grafik]")) { grafigeGit(); }
     });
     var pl = v0.kimlik.pilotlar.map(function (p) { return p.kod || p.ad; }).join(" · ");
-    return DP.ac({ id: "takim-" + id, baslik: v0.kimlik.ad, alt: pl, donus: donus ? function () { return donus; } : null,
+    return DP.ac({ id: "takim-" + id, baslik: v0.kimlik.ad, lang: "en", alt: pl, donus: donus ? function () { return donus; } : null,
       yukle: async function () { ACIK = ACIK.filter(function (x) { return x.node.isConnected || x.id !== id; }); ACIK.push(k); ciz(k); analizBaslat(k); return k.node; } });
   }
 

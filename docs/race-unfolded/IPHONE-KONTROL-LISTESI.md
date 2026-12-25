@@ -1,4 +1,4 @@
-# Race Unfolded 4.1.0 — gerçek iPhone kontrol listesi (TR/EN)
+# Race Unfolded 4.1.1 — gerçek iPhone kontrol listesi (TR/EN)
 
 Bu liste kullanıcının kendi iPhone'unda (Safari ve ana ekrana eklenmiş uygulama) yapacağı kontrol içindir. Claude bu testi yapmadı; bulut ortamında Safari/WebKit yok.
 Önizleme: PR açıklamasındaki **sabit önizleme bağlantısı** (commit'e sabit). Merge sonrası canlı site: `https://ncg0659.github.io/F1-Takip/`.
@@ -24,6 +24,8 @@ Bu liste kullanıcının kendi iPhone'unda (Safari ve ana ekrana eklenmiş uygul
 
 ## D. Görünüm
 - [ ] Dikey ve yatay konumda yatay kaydırma / taşan yazı yok (özellikle iPhone SE / mini boyutu).
+- [ ] 4.1.1 tipografi: başlık, metin ve rakamlar aynı yazı tipiyle; Ç Ğ İ Ö Ş Ü ı doğru; uçak modunda da aynı görünüyor.
+- [ ] 4.1.1: İngilizcede favori pilot satırları İngilizce; Türkçede takvim kartlarında ülke adları Türkçe.
 - [ ] Açık ve koyu tema: dil seçici ve "TR" etiketi (görülürse) okunur.
 - [ ] Çentik / Dynamic Island ve alt ana ekran çubuğu metinleri kesmiyor.
 

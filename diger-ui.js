@@ -37,7 +37,7 @@
   function renkBul(ad) { for (var k in TAKIM_RENKLERI) { if (TAKIM_RENKLERI[k].e.test(ad)) { return TAKIM_RENKLERI[k].c; } } return null; }
   function rozetTakim(ad) {
     var c = renkBul(String(ad));
-    if (c) { return "<span class='dt-rozet' title='" + esc(ad) + "' style='--dc:" + c + "'>" + esc(ad) + "</span>"; }
+    if (c) { return "<span class='dt-rozet' lang='en' title='" + esc(ad) + "' style='--dc:" + c + "'>" + esc(ad) + "</span>"; }
     return F && F.takimRozeti ? F.takimRozeti(ad) : esc(ad);
   }
 

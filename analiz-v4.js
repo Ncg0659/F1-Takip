@@ -259,7 +259,7 @@
         "<span class='an4-p-ust'><span class='an4-p-sira'>P" + esc(x.position) + "</span>" + (fark ? "<span class='an4-p-fark'>" + fark + "</span>" : "") +
         (f ? "<span class='an4-p-fav' title='" + T("Favori pilot", "Favourite driver") + "'>★</span>" : "") + "</span>" +
         "<span class='an4-p-kod'>" + esc(d.code || "") + (d.permanentNumber ? "<small>#" + esc(d.permanentNumber) + "</small>" : "") + "</span>" +
-        "<span class='an4-p-ad'><small>" + esc(d.givenName || "") + "</small> <b>" + esc(d.familyName || "") + "</b></span>" +
+        "<span class='an4-p-ad' lang='en'><small>" + esc(d.givenName || "") + "</small> <b>" + esc(d.familyName || "") + "</b></span>" +
         "<span class='an4-p-takim'>" + rozet(c.name || "-") + "</span>" +
         "<span class='an4-p-alt'><span class='an4-p-puan'><b>" + sayiYaz(x.points) + "</b><small>" + T("PUAN", "POINTS") + "</small></span>" +
         "<span class='an4-p-gal'><b>" + esc(x.wins || 0) + "</b><small>" + T("GALİBİYET", "WINS") + "</small></span></span></button></li>";
@@ -284,7 +284,7 @@
       }).join("");
       var fark = x.puan == null ? null : (i === 0 ? T("LİDER", "LEADER") : "−" + sayiYaz(lider - x.puan));
       return "<li><button type='button' class='an4-takim' data-an4-takim='" + esc(x.id) + "'" + stil(t) + " aria-label='" + esc(x.ad + (x.sira != null ? T(", " + x.sira + ". sıra, " + x.puan + " puan", ", P" + x.sira + ", " + x.puan + " points") : "") + T(". Takım profilini aç", ". Open team profile")) + "'>" +
-        "<span class='an4-t-bant'>" + (x.sira != null ? "<span class='an4-t-sira'>P" + esc(x.sira) + "</span>" : "") + "<span class='an4-t-ad'>" + esc(ad) + "</span>" + (fark ? "<span class='an4-t-fark'>" + fark + "</span>" : "") + "</span>" +
+        "<span class='an4-t-bant'>" + (x.sira != null ? "<span class='an4-t-sira'>P" + esc(x.sira) + "</span>" : "") + "<span class='an4-t-ad' lang='en'>" + esc(ad) + "</span>" + (fark ? "<span class='an4-t-fark'>" + fark + "</span>" : "") + "</span>" +
         "<span class='an4-t-govde'>" +
         (x.puan != null ? "<span class='an4-t-m'><span><b>" + sayiYaz(x.puan) + "</b><small>" + T("PUAN", "POINTS") + "</small></span><span><b>" + esc(x.galibiyet || 0) + "</b><small>" + T("GALİBİYET", "WINS") + "</small></span></span>" : "") +
         (satir ? "<span class='an4-t-pl'>" + satir + "</span>" + pay : "") + "</span></button></li>";

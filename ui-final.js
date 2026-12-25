@@ -143,7 +143,7 @@
       l.innerHTML = "<span class='ui-ab-et'>" + x[0] + "</span>"; l.appendChild(x[1]); w.appendChild(l);
     });
     var ta = document.getElementById("baslik-a"), tb2 = document.getElementById("baslik-b");
-    if (ta) { ta.className = "ui-th-a"; } if (tb2) { tb2.className = "ui-th-b"; }
+    if (ta) { ta.className = "ui-th-a"; ta.lang = "en"; } if (tb2) { tb2.className = "ui-th-b"; tb2.lang = "en"; }
     if (window.MutationObserver) { new MutationObserver(kiyasDuzenle).observe(tb, { childList: true }); }
     kiyasDuzenle();
   }

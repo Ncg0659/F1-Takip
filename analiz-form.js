@@ -61,7 +61,7 @@
     if (a.diger) { p.push(a.diger + T(" diğer sonuç", n1(a.diger, " other result", " other results"))); } if (a.haric.grid0) { p.push(a.haric.grid0 + T(" pit çıkışı (grid 0)", " pit-lane start (grid 0)")); } if (a.haric.yok) { p.push(a.haric.yok + T(" yarışmadı", " did not race")); }
     return p.length ? T("Örneklem dışı: ", "Excluded: ") + p.join(", ") : T("Tüm yarışlar örneklemde", "All races included");
   }
-  function pilotBas(id) { return "<header class='a32-bas'><span class='a32-kod'>" + esc(kod(id)) + "</span><span class='a32-ad'>" + esc(soyad(id)) + "</span>" + rozet(id) + "</header>"; }
+  function pilotBas(id) { return "<header class='a32-bas'><span class='a32-kod'>" + esc(kod(id)) + "</span><span class='a32-ad' lang='en'>" + esc(soyad(id)) + "</span>" + rozet(id) + "</header>"; }
 
   // ---- seçici (A3.1 ile ortak seçim) ----
   function secici() {
@@ -123,7 +123,7 @@
   function sfSatir(id, secili) {
     var a = bilgiPilot(id), o = a.ornek;
     var cls = o.n ? (o.net > 0 ? "a32-up" : (o.net < 0 ? "a32-down" : "")) : "";
-    return "<tr" + (secili ? " class='a32-sf-sec' style='--c:" + renk(id) + "'" : "") + " data-a32-pilot='" + esc(id) + "'><th scope='row'><span class='a32-sf-k'>" + esc(kod(id)) + "</span> <span class='a3-soluk a32-sf-a'>" + esc(soyad(id)) + "</span></th>" +
+    return "<tr" + (secili ? " class='a32-sf-sec' style='--c:" + renk(id) + "'" : "") + " data-a32-pilot='" + esc(id) + "'><th scope='row'><span class='a32-sf-k'>" + esc(kod(id)) + "</span> <span class='a3-soluk a32-sf-a' lang='en'>" + esc(soyad(id)) + "</span></th>" +
       "<td>" + o1(o.ortStart) + "</td><td>" + o1(o.ortBitis) + "</td><td class='a32-net-d " + cls + "'>" + (o.n ? net(o.net) : "—") + "</td><td title='" + esc(haricMetni(a)) + "'>" + esc(ornekMetni(a)) + "</td></tr>";
   }
   function sfTablo(ids, secili) {

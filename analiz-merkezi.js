@@ -230,7 +230,7 @@
     var tab = "<div class='a3-tablo-kap'><table class='a3-tablo'><thead><tr><th scope='col'>" + T("Pilot", "Driver") + "</th><th scope='col'>" + T("Galibiyet", "Wins") + "</th><th scope='col'>" + T("Podyum", "Podiums") + "</th><th scope='col'>" + T("Pole", "Poles") + "</th></tr></thead><tbody>";
     S.sira.forEach(function (id) {
       var w = S.wpp[id] || { galibiyet: 0, podyum: 0, pole: 0 };
-      tab += "<tr><th scope='row'>" + esc(kod(id)) + " <span class='a3-soluk'>" + esc(soyad(id)) + "</span></th><td>" + w.galibiyet + "</td><td>" + w.podyum + "</td><td>" + (S.pole === null ? "…" : (S.pole === false ? "—" : w.pole)) + "</td></tr>";
+      tab += "<tr><th scope='row'>" + esc(kod(id)) + " <span class='a3-soluk' lang='en'>" + esc(soyad(id)) + "</span></th><td>" + w.galibiyet + "</td><td>" + w.podyum + "</td><td>" + (S.pole === null ? "…" : (S.pole === false ? "—" : w.pole)) + "</td></tr>";
     });
     kok().querySelector("[data-a3-wpptablo]").innerHTML = tab + "</tbody></table></div>";
   }

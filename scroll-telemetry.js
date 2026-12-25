@@ -16,6 +16,9 @@
   var YAZ_ARALIK = 5000;                // kesintisiz kaydırmada en çok bu aralıkla localStorage'a yaz
   var KEY = "f1-scroll-telemetry";
 
+  // 4.1.1 (TR/EN): ekran ve ekran okuyucu metinleri L(tr, en); v3'te RUDil.dil() hep "tr".
+  function L(tr, en) { return W.RUDil ? W.RUDil.L(tr, en) : tr; }
+
   // ---- pist karşılaştırması: uzunluk verisi mevcut proje verisinden (icerik-pistler.js) ----
   var PISTLER = [["monaco", "Monaco"], ["monza", "Monza"], ["spa", "Spa"], ["silverstone", "Silverstone"], ["suzuka", "Suzuka"]];
   function pistUzunluk(id) {
@@ -25,14 +28,14 @@
   // Eşikler (sanal km, BU OTURUM). Her eşikte mesaj anahtarı değişir → mesaj yalnızca eşikte güncellenir.
   function mesaj(km) {
     var mon = pistUzunluk("monaco"), mnz = pistUzunluk("monza"), spa = pistUzunluk("spa");
-    function tur(ad, L) { var n = Math.max(1, Math.round(km / L)); return ad + "'da yaklaşık " + n + " tur."; }
-    if (km >= 20 && mnz) { var n20 = Math.max(1, Math.round(km / mnz)); return { k: "20|" + n20, t: "Uzun stint. " + tur("Monza", mnz) }; }
+    function tur(ad, L) { var n = Math.max(1, Math.round(km / L)); return L(ad + "'da yaklaşık " + n + " tur.", "About " + n + (n === 1 ? " lap" : " laps") + " of " + ad + "."); }
+    if (km >= 20 && mnz) { var n20 = Math.max(1, Math.round(km / mnz)); return { k: "20|" + n20, t: L("Uzun stint. ", "Long stint. ") + tur("Monza", mnz) }; }
     if (km >= 10 && mnz) { var n10 = Math.max(1, Math.round(km / mnz)); return { k: "10|" + n10, t: tur("Monza", mnz) }; }
     if (spa && km >= spa) { return { k: "spa", t: tur("Spa", spa) }; }
     if (mnz && km >= mnz) { return { k: "monza", t: tur("Monza", mnz) }; }
     if (mon && km >= mon) { return { k: "monaco", t: tur("Monaco", mon) }; }
-    if (km >= 3) { return { k: "3", t: "Artık gerçek bir stint'e dönüştü." }; }
-    if (km >= 0.5) { return { k: "0.5", t: "Isınma turu tamam." }; }
+    if (km >= 3) { return { k: "3", t: L("Artık gerçek bir stint'e dönüştü.", "This is now a proper stint.") }; }
+    if (km >= 0.5) { return { k: "0.5", t: L("Isınma turu tamam.", "Warm-up lap complete.") }; }
     return { k: "", t: "" };
   }
 
@@ -159,8 +162,8 @@
     var km = S.ses.km, t = kmYaz(km);
     if (yazMetin(U.km, t)) { S.degisti = true; }
     if (bitti === true && S.degisti) { S.degisti = false; hafifOyna(U.km, "sw"); }   // sayı değişimi: scroll boyunca değişenler için bitişte tek hafif geçiş
-    var ad = "Scroll telemetry: bu oturum " + t + " km (sanal)";
-    if (U.dugme.getAttribute("aria-label") !== ad) { U.dugme.setAttribute("aria-label", ad); U.dugme.title = "Scroll telemetry (sanal): " + t + " km"; }
+    var ad = L("Scroll telemetry: bu oturum " + t + " km (sanal)", "Scroll telemetry: " + t + " km this session (virtual)");
+    if (U.dugme.getAttribute("aria-label") !== ad) { U.dugme.setAttribute("aria-label", ad); U.dugme.title = L("Scroll telemetry (sanal): ", "Scroll telemetry (virtual): ") + t + " km"; }
     var m = mesaj(km);
     if (m.k !== S.mesajK) {
       S.mesajK = m.k;
@@ -176,8 +179,22 @@
     yazMetin(U.satir.oturum, kmYaz(S.ses.km) + " km");
     yazMetin(U.satir.toplam, kmYaz(toplamKm()) + " km");
     yazMetin(U.satir.sure, sureYaz(S.ses.ms));
-    var h = hizYaz(); yazMetin(U.satir.hiz, h === "—" ? "—" : h + " ekran/sn");
+    var h = hizYaz(); yazMetin(U.satir.hiz, h === "—" ? "—" : h + L(" ekran/sn", " screens/s"));
   }
+
+  var SABIT = [
+    ["#st-oturum", "Bu oturum", "This session"], ["#st-toplam", "Toplam", "Total"], ["#st-sure", "Aktif kaydırma", "Active scrolling"], ["#st-hiz", "Ortalama", "Average"]
+  ];
+  function dilYaz() {
+    if (!U.pop) { return; }
+    SABIT.forEach(function (x) { var dd = $(x[0].slice(1)); yazMetin(dd && dd.previousElementSibling, L(x[1], x[2])); });
+    yazMetin(U.pop.querySelector(".st-not"), L("Sanal ölçüm: 1 ekran = " + SCROLL_METRE_PER_VIEWPORT + " m. Yalnızca bu cihazda tutulur.", "Virtual measure: 1 screen = " + SCROLL_METRE_PER_VIEWPORT + " m. Stored on this device only."));
+    yazMetin(U.sifirOturum, L("Oturumu sıfırla", "Reset session"));
+    yazMetin(U.sifirTum, S.sifirOnay ? L("Emin misin? Tekrar dokun", "Are you sure? Tap again") : L("Tüm geçmişi sıfırla", "Reset all history"));
+    U.pop.setAttribute("lang", W.RUDil ? W.RUDil.dil() : "tr");
+    S.mesajK = null; guncelle();   // eşik mesajı ve etiketler yeni dilde (sayaçlar aynen)
+  }
+  D.addEventListener("ru-dil-degisti", dilYaz);
 
   function mk(tag, id, cls, html) { var e = D.createElement(tag); if (id) { e.id = id; } if (cls) { e.className = cls; } if (html) { e.innerHTML = html; } return e; }
   function kur() {
@@ -205,7 +222,7 @@
     U.dugme = b; U.km = $("st-km"); U.pop = p; U.msg = $("st-msg");
     U.satir = { oturum: $("st-oturum"), toplam: $("st-toplam"), sure: $("st-sure"), hiz: $("st-hiz") };
     U.sifirOturum = $("st-sifir-oturum"); U.sifirTum = $("st-sifir-tum");
-    guncelle();
+    dilYaz();
     return true;
   }
   function popAc() { if (!U.pop) { return; } U.pop.hidden = false; U.dugme.setAttribute("aria-expanded", "true"); U.ac = true; popYaz(); }
@@ -215,7 +232,7 @@
   }
   function onayIptal() {
     if (S.sifirT) { W.clearTimeout(S.sifirT); S.sifirT = 0; }
-    S.sifirOnay = 0; if (U.sifirTum) { U.sifirTum.textContent = "Tüm geçmişi sıfırla"; U.sifirTum.removeAttribute("data-onay"); }
+    S.sifirOnay = 0; if (U.sifirTum) { U.sifirTum.textContent = L("Tüm geçmişi sıfırla", "Reset all history"); U.sifirTum.removeAttribute("data-onay"); }
   }
   function oturumSifirla() { S.ses = { px: 0, vp: 0, ms: 0, km: 0 }; S.lt = 0; S.mesajK = ""; guncelle(); }
   function tumunuSifirla() {
@@ -229,7 +246,7 @@
     if (c("#st-sifir-oturum")) { oturumSifirla(); onayIptal(); return; }
     if (c("#st-sifir-tum")) {
       if (!S.sifirOnay) {                                           // yanlışlıkla dokunmaya karşı ikinci adım
-        S.sifirOnay = 1; U.sifirTum.textContent = "Emin misin? Tekrar dokun"; U.sifirTum.setAttribute("data-onay", "1");
+        S.sifirOnay = 1; U.sifirTum.textContent = L("Emin misin? Tekrar dokun", "Are you sure? Tap again"); U.sifirTum.setAttribute("data-onay", "1");
         S.sifirT = W.setTimeout(onayIptal, 4000);
       } else { onayIptal(); tumunuSifirla(); }
       return;

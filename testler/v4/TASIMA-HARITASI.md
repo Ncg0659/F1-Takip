@@ -40,7 +40,7 @@ Kaynak: `tasima-haritasi.json` (bu tablo ondan üretildi). Aşama: özelliğin t
 | 34 | Sezonun pistleri + pist profili | KEŞFET › PİLOT & PİST | ANALİZ › PİSTLER (kart ızgarası) | 4 |
 | 35 | Pilot profili (detay paneli) | KEŞFET › PİLOT & PİST › Profil | ANALİZ › PİLOTLAR & TAKIMLAR | 4 |
 | 36 | Şampiyonlar arşivi (arama + tablo) | KEŞFET › ŞAMPİYONLAR | ANALİZ › PİLOTLAR & TAKIMLAR › Şampiyonlar (Pilot / Takım) | 4 |
-| 37 | Diğer seriler (F2, F3, Formula E — elle doğrulanmış veri) | KEŞFET › DİĞER SERİLER | KEŞFET › SERİLER (F2, F3; F4 ve F1 Academy veri hakkı doğrulanınca). Kısayollar: ANA SAYFA, ANALİZ | 5 |
+| 37 | Diğer seriler (F2, F3, Formula E — elle doğrulanmış veri) | KEŞFET › DİĞER SERİLER | KEŞFET › SERİLER (F2, F3; F4 ve F1 Academy veri hakkı doğrulanınca; Formula E 25 Aralık 2026 kararıyla yeniden kapsamda, henüz eklenmedi). Kısayollar: ANA SAYFA, ANALİZ | 5 |
 | 38 | ÖĞREN: sözlük, lastik rehberi, açıklama modu | KEŞFET › ÖĞREN (sözlük paneli açar) | KEŞFET › ÖĞREN | 5 |
 | 39 | İzlerken öğren ⓘ ipuçları (tüm ekranlarda) | her ekran | her ekran (değişmez) | — |
 | 40 | Ana menü ve alt menü | üst menü (5 sekme) | 4 sekme + logo = ANA SAYFA; canlıda tek dokunuşla CANLI | 1 |

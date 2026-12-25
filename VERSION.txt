@@ -1,6 +1,10 @@
 Race Unfolded (eski adı F1 TAKİP)
-Version: 4.1.0
-Release: 4.1.0 — Türkçe / İngilizce dil desteği (TR varsayılan); v4 görünüm varsayılan, eski v3 görünümü geçici geri dönüş seçeneği (Türkçe)
+Version: 4.1.1
+Release: 4.1.1 — TR/EN son düzeltmeler ve yerel tipografi; Türkçe / İngilizce dil desteği (TR varsayılan); v4 görünüm varsayılan, eski v3 görünümü geçici geri dönüş seçeneği (Türkçe)
+
+4.1.1  (düzeltme)
+- İngilizce görünümde favori pilot satırları ve kaydırma göstergesi; Türkçe görünümde takvim kartlarında Türkçe ülke adları.
+- Tipografi: Inter ve JetBrains Mono yerel WOFF2 (SIL OFL); tüm cihazlarda ve çevrimdışı aynı font.
 
 4.1.0  (TR/EN dil desteği; yeni özellik veya tasarım değişikliği yok)
 - Başlığın altındaki TR / EN seçici: tercih cihazda saklanır (ru-dil), sayfa yenilenince korunur; Türkçe varsayılan. Eski v3 görünümü her zaman Türkçe.

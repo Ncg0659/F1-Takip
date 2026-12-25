@@ -1,0 +1,26 @@
+/* TİPOGRAFİ (4.1.1, kalıcı standart): tek yazı tipi tanımı burada. Başlık/gövde = Inter, sayı/zaman = JetBrains Mono (SIL OFL 1.1; lisanslar fonts/).
+   Dosyalar yerel WOFF2 (dış font servisi yok), sw.js PRECACHE'te. Değişken fontlar: Inter 100–900, JetBrains Mono 100–800 (yapay kalınlaştırma yok). */
+@font-face { font-family:"RU Inter"; src:url("fonts/ru-inter.woff2") format("woff2"); font-weight:100 900; font-style:normal; font-display:swap; }
+@font-face { font-family:"RU Inter"; src:url("fonts/ru-inter-italic.woff2") format("woff2"); font-weight:100 900; font-style:italic; font-display:swap; }
+@font-face { font-family:"RU Mono"; src:url("fonts/ru-jetbrains-mono.woff2") format("woff2"); font-weight:100 800; font-style:normal; font-display:swap; }
+:root {
+  --f-baslik:"RU Inter",system-ui,sans-serif;
+  --f-govde:"RU Inter",system-ui,sans-serif;
+  --f-sayi:"RU Mono",ui-monospace,monospace;
+  --f-mono:var(--f-sayi);
+}
+/* düğme, alan ve SVG metni tarayıcı varsayılan fontuna düşmesin (:where → mevcut kurallar her zaman önde) */
+:where(button, input, select, textarea, optgroup) { font-family:inherit; }
+:where(svg text) { font-family:var(--f-govde); }
+:where(code, kbd, samp, pre) { font-family:var(--f-sayi); }
+/* rakam hizası: tablo, sayaç ve süreler (Inter orantılı rakamlıdır) */
+:where(table, td, th, .sayac, [role="timer"]) { font-variant-numeric:tabular-nums; }
+/* dar ekran (≤360 px): Inter daha geniş olduğundan podyumda takım rozeti adın altına iner, pilot adı kesilmez */
+@media (max-width:360px) {
+  html[data-v4="1"] #av4 .av4-pod-s { grid-template-columns:auto minmax(0,1fr); row-gap:4px; }
+  html[data-v4="1"] #av4 .av4-pod-t { grid-column:2; justify-self:start; }
+}
+@media (max-width:480px) {   /* tahmin tablosu: pilot kodu adın üstüne, ad "…" ile kesilmez */
+  html[data-v4="1"] .tp-tablo td.tp-c-p .tp-ac .pilot { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; overflow:visible; }
+}
+html[data-v4="1"] .tp-tablo tr[data-fav] .pilot { overflow:visible; }   /* favori yıldızı kırpılmasın */
