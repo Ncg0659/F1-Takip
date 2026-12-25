@@ -1,14 +1,11 @@
-/* Race Unfolded — TAKVİM VE SEANSLAR arayüzü (A2, gizli önizleme). Yalnız v4 KEŞFET › SERİLER (aç: ?takvim=1, kapat: ?takvim=0).
+/* Race Unfolded — TAKVİM VE SEANSLAR arayüzü (A2, gizli önizleme). Yalnız v4 KEŞFET › SERİLER (yalnız adreste ?takvim=1 varken).
    Veri: SeriTakvim (seri-takvim.js). Canlı veri YOK: durumlar programa göre hesaplanır, hiçbir seans CANLI etiketlenmez.
    Saatler her iki dilde Türkiye saati. kesfet-v4.js yalnız bu modülün verdiği parçaları yerleştirir; bayrak kapalıyken hiçbir şey yapmaz. */
 (function () {
   "use strict";
-  var ANAHTAR = "f1-takvim-onizleme", bayrak = false;
-  try { var q = new URLSearchParams(location.search).get("takvim");
-    if (q === "1") { bayrak = true; localStorage.setItem(ANAHTAR, "1"); }
-    else if (q === "0") { localStorage.removeItem(ANAHTAR); }
-    else { bayrak = localStorage.getItem(ANAHTAR) === "1"; }
-  } catch (e) { /* depolama kapalı: yalnız adres bayrağı geçerli */ }
+  // Bayrak yalnız adresteki ?takvim=1 ile geçerli; cihazda SAKLANMAZ (parametresiz açılışta özellik yoktur).
+  var bayrak = false;
+  try { bayrak = new URLSearchParams(location.search).get("takvim") === "1"; } catch (e) {}
 
   var FE = { kod: "fe", kisa: "FE", ad: "Formula E", sinif: "Elektrikli tek koltuklu", sinifEn: "All-electric single-seaters", yalnizTakvim: true,
     bilgi: "FIA'nın tamamen elektrikli tek koltuklu yarış araçları şampiyonası. Bir sezon iki takvim yılına yayılır.",

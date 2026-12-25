@@ -144,6 +144,12 @@
     return "<span class='kf4-dogrulama' data-kf4-dogrulama='" + kod + "'><b>" + T("KAYNAK DURUMU: DOĞRULANMADI", "SOURCE STATUS: NOT VERIFIED") + "</b>" +
       (kisa ? T(" · puanlar Wikipedia'dan otomatik okunur", " · points read automatically from Wikipedia") : T(" · Puanlar Wikipedia'dan otomatik okunur; resmî seri tablosuyla karşılaştırılmadı. Kesin sonuç için resmî seri sitesine bakın.", " · Points are read automatically from Wikipedia and have not been checked against the official series table. For definitive results, check the official series website.")) + "</span>";
   }
+  // Elle tutulan kayıt ara puan olabilir; sezon durumu bilinmiyorsa "lider" değil "son kayıt" denir.
+  function onde(d, takim) {
+    if (d.bitti) { return takim ? T("TAKIMLAR ŞAMPİYONU", "TEAMS' CHAMPION") : T("ŞAMPİYON", "CHAMPION"); }
+    if (d.bitti !== false && d.kaynak === "elle") { return takim ? T("SON KAYITTA İLK TAKIM", "TOP TEAM IN LAST RECORD") : T("SON KAYITTA İLK SIRA", "TOP IN LAST RECORD"); }
+    return takim ? T("TAKIMLAR LİDERİ", "TEAMS' LEADER") : T("LİDER", "LEADER");
+  }
   function guncelYazi(d) {
     if (!d) { return ""; }
     if (d.kaynak === "wikipedia") {
@@ -164,7 +170,7 @@
     var p = d.pilotlar, l = p[0], f = p[1] ? l.puan - p[1].puan : null;
     var tur = d.turToplam ? ("<span class='kf4-s-tur'><b>" + d.turYapilan + "</b>/" + d.turToplam + T(" ayak", " rounds") + "</span>") : "";
     g.innerHTML = durumRozet(d) + tur +
-      "<span class='kf4-s-lider'><small>" + (d.bitti ? T("ŞAMPİYON", "CHAMPION") : T("LİDER", "LEADER")) + "</small><b>" + esc(l.ad) + "</b><em>" + puanYaz(l.puan) + "</em></span>" +
+      "<span class='kf4-s-lider'><small>" + onde(d) + "</small><b>" + esc(l.ad) + "</b><em>" + puanYaz(l.puan) + "</em></span>" +
       (p[1] ? "<span class='kf4-s-ikinci'>" + esc(p[1].ad) + " · " + (f === 0 ? T("eşit puan", "level on points") : (EN() ? puanYaz(f) + " behind" : sayiYaz(f) + " puan geride")) + "</span>" : "") +
       "<span class='kf4-s-guncel'>" + guncelYazi(d) + "</span>" + kaynakDurumu(s.kod, d, true);
   }
@@ -219,8 +225,8 @@
     var sek = S.tablo === "takim" && d.takimlar ? "takim" : "pilot";
     kutu.innerHTML = ust +
       "<div class='kf4-d-ozet'>" +
-        "<span><small>" + (d.bitti ? T("ŞAMPİYON", "CHAMPION") : T("LİDER", "LEADER")) + "</small><b>" + esc(d.pilotlar[0].ad) + "</b><em>" + puanYaz(d.pilotlar[0].puan) + "</em></span>" +
-        (d.takimlar ? "<span><small>" + (d.bitti ? T("TAKIMLAR ŞAMPİYONU", "TEAMS' CHAMPION") : T("TAKIMLAR LİDERİ", "TEAMS' LEADER")) + "</small><b>" + esc(d.takimlar[0].ad) + "</b><em>" + puanYaz(d.takimlar[0].puan) + "</em></span>" : "") +
+        "<span><small>" + onde(d) + "</small><b>" + esc(d.pilotlar[0].ad) + "</b><em>" + puanYaz(d.pilotlar[0].puan) + "</em></span>" +
+        (d.takimlar ? "<span><small>" + onde(d, true) + "</small><b>" + esc(d.takimlar[0].ad) + "</b><em>" + puanYaz(d.takimlar[0].puan) + "</em></span>" : "") +
         (d.turToplam ? "<span><small>" + T("AYAK", "ROUNDS") + "</small><b>" + d.turYapilan + " / " + d.turToplam + "</b><em>" + (d.bitti ? T("tamamlandı", "completed") : T("koşuldu", "raced")) + "</em></span>" : "") +
       "</div>" + yuva +
       "<h3 class='kf4-d-bas'>" + T("Puan durumu", "Standings") + "</h3>" + kaynakDurumu(s.kod, d, false) +

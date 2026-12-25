@@ -6,14 +6,14 @@
 window.DIGER_SERILER = [
   {
     kod: "f2", ad: "Formula 2",
-    durum: "Sezon sürüyor. Lusail turu bu hafta sonu (27-29 Kasım), son tur Yas Island (4-6 Aralık). Puanlar Bakü sonrası; Lusail yarışlarından sonra değişecek.",
+    durum: "2026 sezonu tamamlandı (son tur Yas Island, 4-6 Aralık). Bu kayıttaki puanlar Bakü sonrasıdır; final puan durumu değildir.",
     guncelleme: "27 Kasım 2026 (puanlar resmî tabloyla kontrol edildi)",
     kaynak: "fiaformula2.com resmî pilot puan tablosu (ilk 10 sıra 27 Kasım 2026'da kontrol edildi) · racingnews365.com (Bakü sonrası tam liste)",
-    not: "Bakü'den (27 Eylül) bu yana F2 yarışı yapılmadı; bu yüzden puanlar hâlâ günceldir. Câmara, Tsolov'un 7 puan önünde.",
-    en: { durum: "Season in progress. The Lusail round is this weekend (27–29 November); the final round is Yas Island (4–6 December). Points are as of Baku and will change after the Lusail races.",
+    not: "Final puan durumu bu kayıtta yok. Kesin sonuç için resmî seri sitesine bakın.",
+    en: { durum: "The 2026 season is over (final round at Yas Island, 4–6 December). The points in this record are as of Baku; they are not the final standings.",
           guncelleme: "27 November 2026 (points checked against the official table)",
           kaynak: "fiaformula2.com official drivers' standings (top 10 checked on 27 November 2026) · racingnews365.com (full list after Baku)",
-          not: "No F2 races have been held since Baku (27 September), so the points are still current. Câmara leads Tsolov by 7 points." },
+          not: "This record does not include the final standings. For definitive results, check the official series website." },
     pilotlar: [
       [1, "Rafael Câmara", "Invicta Racing", 207], [2, "Nikola Tsolov", "Campos Racing", 200],
       [3, "Alex Dunne", "Rodin Motorsport", 189], [4, "Gabriele Minì", "MP Motorsport", 163],

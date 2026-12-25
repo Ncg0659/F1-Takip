@@ -62,7 +62,7 @@ F2_TUR = [{"n": 1, "pist": "Albert Park Circuit", "tarih": "6–8 March", "kaz":
           {"n": 3, "pist": "Yas Marina Circuit", "tarih": "4–6 December", "kaz": []}]
 F1A_P = [("Alisha Palmowski", 209), ("Nina Gademan", 134), ("Emma Felbermayr", 120), ("Alba Larsen", 99), ("Payton Westcott", 70), ("Mathilda Paatz", 60)]
 F1A_T = [("Campos Racing", 300), ("MP Motorsport", 280), ("Rodin Motorsport", 200), ("Prema Racing", 150), ("ART Grand Prix", 60)]
-F1A_TUR = [{"n": i, "pist": "Pist %d" % i, "tarih": "%d–%d May" % (i, i + 2), "kaz": [("Alisha Palmowski", "Campos Racing", "R1")] if i < 6 else []} for i in range(1, 7)]
+F1A_TUR = [{"n": i, "pist": "Pist %d" % i, "tarih": ("%d–%d May" % (i, i + 2)) if i < 6 else "11–13 December", "kaz": [("Alisha Palmowski", "Campos Racing", "R1")] if i < 6 else []} for i in range(1, 7)]
 F4_P = [("Luka Sammalisto", 400), ("Alp Aksoy", 380), ("Kenzo Craigie", 300), ("Oscar Repetto", 280), ("Levi Arn", 200)]
 F4_TUR = [{"n": 1, "pist": "Misano World Circuit", "tarih": "8–10 May", "kaz": [("Alp Aksoy", "Prema Racing"), ("Alp Aksoy", "Prema Racing"), ("Luka Sammalisto", "US Racing")]},
           {"n": 2, "pist": "Mugello Circuit", "tarih": "24–26 July", "kaz": [("Luka Sammalisto", "US Racing")]}]
@@ -202,6 +202,7 @@ with sync_playwright() as p:
     kontrol("C4 çevrimdışı: eski önbellek '(çevrimdışı, önbellek)' notuyla; önbelleği olmayan F4 'VERİ YOK'; F2 elle kayda düşer", "Eski Pilot" in metin(pg, "#kf4-s-f1a") and "çevrimdışı, önbellek" in metin(pg, "#kf4-s-f1a") and "VERİ YOK" in metin(pg, "#kf4-s-f4it") and "elle doğrulanmış" in metin(pg, "#kf4-s-f2"), (metin(pg, "#kf4-s-f4it"), metin(pg, "#kf4-s-f2")))
     tik(pg, "#kf4 [data-kf4-seri='f4it']", 2)
     kontrol("C5 veri yoksa ayrıntıda açık mesaj + kaynak bağlantısı, tablo yok", "Uydurma veri gösterilmez" in metin(pg, "#kf4-detay") and say(pg, "#kf4-detay table") == 0 and pg.evaluate("!!document.querySelector('#kf4-detay a[href*=\"Italian_F4\"]')"))
+    kontrol("C5b bayat önbellek / elle kayıt 'SEZON SÜRÜYOR' demez", all("SEZON SÜRÜYOR" not in metin(pg, "#kf4-s-" + k) for k in ("f1a", "f2", "f3")) and "SON KAYITTA İLK SIRA" in metin(pg, "#kf4-s-f2"), (metin(pg, "#kf4-s-f1a"), metin(pg, "#kf4-s-f2")))
     kontrol("C6 hata yok", not errs, errs[:3])
     b.close(); DURUM["cevrimdisi"] = False
     DURUM["f4"] = "bozuk"

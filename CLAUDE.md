@@ -60,7 +60,7 @@ Premium %70 / race-control %30, koyu-teknik-temiz. Kırmızı yalnız gerçek LI
 - `seri-takvim.js` (saf veri katmanı): F2, F3, F1 Academy, Formula E; İtalya F4 kayıtlı ama beklemede. Testi `seri_takvim_test` (çekirdekte; canlı kaynakla: `F1_CANLI_TAKVIM=1`).
 - Sıra: 6 saatlik önbellek → sportstimes/f1 → son geçerli önbellek → `veri/takvim/` yedeği. Bozuk ya da küçülen kaynak verisi geçerli verinin üzerine yazılmaz. Bildirim `NOTICE-takvim-veri.txt`.
 - Yedek elle düzenlenmez: `python3 -I testler/araclar/seri_takvim_yedek.py <sportstimes-klonu> <yıl>...`.
-- A2 arayüzü (4.2.0, gizli önizleme `?takvim=1` / kapat `?takvim=0`; genel yayın kullanıcı onayı ister): `seri-takvim-ui.js` / `seri-takvim-ui.css`, KEŞFET › SERİLER içinde. Testler `nav_v4_takvim_test` (çekirdekte) ve `webkit_takvim_test` (WebKitGTK; çekirdekte değil). `veri/takvim/*.json` `sw.js` PRECACHE'tedir: yedek yenilenince sürüm de yükseltilir.
+- A2 arayüzü (4.2.0, gizli önizleme: yalnız adreste `?takvim=1` varken, cihazda saklanmaz; genel yayın kullanıcı onayı ister): `seri-takvim-ui.js` / `seri-takvim-ui.css`, KEŞFET › SERİLER içinde. Testler `nav_v4_takvim_test` (çekirdekte) ve `webkit_takvim_test` (WebKitGTK; çekirdekte değil). `veri/takvim/*.json` `sw.js` PRECACHE'tedir: yedek yenilenince sürüm de yükseltilir.
 - Teknik borç: (1) kaynaktan gerçekten silinen (iptal) yarış eksik veri sayılıp eski liste korunur; (2) `veri/takvim/` yedeği elle güncellenir, eskiyebilir.
 
 ## Skill, agent ve açık kaynak politikası (kalıcı)

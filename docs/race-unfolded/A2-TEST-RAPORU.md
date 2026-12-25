@@ -1,6 +1,6 @@
 # A2 — Takvim ve Seans Arayüzü: test raporu (26 Aralık 2026)
 
-Dal `gelistirme/takvim-a2`, sürüm 4.2.0. Yayınlanmadı. Önizleme: `?takvim=1` (kapat `?takvim=0`).
+Dal `gelistirme/takvim-a2`, sürüm 4.2.0. Önizleme: yalnız adreste `?takvim=1` varken (cihazda saklanmaz).
 
 ## Sonuçlar
 | Test | Ortam | Sonuç |

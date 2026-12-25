@@ -193,11 +193,27 @@
     };
   }
 
+  // "Sezon sürüyor" yalnız kanıtla söylenir: takvimde henüz bitmemiş (bugün ya da ileri) bir tarih olmalı.
+  // Yoksa (elle tutulan eski kayıt, bayat önbellek, okunamayan sonuç tablosu) durum bilinmiyor (null) sayılır; etiket gösterilmez.
+  var AY_NO = { "Ocak": 0, "Şubat": 1, "Mart": 2, "Nisan": 3, "Mayıs": 4, "Haziran": 5, "Temmuz": 6, "Ağustos": 7, "Eylül": 8, "Ekim": 9, "Kasım": 10, "Aralık": 11 };
+  function ileriTarihVar(d, simdi) {
+    var re = /(\d{1,2})\s+(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)/g;
+    return (d.takvim || []).some(function (t) {
+      var m, var_ = false; re.lastIndex = 0;
+      while ((m = re.exec(t.tarih || ""))) { if (d.sezon && new Date(d.sezon, AY_NO[m[2]], +m[1], 23, 59, 59) >= simdi) { var_ = true; } }
+      return var_;
+    });
+  }
+  function durust(d) {
+    if (d && d.bitti === false && !ileriTarihVar(d, new Date())) { d.bitti = null; }
+    return d;
+  }
+
   var bekleyen = {};
   function al(kod, zorla) {
     var s = seri(kod); if (!s) { return Promise.resolve(null); }
     var c = lsOku(kod);
-    if (c && !zorla && Date.now() - c.t < TTL) { c.d.onbellek = true; return Promise.resolve(c.d); }
+    if (c && !zorla && Date.now() - c.t < TTL) { c.d.onbellek = true; return Promise.resolve(durust(c.d)); }
     if (bekleyen[kod]) { return bekleyen[kod]; }
     var y = yil();
     var p = wiki(s, y)
@@ -207,7 +223,7 @@
         if (c) { c.d.onbellek = true; c.d.eski = true; return c.d; }
         return elle(kod);
       })
-      .then(function (d) { delete bekleyen[kod]; return d; });
+      .then(function (d) { delete bekleyen[kod]; return durust(d); });
     bekleyen[kod] = p;
     return p;
   }

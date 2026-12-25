@@ -141,10 +141,12 @@ with sync_playwright() as p:
     t("O çevrimdışı: sayfa hatası yok", not hata, hata)
     cx.close()
 
-    # V — bayrak kalıcılığı ve kapatma, v3
+    # V — bayrak yalnız adresten, cihazda saklanmaz; v3
     cx, pg, hata, istek = ac(br)
-    pg.goto(URL); pg.wait_for_function("!!window.SeriTakvimUI"); t("V1 bayrak cihazda kalıcı", pg.evaluate("SeriTakvimUI.acik()"))
-    pg.goto(URL + "?takvim=0"); pg.wait_for_function("!!window.SeriTakvimUI"); t("V2 ?takvim=0 kapatır", not pg.evaluate("SeriTakvimUI.acik()"))
+    pg.goto(URL); pg.wait_for_function("!!window.SeriTakvimUI"); pg.wait_for_timeout(1500)
+    pg.evaluate("KesfetV4.seri('f2')"); pg.wait_for_timeout(800)
+    t("V1 aynı cihazda parametresiz açılışta takvim yok", pg.evaluate("!SeriTakvimUI.acik() && !document.querySelector('#kf4 .stk')"))
+    pg.goto(URL + "?takvim=0"); pg.wait_for_function("!!window.SeriTakvimUI"); t("V2 ?takvim=0 kapalı", not pg.evaluate("SeriTakvimUI.acik()"))
     pg.goto(URL + "?nav=v3&takvim=1"); pg.wait_for_function("!!window.SeriTakvimUI"); pg.wait_for_timeout(1500)
     t("V3 eski v3 görünümünde takvim arayüzü yok", pg.evaluate("!SeriTakvimUI.acik() && !document.querySelector('#kf4 .stk')"))
     cx.close(); br.close()
