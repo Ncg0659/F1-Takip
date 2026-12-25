@@ -36,6 +36,7 @@
     return esc(m).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[\[([a-z0-9-]+)\]\]/g, function (_, k) { return esc(Tm[k] ? terimAd(k) : k); });
   }
   function seriAdi(s) { return EN() && s.adEn ? s.adEn : s.ad; }
+  function TK() { return !!(window.SeriTakvimUI && SeriTakvimUI.acik()); }   // A2 gizli önizleme (?takvim=1)
 
   // ---------- iskelet ----------
   function kur() {
@@ -53,13 +54,14 @@
         "<p class='kf4-szl-say' id='kf4-szl-say' aria-live='polite'></p><ul class='kf4-szl' id='kf4-szl'></ul>" +
       "</section>" +
       "<section id='kf4-seriler' class='kf4-gorunum' aria-labelledby='kf4-seri-bas'>" +
-        "<header class='kf4-bas'><h1 id='kf4-seri-bas'>" + T("Seriler", "Series") + "</h1><p>" + T("F1'e giden yol: Formula 2, Formula 3, Formula 4 İtalya ve F1 Academy.", "The road to F1: Formula 2, Formula 3, Italian F4 and F1 Academy.") + "</p></header>" +
+        "<header class='kf4-bas'><h1 id='kf4-seri-bas'>" + T("Seriler", "Series") + "</h1><p>" + (TK() ? T("Formula 2, Formula 3, Formula 4 İtalya, F1 Academy ve Formula E.", "Formula 2, Formula 3, Italian F4, F1 Academy and Formula E.") : T("F1'e giden yol: Formula 2, Formula 3, Formula 4 İtalya ve F1 Academy.", "The road to F1: Formula 2, Formula 3, Italian F4 and F1 Academy.")) + "</p></header>" +
         "<ul class='kf4-seri-izgara' id='kf4-seri-izgara'></ul>" +
         "<div id='kf4-detay' class='kf4-detay' hidden></div>" +
         "<p class='kf4-kaynak' id='kf4-kaynak'>" + T("Puan durumu, takvim ve sonuçlar Wikipedia'daki sezon sayfalarından otomatik okunur (lisans: <a href='https://creativecommons.org/licenses/by-sa/4.0/deed.tr' target='_blank' rel='noopener'>CC BY-SA 4.0</a>). Resmî sonuç için seri sitelerine bakın.",
           "Standings, calendar and results are read automatically from the season pages on Wikipedia (licence: <a href='https://creativecommons.org/licenses/by-sa/4.0/' target='_blank' rel='noopener'>CC BY-SA 4.0</a>). For official results, check the series websites.") + "</p>" +
       "</section>";
     k.setAttribute("lang", EN() ? "en" : "tr");
+    if (TK()) { k.setAttribute("data-kf4-takvim", "1"); }
     sek.insertBefore(k, sek.firstChild);
     S.kur = true;
     ogrenKur(); serilerKur();
@@ -118,7 +120,8 @@
   }
 
   // ---------- SERİLER ----------
-  function seriListesi() { return (window.SeriV4 && SeriV4.SERILER) || []; }
+  function seriListesi() { var l = (window.SeriV4 && SeriV4.SERILER) || []; return TK() ? l.concat([SeriTakvimUI.FE]) : l; }
+  function seriBul(kod) { return (window.SeriV4 && SeriV4.seri(kod)) || (TK() && kod === "fe" ? SeriTakvimUI.FE : null); }
   function serilerKur() {
     $("kf4-seri-izgara").innerHTML = seriListesi().map(function (s) {
       return "<li><button type='button' class='kf4-seri' data-kf4-seri='" + s.kod + "' aria-controls='kf4-detay' aria-expanded='false'>" +
@@ -168,6 +171,7 @@
   function serilerCiz() {
     if (!window.SeriV4) { return; }
     seriListesi().forEach(function (s) {
+      if (s.yalnizTakvim) { var g = $("kf4-s-" + s.kod); if (g) { g.innerHTML = SeriTakvimUI.kartGovde(s.kod); } SeriTakvimUI.yukle(s.kod); return; }
       if (S.veri[s.kod] !== undefined) { kartCiz(s, S.veri[s.kod]); return; }
       SeriV4.al(s.kod).then(function (d) {
         S.veri[s.kod] = d || null; kartCiz(s, S.veri[s.kod]);
@@ -195,16 +199,20 @@
     }).join("") + "</ol>";
   }
   function detayCiz() {
-    var s = SeriV4.seri(S.seri), kutu = $("kf4-detay"); if (!s || !kutu) { return; }
-    var d = S.veri[s.kod];
+    var s = seriBul(S.seri), kutu = $("kf4-detay"); if (!s || !kutu) { return; }
+    var d = S.veri[s.kod], yuva = TK() ? SeriTakvimUI.yuva(s.kod) : "";
     kutu.hidden = false; kutu.setAttribute("data-kf4-detay", s.kod);
-    var sayfa = d && d.sayfa ? d.sayfa : "https://en.wikipedia.org/wiki/" + s.baslik(new Date().getFullYear());
+    var sayfa = d && d.sayfa ? d.sayfa : (s.baslik ? "https://en.wikipedia.org/wiki/" + s.baslik(new Date().getFullYear()) : "");
     var ust = "<div class='kf4-d-ust'><button type='button' class='kf4-geri' data-kf4-kapat aria-label='" + esc(T("Seri listesine dön", "Back to the series list")) + "'>" + T("← Seriler", "← Series") + "</button>" +
-      "<h2 tabindex='-1' id='kf4-d-bas'>" + esc(seriAdi(s)) + (d && d.sezon ? " <span>" + d.sezon + "</span>" : "") + "</h2>" + durumRozet(d) + "</div>" +
+      "<h2 tabindex='-1' id='kf4-d-bas'>" + esc(seriAdi(s)) + (d && d.sezon ? " <span>" + d.sezon + "</span>" : "") + "</h2>" + (s.yalnizTakvim ? "" : durumRozet(d)) + "</div>" +
       "<p class='kf4-d-bilgi'>" + sec(s.bilgi, s.bilgiEn) + "</p>";
-    if (d === undefined) { kutu.innerHTML = ust + "<p class='kf4-yok'>" + T("Veri yükleniyor…", "Loading data…") + "</p>"; return; }
+    if (s.yalnizTakvim) {
+      kutu.innerHTML = ust + yuva + "<p class='kf4-d-alt'>" + T("Formula E puan durumu ve sonuçları bu önizlemede yok.", "Formula E standings and results are not part of this preview.") + "</p>";
+      return;
+    }
+    if (d === undefined) { kutu.innerHTML = ust + yuva + "<p class='kf4-yok'>" + T("Veri yükleniyor…", "Loading data…") + "</p>"; return; }
     if (!d) {
-      kutu.innerHTML = ust + "<p class='kf4-yok'>" + T("Puan durumu, takvim ve sonuçlar şu an alınamadı (bağlantı yok ya da kaynak sayfa okunamadı). Uydurma veri gösterilmez.", "Standings, calendar and results are not available right now (no connection, or the source page could not be read). No made-up data is shown.") + "</p>" +
+      kutu.innerHTML = ust + yuva + "<p class='kf4-yok'>" + T("Puan durumu, takvim ve sonuçlar şu an alınamadı (bağlantı yok ya da kaynak sayfa okunamadı). Uydurma veri gösterilmez.", "Standings, calendar and results are not available right now (no connection, or the source page could not be read). No made-up data is shown.") + "</p>" +
         "<p class='kf4-d-alt'><a href='" + esc(sayfa) + "' target='_blank' rel='noopener'>" + T("Kaynak sayfayı aç ↗", "Open the source page ↗") + "</a></p>";
       return;
     }
@@ -214,21 +222,22 @@
         "<span><small>" + (d.bitti ? T("ŞAMPİYON", "CHAMPION") : T("LİDER", "LEADER")) + "</small><b>" + esc(d.pilotlar[0].ad) + "</b><em>" + puanYaz(d.pilotlar[0].puan) + "</em></span>" +
         (d.takimlar ? "<span><small>" + (d.bitti ? T("TAKIMLAR ŞAMPİYONU", "TEAMS' CHAMPION") : T("TAKIMLAR LİDERİ", "TEAMS' LEADER")) + "</small><b>" + esc(d.takimlar[0].ad) + "</b><em>" + puanYaz(d.takimlar[0].puan) + "</em></span>" : "") +
         (d.turToplam ? "<span><small>" + T("AYAK", "ROUNDS") + "</small><b>" + d.turYapilan + " / " + d.turToplam + "</b><em>" + (d.bitti ? T("tamamlandı", "completed") : T("koşuldu", "raced")) + "</em></span>" : "") +
-      "</div>" +
+      "</div>" + yuva +
       "<h3 class='kf4-d-bas'>" + T("Puan durumu", "Standings") + "</h3>" + kaynakDurumu(s.kod, d, false) +
       (d.takimlar ? "<div class='kf4-sekme' role='group' aria-label='" + esc(T("Puan tablosu", "Standings table")) + "'><button type='button' data-kf4-tablo='pilot' aria-pressed='" + (sek === "pilot") + "'>" + T("PİLOTLAR", "DRIVERS") + "</button><button type='button' data-kf4-tablo='takim' aria-pressed='" + (sek === "takim") + "'>" + T("TAKIMLAR", "TEAMS") + "</button></div>" : "") +
       tablo(sek === "takim" ? d.takimlar : d.pilotlar, sek) +
-      "<h3 class='kf4-d-bas'>" + T("Takvim ve sonuçlar", "Calendar and results") + "</h3>" + (d.takvim ? takvimCiz(d.takvim) : "<p class='kf4-yok'>" + T("Bu kayıtta takvim yok.", "This record has no calendar.") + "</p>") +
+      "<h3 class='kf4-d-bas'>" + (TK() && s.kod !== "f4it" ? T("Sonuçlar", "Results") : T("Takvim ve sonuçlar", "Calendar and results")) + "</h3>" + (d.takvim ? takvimCiz(d.takvim) : "<p class='kf4-yok'>" + T("Bu kayıtta takvim yok.", "This record has no calendar.") + "</p>") +
       "<p class='kf4-d-alt'>" + guncelYazi(d) + (d.kaynak === "elle" && d.elleKaynak ? " · " + sec(d.elleKaynak, d.elleEn && d.elleEn.kaynak) : "") +
         " · <a href='" + esc(sayfa) + "' target='_blank' rel='noopener'>" + T("Kaynak ↗", "Source ↗") + "</a></p>";
   }
   function seriAc(kod, odak) {
-    if (!kur() || !window.SeriV4 || !SeriV4.seri(kod)) { return; }
+    if (!kur() || !window.SeriV4 || !seriBul(kod)) { return; }
     S.seri = kod; S.tablo = "pilot";
     Array.prototype.forEach.call(document.querySelectorAll("#kf4 [data-kf4-seri]"), function (b) { b.setAttribute("aria-expanded", String(b.getAttribute("data-kf4-seri") === kod)); });
     $("kf4").setAttribute("data-kf4-acik", kod);
     detayCiz();
-    if (S.veri[kod] === undefined) { serilerCiz(); }
+    if (TK() && kod !== "f4it") { SeriTakvimUI.yukle(kod); }
+    if (S.veri[kod] === undefined && kod !== "fe") { serilerCiz(); }
     if (odak) { var h = $("kf4-d-bas"); if (h) { try { h.focus({ preventScroll: true }); } catch (e) {} } var k = $("kf4-detay"); if (k && k.scrollIntoView) { k.scrollIntoView({ block: "start" }); } }
   }
   function seriKapat() {
