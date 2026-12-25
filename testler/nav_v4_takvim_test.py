@@ -129,6 +129,7 @@ with sync_playwright() as p:
             cx.close()
     cx, pg, hata, istek = ac(br, saat=ARA, w=390)
     pg.evaluate("document.documentElement.setAttribute('data-tema','koyu')"); seri(pg, "f2")
+    pg.wait_for_timeout(6000); seri(pg, "f2")                     # açılış animasyonu bitsin
     pg.screenshot(path=OUT + "tk-390-bugun-f2.png"); cx.close()
 
     # O — gerçek service worker ile çevrimdışı
